@@ -5,7 +5,7 @@ Members come from the project docs: **Muhammad Rafique** and **Muhammad Ruhan Ka
 The split follows one rule: **each person owns whole folders**, and the two halves exchange data only through the five shared contracts (P0-S05). That lets both work at the same time with almost no waiting.
 
 ## 0. Progress at a glance
-**Updated before every commit by whoever commits** (rule in `docs/invariants/processes.md`). Last updated: 27 Nov 2026 by Rafique. **27 Nov: handoff to Ruhan for the last A3 tasks, see `HANDOFF_TO_RUHAN.md`.** 26 Nov: free-model repeat test 18/18 correct (6 dev bugs x 3 runs, real Investigate path; `results/analysis/free_model_live_runs.md`). 27 Nov: P5-S05 PARTIALLY COMPLETE: BugsInPy importer (`backend/traceforge/external/`), `CaseManifest.service` accepts "fastapi" (shared contract, additive), `SandboxConfig.base_image` (default image tags unchanged); 14 of 15 real FastAPI bugs validated red/green in the sandbox, 1 live attempt (bug 5, no result: outage then timeout); RC1 fingerprint unchanged. Earlier sync: 25 Nov 2026 (final status sync, see below); the Rafique column was last updated 25 Nov 2026 with P5-S06 reviewed, reproduced and approved. Also 25 Nov 2026: BeatAPI calls in the gateway (P1-S05 area, Ruhan's module) are now streamed with a 2,048-token cap, which fixed the provider's 503 on long diagnoses; first live free-model run through the real Investigate path fixed shop_api-002 end to end (VERIFIED, REVIEW_PENDING, same patch as the known fix). The per-call cap was then raised to 4,096 (2,048 cut the free model's reasoning short): 5 dev cases run live, one attempt each, all ended correctly (002, 017, 011 fixed and sandbox-verified; 003 routed as runtime_dependency; 004 declined). Planted bugs only. Browser path now tested: New incident has a Lab bug tab (new `GET /lab-cases`, Ruhan's P1-S04/P3-S03 area) and non-lab incidents explain why Investigate is unavailable instead of a bare 422; 002 verified from the UI, 017 from the UI ended inconclusive (free-model replies hit the 4,096 cap). Report Summary (P2-S05, Ruhan's) now falls back to the observed SYMPTOM evidence for lab incidents instead of "No symptom recorded". Known, not fixed: symptom evidence is labelled service `lab_db` (from RC1-locked `agent/symptom.py`). P4-S02 (Rafique) started: failure analysis approved (`results/analysis/a3_failure_analysis.md`, 28 failures, 7 categories; rows A1 to A3 await Ruhan's review); slides and rehearsal not started. Gateway (P1-S05, Ruhan's): BeatAPI now asks for `reasoning_effort=low` by default, so free-model answers stop hitting the output cap; shop_api-017 (cut off twice before) verified in 2 calls. One live run; repeat runs pending. On 24 Nov 2026 six Phase 5 tasks (P5-S06 to P5-S11, retrieval modernization study) were added at the owner's request; see section 7. On 25 Nov 2026 six more Phase 5 tasks (P5-S12 to P5-S17, root-cause and impact analysis study) were added as PROPOSED, pending owner approval (Q18).
+**Updated before every commit by whoever commits** (rule in `docs/invariants/processes.md`). Last updated: 30 Nov 2026 by Rafique. **30 Nov: A4 plan added as P6-S05 to P6-S15 (from the council plan, `docs/research/a4-council-plan.md`); all NOT STARTED except P6-S13 and P6-S14 BLOCKED on owner input.** **27 Nov: handoff to Ruhan for the last A3 tasks, see `HANDOFF_TO_RUHAN.md`.** 26 Nov: free-model repeat test 18/18 correct (6 dev bugs x 3 runs, real Investigate path; `results/analysis/free_model_live_runs.md`). 27 Nov: P5-S05 PARTIALLY COMPLETE: BugsInPy importer (`backend/traceforge/external/`), `CaseManifest.service` accepts "fastapi" (shared contract, additive), `SandboxConfig.base_image` (default image tags unchanged); 14 of 15 real FastAPI bugs validated red/green in the sandbox, 1 live attempt (bug 5, no result: outage then timeout); RC1 fingerprint unchanged. Earlier sync: 25 Nov 2026 (final status sync, see below); the Rafique column was last updated 25 Nov 2026 with P5-S06 reviewed, reproduced and approved. Also 25 Nov 2026: BeatAPI calls in the gateway (P1-S05 area, Ruhan's module) are now streamed with a 2,048-token cap, which fixed the provider's 503 on long diagnoses; first live free-model run through the real Investigate path fixed shop_api-002 end to end (VERIFIED, REVIEW_PENDING, same patch as the known fix). The per-call cap was then raised to 4,096 (2,048 cut the free model's reasoning short): 5 dev cases run live, one attempt each, all ended correctly (002, 017, 011 fixed and sandbox-verified; 003 routed as runtime_dependency; 004 declined). Planted bugs only. Browser path now tested: New incident has a Lab bug tab (new `GET /lab-cases`, Ruhan's P1-S04/P3-S03 area) and non-lab incidents explain why Investigate is unavailable instead of a bare 422; 002 verified from the UI, 017 from the UI ended inconclusive (free-model replies hit the 4,096 cap). Report Summary (P2-S05, Ruhan's) now falls back to the observed SYMPTOM evidence for lab incidents instead of "No symptom recorded". Known, not fixed: symptom evidence is labelled service `lab_db` (from RC1-locked `agent/symptom.py`). P4-S02 (Rafique) started: failure analysis approved (`results/analysis/a3_failure_analysis.md`, 28 failures, 7 categories; rows A1 to A3 await Ruhan's review); slides and rehearsal not started. Gateway (P1-S05, Ruhan's): BeatAPI now asks for `reasoning_effort=low` by default, so free-model answers stop hitting the output cap; shop_api-017 (cut off twice before) verified in 2 calls. One live run; repeat runs pending. On 24 Nov 2026 six Phase 5 tasks (P5-S06 to P5-S11, retrieval modernization study) were added at the owner's request; see section 7. On 25 Nov 2026 six more Phase 5 tasks (P5-S12 to P5-S17, root-cause and impact analysis study) were added as PROPOSED, pending owner approval (Q18).
 
 "Done" = approved by the step's owner. "Implemented" = code on `main` that its owner has not yet approved (much of Track A was written by Ruhan's Claude-assisted session; see section 7).
 
@@ -36,7 +36,7 @@ The split follows one rule: **each person owns whole folders**, and the two halv
 | 3 | P3-S02 Metrics + baseline | IMPLEMENTED; needs real runs | P3-S04 Runner + results page | IMPLEMENTED, TESTED; NOT REVIEWED/APPROVED |
 | 4 | 0 / 1 done | NOT STARTED | 0 / 2 done | P4-S01 PARTIALLY COMPLETE (Q19 DECIDED: reduced RC1 evaluation adopted as the A3 final evaluation for diagnosis/repair, shortfall disclosed; retrieval >=50 met); P4-S03 PARTIALLY COMPLETE (no dry run) |
 | 5 | 0 / 12 done (P5-S01, S02, S05 + new S06 to S09 + proposed S12 to S16) | NOT STARTED | 0 / 5 approved, all PARTIALLY COMPLETE: P5-S03 (decision made, shortfall disclosed); P5-S04 (local comparison done, n=12, one replicate; no code model); P5-S10 (opt-in, benefit UNPROVEN, blind validation not done); P5-S11 (conditional, gate not met, NOT TRIGGERED); P5-S17 (implemented, tested, wired as an opt-in; no live model run; benefit unproven) | see left |
-| 6 | 0 / 2 done | NOT STARTED | 0 / 2 done (P6-S04 supporting only) | P6-S02 PARTIALLY COMPLETE (CI green on 64073ca, all four jobs; no host); P6-S03 IMPLEMENTED, TESTED; NOT REVIEWED/APPROVED |
+| 6 | 0 / 6 done (S01, S04, S05, S07, S12, S14; plus S06, S15 shared) | NOT STARTED | 0 / 7 done (S02, S03, S08, S09, S10, S11, S13; plus S06, S15 shared; P6-S04 supporting) | P6-S02 PARTIALLY COMPLETE (CI green on 64073ca, all four jobs; no host); P6-S03 IMPLEMENTED, TESTED; NOT REVIEWED/APPROVED |
 
 When a phase starts, replace its count row with one row per step, as Phases 0–3 show.
 
@@ -60,7 +60,7 @@ Shared (PR approved by both): `backend/traceforge/contracts/`, `main.py`, `confi
 1. **Role:** Track A, evidence side. Repository owner (settings, collaborators, branch protection).
 2. **Ownership:** everything that turns a failure into evidence, ranked context and a trustworthy test result; everything that turns run records into metrics.
 3. **Phases:** 0, 1, 2, 3, 4, 5, 6.
-4. **Steps (primary):** P0-S01, P0-S02, P0-S05, P0-S06 (Part A), P1-S01, P1-S02, P1-S03, P2-S01, P2-S02, P2-S03, P2-S07, P3-S01, P3-S02, P4-S02, P5-S01, P5-S02, P5-S05, P5-S06, P5-S07, P5-S08, P5-S09, P5-S12, P5-S13, P5-S14, P5-S15, P5-S16, P6-S01, P6-S04.
+4. **Steps (primary):** P0-S01, P0-S02, P0-S05, P0-S06 (Part A), P1-S01, P1-S02, P1-S03, P2-S01, P2-S02, P2-S03, P2-S07, P3-S01, P3-S02, P4-S02, P5-S01, P5-S02, P5-S05, P5-S06, P5-S07, P5-S08, P5-S09, P5-S12, P5-S13, P5-S14, P5-S15, P5-S16, P6-S01, P6-S04, P6-S05, P6-S07, P6-S12, P6-S14; shared: P6-S06, P6-S15.
 5. **Technical responsibilities:** FastAPI app core; Docker Compose lab design; Docker SDK and container isolation; pytest-based validators; fault mutation templates; Python `ast`; networkx graph; BM25 ranking; IR metrics (Recall@K, MRR, nDCG); bootstrap and McNemar statistics; security tests.
 6. **Deliverables:** running lab with contracts; sandbox runner; ≥144 validated, frozen cases + ≥30 dev; evidence collector; code graph; L/G retrieval and E1 results; metrics + rule baseline; failure analysis; A4 statistics; security suite; paper method/data/evaluation sections.
 7. **Knowledge needed:** Docker/Compose networking and resource limits, Python AST, information retrieval, basic statistics.
@@ -71,7 +71,7 @@ Shared (PR approved by both): `backend/traceforge/contracts/`, `main.py`, `confi
 1. **Role:** Track B, agent side.
 2. **Ownership:** everything from context to diagnosis, patch, verified outcome, report, review and the user-facing app.
 3. **Phases:** 0, 1, 2, 3, 4, 5, 6.
-4. **Steps (primary):** P0-S03, P0-S04, P1-S04, P1-S05, P1-S06, P1-S07, P2-S04, P2-S05, P2-S06, P3-S03, P3-S04, P4-S01, P4-S03, P5-S03, P5-S04, P5-S10, P5-S11, P5-S17, P6-S02, P6-S03.
+4. **Steps (primary):** P0-S03, P0-S04, P1-S04, P1-S05, P1-S06, P1-S07, P2-S04, P2-S05, P2-S06, P3-S03, P3-S04, P4-S01, P4-S03, P5-S03, P5-S04, P5-S10, P5-S11, P5-S17, P6-S02, P6-S03, P6-S08, P6-S09, P6-S10, P6-S11, P6-S13; shared: P6-S06, P6-S15.
 5. **Technical responsibilities:** SQLAlchemy models, Alembic, state machine; OpenAI-compatible client, tool schemas, caching, rate limits; prompt design; unified-diff parsing and git worktrees; GitHub REST; React/TypeScript UI; GitHub Actions; deployment.
 6. **Deliverables:** incident API; gateway + ADR 0001; pipeline agent; repair loop with F0/F1 and no-leak test; report/review; GitHub intake; reviewer UI; experiment runner + results page; A3 experiment runs; demo and submission pack; A4 factorial runs and model comparison; CI and public deployment; paper system/agent sections and investor pitch; updated proposal.
 7. **Knowledge needed:** FastAPI/SQLAlchemy, LLM tool calling, prompt engineering, git internals, React.
@@ -109,6 +109,12 @@ Shared (PR approved by both): `backend/traceforge/contracts/`, `main.py`, `confi
 - [ ] [P5-S16](phase-5-research-completion/step-16-root-cause-and-impact-evaluation-suite.md) Root-cause and impact evaluation suite (MVP reduced set; Ruhan verifies labels, proposed) — reduced suite IMPLEMENTED; not reviewed by Rafique
 - [ ] [P6-S01](phase-6-productization-paper/step-01-security-hardening.md) Security hardening (TRAC-26)
 - [ ] [P6-S04](phase-6-productization-paper/step-04-paper-and-pitch.md) Paper, primary owner (TRAC-32)
+- [ ] [P6-S05](phase-6-productization-paper/step-05-claims-table-and-scope-lock.md) A4 claims table and scope lock (first)
+- [ ] [P6-S06](phase-6-productization-paper/step-06-owner-sign-off-of-assisted-code.md) Owner sign-off of assisted code, Track A part
+- [ ] [P6-S07](phase-6-productization-paper/step-07-reproduce-main-results-table.md) Reproduce main results table
+- [ ] [P6-S12](phase-6-productization-paper/step-12-a4-error-analysis.md) A4 error analysis
+- [ ] [P6-S14](phase-6-productization-paper/step-14-branch-and-pull-request-workflow.md) Branch and PR workflow (owner decision)
+- [ ] [P6-S15](phase-6-productization-paper/step-15-demo-and-viva-readiness.md) Demo and viva readiness (shared)
 - [ ] Review every Track B PR within one working day.
 
 ### Muhammad Ruhan Kamran
@@ -136,6 +142,13 @@ Shared (PR approved by both): `backend/traceforge/contracts/`, `main.py`, `confi
 - [ ] [P6-S02](phase-6-productization-paper/step-02-ci-and-deployment.md) CI and deployment (TRAC-30)
 - [ ] [P6-S03](phase-6-productization-paper/step-03-ui-polish-and-audit-view.md) UI polish and audit view (TRAC-31)
 - [ ] [P6-S04](phase-6-productization-paper/step-04-paper-and-pitch.md) Paper system/agent sections + investor pitch, supporting member
+- [ ] [P6-S06](phase-6-productization-paper/step-06-owner-sign-off-of-assisted-code.md) Owner sign-off of assisted code, Track B part
+- [ ] [P6-S08](phase-6-productization-paper/step-08-hosted-diagnosis-path.md) Hosted diagnosis path
+- [ ] [P6-S09](phase-6-productization-paper/step-09-ai-observability-and-cost.md) AI observability, performance and cost
+- [ ] [P6-S10](phase-6-productization-paper/step-10-robustness-and-hallucination-evaluation.md) Robustness, safety and hallucination evaluation
+- [ ] [P6-S11](phase-6-productization-paper/step-11-human-evaluation.md) Human evaluation with external raters
+- [ ] [P6-S13](phase-6-productization-paper/step-13-a3-feedback-ai-card-and-declaration.md) A3 feedback response, AI card, AI tool declaration
+- [ ] [P6-S15](phase-6-productization-paper/step-15-demo-and-viva-readiness.md) Demo and viva readiness (shared)
 - [ ] Review every Track A PR within one working day.
 
 ## 4. Workload balance
@@ -149,8 +162,10 @@ Effort is in **person-days**, a planning estimate from task size, not a measurem
 | 3 | P3-S01 4 · P3-S02 2.5 = **6.5** | P3-S03 4 · P3-S04 2.5 = **6.5** |
 | 4 | P4-S02 2 = **2** | P4-S01 2 · P4-S03 1.5 = **3.5** |
 | 5 | P5-S01 3 · P5-S02 2 · P5-S05 2.5 · P5-S06 1.5 · P5-S07 2 · P5-S08 2 · P5-S09 1 (optional) · P5-S12 3 · P5-S13 3 · P5-S14 1.5 · P5-S15 2.5 · P5-S16 3 (MVP reduced 1.5) = **27** | P5-S03 3 · P5-S04 2 · P5-S10 2 · P5-S11 2 (conditional) · P5-S17 3 (conditional) = **12** |
-| 6 | P6-S01 2.5 · P6-S04 2.5 (half of paper) = **5** | P6-S02 3 · P6-S03 2.5 · P6-S04 2.5 = **8** |
-| **Total** | **62** | **48.5** |
+| 6 | P6-S01 2.5 · P6-S04 2.5 (half of paper) · S05 1 · S06 2 · S07 1.5 · S12 1.5 · S14 0.5 · S15 2 = **13.5** | P6-S02 3 · P6-S03 2.5 · P6-S04 2.5 · S06 2 · S08 2 · S09 1.5 · S10 2.5 · S11 1.5 · S13 1.5 · S15 2 = **21** |
+| **Total** | **70.5** | **61.5** |
+
+A4 additions (30 Nov 2026, P6-S05 to P6-S15) add 8.5 d to Rafique and 13 d to Ruhan (ASSUMPTION). If the council cuts (P5-S09, S11, S13, S14) are approved in P6-S05, Rafique drops by about 8.5 d and Ruhan by 2 d.
 
 **Analysis**
 - Totals are within 3% of each other. By phase they differ, by design: Rafique carries more in Phase 2 (graph + retrieval is the research core), Ruhan carries more in Phase 6 (CI, deployment, UI polish).

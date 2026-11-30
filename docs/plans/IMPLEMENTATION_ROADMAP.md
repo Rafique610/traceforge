@@ -53,6 +53,17 @@ From the current state (repo + docs + board, no code) to the final Assignment 4 
 | P6-S02 | CI, images, public deployment | TRAC-30 | Ruhan | Rafique | P4-S03 | 3 | PARTIALLY COMPLETE (CI green on 64073ca; no host) |
 | P6-S03 | UI polish + audit view | TRAC-31 | Ruhan | Rafique | P4-S03, P5-S02 | 2.5 | IMPLEMENTED, TESTED; NOT REVIEWED/APPROVED |
 | P6-S04 | Paper, docs, investor pitch | TRAC-32 | Rafique (+Ruhan) | Both | P5-S02, P5-S03 | 5 | NOT STARTED |
+| P6-S05 | A4 claims table and scope lock | — | Rafique (+Ruhan) | Ruhan | — | 1 | NOT STARTED |
+| P6-S06 | Owner sign-off of assisted code | — | Both | each other | P6-S05 | 2 each | NOT STARTED |
+| P6-S07 | Reproduce main results table | — | Rafique | Ruhan | P6-S05, P5-S06, P5-S02 | 1.5 | NOT STARTED |
+| P6-S08 | Hosted diagnosis path | — | Ruhan | Rafique | P6-S02, P1-S05 | 2 | NOT STARTED |
+| P6-S09 | AI observability, performance, cost | — | Ruhan | Rafique | P1-S05 | 1.5 | NOT STARTED |
+| P6-S10 | Robustness, safety, hallucination eval | — | Ruhan | Rafique | P6-S05, P6-S09 | 2.5 | NOT STARTED |
+| P6-S11 | Human evaluation (external raters) | — | Ruhan (+Rafique) | Rafique | P6-S05 | 1.5 | NOT STARTED |
+| P6-S12 | A4 error analysis | — | Rafique | Ruhan | P5-S03, P6-S10, P6-S11 | 1.5 | NOT STARTED |
+| P6-S13 | A3 feedback, AI card, AI tool declaration | — | Ruhan | Rafique | owner, P6-S05 | 1.5 | BLOCKED (A3 feedback text) |
+| P6-S14 | Branch and PR workflow | — | Rafique | Ruhan | owner decision | 0.5 | BLOCKED (owner decision) |
+| P6-S15 | Demo and viva readiness | — | Both | each other | P6-S02, S04, S06–S08, S10 | 2 | NOT STARTED |
 
 ## Phases
 | Phase | README | Goal | Exit milestone |
@@ -76,7 +87,7 @@ Phase 3  R: S01, S02                           U: S03, S04
 Phase 4  U: S01 → R: S02 → U: S03
 Phase 5  R: S01, S02, S05 | S06 -> S07 -> S08 -> S09?   U: S03, S04 | S10 (approval), S11 (if S08 go)
          + proposed 25 Nov: MVP R: S06 -> S12 -> S15 -> S16(reduced) | Tier 2 R: S13, S14 (after MVP gain) | conditional U: S17 (needs S10, S15/S16 benefit, owner approval)
-Phase 6  R: S01, S04(lead)                     U: S02, S03, S04(support)
+Phase 6  R: S01, S04(lead), S05, S07, S12, S14  U: S02, S03, S04(support), S08, S09, S10, S11, S13   Both: S06, S15
 ```
 Notes: P1-S05 can start right after P0-S02 (doesn't need contracts). P3-S02 can start any time after P0-S05 (built on sample records), so Rafique can pull it forward if blocked.
 

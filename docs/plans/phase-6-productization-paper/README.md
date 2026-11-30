@@ -16,8 +16,26 @@
 | [P6-S02](step-02-ci-and-deployment.md) | CI, images, public deployment (TRAC-30) | Ruhan | P4-S03 | PARTIALLY COMPLETE (no GitHub run, no host) |
 | [P6-S03](step-03-ui-polish-and-audit-view.md) | UI polish + audit view (TRAC-31) | Ruhan | P4-S03, P5-S02 | IMPLEMENTED, TESTED; NOT REVIEWED/APPROVED |
 | [P6-S04](step-04-paper-and-pitch.md) | Paper, documentation, investor pitch (TRAC-32) | Rafique (+Ruhan) | P5-S02, P5-S03 | NOT STARTED |
+| [P6-S05](step-05-claims-table-and-scope-lock.md) | A4 claims table and scope lock | Rafique (+Ruhan) | — | NOT STARTED |
+| [P6-S06](step-06-owner-sign-off-of-assisted-code.md) | Owner sign-off of assisted code | Both | P6-S05 | NOT STARTED |
+| [P6-S07](step-07-reproduce-main-results-table.md) | Reproduce main results table (live re-run metric) | Rafique | P6-S05, P5-S06, P5-S02 | NOT STARTED |
+| [P6-S08](step-08-hosted-diagnosis-path.md) | Hosted diagnosis path on the public deployment | Ruhan | P6-S02, P1-S05 | NOT STARTED |
+| [P6-S09](step-09-ai-observability-and-cost.md) | AI observability, performance and cost | Ruhan | P1-S05 | NOT STARTED |
+| [P6-S10](step-10-robustness-and-hallucination-evaluation.md) | Robustness, safety and hallucination evaluation | Ruhan | P6-S05, P6-S09 | NOT STARTED |
+| [P6-S11](step-11-human-evaluation.md) | Human evaluation with external raters | Ruhan (+Rafique) | P6-S05 | NOT STARTED |
+| [P6-S12](step-12-a4-error-analysis.md) | A4 error analysis | Rafique | P5-S03, P6-S10, P6-S11 | NOT STARTED |
+| [P6-S13](step-13-a3-feedback-ai-card-and-declaration.md) | A3 feedback response, AI card, AI tool declaration | Ruhan | owner, P6-S05, S09–S11 | BLOCKED (A3 feedback text needed) |
+| [P6-S14](step-14-branch-and-pull-request-workflow.md) | Branch and pull request workflow | Rafique | owner decision | BLOCKED (conflicts with no-PR rule) |
+| [P6-S15](step-15-demo-and-viva-readiness.md) | Demo and viva readiness | Both | P6-S02, S04, S06–S08, S10 | NOT STARTED |
 
-## Execution order
+P6-S05 to P6-S15 were added on 30 Nov 2026 from the A4 council plan (`docs/research/a4-council-plan.md`). The council also recommends cutting P5-S09, P5-S11, P5-S13, P5-S14 and extra model-sensitivity runs; that is applied in P6-S05 after owner approval, not before.
+
+## A4 order (from the council plan)
+- **Week 1, gates:** P6-S05 first, then in parallel: P6-S14 (decision), P6-S02 host + P6-S08 (Ruhan), P6-S07 (Rafique), P6-S06 (both), start recruiting raters for P6-S11, P6-S09.
+- **Week 2, evaluation:** P5-S03 on the locked subset, P5-S02, P6-S10, P6-S01, P6-S11.
+- **Week 3, written work and demo:** P6-S12, P6-S13, P6-S04, P6-S03 (only if time), P6-S15.
+
+## Execution order (original)
 - P6-S01 and P6-S02 can start right after A3 delivery, in parallel with Phase 5 runs (which are mostly unattended wall-clock time).
 - P6-S02 should land early: once CI is a required check on `main`, every later PR benefits.
 - P6-S03's comparison view needs P5-S02 output; the audit view does not.

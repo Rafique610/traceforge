@@ -46,7 +46,7 @@ This folder is the team's execution manual: what to build, why, how, who owns it
 | 3 Dataset, evaluation and product surface | [phase-3-dataset-evaluation-ui](phase-3-dataset-evaluation-ui/README.md) | A3 | P3-S01 … P3-S04 |
 | 4 Assignment 3 evaluation and delivery | [phase-4-a3-delivery](phase-4-a3-delivery/README.md) | A3 | P4-S01 … P4-S03 |
 | 5 Research completion | [phase-5-research-completion](phase-5-research-completion/README.md) | A4 | P5-S01 … P5-S17 |
-| 6 Productization and paper | [phase-6-productization-paper](phase-6-productization-paper/README.md) | A4 | P6-S01 … P6-S04 |
+| 6 Productization and paper | [phase-6-productization-paper](phase-6-productization-paper/README.md) | A4 | P6-S01 … P6-S15 |
 
 ## Task IDs
 - Task IDs are `P<phase>-S<step>`, e.g. `P2-S03`. The same ID is used in every document.
