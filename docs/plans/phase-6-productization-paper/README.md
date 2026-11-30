@@ -16,7 +16,7 @@
 | [P6-S02](step-02-ci-and-deployment.md) | CI, images, public deployment (TRAC-30) | Ruhan | P4-S03 | PARTIALLY COMPLETE (no GitHub run, no host) |
 | [P6-S03](step-03-ui-polish-and-audit-view.md) | UI polish + audit view (TRAC-31) | Ruhan | P4-S03, P5-S02 | IMPLEMENTED, TESTED; NOT REVIEWED/APPROVED |
 | [P6-S04](step-04-paper-and-pitch.md) | Paper, documentation, investor pitch (TRAC-32) | Rafique (+Ruhan) | P5-S02, P5-S03 | NOT STARTED |
-| [P6-S05](step-05-claims-table-and-scope-lock.md) | A4 claims table and scope lock | Rafique (+Ruhan) | — | NOT STARTED |
+| [P6-S05](step-05-claims-table-and-scope-lock.md) | A4 claims table and scope lock | Rafique (+Ruhan) | — | NEEDS REVIEW |
 | [P6-S06](step-06-owner-sign-off-of-assisted-code.md) | Owner sign-off of assisted code | Both | P6-S05 | NOT STARTED |
 | [P6-S07](step-07-reproduce-main-results-table.md) | Reproduce main results table (live re-run metric) | Rafique | P6-S05, P5-S06, P5-S02 | NOT STARTED |
 | [P6-S08](step-08-hosted-diagnosis-path.md) | Hosted diagnosis path on the public deployment | Ruhan | P6-S02, P1-S05 | NOT STARTED |

@@ -10,7 +10,7 @@
 | Supporting | Muhammad Ruhan Kamran |
 | Priority | Highest (A4, first step) |
 | Effort | 1 day (ASSUMPTION) |
-| Status | NOT STARTED |
+| Status | NEEDS REVIEW (run subset decided 30 Nov: G1 on 65 more test cases, Ruhan runs; ADR 0004 and cuts still open) |
 
 ## B. Objective
 Write down, before any new run or paper text, every result the A4 submission will claim, and how each one is regenerated. Every later A4 step works from this table. Rows that cannot be regenerated are cut, not caveated. Source: `docs/research/a4-council-plan.md`.
@@ -35,13 +35,13 @@ Write down, before any new run or paper text, every result the A4 submission wil
 7. List what is cut (see council plan) and update those step Status lines to CUT with a one-line reason, after owner approval.
 
 ## F. Checklist
-- [ ] Dates recorded
-- [ ] `docs/research/a4-claims.md` with every planned claim
-- [ ] Variation method chosen per claim
-- [ ] Local model seconds per case measured
-- [ ] Run subset locked with arithmetic
-- [ ] Model decision (ADR if design changes)
-- [ ] Live re-run metric named
+- [x] Dates recorded (owner: no fixed dates, complete tasks in order)
+- [x] `docs/research/a4-claims.md` with every planned claim
+- [x] Variation method chosen per claim (clustered bootstrap over 35 groups + exact McNemar)
+- [x] Local model seconds per case measured (reused P5-S04: 275.6 s median; no new run, no model installed)
+- [x] Run subset locked with arithmetic (owner 30 Nov: G1 on 65 more test cases, ~8 h, free tier, Ruhan runs)
+- [ ] Model decision (ADR 0004 if the free tier is approved as official)
+- [x] Live re-run metric named (C1 retrieval)
 - [ ] Cut list approved and applied
 
 ## G. Expected deliverables

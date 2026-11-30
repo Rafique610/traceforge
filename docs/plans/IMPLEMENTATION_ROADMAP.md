@@ -53,7 +53,7 @@ From the current state (repo + docs + board, no code) to the final Assignment 4 
 | P6-S02 | CI, images, public deployment | TRAC-30 | Ruhan | Rafique | P4-S03 | 3 | PARTIALLY COMPLETE (CI green on 64073ca; no host) |
 | P6-S03 | UI polish + audit view | TRAC-31 | Ruhan | Rafique | P4-S03, P5-S02 | 2.5 | IMPLEMENTED, TESTED; NOT REVIEWED/APPROVED |
 | P6-S04 | Paper, docs, investor pitch | TRAC-32 | Rafique (+Ruhan) | Both | P5-S02, P5-S03 | 5 | NOT STARTED |
-| P6-S05 | A4 claims table and scope lock | — | Rafique (+Ruhan) | Ruhan | — | 1 | NOT STARTED |
+| P6-S05 | A4 claims table and scope lock | — | Rafique (+Ruhan) | Ruhan | — | 1 | NEEDS REVIEW |
 | P6-S06 | Owner sign-off of assisted code | — | Both | each other | P6-S05 | 2 each | NOT STARTED |
 | P6-S07 | Reproduce main results table | — | Rafique | Ruhan | P6-S05, P5-S06, P5-S02 | 1.5 | NOT STARTED |
 | P6-S08 | Hosted diagnosis path | — | Ruhan | Rafique | P6-S02, P1-S05 | 2 | NOT STARTED |
