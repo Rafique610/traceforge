@@ -333,9 +333,20 @@ def main(argv: list[str] | None = None) -> int:
         "2 is refused unless the owner enabled it",
     )
     ap.add_argument(
+        "--beatapi-account",
+        choices=[f"worker_{i}" for i in range(1, 7)],
+        help="which owner-authorised BeatAPI account this process uses (default: setting, "
+        "normally worker_1); its key must be configured by the owner",
+    )
+    ap.add_argument(
         "--workers", type=int, default=1, help=f"parallel cases (max {MAX_WORKERS}; beatapi: 1)"
     )
     a = ap.parse_args(argv)
+    if a.beatapi_account:  # same pattern as --axforge-key: a label, never a key
+        from traceforge.config import get_settings as _gs
+
+        os.environ["TRACEFORGE_BEATAPI_ACCOUNT"] = a.beatapi_account
+        _gs.cache_clear()
     from traceforge.agent.gateway import GatewayError
     from traceforge.agent.pipeline import run_case, sample_sources
 
@@ -432,9 +443,13 @@ def main(argv: list[str] | None = None) -> int:
     import contextlib
 
     from traceforge.agent import beatapi
+    from traceforge.config import get_settings as _settings
 
-    guard = (  # one BeatAPI run at a time, machine-wide; a second launch is refused up front
-        beatapi.single_instance(label=f"run_id={a.run_id}")
+    account = _settings().beatapi_account
+    guard = (  # one BeatAPI run at a time PER ACCOUNT; a second launch on it is refused up front
+        beatapi.single_instance(
+            path=beatapi.run_lock_file(account), label=f"run_id={a.run_id} account={account}"
+        )
         if provider == "beatapi"
         else contextlib.nullcontext()
     )

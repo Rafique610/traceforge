@@ -1,6 +1,7 @@
 """One way to call any OpenAI-compatible chat provider: cached, rate-limited, logged."""
 
 import json
+import random
 import time
 from typing import Any
 
@@ -112,6 +113,11 @@ def make_client(s: Settings) -> openai.OpenAI:
         if not key and slot == "2":
             raise axforge.AxForgeRefused(f"axforge: no API key configured for slot {slot}")
         return openai.OpenAI(base_url=BASE_URLS["axforge"], api_key=key, max_retries=0)
+    if s.llm_provider == "beatapi":
+        key = beatapi_key(s)
+        if not key and s.beatapi_account != "worker_1":
+            raise GatewayError(f"beatapi: no API key configured for account {s.beatapi_account}")
+        return openai.OpenAI(base_url=BASE_URLS["beatapi"], api_key=key, max_retries=0)
     key = getattr(s, f"{s.llm_provider}_api_key").get_secret_value()
     return openai.OpenAI(base_url=BASE_URLS[s.llm_provider], api_key=key, max_retries=0)
 
@@ -124,33 +130,69 @@ def _throttle(max_rps: float) -> None:
     _last_call = time.monotonic()
 
 
-def _call_beatapi(client: Any, kwargs: dict[str, Any]) -> Any:
-    """One attempt only: no retry, no model change, no fallback host. Errors stop the caller."""
+def beatapi_key(s: Settings) -> str:
+    """The key of THIS process's account (worker_1: beatapi_api_key; worker_N: beatapi_api_key_N).
+    Never logged; a missing key is reported by its account label only."""
+    n = s.beatapi_account.rsplit("_", 1)[1]
+    field = "beatapi_api_key" if n == "1" else f"beatapi_api_key_{n}"
+    return getattr(s, field).get_secret_value()
+
+
+def _call_beatapi(client: Any, kwargs: dict[str, Any], s: Settings | None = None) -> Any:
+    """Send one BeatAPI request on this process's account.
+
+    Default (`beatapi_max_retries` = 0): one attempt; the first provider failure halts BeatAPI for
+    this process. With retries > 0 (evaluation pool): a 429 waits its Retry-After (else exponential
+    backoff) plus jitter and re-sends the SAME request; 5xx and connection errors back off the same
+    way; when retries run out the process halts. Every attempt goes through this account's pacing.
+    Error text carries status and exception type only: never the key, headers or body."""
+    s = s or Settings()
+    account = s.beatapi_account
+    state = beatapi.state_file(account)
     try:
         beatapi.guard_model(kwargs.get("model", ""))  # last line of defence before the network
     except beatapi.BeatApiRefused as e:
         raise GatewayError(str(e)) from e
     kwargs.pop("seed", None)  # not documented for this provider; temperature 0 is still sent
-    if (why := beatapi.halted()) is not None:  # the first failure ended BeatAPI use: no more calls
-        raise GatewayError(f"beatapi halted after the first provider failure ({why}); not retried")
-    beatapi.pace()
-    try:  # streamed: a long silent reply was cut off by the provider (see beatapi.stream_kwargs)
-        raw = client.chat.completions.create(**beatapi.stream_kwargs(kwargs))
-        resp = beatapi.collect_stream(raw)
-    except openai.APIConnectionError as e:
-        beatapi.halt("cannot reach beatapi")
-        beatapi.stamp_done()
-        raise GatewayError("cannot reach beatapi") from e
-    except Exception as e:
-        status = getattr(e, "status_code", None)
-        beatapi.halt(f"{status}: {type(e).__name__}")
-        beatapi.stamp_done()
-        raise GatewayError(
-            f"beatapi call failed ({status}): {type(e).__name__}; not retried"
-        ) from e
-    beatapi.stamp_done()
-    beatapi.record_usage(getattr(resp, "usage", None))
-    return resp
+    for attempt in range(s.beatapi_max_retries + 1):
+        if (why := beatapi.halted()) is not None:  # the first failure ended BeatAPI use
+            raise GatewayError(
+                f"beatapi halted after the first provider failure ({why}); not retried"
+            )
+        beatapi.pace(state_file=state, interval=s.beatapi_min_interval_s)
+        try:  # streamed: long silent replies were cut off by the provider (beatapi.stream_kwargs)
+            raw = client.chat.completions.create(**beatapi.stream_kwargs(kwargs))
+            resp = beatapi.collect_stream(raw)
+        except Exception as e:
+            beatapi.stamp_done(state_file=state)
+            status = (
+                None
+                if isinstance(e, openai.APIConnectionError)
+                else getattr(e, "status_code", None)
+            )
+            what = "cannot reach beatapi" if status is None else f"{status}: {type(e).__name__}"
+            retryable = status is None or status == 429 or status >= 500
+            if retryable and attempt < s.beatapi_max_retries:
+                after = beatapi.retry_after_s(e) if status == 429 else None
+                wait = (
+                    after if after is not None else min(30.0 * 2**attempt, 300.0)
+                ) + random.uniform(0, 5)
+                beatapi.block_until(
+                    time.time() + wait, state_file=state
+                )  # seen by the scheduler too
+                log_call(s.llm_call_log, provider="beatapi", account=account, ok=False,
+                         retry=attempt + 1, status=status, wait_s=round(wait, 1))  # fmt: skip
+                continue  # the next pace() waits out the block; same request bytes are re-sent
+            beatapi.halt(what)
+            if status is None:
+                raise GatewayError("cannot reach beatapi") from e
+            raise GatewayError(
+                f"beatapi call failed ({status}): {type(e).__name__}; not retried"
+            ) from e
+        beatapi.stamp_done(state_file=state)
+        beatapi.record_usage(getattr(resp, "usage", None), account=account)
+        return resp
+    raise AssertionError("unreachable")
 
 
 def _call_axforge(client: Any, kwargs: dict[str, Any], slot: str = "1") -> Any:
@@ -220,7 +262,7 @@ def _call(client: Any, s: Settings, request: dict[str, Any]) -> Any:
     if s.llm_provider == "axforge":
         return _call_axforge(client, kwargs, s.axforge_key_slot)
     if s.llm_provider == "beatapi":
-        return _call_beatapi(client, kwargs)
+        return _call_beatapi(client, kwargs, s)
     for attempt in range(MAX_RETRIES):
         _throttle(s.llm_max_rps)
         try:
@@ -295,6 +337,8 @@ def chat(
     }
     if s.llm_provider == "axforge":
         log["slot"] = s.axforge_key_slot  # the slot name only, never the key
+    if s.llm_provider == "beatapi":
+        log["account"] = s.beatapi_account  # the label only (worker_N), never the key
 
     hit = cache.get(s.llm_cache_dir, s.llm_provider, s.llm_model, key) if use_cache else None
     if hit and _truncated(hit):

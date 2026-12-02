@@ -229,3 +229,21 @@ def test_cli_refuses_slot2_when_not_enabled(tmp_path, monkeypatch, capsys):
     jf.write_text(json.dumps({"jobs": [{"id": "a", "args": ["x"]}]}), "utf-8")
     assert parallel_eval.main(["--jobs", str(jf), "--state", str(tmp_path / "s.json")]) == 2
     assert "slot 2" in capsys.readouterr().err
+
+
+def test_beatapi_accounts_are_valid_slots_and_work_is_spread_with_f1_after_f0():
+    workers = ("worker_1", "worker_2", "worker_3")
+    with pytest.raises(ValueError, match="beatapi-account"):
+        sch.validate([sch.Job("a", ["--beatapi-account", "worker_1"])], workers)
+    jobs = [
+        sch.Job("b1-G0", ["--condition", "G0"]),
+        sch.Job("b1-G1", ["--condition", "G1"], deps=["b1-G0"]),  # shares attempt 1 via the cache
+        sch.Job("b2-G0", ["--condition", "G0"]),
+        sch.Job("b3-G0", ["--condition", "G0"]),
+    ]
+    s = sch.Scheduler(jobs, Path("unused.json"), lambda a, s: 0, slots=workers,
+                      pacing_file=lambda slot: Path(f"none_{slot}.json"))  # fmt: skip
+    plan = s.plan()
+    used = {r["slot"] for r in plan if r["action"] == "run"}
+    order = [r["job"] for r in plan]
+    assert used == set(workers) and order.index("b1-G1") > order.index("b1-G0")

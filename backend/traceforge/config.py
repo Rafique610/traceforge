@@ -44,6 +44,37 @@ class Settings(BaseSettings):
         default=SecretStr(""),
         validation_alias=AliasChoices("TRACEFORGE_BEATAPI_API_KEY", "BEATAPI_API_KEY"),
     )
+    # Extra owner-authorised BeatAPI accounts for the evaluation worker pool, one key per account,
+    # supplied only by the owner. worker_1 uses beatapi_api_key; worker_N uses beatapi_api_key_N.
+    beatapi_api_key_2: SecretStr = Field(
+        default=SecretStr(""),
+        validation_alias=AliasChoices("TRACEFORGE_BEATAPI_API_KEY_2", "BEATAPI_API_KEY_2"),
+    )
+    beatapi_api_key_3: SecretStr = Field(
+        default=SecretStr(""),
+        validation_alias=AliasChoices("TRACEFORGE_BEATAPI_API_KEY_3", "BEATAPI_API_KEY_3"),
+    )
+    beatapi_api_key_4: SecretStr = Field(
+        default=SecretStr(""),
+        validation_alias=AliasChoices("TRACEFORGE_BEATAPI_API_KEY_4", "BEATAPI_API_KEY_4"),
+    )
+    beatapi_api_key_5: SecretStr = Field(
+        default=SecretStr(""),
+        validation_alias=AliasChoices("TRACEFORGE_BEATAPI_API_KEY_5", "BEATAPI_API_KEY_5"),
+    )
+    beatapi_api_key_6: SecretStr = Field(
+        default=SecretStr(""),
+        validation_alias=AliasChoices("TRACEFORGE_BEATAPI_API_KEY_6", "BEATAPI_API_KEY_6"),
+    )
+    # Which account THIS process uses (a label, never a key): TRACEFORGE_BEATAPI_ACCOUNT.
+    beatapi_account: Literal[
+        "worker_1", "worker_2", "worker_3", "worker_4", "worker_5", "worker_6"
+    ] = "worker_1"
+    # Spacing after the previous request FINISHED, per account. Never below the 1-RPM account limit.
+    beatapi_min_interval_s: float = Field(default=90.0, ge=60.0)
+    # Retries of one request on 429 (honouring Retry-After) or 5xx/connection errors. 0 = the
+    # original rule: the first provider failure halts this process. The evaluation pool sets it.
+    beatapi_max_retries: int = Field(default=0, ge=0, le=5)
     # AxForge (only glm-5.3-flash; see agent/axforge.py). key env: AXFORGE_API_KEY
     axforge_api_key: SecretStr = Field(
         default=SecretStr(""),

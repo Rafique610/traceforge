@@ -2,6 +2,8 @@
 
 import hashlib
 import json
+import os
+import threading
 from pathlib import Path
 from typing import Any
 
@@ -23,4 +25,7 @@ def get(root: Path, provider: str, model: str, key: str) -> dict[str, Any] | Non
 def put(root: Path, provider: str, model: str, key: str, request: dict, response: dict) -> None:
     path = _path(root, provider, model, key)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps({"request": request, "response": response}), "utf-8")
+    # atomic: parallel workers may read this key while it is written; a reader sees all or nothing
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+    tmp.write_text(json.dumps({"request": request, "response": response}), "utf-8")
+    os.replace(tmp, path)

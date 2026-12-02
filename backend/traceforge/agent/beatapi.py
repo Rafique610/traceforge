@@ -8,7 +8,12 @@ Safety rules for the shared free account (development tier only):
 - one run at a time (`single_instance`, an OS file lock that dies with its process);
 - one request in flight machine-wide, at least 90 s after the previous one (`pace`/`stamp_done`);
 - pacing state anchored at the repository root, not the working directory;
-- the first provider-level failure halts this process's BeatAPI calls (`halt`): no automatic retry.
+- the first provider-level failure halts this process's BeatAPI calls (`halt`): no automatic retry,
+  unless `Settings.beatapi_max_retries` > 0 (evaluation pool only; see gateway._call_beatapi).
+
+Multiple owner-authorised accounts (evaluation worker pool): each account has a label `worker_N`
+and its OWN pacing state, run lock and Retry-After block, so accounts never share or exceed one
+another's limit. One process uses one account. `worker_1` keeps the original file paths.
 """
 
 import contextlib
@@ -26,6 +31,7 @@ ROOT = Path(__file__).resolve().parents[3]  # repository root: independent of th
 STATE_FILE = ROOT / ".cache" / "beatapi_last_request.json"
 RUN_LOCK_FILE = ROOT / ".cache" / "beatapi_run.lock"
 LEGACY_STATE_FILE = ROOT / "backend" / ".cache" / "beatapi_last_request.json"  # old cwd-relative
+ACCOUNTS = tuple(f"worker_{i}" for i in range(1, 7))
 
 
 class BeatApiRefused(RuntimeError):
@@ -34,6 +40,26 @@ class BeatApiRefused(RuntimeError):
 
 class BeatApiBusy(RuntimeError):
     """Another process already holds the BeatAPI run lock; this launch must not proceed."""
+
+
+def _check_account(account: str) -> str:
+    if account not in ACCOUNTS:
+        raise BeatApiRefused(f"beatapi: unknown account label {account!r}")
+    return account
+
+
+def state_file(account: str = "worker_1") -> Path:
+    """Pacing state of one account (worker_1: the original path)."""
+    if _check_account(account) == "worker_1":
+        return STATE_FILE
+    return ROOT / ".cache" / f"beatapi_last_request_{account}.json"
+
+
+def run_lock_file(account: str = "worker_1") -> Path:
+    """One run at a time PER ACCOUNT (worker_1: the original path)."""
+    if _check_account(account) == "worker_1":
+        return RUN_LOCK_FILE
+    return ROOT / ".cache" / f"beatapi_run_{account}.lock"
 
 
 def guard_model(model: str) -> None:
@@ -136,17 +162,22 @@ _slot_owner: int | None = None
 _slot_file: FileLock | None = None
 
 
-def seconds_until_allowed(now: float | None = None, state_file: Path | None = None) -> float:
+def seconds_until_allowed(
+    now: float | None = None, state_file: Path | None = None, interval: float | None = None
+) -> float:
     """Seconds to wait. BeatAPI counts its window from when a request finished, so the later of
-    "sent" and "finished" is the reference (a slow generation must not shorten it)."""
+    "sent" and "finished" is the reference (a slow generation must not shorten it). A Retry-After
+    recorded for this account (`blocked_until`) is honoured too."""
     path = state_file or STATE_FILE
     now = time.time() if now is None else now
+    gap = MIN_INTERVAL_S if interval is None else max(60.0, float(interval))  # never below 1 RPM
     try:
         state = json.loads(path.read_text(encoding="utf-8"))
         last = max(float(state.get("sent_at", 0.0)), float(state.get("done_at", 0.0)))
-    except (OSError, ValueError):
+        blocked = float(state.get("blocked_until") or 0.0)
+    except (OSError, ValueError, TypeError):
         return 0.0
-    return max(0.0, last + MIN_INTERVAL_S - now)
+    return max(0.0, last + gap - now, blocked - now)
 
 
 def _read_state(path: Path) -> dict:
@@ -163,7 +194,9 @@ def _write_state(path: Path, state: dict) -> None:
     os.replace(tmp, path)
 
 
-def pace(sleep=None, now=None, state_file: Path | None = None) -> float:
+def pace(
+    sleep=None, now=None, state_file: Path | None = None, interval: float | None = None
+) -> float:
     """Take the machine-wide request slot, wait out the interval, stamp the send time.
 
     The slot stays held until `stamp_done()`. Returns the seconds waited."""
@@ -181,7 +214,7 @@ def pace(sleep=None, now=None, state_file: Path | None = None) -> float:
         _slot_thread.release()
         raise
     _slot_owner, _slot_file = threading.get_ident(), lock
-    wait = seconds_until_allowed(now(), path)
+    wait = seconds_until_allowed(now(), path, interval)
     if wait > 0:
         sleep(wait)
     state = _read_state(path)
@@ -202,6 +235,39 @@ def stamp_done(now=None, state_file: Path | None = None) -> None:
         lock, _slot_file, _slot_owner = _slot_file, None, None
         lock.release()
         _slot_thread.release()
+
+
+def block_until(until: float, state_file: Path | None = None) -> None:
+    """Record a Retry-After for this account: no request starts before `until` (epoch seconds).
+    Called after `stamp_done`, so the request slot is free; the file lock guards the update."""
+    path = state_file or STATE_FILE
+    lock = FileLock(path.with_suffix(".lock"))
+    lock.acquire()
+    try:
+        state = _read_state(path)
+        state["blocked_until"] = max(float(state.get("blocked_until") or 0.0), float(until))
+        _write_state(path, state)
+    finally:
+        lock.release()
+
+
+def retry_after_s(exc: BaseException) -> float | None:
+    """Seconds from a 429's Retry-After header or `retry_after_seconds` body field, or None.
+    Reads only those two fields: no header, body or request text is ever logged or returned."""
+    resp = getattr(exc, "response", None)
+    headers = getattr(resp, "headers", None)
+    body = getattr(exc, "body", None)
+    candidates = (
+        headers.get("retry-after") if hasattr(headers, "get") else None,
+        body.get("retry_after_seconds") if isinstance(body, dict) else None,
+    )
+    for value in candidates:
+        try:
+            if value is not None and float(value) >= 0:
+                return min(float(value), 900.0)
+        except (TypeError, ValueError):
+            continue
+    return None
 
 
 # --- the first failure halts the provider --------------------------------------------------------
@@ -240,10 +306,10 @@ _migrate_legacy()
 LEDGER = Path(__file__).resolve().parents[3] / "runs" / "beatapi_usage.jsonl"
 
 
-def record_usage(usage, *, path: Path | None = None) -> None:
+def record_usage(usage, *, path: Path | None = None, account: str = "worker_1") -> None:
     p = path or LEDGER
     pt, ct = getattr(usage, "prompt_tokens", None), getattr(usage, "completion_tokens", None)
-    row = {"ts": time.time(), "tier": "development", "model": FREE_MODEL}
+    row = {"ts": time.time(), "tier": "development", "model": FREE_MODEL, "account": account}
     row.update(
         {"input_tokens": pt, "output_tokens": ct, "usage_source": "provider"}
         if pt is not None and ct is not None

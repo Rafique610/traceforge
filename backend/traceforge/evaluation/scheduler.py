@@ -64,15 +64,17 @@ class Job:
     done_check: Callable[[], bool] | None = None
 
 
-def validate(jobs: list[Job]) -> None:
+def validate(jobs: list[Job], slots: tuple[str, ...] = SLOTS) -> None:
     ids = [j.id for j in jobs]
     if len(set(ids)) != len(ids):
         raise ValueError("duplicate job ids")
     for j in jobs:
-        if j.slot not in ("auto", *SLOTS):
-            raise ValueError(f"job {j.id}: slot must be 'auto', '1' or '2'")
-        if "--axforge-key" in j.args:
-            raise ValueError(f"job {j.id}: the scheduler sets --axforge-key itself")
+        if j.slot not in ("auto", *slots):
+            raise ValueError(f"job {j.id}: slot must be 'auto' or one of {', '.join(slots)}")
+        if "--axforge-key" in j.args or "--beatapi-account" in j.args:
+            raise ValueError(
+                f"job {j.id}: the scheduler sets --axforge-key / --beatapi-account itself"
+            )
         for d in j.deps:
             if d not in ids:
                 raise ValueError(f"job {j.id}: unknown dependency {d!r}")
@@ -92,13 +94,15 @@ def validate(jobs: list[Job]) -> None:
         visit(j.id, ())
 
 
-def subprocess_runner(backend: Path, log_dir: Path) -> CommandRunner:
-    """Run one job as a child process of the real runner; output goes to a per-job log file."""
+def subprocess_runner(backend: Path, log_dir: Path, provider: str = "axforge") -> CommandRunner:
+    """Run one job as a child process of the real runner; output goes to a per-job log file.
+    AxForge: the slot is a key slot ("1"/"2"). BeatAPI: the slot is an account label (worker_N)."""
+    flag = "--beatapi-account" if provider == "beatapi" else "--axforge-key"
 
     def run(args: list[str], slot: str) -> int:
         log_dir.mkdir(parents=True, exist_ok=True)
         name = "".join(c if c.isalnum() or c in "-_." else "_" for c in " ".join(args)[:60])
-        cmd = [sys.executable, "-m", "traceforge.evaluation.runner", *args, "--axforge-key", slot]
+        cmd = [sys.executable, "-m", "traceforge.evaluation.runner", *args, flag, slot]
         with (log_dir / f"slot{slot}_{name}.log").open("a", encoding="utf-8") as out:
             return subprocess.run(cmd, cwd=backend, stdout=out, stderr=subprocess.STDOUT).returncode
 
@@ -120,7 +124,7 @@ class Scheduler:
         pacing_file: Callable[[str], Path] = axforge.pacing_path,
         log: Callable[[str], None] = print,
     ):
-        validate(jobs)
+        validate(jobs, slots)
         self.jobs = {j.id: j for j in jobs}
         self.order = [j.id for j in jobs]
         self.state_path, self.runner, self.base_dir = Path(state_path), runner, Path(base_dir)

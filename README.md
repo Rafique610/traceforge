@@ -25,7 +25,7 @@ Release candidate RC1 (pipeline v5) is implemented and a staged, **reduced** fin
 
 ## Running the final evaluation
 
-One replicate stage per invocation, from the repo root: `bash scripts/final_eval.sh K [CASES_FILE]` (K = replicate index; order L0, G0, then L1/G1 from the shared diagnosis; halts at the first failure, never retries). Two-key job scheduling: `python scripts/parallel_eval.py --jobs jobs.json` (see `docs/research/dual-key-operations.md`). These make real provider requests and spend a limited token allowance: run only with the owner's approval. Usage report (from `backend/`): `python -m traceforge.evaluation.usage_report`.
+One replicate stage per invocation, from the repo root: `bash scripts/final_eval.sh K [CASES_FILE]` (K = replicate index; order L0, G0, then L1/G1 from the shared diagnosis; halts at the first failure, never retries). Two-key job scheduling: `python scripts/parallel_eval.py --jobs jobs.json` (see `docs/research/dual-key-operations.md`). BeatAPI multi-account pool (up to six owner-authorised accounts, keys in the git-ignored `.env`): `python scripts/parallel_eval.py --provider beatapi --slots worker_1,worker_2 --jobs jobs.json`; real-account pacing/throughput check: `python scripts/beatapi_pool_check.py --accounts worker_1 --calls 10 --interval 62` (ADR 0004 §6.5). These make real provider requests and spend a limited token allowance: run only with the owner's approval. Usage report (from `backend/`): `python -m traceforge.evaluation.usage_report`.
 
 ## Tests and Docker
 
