@@ -7,9 +7,9 @@
 | Step | 2 |
 | Task ID | P6-S02 |
 | Synverk card | TRAC-30 |
-| Primary owner | Muhammad Ruhan Kamran |
+| Primary owner | Taha Ahmed (deployment), Muhammad Rafique (CI) (reassigned 2 Dec 2026, ADR 0004 §7) |
 | Supporting | — |
-| Reviewer | Muhammad Rafique |
+| Reviewer | Muhammad Ruhan Kamran (approves); Claude runs the E2E and security tests |
 | Priority | Low (A4) |
 | Effort | 3 days |
 | Status | PARTIALLY COMPLETE (CI green on GitHub; no host, no public URL) |

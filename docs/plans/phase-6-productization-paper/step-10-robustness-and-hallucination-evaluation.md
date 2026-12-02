@@ -6,8 +6,8 @@
 | Phase | 6 Productization and paper |
 | Step | 10 |
 | Task ID | P6-S10 |
-| Primary owner | Muhammad Ruhan Kamran |
-| Supporting | Muhammad Rafique |
+| Primary owner | Claude (design, execution, analysis) (reassigned 2 Dec 2026, ADR 0004 §7) |
+| Supporting | Muhammad Rafique, Taha Ahmed (any harness code) |
 | Priority | High |
 | Effort | 2.5 days (ASSUMPTION) |
 | Status | NOT STARTED |

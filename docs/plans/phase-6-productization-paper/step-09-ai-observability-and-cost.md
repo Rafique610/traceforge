@@ -6,8 +6,8 @@
 | Phase | 6 Productization and paper |
 | Step | 9 |
 | Task ID | P6-S09 |
-| Primary owner | Muhammad Ruhan Kamran |
-| Supporting | Muhammad Rafique |
+| Primary owner | Muhammad Rafique (implementation); Claude (measurement on the deployed system) (reassigned 2 Dec 2026, ADR 0004 §7) |
+| Supporting | Taha Ahmed |
 | Priority | High |
 | Effort | 1.5 days (ASSUMPTION) |
 | Status | NOT STARTED |

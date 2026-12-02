@@ -6,8 +6,8 @@
 | Phase | 6 Productization and paper |
 | Step | 13 |
 | Task ID | P6-S13 |
-| Primary owner | Muhammad Ruhan Kamran |
-| Supporting | Muhammad Rafique |
+| Primary owner | Taha Ahmed (reassigned 2 Dec 2026, ADR 0004 §7) |
+| Supporting | Muhammad Rafique; Claude supplies the evaluation facts. The declaration states that Claude reviewed the cases and ran the evaluation |
 | Priority | High (cheap marks, deductions avoided) |
 | Effort | 1.5 days (ASSUMPTION) |
 | Status | BLOCKED (A3 feedback text not in the repo; ask the owner) |

@@ -50,20 +50,22 @@ From the current state (repo + docs + board, no code) to the final Assignment 4 
 | P5-S16 | Root-cause and impact evaluation suite (MVP reduced 1.5 d; full 3 d) | — | Rafique (Ruhan verifies labels) | Ruhan | P5-S06; S12/S15 incrementally | 3 | reduced suite IMPLEMENTED (23 fixtures, hand-labelled, second reviewer open). Code implemented by Ruhan's Claude-assisted session at the owner's direction on 2026-11-25; NOT reviewed by Rafique; ownership unchanged. |
 | P5-S17 | Regression-aware repair validation (conditional, RC2; owner approval) | — | Ruhan (+Rafique) | Rafique | P5-S10, P5-S15, P5-S16 benefit | 3 | PARTIALLY COMPLETE (implemented, tested, opt-in wired via `--rc rc2 --regression graph\|s15`; no live model run; benefit unproven) |
 | P6-S01 | Security hardening | TRAC-26 | Rafique | Ruhan | P4-S03 | 2.5 | NOT STARTED |
-| P6-S02 | CI, images, public deployment | TRAC-30 | Ruhan | Rafique | P4-S03 | 3 | PARTIALLY COMPLETE (CI green on 64073ca; no host) |
+| P6-S02 | CI, images, public deployment | TRAC-30 | Taha (+Rafique CI) | Ruhan approves | P4-S03 | 3 | PARTIALLY COMPLETE (CI green on 64073ca; no host) |
 | P6-S03 | UI polish + audit view | TRAC-31 | Ruhan | Rafique | P4-S03, P5-S02 | 2.5 | IMPLEMENTED, TESTED; NOT REVIEWED/APPROVED |
-| P6-S04 | Paper, docs, investor pitch | TRAC-32 | Rafique (+Ruhan) | Both | P5-S02, P5-S03 | 5 | NOT STARTED |
+| P6-S04 | Paper, docs, investor pitch | TRAC-32 | Taha (+Rafique) | Claude (evaluation sections) | P5-S02, P5-S03 | 5 | NOT STARTED |
 | P6-S05 | A4 claims table and scope lock | — | Rafique (+Ruhan) | Ruhan | — | 1 | NEEDS REVIEW |
 | P6-S06 | Owner sign-off of assisted code | — | Both | each other | P6-S05 | 2 each | NOT STARTED |
-| P6-S07 | Reproduce main results table | — | Rafique | Ruhan | P6-S05, P5-S06, P5-S02 | 1.5 | NOT STARTED |
-| P6-S08 | Hosted diagnosis path | — | Ruhan | Rafique | P6-S02, P1-S05 | 2 | NOT STARTED |
-| P6-S09 | AI observability, performance, cost | — | Ruhan | Rafique | P1-S05 | 1.5 | NOT STARTED |
-| P6-S10 | Robustness, safety, hallucination eval | — | Ruhan | Rafique | P6-S05, P6-S09 | 2.5 | NOT STARTED |
-| P6-S11 | Human evaluation (external raters) | — | Ruhan (+Rafique) | Rafique | P6-S05 | 1.5 | NOT STARTED |
-| P6-S12 | A4 error analysis | — | Rafique | Ruhan | P5-S03, P6-S10, P6-S11 | 1.5 | NOT STARTED |
-| P6-S13 | A3 feedback, AI card, AI tool declaration | — | Ruhan | Rafique | owner, P6-S05 | 1.5 | BLOCKED (A3 feedback text) |
+| P6-S07 | Reproduce main results table | — | Rafique | Claude (clean-clone check) | P6-S05, P5-S06, P5-S02 | 1.5 | NOT STARTED |
+| P6-S08 | Hosted diagnosis path | — | Taha | Rafique | P6-S02, P1-S05 | 2 | NOT STARTED |
+| P6-S09 | AI observability, performance, cost | — | Rafique (impl.) + Claude (measurement) | Taha | P1-S05 | 1.5 | NOT STARTED |
+| P6-S10 | Robustness, safety, hallucination eval | — | Claude | Rafique, Taha | P6-S05, P6-S09 | 2.5 | NOT STARTED |
+| P6-S11 | Human evaluation (external raters) | — | Claude | Rafique, Taha (raters) | P6-S05 | 1.5 | NOT STARTED |
+| P6-S12 | A4 error analysis | — | Claude | Rafique, Taha | P5-S03, P6-S10, P6-S11 | 1.5 | NOT STARTED |
+| P6-S13 | A3 feedback, AI card, AI tool declaration | — | Taha | Rafique | owner, P6-S05 | 1.5 | BLOCKED (A3 feedback text) |
 | P6-S14 | Branch and PR workflow | — | Rafique | Ruhan | owner decision | 0.5 | BLOCKED (owner decision) |
 | P6-S15 | Demo and viva readiness | — | Both | each other | P6-S02, S04, S06–S08, S10 | 2 | NOT STARTED |
+
+A4 owners for P6 (2 Dec 2026) follow ADR 0004 §7: Rafique and Taha implement; Claude reviews every TF-A4 case and runs the evaluation; Ruhan oversees, signs off and submits.
 
 ## Phases
 | Phase | README | Goal | Exit milestone |

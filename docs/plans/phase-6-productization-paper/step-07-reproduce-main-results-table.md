@@ -7,7 +7,7 @@
 | Step | 7 |
 | Task ID | P6-S07 |
 | Primary owner | Muhammad Rafique |
-| Supporting | Muhammad Ruhan Kamran |
+| Supporting | Claude (runs the regeneration from a clean clone); Ruhan approves (reassigned 2 Dec 2026, ADR 0004 §7) |
 | Priority | Highest (A4 gate) |
 | Effort | 1.5 days (ASSUMPTION) |
 | Status | NOT STARTED |

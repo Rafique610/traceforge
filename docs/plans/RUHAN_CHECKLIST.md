@@ -1,5 +1,7 @@
 # Ruhan's live checklist (Track B)
 
+> A4 note (2 Dec 2026): this is an A3-era tracker. For A4, Ruhan does oversight, sign-off and submission only; implementation is Rafique's and Taha's, and case review and evaluation are Claude's (ADR 0004 §7).
+
 Source of truth for ownership: [TEAM_WORK_DISTRIBUTION.md](TEAM_WORK_DISTRIBUTION.md) §2.2/§3 (read 21 Nov 2026, `main` @ 839a62d). Task IDs and step paths are the repo's own. Status vocabulary: NOT STARTED, PARTIALLY COMPLETE, IMPLEMENTED NOT VERIFIED, BLOCKED, COMPLETE & VERIFIED. A box is ticked only with evidence. Per AGENTS.md, only the project owner approves a step; I set NEEDS REVIEW.
 
 **Status sync 2026-11-25 (authoritative detail: `RUHAN_TASK_TRACKER.md`).** Five facts per task: Implemented / Tested / Integrated / Reviewed / Approved, plus one label. Nothing is Reviewed (Rafique's review is outstanding) or Approved (no owner approval recorded), so **0 / 20 COMPLETE & VERIFIED**. Boxes below stay unticked on purpose: a box means approved, not merely implemented. The per-task notes further down are dated history (21 to 23 Nov); where they disagree with this section or the tracker, this section wins (e.g. repair tests are 64, not 24 or 28; vitest is 78, not 65; P1-S07 is no longer blocked on P1-S03, which is complete, and `tests/integration/test_sync1.py` exists).

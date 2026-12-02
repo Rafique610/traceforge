@@ -1,5 +1,7 @@
 # Track B task tracker (Ruhan-owned tasks)
 
+> A4 note (2 Dec 2026): this is an A3-era tracker. For A4, Ruhan does oversight, sign-off and submission only; implementation is Rafique's and Taha's, and case review and evaluation are Claude's (ADR 0004 §7).
+
 **Status sync 2026-11-25 (final). This file is authoritative for Ruhan's tasks; `RUHAN_AUDIT.md` is superseded by it.**
 
 Source of truth for ownership: step documents under `docs/plans/phase-*/` ("Primary owner") and `TEAM_WORK_DISTRIBUTION.md` section 2.2.

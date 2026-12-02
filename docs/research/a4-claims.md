@@ -28,12 +28,12 @@ Every result the A4 submission may claim, and how it is regenerated. A row that 
 
 | id | claim | component | metric | data | how | owner | step |
 |---|---|---|---|---|---|---|---|
-| C10 | Diagnosis quality of the final system | diagnosis | class accuracy, exact-target rate, abstention precision/recall, macro-F1 over 4 classes | 100 test cases (35 RC1 + 65 new) | runner, condition G1 (section 4) | Ruhan runs, Rafique stats | P5-S03, P5-S02 |
-| C11 | Verified repair of the final system | repair | verified repair rate on the repairable cases of the 100 (~90); feedback attempts used | ~90 cases | runner, condition G1 (section 4) | Ruhan, Rafique | P5-S03, P5-S02 |
-| C12 | Robustness | diagnosis | accuracy and correct-abstention on out-of-scope, noisy, adversarial sets; injection success rate | derived sets | P6-S10 | Ruhan | P6-S10 |
-| C13 | Hallucination | diagnosis + repair | share of outputs naming a non-existent file/symbol/config key | C10/C11 records | P6-S10 checker | Ruhan | P6-S10 |
-| C14 | Human agreement | diagnosis/report | Cohen's/weighted kappa between 2 external raters; LLM-judge vs humans | ~40 sampled records | P6-S11 | Ruhan, Rafique | P6-S11 |
-| C15 | Performance and cost | all | p50/p95 latency, cost per request, failure and fallback rate | call logs | P6-S09 | Ruhan | P6-S09 |
+| C10 | Diagnosis quality of the final system | diagnosis | class accuracy, exact-target rate, abstention precision/recall, macro-F1 over 4 classes | 100 test cases (35 RC1 + 65 new) | runner, condition G1 (section 4) | Claude (runs, stats) | P5-S03, P5-S02 |
+| C11 | Verified repair of the final system | repair | verified repair rate on the repairable cases of the 100 (~90); feedback attempts used | ~90 cases | runner, condition G1 (section 4) | Claude | P5-S03, P5-S02 |
+| C12 | Robustness | diagnosis | accuracy and correct-abstention on out-of-scope, noisy, adversarial sets; injection success rate | derived sets | P6-S10 | Claude | P6-S10 |
+| C13 | Hallucination | diagnosis + repair | share of outputs naming a non-existent file/symbol/config key | C10/C11 records | P6-S10 checker | Claude | P6-S10 |
+| C14 | Human agreement | diagnosis/report | Cohen's/weighted kappa between 2 external raters; LLM-judge vs humans | ~40 sampled records | P6-S11 | Claude (analysis); Rafique + Taha (raters) | P6-S11 |
+| C15 | Performance and cost | all | p50/p95 latency, cost per request, failure and fallback rate | call logs | P6-S09 | Claude | P6-S09 |
 | C16 | Safety guards hold | system | each guard test fails when its guard is removed | security suite | P6-S01 | Rafique | P6-S01 |
 | C17 | Errors by cause | all | categorised failure counts with examples | C10/C11 records | P6-S12 | Rafique | P6-S12 |
 
@@ -42,6 +42,7 @@ Every result the A4 submission may claim, and how it is regenerated. A row that 
 **Live re-run metric (rubric D):** C1, via `scripts/reproduce.py --live-retrieval` (P6-S07). Deterministic, offline, no model call.
 
 ## 4. A4 run subset (DECIDED by owner 30 Nov 2026; Ruhan runs it)
+> Superseded when ADR 0004 is accepted (TF-A4-v1 replaces this subset). Owner decision, 2 Dec 2026: evaluation runs are executed by Claude, not by Ruhan (ADR 0004 §7). The text below is kept as the 30 Nov record.
 
 Measured inputs:
 - AxForge (official model `glm-5.3-flash`): mean 50.9k tokens per site for all four conditions (median 41.6k, p90 96.9k); 742,728 tokens left under the 4.8M ceiling (P5-S03 status, Ruhan's ledger). Not enough for 100 cases.

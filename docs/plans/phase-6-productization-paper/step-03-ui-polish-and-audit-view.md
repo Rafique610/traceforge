@@ -7,9 +7,9 @@
 | Step | 3 |
 | Task ID | P6-S03 |
 | Synverk card | TRAC-31 (screenshot required) |
-| Primary owner | Muhammad Ruhan Kamran |
+| Primary owner | Taha Ahmed (any further change) (reassigned 2 Dec 2026, ADR 0004 §7) |
 | Supporting | — |
-| Reviewer | Muhammad Rafique |
+| Reviewer | Muhammad Ruhan Kamran (approves) |
 | Priority | Low (A4) |
 | Effort | 2.5 days |
 | Status | IMPLEMENTED, TESTED, NOT REVIEWED/APPROVED |

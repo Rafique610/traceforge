@@ -7,10 +7,10 @@
 | Step | 5 |
 | Task ID | P6-S05 |
 | Primary owner | Muhammad Rafique |
-| Supporting | Muhammad Ruhan Kamran |
+| Supporting | Muhammad Ruhan Kamran (approves); runs are executed by Claude (reassigned 2 Dec 2026, ADR 0004 §7) |
 | Priority | Highest (A4, first step) |
 | Effort | 1 day (ASSUMPTION) |
-| Status | NEEDS REVIEW (run subset decided 30 Nov: G1 on 65 more test cases, Ruhan runs; ADR 0004 and cuts still open) |
+| Status | NEEDS REVIEW (run subset decided 30 Nov: G1 on 65 more test cases, Ruhan runs; ADR 0004 and cuts still open. 2 Dec: superseded by ADR 0004 when accepted; all evaluation runs are executed by Claude) |
 
 ## B. Objective
 Write down, before any new run or paper text, every result the A4 submission will claim, and how each one is regenerated. Every later A4 step works from this table. Rows that cannot be regenerated are cut, not caveated. Source: `docs/research/a4-council-plan.md`.

@@ -7,9 +7,9 @@
 | Step | 4 |
 | Task ID | P6-S04 |
 | Synverk card | TRAC-32 |
-| Primary owner | Muhammad Rafique (paper lead) |
-| Supporting | Muhammad Ruhan Kamran (system/agent sections, investor pitch) |
-| Reviewer | Both |
+| Primary owner | Taha Ahmed (paper lead) (reassigned 2 Dec 2026, ADR 0004 §7) |
+| Supporting | Muhammad Rafique (retrieval/dataset sections); Claude (every number, evaluation sections) |
+| Reviewer | Muhammad Ruhan Kamran |
 | Priority | Low (A4) |
 | Effort | 5 days total (≈2.5 each) |
 | Status | NOT STARTED |

@@ -6,8 +6,8 @@
 | Phase | 6 Productization and paper |
 | Step | 11 |
 | Task ID | P6-S11 |
-| Primary owner | Muhammad Ruhan Kamran |
-| Supporting | Muhammad Rafique (agreement statistics) |
+| Primary owner | Claude (protocol, materials, agreement analysis) (reassigned 2 Dec 2026, ADR 0004 §7) |
+| Supporting | Muhammad Rafique, Taha Ahmed (recruit, brief and collect the external raters; they never rate) |
 | Priority | High (needs calendar time; start recruiting in week 1) |
 | Effort | 1.5 days of work + rater time (ASSUMPTION) |
 | Status | NOT STARTED |

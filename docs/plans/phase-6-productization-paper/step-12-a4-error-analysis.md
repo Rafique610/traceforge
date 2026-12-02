@@ -6,8 +6,8 @@
 | Phase | 6 Productization and paper |
 | Step | 12 |
 | Task ID | P6-S12 |
-| Primary owner | Muhammad Rafique |
-| Supporting | Muhammad Ruhan Kamran |
+| Primary owner | Claude (reassigned 2 Dec 2026, ADR 0004 §7) |
+| Supporting | Muhammad Rafique, Taha Ahmed (fixes) |
 | Priority | Medium |
 | Effort | 1.5 days (ASSUMPTION) |
 | Status | NOT STARTED |

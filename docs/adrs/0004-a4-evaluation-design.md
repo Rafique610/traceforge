@@ -1,6 +1,6 @@
 # ADR 0004 — A4 evaluation design: new benchmark, four retrieval methods, separate 2×2
 
-**Status:** PROPOSED (2 December 2026). Owner decisions recorded 2 Dec 2026: the 120-case composition (§3.1) and the four-way retrieval comparison on the same 100 cases are approved, subject to quality and reproducibility; the team has three members (Ruhan, Rafique, Taha). Still needed: owner approval of the remaining open items (§8), and **supervisor agreement** for the retrieval-architecture change (A4 §2: "Significant changes must be agreed with the supervisor"). The final architecture must not be described as supervisor-approved until his written reply is on file.
+**Status:** PROPOSED (2 December 2026). Owner decisions recorded 2 Dec 2026: the 120-case composition (§3.1) and the four-way retrieval comparison on the same 100 cases are approved, subject to quality and reproducibility; the team has three members (Ruhan, Rafique, Taha). **Later owner decision, 2 Dec 2026:** Claude is the independent case reviewer and evaluator; Ruhan oversees, reviews Claude's reports and signs off (§3.7, §7). Still needed: owner approval of the remaining open items (§8), and **supervisor agreement** for the retrieval-architecture change (A4 §2: "Significant changes must be agreed with the supervisor"). The final architecture must not be described as supervisor-approved until his written reply is on file.
 **Supersedes when accepted:** `docs/research/a4-claims.md` §4 (the 65-case G1 subset) and the "≥50 held-out labelled examples" line in `docs/domain/traceforge/index.md`.
 **Does not change:** scope (config + application code in a Docker lab; infrastructure read-only), the single tool-calling agent, hash-bound human approval, hidden-test isolation, the GLM-5.3-Flash model choice, USD 0 budget.
 
@@ -53,12 +53,13 @@ The A3 split stays frozen and is reported as prior evidence (A3 continuity, C1�
 | Supplementary arm (labelled as such) | Current product G arm (BM25 + graph features) × 100, reported separately as a hybrid, never as "Graph" |
 | 2×2 (supervisor ¶5), separate experiment | L0/G0/L1/G1 × 120 cases = **480 case-runs** (repair attempted only on the 100 localizable) |
 | Code-only external set | 14 validated BugsInPy FastAPI bugs, reported separately (supervisor ¶7: code-only benchmarks do not validate config/infra) |
-| Owner of all testing and evaluation | Ruhan |
+| Independent case review and evaluation execution | **Claude** (AI reviewer, separate from the builders; §3.7, §7) |
+| Oversight, review of Claude's reports, freeze approval, experiment sign-off, final submission | **Ruhan** |
 
 ### 2.1 Independent ≥100 coverage per component (checked against A4 §4 wording)
 The same 120 cases serve all three components, but **each component has its own label and its own scoring**, so one component's labels never stand in for another's. A4 asks for "a held-out, labelled test set for each main AI component"; sharing cases across components does not conflict with that wording, as long as each set is labelled for its own task and held out from tuning.
 
-| Component | Cases | Label used (from the fault injection, verified by Ruhan; never from the evaluated model) | Scored on |
+| Component | Cases | Label used (from the fault injection, verified by the independent reviewer, Claude; never from the evaluated model) | Scored on |
 |---|---|---|---|
 | Retrieval | 100 known-fault | gold file(s) + gold symbol(s) + dependency path | ranked list vs gold (§4.3) |
 | Diagnosis | 120 (100 known-fault + 20 controls) | outcome class + exact target (file/symbol/config key) + causal explanation; for interacting faults, one entry per fault and a marked *primary* fault (the one the reproducer exposes) | class accuracy, macro-F1 over 4 classes, exact-target rate, abstention precision/recall |
@@ -81,7 +82,7 @@ The same 120 cases serve all three components, but **each component has its own 
 | C-runtime | 10 | `runtime_dependency` (read-only infra evidence; no patch) | diagnosis, abstention-from-patching |
 | C-abstain | 10 | `insufficient_evidence` | diagnosis, abstention precision/recall |
 | **Total (frozen evaluation set)** | **120** | | |
-| *Build target* | ~110 known-fault candidates + 20 controls | | owner decision 2 Dec 2026: the first 100 known-fault cases (stratified to the quotas above) that pass Ruhan's review are frozen; the quality threshold is never lowered to reach the count |
+| *Build target* | ~110 known-fault candidates + 20 controls | | owner decision 2 Dec 2026: the first 100 known-fault cases (stratified to the quotas above) that pass Claude's independent review are frozen; the quality threshold is never lowered to reach the count |
 | *Separate dev set* | 20 (TF-A4-dev) | mixed | tuning, debugging and pilot only; never reported, never merged into the 120 |
 
 Quotas are minimums for the build; the frozen counts are what get reported.
@@ -110,7 +111,7 @@ A **design matrix** (`datasets/tf-a4/design_matrix.csv`, one row per case, one c
 - Before any method runs, compute and freeze per case: **lexical overlap** (share of gold-symbol sub-tokens present in the incident text), **graph distance** from the nearest evidence anchor to the gold symbol (computed with `codeintel`, not estimated), and **semantic similarity** (embedding cosine between incident text and gold chunk). Target: each of the three is roughly balanced between low and high halves across the 100 localizable cases. Report the distribution.
 - No gold symbol name, file path, test ID that names the gold symbol, or patch text appears in the incident text, logs or visible test list (leak scan by script).
 - **Repository diversity (simplified, owner-approved 2 Dec 2026):** 3 services: `shop_api`, `worker` and **1 new lab service**, with no service contributing more than half the cases. Statistics are clustered by service. The smaller number of services is reported as a limitation.
-- **Per-case retrieval-bias audit (Ruhan, during acceptance, §3.7).** Every case gets the three computed scores above plus Ruhan's own judgement of which method its incident text, logs, identifiers and clues favour: `lexical`, `semantic`, `structural`, `combination` or `none` (generic/misleading). Balance targets across the 100 fault cases: at least 15 each for `lexical`, `semantic` and `structural`, at least 20 `combination`, at least 10 `none`. Imbalance found before the freeze goes back to the builders as a rebalancing request. After the freeze nothing changes; the distribution is reported as measured.
+- **Per-case retrieval-bias audit (Claude, during acceptance, §3.7).** Every case gets the three computed scores above plus the reviewer's written judgement, with a justification citing the specific clue, of which method its incident text, logs, identifiers and clues favour: `lexical`, `semantic`, `structural`, `combination` or `none` (generic/misleading). Balance targets across the 100 fault cases: at least 15 each for `lexical`, `semantic` and `structural`, at least 20 `combination`, at least 10 `none`. Imbalance found before the freeze goes back to the builders as a rebalancing request. After the freeze nothing changes; the distribution is reported as measured.
 - Audits committed with the freeze: duplicate root causes, repeated mechanisms, repeated clue phrasing (n-gram overlap between incident texts), gold-symbol leakage, near-identical repository structures.
 
 ### 3.5 Per-case record (extends the existing `CaseManifest` contract additively)
@@ -127,36 +128,66 @@ Unique ID; repository snapshot SHA; service; incident text; logs; stack trace (i
 6. Similar-symptom pairs: two cases share a symptom family but have different gold causes; both must be in the same split.
 7. Abstention cases: the evidence is constructed so that no gold location is derivable; the label is `insufficient_evidence` and the correct output is "no patch".
 
-### 3.7 Build, independent acceptance and freeze (owner rule, 2 Dec 2026)
-**Builders:** Rafique and Taha (split in §7.1). A builder can never accept their own case.
+### 3.7 Build, independent acceptance and freeze (owner rules, 2 Dec 2026)
+**Builders:** Rafique and Taha (split in §7.1). They construct the cases and correct the rejected ones. A builder never accepts their own case.
 
-**Independent acceptance:** Ruhan, for **every final evaluation case**. He runs each step himself and never relies on builder outputs:
-1. Reproduce the original failure from a clean environment: a fresh checkout of the case snapshot, a fresh sandbox, and the reproducer red.
-2. Verify the actual root cause (the injected fault, not just the error message).
-3. Verify the gold file(s) and symbol(s).
-4. Verify the expected diagnosis (outcome class, exact target, or correct abstention).
-5. Independently validate the expected repair: gold patch applied, reproducer green.
-6. Run the predefined tests and the hidden regression tests: all green on the gold-fixed tree. Unrelated existing tests are green too.
-7. Leakage check: no gold label, file or symbol name, expected patch or hidden test reaches the evaluated model's inputs (incident text, logs, visible tests, comments, stack traces). Script-assisted, then read by eye.
-8. Retrieval-bias audit (§3.4).
-9. **Accept or reject**, with a reason. A rejected case goes back to its builder, is corrected and resubmitted, and is reviewed again from step 1.
+**Independent reviewer: Claude** (Anthropic's model, run as Claude Code on the review machine; the model ID is recorded on every review row). Claude reviews **every final evaluation case** and records ACCEPT, REJECT or BLOCKED. Ruhan does no case-by-case review (owner decision, 2 Dec 2026).
 
-**Case-level review record:** `datasets/tf-a4/review_log.csv`, one row per review attempt. Columns:
-- case_id, builder, reviewer, attempt, date;
-- reproduction result, root-cause result, gold file/symbol result, diagnosis result, repair-validation result, regression result (predefined + hidden), leakage result;
-- bias-audit label and scores;
-- acceptance status, rejection reason.
+**Per-case procedure.** The reviewer executes every step itself. Builder assertions, manifest fields, test outputs and pasted evidence are never taken as results.
+1. **Reproduce** the original failure from a clean environment: fresh checkout of the case snapshot SHA, fresh sandbox, reproducer red 3×.
+2. **Root cause:** read the injected change against the clean snapshot and trace the failing path from the reproducer to it. The error message alone never counts.
+3. **Gold file(s) and symbol(s):** each exists at the snapshot and lies on the traced path (or is the config key consumed there). For multi-file causes, the list is complete.
+4. **Diagnosis and abstention label:** the outcome class and exact target follow from the evidence. `insufficient_evidence` controls: no gold location is derivable from the model-visible inputs. `runtime_dependency` controls: the cause is outside the patchable scope.
+5. **Repair:** apply the gold patch to a fresh tree; reproducer green 3×; the patch meets the policy (≤60 lines, ≤2 files, no test edits).
+6. **Regression:** predefined tests and hidden regression tests green on the gold-fixed tree; unrelated existing tests green too.
+7. **Leakage:** a script scan of every model-visible input (incident text, logs, stack traces, visible tests and test names, comments, docstrings, repository snapshot) for gold file/symbol names, gold-patch lines, hidden-test content and reviewer notes, then read by the reviewer.
+8. **Retrieval-bias audit (§3.4):** the three computed scores, plus a label (`lexical`, `semantic`, `structural`, `combination`, `none`) and a justification naming the clue.
+9. **Decision:**
+   - **ACCEPT** only if every applicable step is PASS and the admission rules hold (§3.2: uniqueness, ≥2 challenge tags, patch policy).
+   - **REJECT** if any step fails or an admission rule is broken. The case returns to its builder with the failing step and the evidence.
+   - **BLOCKED** if a step could not be executed (missing tooling, Docker failure, unavailable snapshot, or evidence the reviewer cannot resolve). A BLOCKED case is never accepted.
+   - A corrected or unblocked case is reviewed again **from step 1** as a new attempt. Earlier attempts stay in the log.
 
-**Authority:** Ruhan alone accepts cases and approves the freeze.
+**Tools.** `task case:verify CASE=<id>` (builders' tool, WP16) is one input, not proof. The reviewer also runs reproduction, patch application and the tests directly, through the project's sandbox runner and git, and compares the two. A disagreement is a REJECT, or BLOCKED if the tool is at fault. Helper scripts the reviewer writes are saved with the evidence; they are not benchmark code.
 
-**Review speed (builders' job, no extra work for Ruhan):**
-- The builders supply a one-command, clean-environment check per case (`task case:verify CASE=<id>`). Ruhan *runs* it himself and reads its raw output; he never accepts a builder's pasted result.
-- His manual time goes to steps 2–4, 7 and 8 (planning figure ≈ 8 min per final case).
-- TF-A4-dev cases get a lighter acceptance (steps 1, 5, 7) because they are never reported.
+**Review record:** `datasets/tf-a4/review_log.csv` (header committed 2 Dec 2026). One row per review attempt; rows are appended, never edited. Columns:
+- `case_id`, `attempt`, `review_date_utc`, `builder`, `build_assistant`, `reviewer`, `case_snapshot_sha`, `manifest_sha256`;
+- `reproduction`, `root_cause`, `gold_location`, `diagnosis_label`, `repair_validation`, `regression_predefined`, `regression_hidden`, `leakage_audit`: each `PASS`, `FAIL`, `BLOCKED` or `N/A` (N/A with a reason, e.g. repair for controls);
+- `bias_label`, `bias_justification`, `lexical_overlap`, `graph_distance`, `semantic_similarity`;
+- `status` (`ACCEPT`, `REJECT`, `BLOCKED`), `evidence_ref`, `rejection_reason`, `correction_history` (what the builder changed since the previous attempt).
+
+**Evidence:** `datasets/tf-a4/review/<case_id>/attempt-<n>/`: commands run, raw outputs (long logs trimmed to the relevant lines, with the full log's sha256), leak-scan output, bias scores and the decision note. It is treated like hidden material: the model-visible path never reads it. WP16 adds the folder to the leak guard's forbidden roots, and Claude checks this with a planted canary during the pilot.
+
+**Attribution:**
+- The `reviewer` column reads `Claude (<model id>)`. A review is never attributed to a team member.
+- Review records are committed from the review machine, so git shows Ruhan's identity as author. The commit subject names the reviewer (`review(tf-a4): Claude review, batch <n>`), and the `reviewer` column is authoritative.
+
+**Authority:**
+- Claude decides each case. Nobody turns a REJECT or BLOCKED into an ACCEPT; the only route is correction and a fresh review from step 1.
+- No case is accepted because of deadline pressure. A quota shortfall is reported; the freeze then slips, or the deficit is disclosed (owner decision at that time).
+- **Ruhan keeps final authority over the dataset as a whole.** He approves or rejects the freeze on Claude's acceptance report, can send any accepted case back for re-review, and can withhold project sign-off if the evidence is inadequate.
+
+**Review throughput (INFERENCE; measured on TF-A4-dev before the first final batch):**
+- About 10–15 min wall clock per final case, mostly sandbox runs (3 red + 3 green + hidden + suite, 30 s–2 min each).
+- With 3 sandboxes in parallel: about 4–5 min per case, so about 10–12 h for about 140 attempts (120 cases plus about 15 % resubmissions).
+- Batches are reviewed as they arrive, not after all 120. If the dev-set measurement exceeds 15 min per case, the schedule is re-planned at once.
+
+**Operational dependency (FACT about how Claude runs):**
+- Claude acts only inside a session on the review machine (Ruhan's: Docker, repository, dataset).
+- That machine must stay on from 3 Dec 18:00 to submission, and a session must be started for each batch ("review batch <n>").
+- Starting a session is operation, not review: whoever starts it gives no verdict.
+
+**Limits of an AI reviewer (disclosed in the paper and in the AI tool declaration):**
+- **Shared model family:** if a builder used Claude to write a case, reviewer and author share a model family. Each manifest records the builder's assistant (`build_assistant`); the review session never sees builder conversations; results are split by `build_assistant` where n allows. Reported as a threat to validity.
+- **Shared code history:** Claude-assisted sessions also wrote parts of the product (e.g. the worker pool, `5ccd811`), so the evaluator is not fully independent of the implementation. Scoring uses fixed, pre-declared rules (§4.3, §4.5) and is regenerable by script.
+- **Separate from the evaluated model:** Claude is not GLM-5.3-Flash, and the evaluated model never writes, sees or labels cases.
+
+**TF-A4-dev:** lighter review by Claude (steps 1, 5, 7), because dev cases are never reported.
 
 **Freeze:**
+- Claude proposes the freeze with an acceptance report: counts per quota, challenge-tag coverage, bias distribution, and the rejected/blocked list with reasons. **Ruhan approves or rejects it.**
 - `datasets/manifests/tf-a4-v1.json` + `tf-a4-v1.sha256`; the runner's freeze guard refuses any other hash.
-- Post-freeze corrections are versioned (`tf-a4-v1.1`), logged with a reason, and applied to every method and condition.
+- Post-freeze corrections are versioned (`tf-a4-v1.1`), logged with a reason, re-reviewed from step 1, and applied to every method and condition.
 
 **Author-bias statement:** cases are written with AI coding assistance; the evaluated model (GLM-5.3-Flash) never writes, sees or labels them. Reported as a threat to validity.
 
@@ -167,7 +198,7 @@ Complex evaluation cases are never used to develop or debug components.
 |---|---|---|---|
 | **Dev Stage A: tiny cases** | Existing A3 dev cases, no construction needed: `shop_api-002` (simple code fault), `shop_api-017` (simple config fault), `shop_api-011` (small dependency: the quote path), `shop_api-004` (abstention), plus `shop_api-003` (runtime outage) only if needed. More tiny cases only to reproduce a specific bug | Debugging, output checks, integration of each component and of the worker pool | Reported as evaluation evidence |
 | **Dev Stage B: pilot** | 6 of the 20 TF-A4-dev cases | The whole architecture and runner end to end: Semantic Anchor Discovery, hierarchy, Graph ON/OFF, feedback ON/OFF, ranking, diagnosis/abstention, repair validation, parallel execution, checkpoint/resume. All fixes happen here, before the freeze | Reported as evaluation evidence |
-| **Dev Stage C: final held-out evaluation** | TF-A4-v1 (120), frozen | Only after the code freeze and Ruhan's review. Prompts, weights, thresholds and parameters are never changed in response to its results | Tuning. Any post-freeze code change is versioned, and every affected condition is re-run and disclosed |
+| **Dev Stage C: final held-out evaluation** | TF-A4-v1 (120), frozen | Only after the code freeze, Claude's acceptance of every case and Ruhan's approval of the freeze. Prompts, weights, thresholds and parameters are never changed in response to its results | Tuning. Any post-freeze code change is versioned, and every affected condition is re-run and disclosed |
 
 ## 4. Retrieval experiment
 
@@ -191,7 +222,12 @@ Complex evaluation cases are never used to develop or debug components.
 3. Every case is bias-audited (§3.4), and results are reported **per bias stratum**.
 4. The paper presents A3 and A4 side by side, states the dataset differences and explains why A3's BM25 advantage may reflect dataset construction rather than retrieval quality.
 
-**Ownership:** Ruhan personally owns this experiment, as a substantive research experiment and not a manifest check. He does the independent case and ground-truth verification (§3.7), runs all baselines and the final architecture, inspects per-case results, does the bias analysis, the statistics and the sign-off. Rafique and Taha implement the methods and build the dataset; they never accept their own cases or score their own system.
+**Ownership (owner decision, 2 Dec 2026):**
+- **Claude owns and executes this experiment** as the independent evaluator. It is a research experiment, not a manifest check.
+- Claude runs all four methods on the 100 accepted fault cases (plus the 20 controls for the final architecture), inspects every per-case result, does the bias analysis, the stratified tables, the paired statistics and the A3-vs-A4 comparison, and writes the evidence-backed results report.
+- Rafique and Taha implement the methods and build the dataset. They never accept their own cases or score their own system.
+- Ruhan reviews Claude's report and gives or withholds the experiment sign-off.
+- No method is removed and no part of the experiment is shortened to save time.
 
 ### 4.1 Methods (all receive identical incident evidence, repository snapshot, candidate universe, output limit k=10, and scoring)
 | Method | Definition | Must not use |
@@ -244,8 +280,8 @@ Otherwise the result is "no demonstrated difference". Strata where a method wins
 
 **Scorer independence:**
 - Existing metric code is reused (`retrieval/e1.py`, `retrieval_bench/`, `scripts/analysis_e1_bootstrap.py`).
-- Any new scoring code is implemented by Rafique or Taha to the written spec in §4.3. Ruhan validates it against 10 hand-scored cases before use, and builds nothing.
-- **Sign-off:** Ruhan signs the retrieval results only after the per-case inspection.
+- Any new scoring code is implemented by Rafique or Taha to the written spec in §4.3. Claude validates it against 10 hand-scored cases before use.
+- **Sign-off:** Claude signs the results report (as the reviewer, named as Claude) only after the per-case inspection. Ruhan then reviews the report and gives or withholds the experiment sign-off.
 
 ## 5. Statistics
 
@@ -371,7 +407,7 @@ Local sandbox time per case (30 s – 2 min) hides behind the 60 s request spaci
 2. Exact-request cache as above. A hit is only possible on byte-identical requests.
 3. Short, targeted context; no duplicate tool reads (already in the pipeline).
 
-**Scheduler requirements (WP10, Ruhan):** one global 1 RPM token bucket per account; key *aliases* only in records; honour `Retry-After` on 429, else exponential backoff with jitter, max 5 retries, then mark the case-run `PROVIDER_FAILED` (not a model failure); checkpoint after every call and resume by run ID; dedupe by request hash; sanitized error records (no headers, no key material); record case, method, condition, model, prompt hash, key alias, timestamp, status, latency, tokens, retries. Local retrieval, indexing and sandbox work run in parallel worker processes, capped by CPU/memory; API calls never exceed the global bucket.
+**Scheduler requirements (WP10):** one global 1 RPM token bucket per account; key *aliases* only in records; honour `Retry-After` on 429, else exponential backoff with jitter, max 5 retries, then mark the case-run `PROVIDER_FAILED` (not a model failure); checkpoint after every call and resume by run ID; dedupe by request hash; sanitized error records (no headers, no key material); record case, method, condition, model, prompt hash, key alias, timestamp, status, latency, tokens, retries. Local retrieval, indexing and sandbox work run in parallel worker processes, capped by CPU/memory; API calls never exceed the global bucket.
 
 **Measurement:** API wait time, model latency, local retrieval time and sandbox time are logged separately per case-run, so bottlenecks are reported, not guessed.
 
@@ -414,18 +450,27 @@ The experiment window, from dataset freeze (4 Dec 18:00 PKT) to the end of runs 
 | Gate | Deadline | Owner | If missed |
 |---|---|---|---|
 | Dev Stage A tiny cases ready (existing A3 dev cases, no construction) | 2 Dec | — | — |
-| TF-A4-dev (20) built (Rafique, Taha) and reviewed (Ruhan) | 3 Dec 22:00 | Rafique + Taha → Ruhan | pilot moves; nothing else waits |
+| Shared tooling + `task case:verify` | 3 Dec 12:00 | Rafique | first batch cannot be reviewed |
+| New lab service, suite green 3× | 3 Dec 14:00 | Taha builds → Claude verifies | its cases move later |
+| **Continuous review:** final cases arrive in batches of 10; Claude reviews each batch on arrival (target: report within 3 h); rejected cases go back to their builder | 3 Dec 18:00 → 4 Dec 17:30 | Rafique + Taha → **Claude** | backlog reported in each batch report |
+| TF-A4-dev (20) built | 3 Dec 22:00 | Rafique + Taha | pilot moves; nothing else waits |
+| TF-A4-dev reviewed (steps 1, 5, 7); per-case review time measured | 4 Dec 08:00 | Claude | throughput re-planned |
 | Final architecture code frozen (incl. `graph_traversal` switch) | 4 Dec 12:00 | Rafique, Taha | owner decision |
-| TF-A4 runner mode, Graph ON/OFF conditions, jobs-file generator, `case:verify` delivered | 4 Dec 12:00 | **Rafique + Taha** | pilot slips; owner decision |
-| Six-account real check (connectivity, parallel jobs, cache/F0→F1, interrupt + resume, throughput) | 4 Dec 13:00 | Ruhan (runs it) | fewer accounts; schedule re-checked |
-| Dev Stage B pilot (6 cases) passes: harness, difficulty, Graph/feedback switches, parallel + resume | 4 Dec 15:00 | Ruhan runs; Rafique/Taha fix defects | fix before freeze |
-| **Dataset freeze: ≥ 100 accepted fault cases + 20 accepted controls** (planned) | **4 Dec 18:00** | Rafique + Taha build → **Ruhan accepts** | latest safe freeze **5 Dec 12:00**; after that the high-case runs no longer fit |
-| Retrieval research experiment: runs (local), per-case inspection, bias analysis | runs 4 Dec 20:00; analysis 5 Dec 12:00 | Ruhan | — |
-| 2×2 + controls finished | 5 Dec ~06:00 (central, 6 accounts) | Ruhan | replicate/robustness shrink first |
-| Replicate study + robustness finished | 5 Dec 12:00 | Ruhan | report what finished, labelled |
-| Statistics, error analysis, A3-vs-A4 comparison, sign-off (Ruhan); results-regeneration script implemented by Rafique and verified by Ruhan from a clean clone | 6 Dec 12:00 | Ruhan (analysis), Rafique (script) | — |
-| Paper/docs final, package verified from a clean clone, demo rehearsed | 6 Dec 21:00 | all | 3 h buffer to 23:59 |
-
+| TF-A4 runner mode, Graph ON/OFF conditions, jobs-file generator, review folder in the leak guard delivered | 4 Dec 12:00 | **Rafique + Taha** | pilot slips; owner decision |
+| Keys for worker_2 … worker_6 entered in `.env` | before 4 Dec 13:00 | Ruhan (operational) | fewer accounts |
+| Six-account real check (connectivity, parallel jobs, cache/F0→F1, interrupt + resume, throughput) | 4 Dec 13:00 | Claude runs | fewer accounts; schedule re-checked |
+| Last **new** final batch | 4 Dec 14:00 (moved from 16:00 to leave a correction loop) | Rafique + Taha | late cases get a single review before the planned freeze |
+| Dev Stage B pilot (6 cases) passes: harness, difficulty, Graph/feedback switches, parallel + resume, leak-guard canary | 4 Dec 15:00 | Claude runs; Rafique/Taha fix defects | fix before freeze |
+| Last resubmission of corrected cases | 4 Dec 16:30 | Rafique + Taha | case stays REJECTED for the planned freeze |
+| **Dataset freeze: ≥ 100 accepted fault cases + 20 accepted controls** (planned) | **4 Dec 18:00** | Claude proposes (acceptance report) → **Ruhan approves or rejects** | latest safe freeze **5 Dec 12:00**; after that the high-case runs no longer fit |
+| Retrieval research experiment: runs (local), per-case inspection, bias analysis | runs 4 Dec 20:00; analysis 5 Dec 12:00 | Claude | — |
+| 2×2 + controls finished | 5 Dec ~06:00 (central, 6 accounts) | Claude (runs unattended) | replicate/robustness shrink first |
+| Replicate study + robustness finished | 5 Dec 12:00 | Claude | report what finished, labelled |
+| Human-evaluation ratings collected | 5 Dec 18:00 | Rafique + Taha administer the external raters; Claude analyses | report what was collected |
+| Statistics, error analysis, A3-vs-A4 comparison, Claude's evaluation and testing reports; results-regeneration script (Rafique) verified by Claude from a clean clone | 6 Dec 12:00 | Claude (analysis), Rafique (script) | — |
+| Ruhan reviews Claude's reports; experiment and testing sign-off given or withheld | 6 Dec 16:00 | **Ruhan** | submission states what is unsigned |
+| Paper/docs final, package verified from a clean clone, demo rehearsed | 6 Dec 21:00 | all; Claude runs the clean-clone check | 3 h buffer to 23:59 |
+| Submission | 6 Dec 23:59 | **Ruhan** | — |
 
 ### 6.6 Real-account checks (results as measured; Dev Stage A)
 | Date (PKT) | Check | Result |
@@ -438,35 +483,38 @@ The experiment window, from dataset freeze (4 Dec 18:00 PKT) to the end of runs 
 
 ## 7. Workload allocation
 
-Ruhan owns **all** testing and evaluation. Nobody else executes or signs off tests.
+**Roles (owner decision, 2 Dec 2026; replaces the earlier "Ruhan owns all testing and evaluation"):**
+- **Rafique:** dataset construction, architecture, benchmark implementation, fixing rejected cases.
+- **Taha:** dataset construction, retrieval integration, benchmark implementation, fixing rejected cases; deployment; paper lead.
+- **Claude (AI reviewer and evaluator):** independent verification and acceptance of every case, the retrieval experiment repeating A3, the bias audit, all evaluation runs, the statistical analysis and evidence-backed evaluation reports.
+- **Ruhan:** project oversight, review of Claude's reports, approval of the dataset freeze, experiment and testing sign-off, final submission. No case-by-case review, no benchmark implementation, no dataset construction. He keeps final authority to reject the dataset as a whole or withhold sign-off when the evidence is inadequate. His operational duties: entering keys in `.env`, keeping the review machine running and starting Claude's sessions.
 
-| Work package | Owner | Support | Acceptance evidence |
-|---|---|---|---|
 Team: Ruhan, Rafique, Taha. Taha's commits appear under Rafique's GitHub account (§"Attribution" below).
 
 | Work package | Owner | Support | Acceptance evidence |
 |---|---|---|---|
-| WP1 Requirements traceability + current-state report | Ruhan | — | `docs/research/a4-requirements-traceability.md` |
-| WP2 Secret and Git exposure audits and security testing (running gitleaks, reviewing findings) | Ruhan | — | traceability doc §2 |
-| WP2b gitleaks job in CI with an allowlist for the known false positives (implementation) | Rafique (CI owner) | — | CI run shows the job; Ruhan checks it fails on a planted fake key |
-| WP3 Experiment design freeze (this ADR: scoring rules, decision rule, partition seed, bias-audit scheme). Ruhan writes the *specification* only; any code goes to WP16 | Ruhan | — | ADR accepted; config hashed |
-| WP4 One new lab service with its own passing suite (simplified from 3, owner-approved) | Taha | Rafique | suite green 3× in the sandbox (Ruhan verifies) |
-| WP5 Dataset construction, all of it (split in §7.1): fault injection, reproducible Docker setup, logs/traces/reproduction steps, gold files/symbols from the injected fault, expected diagnosis/repair, predefined + hidden tests, regression checks, difficulty/challenge tags, manifests and provenance | **Rafique + Taha** | — | validator green 3×; coverage and leak-scan scripts pass |
-| WP6 **Independent case acceptance** (§3.7, all 9 steps, every final case) + review record + bias audit; lighter acceptance for TF-A4-dev; freeze authority | Ruhan | — | `review_log.csv`, freeze record + sha256 |
-| WP7 Pure Graph ranker; Semantic baseline wired to the shared harness; any new scoring code to the §4.3 spec | Rafique | — | unit checks; method doc (§4.1); Ruhan validates the scorer on 10 hand-scored cases |
-| WP8 Final architecture in the real `investigate` path, incl. the `graph_traversal` switch | Rafique (anchors, traversal, ranking), Taha (hierarchical narrowing, integration, UI evidence display) | — | §4.2 spec written before Stage B; Ruhan's integration tests |
-| WP9 **Retrieval research experiment, repeating A3** (§4.0, §4.5): run BM25, Semantic, pure Graph and the final architecture on the 100 accepted cases + 20 controls, per-case inspection, bias analysis, stratified tables, paired statistics, A3-vs-A4 comparison, sign-off | **Ruhan** | — | `results/tf-a4/retrieval/…` + regeneration command + signed note |
-| WP10 Evaluation scheduler / six-account worker pool: implemented (`5ccd811`). Any further change is implementation and goes to Rafique or Taha | Rafique (maintenance) | Taha | Ruhan's real-account checks (§6.6) |
-| WP11 Run the pilot, 2×2, replicate study; statistics; failure analysis | Ruhan (execution, analysis) | — | `results/tf-a4/2x2/…` |
-| WP12 Robustness (40 inputs), prompt injection, hallucination, human evaluation, latency/cost (D5–D7) | Ruhan (design, execution, analysis) | Rafique, Taha recruit raters (they never rate) | P6-S09/S10/S11 outputs |
-| WP13 Security hardening *implementation* (guards), CI/container images, public deployment | Taha | Rafique | Ruhan's security suite and E2E test pass on the deployed link |
-| WP14 Paper (method, related work, system), AI card, architecture doc incl. graph explanation, pitch, Lean Canvas, AI tool declaration, product docs | Taha (lead), Rafique (retrieval/dataset sections) | Ruhan supplies every number and the evaluation sections | E1–E5, F1–F4 |
-| WP15 Final testing sign-off | Ruhan | — | signed checklist |
-| WP16 **Benchmark execution plumbing** (moved from Ruhan, owner decision 2 Dec 2026): TF-A4 runner mode and freeze guard, evidence collection for the new cases, Graph ON/OFF condition definitions (`graph_traversal` switch), jobs-file generator (batches × arm × F0→F1 deps), `task case:verify`, any other code needed to execute the benchmark | Rafique (runner mode, evidence collection, `case:verify`), Taha (conditions, jobs-file generator) | — | Ruhan runs them on the Dev Stage A cases and the pilot; defects go back to the owner |
+| WP1 Requirements traceability + current-state report | Claude (maintains) | — | `docs/research/a4-requirements-traceability.md`; Ruhan reviews |
+| WP2 Secret and Git exposure audits and security testing (running gitleaks, reviewing findings) | Claude | — | traceability doc §2; Ruhan reviews |
+| WP2b gitleaks job in CI with an allowlist for the known false positives (implementation) | Rafique (CI owner) | — | CI run shows the job; Claude checks it fails on a planted fake key |
+| WP3 Experiment design freeze (this ADR: scoring rules, decision rule, partition seed, bias-audit scheme): specification only; any code goes to WP16 | Claude (drafts) | — | ADR accepted by Ruhan; config hashed |
+| WP4 One new lab service with its own passing suite (simplified from 3, owner-approved) | Taha | Rafique | suite green 3× in the sandbox (Claude verifies) |
+| WP5 Dataset construction, all of it (split in §7.1): fault injection, reproducible Docker setup, logs/traces/reproduction steps, gold files/symbols from the injected fault, expected diagnosis/repair, predefined + hidden tests, regression checks, difficulty/challenge tags, manifests and provenance (incl. `build_assistant`); **correction of rejected cases** | **Rafique + Taha** | — | validator green 3×; coverage and leak-scan scripts pass; Claude's review log |
+| WP6 **Independent case acceptance** (§3.7, all 9 steps, every final case) + review record + evidence + bias audit; lighter review for TF-A4-dev; freeze proposal | **Claude** | — | `review_log.csv`, `datasets/tf-a4/review/`, acceptance report; **Ruhan approves or rejects the freeze** |
+| WP7 Pure Graph ranker; Semantic baseline wired to the shared harness; any new scoring code to the §4.3 spec | Rafique | — | unit checks; method doc (§4.1); Claude validates the scorer on 10 hand-scored cases |
+| WP8 Final architecture in the real `investigate` path, incl. the `graph_traversal` switch | Rafique (anchors, traversal, ranking), Taha (hierarchical narrowing, integration, UI evidence display) | — | §4.2 spec written before Stage B; Claude's integration tests |
+| WP9 **Retrieval research experiment, repeating A3** (§4.0, §4.5): run BM25, Semantic, pure Graph and the final architecture on the 100 accepted cases + 20 controls, per-case inspection, bias analysis, stratified tables, paired statistics, A3-vs-A4 comparison, results report | **Claude** | — | `results/tf-a4/retrieval/…` + regeneration command + Claude's report; **Ruhan's sign-off** |
+| WP10 Evaluation scheduler / six-account worker pool: implemented (`5ccd811`). Any further change is implementation | Rafique (maintenance) | Taha | Claude's real-account checks (§6.6) |
+| WP11 Run the pilot, 2×2, replicate study; statistics; failure analysis | Claude (execution, analysis) | Rafique, Taha fix defects | `results/tf-a4/2x2/…`; Ruhan's sign-off |
+| WP12 Robustness (40 inputs), prompt injection, hallucination, human evaluation, latency/cost (D5–D7) | Claude (design, execution, analysis) | Rafique, Taha: any harness code; recruit, brief and collect the external raters (they never rate) | P6-S09/S10/S11 outputs |
+| WP13 Security hardening *implementation* (guards), CI/container images, public deployment | Taha | Rafique | Claude's security suite and E2E test pass on the deployed link |
+| WP14 Paper (method, related work, system), AI card, architecture doc incl. graph explanation, pitch, Lean Canvas, AI tool declaration (must state that Claude reviewed the cases and ran the evaluation), product docs | Taha (lead), Rafique (retrieval/dataset sections) | Claude supplies every number and drafts the evaluation sections; Ruhan reviews | E1–E5, F1–F4 |
+| WP15 Final testing report (evidence-backed) | Claude | — | report; **Ruhan signs off or withholds** |
+| WP16 **Benchmark execution plumbing** (owner decision 2 Dec 2026): TF-A4 runner mode and freeze guard, evidence collection for the new cases, Graph ON/OFF condition definitions (`graph_traversal` switch), jobs-file generator (batches × arm × F0→F1 deps), `task case:verify`, the review folder added to the leak guard's forbidden roots, any other code needed to execute the benchmark | Rafique (runner mode, evidence collection, `case:verify`, leak-guard entry), Taha (conditions, jobs-file generator) | — | Claude runs them on the Dev Stage A cases and the pilot; defects go back to the owner |
+| WP17 **Oversight:** review of Claude's reports, freeze approval, experiment and testing sign-off, final submission | **Ruhan** | — | sign-off notes; submission |
 
-Dependencies: WP3 → WP5 → WP6 → WP9/WP11. WP4 before WP5's later batches. WP7 and WP8 run in parallel with WP5. WP10 before WP11. Nothing is tuned on TF-A4-v1.
+Dependencies: WP3 → WP5 → WP6 → WP9/WP11 → WP17. WP4 before WP5's later batches. WP7 and WP8 run in parallel with WP5. WP10 before WP11. Nothing is tuned on TF-A4-v1.
 
-### 7.1 Dataset construction split (owner decision, 2 Dec 2026: Rafique and Taha build everything; Ruhan builds nothing)
+### 7.1 Dataset construction split (owner decision, 2 Dec 2026: Rafique and Taha build everything; Claude reviews; Ruhan builds and reviews no cases)
 
 | Item | Rafique | Taha |
 |---|---|---|
@@ -475,19 +523,20 @@ Dependencies: WP3 → WP5 → WP6 → WP9/WP11. WP4 before WP5's later batches. 
 | TF-A4-dev (20, by 3 Dec 22:00) | 10: code, interacting, graph-dependency kinds | 10: configuration and control kinds |
 | Known-fault candidates (~110) | **55 code-fault** + **12 interacting-fault** (code + config across files) | **45 configuration-fault** (env vars, Compose overrides, precedence, wrong consumer) |
 | Controls (20) | — | **10 infrastructure** (read-only; existing live outage tooling) + **10 abstention** |
-| Benchmark plumbing (WP16, by 4 Dec 12:00) | TF-A4 runner mode, evidence collection, `task case:verify` | Graph ON/OFF conditions, jobs-file generator |
+| Benchmark plumbing (WP16; `case:verify` by 3 Dec 12:00, the rest by 4 Dec 12:00) | TF-A4 runner mode, evidence collection, `task case:verify`, review folder in the leak guard | Graph ON/OFF conditions, jobs-file generator |
 | Architecture (WP7, WP8, by 4 Dec 12:00) | pure Graph ranker, Semantic baseline wiring, anchors, traversal, ranking | hierarchical narrowing, integration |
 | Total cases | 77 + tooling | 75 + new service |
 
 Rules for both:
 - Every case carries a `builder` provenance field.
 - The uniqueness key (§3.2) is checked by script across both builders' cases.
-- Cases go to Ruhan's acceptance queue in batches of 10, starting 3 Dec 18:00; the last batch by 4 Dec 16:00.
-- **Ruhan builds no cases and implements no benchmark code** (owner decision, 2 Dec 2026).
+- Cases go to Claude's review queue in batches of 10, starting 3 Dec 18:00. The last **new** batch arrives by 4 Dec 14:00, so that rejected cases can be corrected (last resubmission 4 Dec 16:30) before the planned freeze.
+- Each manifest records the builder's AI assistant (`build_assistant`), for the reviewer-independence disclosure (§3.7).
+- **Ruhan builds no cases, reviews no individual case and implements no benchmark code** (owner decisions, 2 Dec 2026).
 - Neither builder uses the evaluated model (GLM-5.3-Flash) to write, validate or label anything.
 - Coverage of the §3.3 challenge tags is checked jointly against the design matrix every evening.
 
-**Load check (INFERENCE).** Rafique and Taha now carry both the dataset (~150 cases) and the final-architecture implementation (WP7, WP8) before 4 Dec. This is the main schedule risk; see the status report. Ruhan's time is protected for evaluation (owner decision): he builds no cases.
+**Load check (INFERENCE).** Rafique and Taha now carry both the dataset (~150 cases) and the final-architecture implementation (WP7, WP8) before 4 Dec. This is the main schedule risk. The 2-hour pull-forward of the last new batch (to 4 Dec 14:00) adds to it. Claude's review is limited by sandbox time, not by a person's hours (§3.7 throughput).
 
 **Attribution.**
 - Taha's commits are pushed from `Rafique610`, so the author name is not proof of who did the work. Candidate past commits that match Taha's A3-proposal tasks (BugsInPy subset: `c91a167`, `ece1a2a`; failure analysis: `ab499c2`) are **to be confirmed by Taha and Rafique**. They are not reassigned here.
@@ -498,18 +547,20 @@ Rules for both:
 
 ## 8. Open questions (blocking items marked ●)
 
-Resolved by the owner, 2 Dec 2026: three members; 120-case composition; four-way retrieval on the same 100 cases; 1 RPM per account; ~110-candidate buffer; 20-case dev set; Graph OFF = final architecture minus Graph-Guided Retrieval only; attempt-1 sharing with conditions (§6.1); **direct pushes to `main`, no PR workflow** (P6-S14 §K); **keys in `.env`**; **six accounts**; **Rafique + Taha build the whole dataset, Ruhan evaluates**; development stages (§3.8); simplifications (1 new service, local anchor discovery, repeat study 20, robustness 40, pilot 6); supervisor email approved.
+Resolved by the owner, 2 Dec 2026: three members; 120-case composition; four-way retrieval on the same 100 cases; 1 RPM per account; ~110-candidate buffer; 20-case dev set; Graph OFF = final architecture minus Graph-Guided Retrieval only; attempt-1 sharing with conditions (§6.1); **direct pushes to `main`, no PR workflow** (P6-S14 §K); **keys in `.env`**; **six accounts**; **Rafique + Taha build the whole dataset; Claude reviews every case and runs the evaluation; Ruhan oversees and signs off**; development stages (§3.8); simplifications (1 new service, local anchor discovery, repeat study 20, robustness 40, pilot 6); supervisor email approved.
 
 1. ● **Supervisor agreement** for the retrieval-architecture change (A4 §2; rubric B3). Email approved by the owner on 2 Dec 2026; no email integration is connected here, so the owner sends it. The architecture is not described as supervisor-approved until his reply is on file.
 2. **Free-tier records as official A4 records** (previously reserved as "ADR 0004" in `a4-claims.md` §4.7): folded into this ADR. Accepting it accepts BeatAPI free-tier runs as official, with provider and limits recorded per run.
 3. **Calendar (owner, 2 Dec 2026):** submission **6 Dec 2026, 23:59 PKT (hard)**; demo expected 7 Dec ≈ 08:00 PKT (not confirmed). The demo is not development time. Gates in §6.5.
 4. ● **Implementation capacity:** Rafique and Taha own the dataset (~150 cases), the final architecture (WP7, WP8) **and** the benchmark plumbing (WP16), all due 4 Dec. Ruhan takes none of it (owner decision). This is the main schedule risk; the slack is the latest safe freeze (5 Dec 12:00).
+5. ● **Review machine and sessions:** Claude's reviews and runs need the review machine on (Docker running) from 3 Dec 18:00 to submission, a Claude session started for each batch and run, and keys 2–6 in `.env` before 4 Dec 13:00. Without these, the affected reviews are BLOCKED, not skipped.
 
 ## 9. Consequences
-- Large dataset build (120 complex, validated cases) on the critical path; batches of 20 let evaluation tooling be tested on early batches (dev use only, never for tuning against frozen cases).
+- Large dataset build (120 complex, validated cases) on the critical path; batches of 10 let evaluation tooling be tested on early batches (dev use only, never for tuning against frozen cases).
 - The A3 split, RC1 2×2 and claims C1–C9 remain as A3-continuity evidence; the paper reports them separately.
 - The current product G arm is relabelled "hybrid" in all A4 tables.
 - **Floor-effect risk:** the free model already failed to finish on one real FastAPI bug (6 calls, 25-min limit; `free_model_live_runs.md`). If TF-A4-v1 is so hard that most runs fail in every condition, no factor effect can be seen. The dev-case pilot calibrates difficulty before the freeze. A case is never made easier after the freeze.
+- **AI reviewer:** case acceptance and evaluation are done by Claude, not by a team member. The paper and the AI tool declaration say so, together with the independence limits in §3.7.
 - **Schedule risk:** ≈30–58 h of 1 RPM API time (§6.4) plus dataset construction sit on the critical path. A slip in either leaves no time to re-run.
 
 ## 10. How to revert

@@ -6,7 +6,7 @@
 | Phase | 6 Productization and paper |
 | Step | 8 |
 | Task ID | P6-S08 |
-| Primary owner | Muhammad Ruhan Kamran |
+| Primary owner | Taha Ahmed (reassigned 2 Dec 2026, ADR 0004 §7) |
 | Supporting | Muhammad Rafique |
 | Priority | High |
 | Effort | 2 days (ASSUMPTION) |
