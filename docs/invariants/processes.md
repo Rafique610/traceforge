@@ -11,11 +11,11 @@
 - Track status in the step document (Status line + checklist) and the phase README. Set NEEDS REVIEW and give the check output in chat. Only the user approves. Wait for approval before the next step.
 
 ## Commits and merging
-- **No pull requests and no step branches.** After approval, commit on `main` and push straight to `origin/main`. Both members pull to see what changed (sync rule above).
-- **Before every commit** (by either member or the agent), update `docs/plans/TEAM_WORK_DISTRIBUTION.md` section 0 "Progress at a glance" for **both** members: done counts, working on, next up, waiting on, the per-step status rows, and the "Last updated" line. Tick the section 3 checklist items this commit finishes. The update goes in the same commit, so both people see progress side by side without asking.
+- **No pull requests and no step branches.** After approval, commit on `main` and push straight to `origin/main`. All members pull to see what changed (sync rule above). (Owner decision, 2 Dec 2026: this project keeps direct pushes to `main`; the feature-branch/PR workflow was considered and not adopted, see P6-S14.)
+- **Before every commit** (by any member or the agent), update `docs/plans/TEAM_WORK_DISTRIBUTION.md` section 0 "Progress at a glance" for **all three** members: done counts, working on, next up, waiting on, the per-step status rows, and the "Last updated" line. Tick the section 3 checklist items this commit finishes. The update goes in the same commit, so everyone sees progress side by side without asking.
 - One commit per approved step (or explicitly batched group). Subject under 72 chars, e.g. `feat(retrieval): add BM25 baseline`. Covers only that diff. No bulleted essay body.
 - Never add an AI/agent co-author or "generated with" line.
-- No peer approval is required. The other member checks the work after pulling and fixes or follows up if needed. If a push is rejected because `origin/main` moved, `git pull --rebase` and push again; never force-push.
+- No peer approval is required. Another member checks the work after pulling and fixes or follows up if needed. If a push is rejected because `origin/main` moved, `git pull --rebase` and push again; never force-push.
 - `main` still blocks force pushes and deletion. For the agent: force-pushing and tagging need a yes each time.
 
 ## README

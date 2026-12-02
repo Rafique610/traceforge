@@ -1,6 +1,20 @@
 # Course material and old notes (never commit)
 /*.pdf
+/docs/Assignment*.pdf
 /INSTRUCTIONS.md
+
+# Claude Code optimizer instructions (local only)
+/claude-optimizer.md
+
+# Project-local Claude Code skills, plugin payloads and machine-local config
+/.claude/skills/
+/.claude/plugins/
+/.claude/commands/
+/.claude/settings.local.json
+/.mcp.json
+
+# graphify code-graph output (regenerate with: graphify extract . --code-only)
+/graphify-out/
 
 # Agent session memory
 .memory/

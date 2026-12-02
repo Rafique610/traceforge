@@ -10,7 +10,7 @@
 | Supporting | Muhammad Ruhan Kamran |
 | Priority | Highest (history cannot be fixed later) |
 | Effort | 0.5 day (ASSUMPTION) |
-| Status | BLOCKED (owner decision: conflicts with the current no-PR rule) |
+| Status | DONE: owner decided on 2 Dec 2026 to keep direct pushes to `main` (no feature-branch/PR workflow); rubric C1 risk accepted and recorded in §K |
 
 ## B. Objective
 Make the remaining A4 history show branches and pull requests for major changes, with CI required before merge. Rubric: C1 (2): "branches and pull requests used for major changes".
@@ -30,10 +30,10 @@ Make the remaining A4 history show branches and pull requests for major changes,
 4. First PR: this rule change itself, merged after CI.
 
 ## F. Checklist
-- [ ] Owner decision
-- [ ] Rule docs updated
-- [ ] Required checks on main
-- [ ] First PR merged through CI
+- [x] Owner decision (2 Dec 2026: keep direct pushes to `main`; PR workflow not adopted)
+- [x] Rule docs: unchanged in substance (`processes.md`/`AGENTS.md` already say direct to `main`); `processes.md` notes the decision
+- [x] Required checks on main: NOT required (they would block authorised direct pushes); CI still runs on every push, verified by Rafique (task in §K)
+- [x] First PR merged through CI: not applicable
 
 ## G. Expected deliverables
 Modified: `docs/invariants/processes.md`, `AGENTS.md`, GitHub branch protection.
@@ -47,3 +47,18 @@ Modified: `docs/invariants/processes.md`, `AGENTS.md`, GitHub branch protection.
 
 ## J. Definition of done
 Rule changed and protection active, or owner decides to keep the current rule and accept the C1 risk (recorded).
+
+## K. Decision record (2 Dec 2026)
+
+**The conflict (unchanged facts).** A4 §3 asks for "a complete GitHub repository with a meaningful commit history from every member, using branches and pull requests for major changes"; rubric C1 (2 marks) checks "branches and pull requests used for major changes". `processes.md` and `AGENTS.md` say "No pull requests and no step branches".
+
+**Decision (owner, 2 Dec 2026):** this project keeps **direct pushes to `main`**. No feature branches or PRs are required, and none are created for the A4 changes. A feature-branch/PR proposal was drafted on 2 Dec and **not adopted**.
+
+**Consequences and safeguards:**
+- **Rubric C1 risk accepted:** the "branches and pull requests" part of C1 (2 marks) may score below full. The repo already contains two merged PRs (#1, #2, 19 Nov 2026), which are reported as they are; no history is rewritten.
+- **Commit hygiene stays:** one commit per approved unit, meaningful subjects under 72 characters, and tests plus a secret scan of the staged diff before every push.
+- **No destructive Git operations:** no force-push, no history rewrite.
+- **Member credit:** Taha commits under his own git author name even when pushing from Rafique's account. Credit for past commits comes from task records (`TEAM_WORK_DISTRIBUTION.md`).
+- **CI:** CI runs on every push to `main` and on any future PR. No required status checks, branch-protection rules or rulesets may block authorised direct pushes. Rafique owns the repository settings and verifies CI.
+
+**Revert:** if the owner later wants PRs, that is a new decision; the 2 Dec draft (major changes via branch + PR, CI required, no squash merges) was never committed and would be re-written into `processes.md`.
