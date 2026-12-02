@@ -102,6 +102,7 @@ A case is admitted only if it carries **at least two** challenge tags from §3.3
 | State, boundary or async fault (reproducible only) | 15 | Multiple interacting faults | 10 (= L-mixed) |
 | Strong semantic similarity, different wording | 15 | Misleading semantic similarity | 10 |
 | Insufficient evidence, abstention correct | 10 (= C-abstain) | | |
+| Generic or misleading error message (where realistic) | 15 | Clues that need a **combination** (lexical + structural, or semantic + structural) | 20 |
 
 A **design matrix** (`datasets/tf-a4/design_matrix.csv`, one row per case, one column per tag) is committed with the dataset; coverage is checked by script, not by eye.
 
@@ -109,6 +110,7 @@ A **design matrix** (`datasets/tf-a4/design_matrix.csv`, one row per case, one c
 - Before any method runs, compute and freeze per case: **lexical overlap** (share of gold-symbol sub-tokens present in the incident text), **graph distance** from the nearest evidence anchor to the gold symbol (computed with `codeintel`, not estimated), and **semantic similarity** (embedding cosine between incident text and gold chunk). Target: each of the three is roughly balanced between low and high halves across the 100 localizable cases. Report the distribution.
 - No gold symbol name, file path, test ID that names the gold symbol, or patch text appears in the incident text, logs or visible test list (leak scan by script).
 - **Repository diversity (simplified, owner-approved 2 Dec 2026):** 3 services: `shop_api`, `worker` and **1 new lab service**, with no service contributing more than half the cases. Statistics are clustered by service. The smaller number of services is reported as a limitation.
+- **Per-case retrieval-bias audit (Ruhan, during acceptance, §3.7).** Every case gets the three computed scores above plus Ruhan's own judgement of which method its incident text, logs, identifiers and clues favour: `lexical`, `semantic`, `structural`, `combination` or `none` (generic/misleading). Balance targets across the 100 fault cases: at least 15 each for `lexical`, `semantic` and `structural`, at least 20 `combination`, at least 10 `none`. Imbalance found before the freeze goes back to the builders as a rebalancing request. After the freeze nothing changes; the distribution is reported as measured.
 - Audits committed with the freeze: duplicate root causes, repeated mechanisms, repeated clue phrasing (n-gram overlap between incident texts), gold-symbol leakage, near-identical repository structures.
 
 ### 3.5 Per-case record (extends the existing `CaseManifest` contract additively)
@@ -125,13 +127,38 @@ Unique ID; repository snapshot SHA; service; incident text; logs; stack trace (i
 6. Similar-symptom pairs: two cases share a symptom family but have different gold causes; both must be in the same split.
 7. Abstention cases: the evidence is constructed so that no gold location is derivable; the label is `insufficient_evidence` and the correct output is "no patch".
 
-### 3.7 Build, review and freeze
-- **Rafique** builds the cases in batches of 20 with the existing `faultgen` and validator tooling, extended for new services.
-- **Ruhan** reviews every case (100 %, not a sample): uniqueness, complexity, fairness tags, ground truth, reproducibility (re-runs the validator), leakage. Rejected cases go back with a reason; nothing is waived.
-- Freeze: `datasets/manifests/tf-a4-v1.json` + `tf-a4-v1.sha256`; the runner's freeze guard refuses any other hash. Post-freeze corrections are versioned (`tf-a4-v1.1`), logged with a reason, and applied to every method.
-- **Author-bias statement:** cases are written with AI coding assistance; the evaluated model (GLM-5.3-Flash) never writes, sees or labels them. Reported as a threat to validity.
+### 3.7 Build, independent acceptance and freeze (owner rule, 2 Dec 2026)
+**Builders:** Rafique and Taha (split in §7.1). A builder can never accept their own case.
 
----
+**Independent acceptance:** Ruhan, for **every final evaluation case**. He runs each step himself and never relies on builder outputs:
+1. Reproduce the original failure from a clean environment: a fresh checkout of the case snapshot, a fresh sandbox, and the reproducer red.
+2. Verify the actual root cause (the injected fault, not just the error message).
+3. Verify the gold file(s) and symbol(s).
+4. Verify the expected diagnosis (outcome class, exact target, or correct abstention).
+5. Independently validate the expected repair: gold patch applied, reproducer green.
+6. Run the predefined tests and the hidden regression tests: all green on the gold-fixed tree. Unrelated existing tests are green too.
+7. Leakage check: no gold label, file or symbol name, expected patch or hidden test reaches the evaluated model's inputs (incident text, logs, visible tests, comments, stack traces). Script-assisted, then read by eye.
+8. Retrieval-bias audit (§3.4).
+9. **Accept or reject**, with a reason. A rejected case goes back to its builder, is corrected and resubmitted, and is reviewed again from step 1.
+
+**Case-level review record:** `datasets/tf-a4/review_log.csv`, one row per review attempt. Columns:
+- case_id, builder, reviewer, attempt, date;
+- reproduction result, root-cause result, gold file/symbol result, diagnosis result, repair-validation result, regression result (predefined + hidden), leakage result;
+- bias-audit label and scores;
+- acceptance status, rejection reason.
+
+**Authority:** Ruhan alone accepts cases and approves the freeze.
+
+**Review speed (builders' job, no extra work for Ruhan):**
+- The builders supply a one-command, clean-environment check per case (`task case:verify CASE=<id>`). Ruhan *runs* it himself and reads its raw output; he never accepts a builder's pasted result.
+- His manual time goes to steps 2–4, 7 and 8 (planning figure ≈ 8 min per final case).
+- TF-A4-dev cases get a lighter acceptance (steps 1, 5, 7) because they are never reported.
+
+**Freeze:**
+- `datasets/manifests/tf-a4-v1.json` + `tf-a4-v1.sha256`; the runner's freeze guard refuses any other hash.
+- Post-freeze corrections are versioned (`tf-a4-v1.1`), logged with a reason, and applied to every method and condition.
+
+**Author-bias statement:** cases are written with AI coding assistance; the evaluated model (GLM-5.3-Flash) never writes, sees or labels them. Reported as a threat to validity.
 
 ### 3.8 Development stages (owner rule, 2 Dec 2026)
 Complex evaluation cases are never used to develop or debug components.
@@ -143,6 +170,28 @@ Complex evaluation cases are never used to develop or debug components.
 | **Dev Stage C: final held-out evaluation** | TF-A4-v1 (120), frozen | Only after the code freeze and Ruhan's review. Prompts, weights, thresholds and parameters are never changed in response to its results | Tuning. Any post-freeze code change is versioned, and every affected condition is re-run and disclosed |
 
 ## 4. Retrieval experiment
+
+### 4.0 This experiment repeats and corrects the A3 retrieval comparison (owner requirement, 2 Dec 2026)
+**What A3 reported (preserved as historical results, not re-labelled):**
+- BM25 vs BM25+graph on pipeline evidence, n = 127 cases from 35 fault sites: Recall@5 0.209 vs 0.402 (+0.193, clustered 95 % CI [+0.083, +0.321]); Recall@10 difference not significant (+0.031, CI includes 0) (`a4-claims.md` C1).
+- Embedding-based semantic retrieval (P5-S08, preregistered, dev split n = 31): NO-GO. Dense MRR 0.384 vs BM25 0.746 on exact-identifier queries; dense or hybrid were nominally ahead only on paraphrased/identifier-free queries (n = 6 each, CI includes 0) (`embedding-hybrid-evaluation.md`).
+- Fixture-repo benchmark: BM25 and graph rankings were byte-identical by construction, because the queries had no anchors (`retrieval-benchmark-baselines.md`).
+
+**Why those conclusions may be biased toward BM25 (FACT and INFERENCE, labelled in the cited files):**
+- Every lab identifier was descriptive.
+- Symptoms exposed the faulty function's name through visible test names (`final-evaluation-report.md` §10).
+- Gold names appeared verbatim or partly in the symptom text for ~94 % of cases (coarse proxy, 2 Dec audit).
+- Labels were written by one AI-assisted session with no second-person review.
+- The independent n was 35 fault sites, not 151 cases.
+- A3's "graph" arm was a **BM25 + graph hybrid**, so A3 never measured an independent graph method.
+
+**What A4 does differently:**
+1. All four methods (BM25, Semantic, independent pure Graph, final architecture) run on the **same 100 independently accepted fault cases**, with identical inputs, candidate universe and k.
+2. The dataset is designed not to favour any method (§3.3, §3.4): lexical, semantic, structural and combination clues, plus generic/misleading error messages.
+3. Every case is bias-audited (§3.4), and results are reported **per bias stratum**.
+4. The paper presents A3 and A4 side by side, states the dataset differences and explains why A3's BM25 advantage may reflect dataset construction rather than retrieval quality.
+
+**Ownership:** Ruhan personally owns this experiment, as a substantive research experiment and not a manifest check. He does the independent case and ground-truth verification (§3.7), runs all baselines and the final architecture, inspects per-case results, does the bias analysis, the statistics and the sign-off. Rafique and Taha implement the methods and build the dataset; they never accept their own cases or score their own system.
 
 ### 4.1 Methods (all receive identical incident evidence, repository snapshot, candidate universe, output limit k=10, and scoring)
 | Method | Definition | Must not use |
@@ -174,6 +223,29 @@ Semantic Anchor Discovery is **not** embedding retrieval: it maps incident evide
 | Supplementary hybrid | 100 | 100 |
 
 ---
+
+### 4.5 Reporting and decision rule (fixed before execution)
+**Tables:** overall; by fault category (code, configuration, interacting); by challenge tag (§3.3); by bias-audit label (§3.4); by service. Plus a per-case ledger (case × method: rank of every gold symbol and file, top-10 list).
+
+**Metrics:**
+- Recall@1/5/10 (strict all-gold and any-gold), MRR, nDCG@10;
+- gold-file and gold-symbol accuracy@1, root-cause localization;
+- evidence coverage; abstention precision/recall (final architecture);
+- latency, index time, memory.
+
+**Statistics:** paired tests, cluster-bootstrap CIs and effect sizes (§5).
+
+**No winner from aggregates alone.** A method is called better than another only if:
+- the paired test is significant after Holm correction;
+- the 95 % CI of the paired difference excludes 0;
+- the direction holds in the majority of bias strata with enough cases.
+
+Otherwise the result is "no demonstrated difference". Strata where a method wins or loses are reported either way.
+
+**Scorer independence:**
+- Existing metric code is reused (`retrieval/e1.py`, `retrieval_bench/`, `scripts/analysis_e1_bootstrap.py`).
+- Any new scoring code is implemented by Rafique or Taha to the written spec in §4.3. Ruhan validates it against 10 hand-scored cases before use, and builds nothing.
+- **Sign-off:** Ruhan signs the retrieval results only after the per-case inspection.
 
 ## 5. Statistics
 
@@ -344,13 +416,14 @@ The experiment window, from dataset freeze (4 Dec 18:00 PKT) to the end of runs 
 | Dev Stage A tiny cases ready (existing A3 dev cases, no construction) | 2 Dec | — | — |
 | TF-A4-dev (20) built (Rafique, Taha) and reviewed (Ruhan) | 3 Dec 22:00 | Rafique + Taha → Ruhan | pilot moves; nothing else waits |
 | Final architecture code frozen (incl. `graph_traversal` switch) | 4 Dec 12:00 | Rafique, Taha | owner decision |
-| TF-A4 runner mode, conditions, jobs file; six-account real check passed | 4 Dec 12:00 | Ruhan | owner decision |
-| Dev Stage B pilot (6 cases) passes: harness, difficulty, Graph/feedback switches, parallel + resume | 4 Dec 14:00 | Ruhan | fix before freeze |
-| **Dataset freeze: ≥ 100 known-fault + 20 controls reviewed** | **4 Dec 18:00** | Rafique + Taha build → Ruhan reviews | **owner decision** (never lower quality) |
-| Stage A/B retrieval (local) + evidence collection | 4 Dec 20:00 | Ruhan | — |
+| TF-A4 runner mode, Graph ON/OFF conditions, jobs-file generator, `case:verify` delivered | 4 Dec 12:00 | **Rafique + Taha** | pilot slips; owner decision |
+| Six-account real check (connectivity, parallel jobs, cache/F0→F1, interrupt + resume, throughput) | 4 Dec 13:00 | Ruhan (runs it) | fewer accounts; schedule re-checked |
+| Dev Stage B pilot (6 cases) passes: harness, difficulty, Graph/feedback switches, parallel + resume | 4 Dec 15:00 | Ruhan runs; Rafique/Taha fix defects | fix before freeze |
+| **Dataset freeze: ≥ 100 accepted fault cases + 20 accepted controls** (planned) | **4 Dec 18:00** | Rafique + Taha build → **Ruhan accepts** | latest safe freeze **5 Dec 12:00**; after that the high-case runs no longer fit |
+| Retrieval research experiment: runs (local), per-case inspection, bias analysis | runs 4 Dec 20:00; analysis 5 Dec 12:00 | Ruhan | — |
 | 2×2 + controls finished | 5 Dec ~06:00 (central, 6 accounts) | Ruhan | replicate/robustness shrink first |
 | Replicate study + robustness finished | 5 Dec 12:00 | Ruhan | report what finished, labelled |
-| Statistics, error analysis, regeneration script | 6 Dec 12:00 | Ruhan | — |
+| Statistics, error analysis, A3-vs-A4 comparison, sign-off (Ruhan); results-regeneration script implemented by Rafique and verified by Ruhan from a clean clone | 6 Dec 12:00 | Ruhan (analysis), Rafique (script) | — |
 | Paper/docs final, package verified from a clean clone, demo rehearsed | 6 Dec 21:00 | all | 3 h buffer to 23:59 |
 
 
@@ -374,20 +447,22 @@ Team: Ruhan, Rafique, Taha. Taha's commits appear under Rafique's GitHub account
 | Work package | Owner | Support | Acceptance evidence |
 |---|---|---|---|
 | WP1 Requirements traceability + current-state report | Ruhan | — | `docs/research/a4-requirements-traceability.md` |
-| WP2 Secret and Git exposure audit; security testing | Ruhan | — | traceability doc §2; gitleaks in CI |
-| WP3 Experiment config freeze (this ADR, scoring rules, partition file, scheduler spec) | Ruhan | Rafique | ADR accepted; config file hashed |
+| WP2 Secret and Git exposure audits and security testing (running gitleaks, reviewing findings) | Ruhan | — | traceability doc §2 |
+| WP2b gitleaks job in CI with an allowlist for the known false positives (implementation) | Rafique (CI owner) | — | CI run shows the job; Ruhan checks it fails on a planted fake key |
+| WP3 Experiment design freeze (this ADR: scoring rules, decision rule, partition seed, bias-audit scheme). Ruhan writes the *specification* only; any code goes to WP16 | Ruhan | — | ADR accepted; config hashed |
 | WP4 One new lab service with its own passing suite (simplified from 3, owner-approved) | Taha | Rafique | suite green 3× in the sandbox (Ruhan verifies) |
 | WP5 Dataset construction, all of it (split in §7.1): fault injection, reproducible Docker setup, logs/traces/reproduction steps, gold files/symbols from the injected fault, expected diagnosis/repair, predefined + hidden tests, regression checks, difficulty/challenge tags, manifests and provenance | **Rafique + Taha** | — | validator green 3×; coverage and leak-scan scripts pass |
-| WP6 Independent review, ground-truth verification, acceptance and freeze of TF-A4-dev and TF-A4-v1 (100 %) | Ruhan | — | freeze record + sha256; per-case review log |
-| WP7 Pure Graph ranker; Semantic baseline wired to the shared harness | Rafique | — | unit checks; method doc (§4.1) |
+| WP6 **Independent case acceptance** (§3.7, all 9 steps, every final case) + review record + bias audit; lighter acceptance for TF-A4-dev; freeze authority | Ruhan | — | `review_log.csv`, freeze record + sha256 |
+| WP7 Pure Graph ranker; Semantic baseline wired to the shared harness; any new scoring code to the §4.3 spec | Rafique | — | unit checks; method doc (§4.1); Ruhan validates the scorer on 10 hand-scored cases |
 | WP8 Final architecture in the real `investigate` path, incl. the `graph_traversal` switch | Rafique (anchors, traversal, ranking), Taha (hierarchical narrowing, integration, UI evidence display) | — | §4.2 spec written before Stage B; Ruhan's integration tests |
-| WP9 Stage A + Stage B runs, metrics, paired statistics, per-case ledger | Ruhan | — | `results/tf-a4/retrieval/…` + regeneration script |
-| WP10 Evaluation scheduler (§6.4) | Ruhan | — | scheduler tests; no key value in any record |
-| WP11 Pilot, 2×2, replicate study, statistics, failure analysis | Ruhan | — | `results/tf-a4/2x2/…` |
+| WP9 **Retrieval research experiment, repeating A3** (§4.0, §4.5): run BM25, Semantic, pure Graph and the final architecture on the 100 accepted cases + 20 controls, per-case inspection, bias analysis, stratified tables, paired statistics, A3-vs-A4 comparison, sign-off | **Ruhan** | — | `results/tf-a4/retrieval/…` + regeneration command + signed note |
+| WP10 Evaluation scheduler / six-account worker pool: implemented (`5ccd811`). Any further change is implementation and goes to Rafique or Taha | Rafique (maintenance) | Taha | Ruhan's real-account checks (§6.6) |
+| WP11 Run the pilot, 2×2, replicate study; statistics; failure analysis | Ruhan (execution, analysis) | — | `results/tf-a4/2x2/…` |
 | WP12 Robustness (40 inputs), prompt injection, hallucination, human evaluation, latency/cost (D5–D7) | Ruhan (design, execution, analysis) | Rafique, Taha recruit raters (they never rate) | P6-S09/S10/S11 outputs |
 | WP13 Security hardening *implementation* (guards), CI/container images, public deployment | Taha | Rafique | Ruhan's security suite and E2E test pass on the deployed link |
 | WP14 Paper (method, related work, system), AI card, architecture doc incl. graph explanation, pitch, Lean Canvas, AI tool declaration, product docs | Taha (lead), Rafique (retrieval/dataset sections) | Ruhan supplies every number and the evaluation sections | E1–E5, F1–F4 |
 | WP15 Final testing sign-off | Ruhan | — | signed checklist |
+| WP16 **Benchmark execution plumbing** (moved from Ruhan, owner decision 2 Dec 2026): TF-A4 runner mode and freeze guard, evidence collection for the new cases, Graph ON/OFF condition definitions (`graph_traversal` switch), jobs-file generator (batches × arm × F0→F1 deps), `task case:verify`, any other code needed to execute the benchmark | Rafique (runner mode, evidence collection, `case:verify`), Taha (conditions, jobs-file generator) | — | Ruhan runs them on the Dev Stage A cases and the pilot; defects go back to the owner |
 
 Dependencies: WP3 → WP5 → WP6 → WP9/WP11. WP4 before WP5's later batches. WP7 and WP8 run in parallel with WP5. WP10 before WP11. Nothing is tuned on TF-A4-v1.
 
@@ -400,12 +475,15 @@ Dependencies: WP3 → WP5 → WP6 → WP9/WP11. WP4 before WP5's later batches. 
 | TF-A4-dev (20, by 3 Dec 22:00) | 10: code, interacting, graph-dependency kinds | 10: configuration and control kinds |
 | Known-fault candidates (~110) | **55 code-fault** + **12 interacting-fault** (code + config across files) | **45 configuration-fault** (env vars, Compose overrides, precedence, wrong consumer) |
 | Controls (20) | — | **10 infrastructure** (read-only; existing live outage tooling) + **10 abstention** |
+| Benchmark plumbing (WP16, by 4 Dec 12:00) | TF-A4 runner mode, evidence collection, `task case:verify` | Graph ON/OFF conditions, jobs-file generator |
+| Architecture (WP7, WP8, by 4 Dec 12:00) | pure Graph ranker, Semantic baseline wiring, anchors, traversal, ranking | hierarchical narrowing, integration |
 | Total cases | 77 + tooling | 75 + new service |
 
 Rules for both:
 - Every case carries a `builder` provenance field.
 - The uniqueness key (§3.2) is checked by script across both builders' cases.
-- Cases go to Ruhan's review queue in batches of 10, starting 3 Dec evening.
+- Cases go to Ruhan's acceptance queue in batches of 10, starting 3 Dec 18:00; the last batch by 4 Dec 16:00.
+- **Ruhan builds no cases and implements no benchmark code** (owner decision, 2 Dec 2026).
 - Neither builder uses the evaluated model (GLM-5.3-Flash) to write, validate or label anything.
 - Coverage of the §3.3 challenge tags is checked jointly against the design matrix every evening.
 
@@ -425,7 +503,7 @@ Resolved by the owner, 2 Dec 2026: three members; 120-case composition; four-way
 1. ● **Supervisor agreement** for the retrieval-architecture change (A4 §2; rubric B3). Email approved by the owner on 2 Dec 2026; no email integration is connected here, so the owner sends it. The architecture is not described as supervisor-approved until his reply is on file.
 2. **Free-tier records as official A4 records** (previously reserved as "ADR 0004" in `a4-claims.md` §4.7): folded into this ADR. Accepting it accepts BeatAPI free-tier runs as official, with provider and limits recorded per run.
 3. **Calendar (owner, 2 Dec 2026):** submission **6 Dec 2026, 23:59 PKT (hard)**; demo expected 7 Dec ≈ 08:00 PKT (not confirmed). The demo is not development time. Gates in §6.5.
-4. ● **Implementation capacity:** Rafique and Taha own both the dataset (~150 cases) and the final architecture (WP7, WP8) before 4 Dec 12:00/18:00. Who, if anyone, takes part of WP7/WP8 is undecided.
+4. ● **Implementation capacity:** Rafique and Taha own the dataset (~150 cases), the final architecture (WP7, WP8) **and** the benchmark plumbing (WP16), all due 4 Dec. Ruhan takes none of it (owner decision). This is the main schedule risk; the slack is the latest safe freeze (5 Dec 12:00).
 
 ## 9. Consequences
 - Large dataset build (120 complex, validated cases) on the critical path; batches of 20 let evaluation tooling be tested on early batches (dev use only, never for tuning against frozen cases).
