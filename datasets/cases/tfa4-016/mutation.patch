@@ -1,0 +1,11 @@
+--- a/lab/billing/invoicing/assemble.py
++++ b/lab/billing/invoicing/assemble.py
+@@ -28,7 +28,7 @@
+         select(Invoice.id).where(
+             Invoice.account_id == acct.id,
+             Invoice.period == prd.label,
+-            Invoice.status != "cancelled",
++            Invoice.status == "issued",
+         )
+     )
+     if live is not None:

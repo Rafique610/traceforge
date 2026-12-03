@@ -1,0 +1,9 @@
+--- a/lab/billing/usage/rollup.py
++++ b/lab/billing/usage/rollup.py
+@@ -14,5 +14,5 @@
+     acc: Counter = Counter()
+     for ev in rows:
+         if falls_in(ev.at, prd):
+-            acc[ev.meter] += ev.qty
++            acc[ev.meter] = ev.qty
+     return acc

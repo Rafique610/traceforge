@@ -1,0 +1,8 @@
+--- a/lab/billing/schemes/graduated.py
++++ b/lab/billing/schemes/graduated.py
+@@ -14,5 +14,4 @@
+         if ceil <= floor:
+             break
+         total += (ceil - floor) * tr.unit
+-        floor = ceil
+     return total

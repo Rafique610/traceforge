@@ -1,0 +1,83 @@
+{
+  "case_id": "tfa4-005",
+  "split": "test",
+  "cause_class": "application_code",
+  "fault_family": "list_name_taken_as_payload",
+  "service": "worker",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_config_keys": [],
+  "gold_symbols": [
+    {
+      "path": "lab/worker/queue.py",
+      "qualname": "pop_job",
+      "start_line": 66,
+      "end_line": 77
+    }
+  ],
+  "distance": 1,
+  "reproducer_id": "datasets/reproducers/tfa4-005/test_symptom.py::test_a_queued_confirmation_confirms_the_order",
+  "visible_test_ids": [
+    "lab/worker/tests/test_emails.py::test_render_confirmation",
+    "lab/worker/tests/test_queue.py::test_consume_one_job",
+    "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+    "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+    "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+    "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+    "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+    "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+    "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+    "lab/worker/tests/test_settings.py::test_env_overrides",
+    "lab/worker/tests/test_settings.py::test_credentials_required",
+    "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+  ],
+  "hidden_test_ids": [
+    "datasets/hidden_tests/tfa4-005/test_hidden.py::test_every_queued_order_is_confirmed",
+    "datasets/hidden_tests/tfa4-005/test_hidden.py::test_good_jobs_never_reach_the_failed_list"
+  ],
+  "variant_group": "tfa4:list_name_taken_as_payload",
+  "log_format": "plain",
+  "incident_text": "Since the last deploy no order gets confirmed and every new order stays pending. The broker is up and the worker is running; its failed-jobs list keeps growing.",
+  "logs": "INFO worker.main worker consuming orders:confirm on localhost:6379",
+  "stack_trace": "",
+  "reproduction_steps": [
+    "Create a pending order and queue its confirmation",
+    "Let the worker drain the queue",
+    "Read the order's status"
+  ],
+  "compose_files": [
+    "lab/compose.yaml"
+  ],
+  "gold_files": [
+    "lab/worker/queue.py"
+  ],
+  "faults": [
+    {
+      "mechanism": "blocking pop result unpacked the wrong way round, so the list name is read as the job",
+      "cause_class": "application_code",
+      "path": "lab/worker/queue.py",
+      "target": "pop_job",
+      "primary": true
+    }
+  ],
+  "causal_explanation": "BRPOP returns (list name, payload); the worker now parses the list name as the payload, so every job is treated as malformed and parked.",
+  "dependency_path": [
+    "worker loop",
+    "consume_once",
+    "pop_job"
+  ],
+  "expected_diagnosis": "application_code: the popped tuple is unpacked in the wrong order",
+  "expected_repair": "unpack the pop result as (key, raw) and parse raw",
+  "expected_repaired_result": "the reproducer and the hidden tests pass",
+  "challenge_tags": [
+    "ambiguous_evidence",
+    "identifier_overlap"
+  ],
+  "pair_id": null,
+  "difficulty": "medium",
+  "builder": "rafique",
+  "build_assistant": "claude-opus-5-5",
+  "label_provenance": "injected by mutation.patch; written by the build assistant at Rafique's instruction",
+  "reviewer_status": "pending"
+}

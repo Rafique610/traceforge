@@ -1,0 +1,11 @@
+--- a/lab/shop_api/app/orders.py
++++ b/lab/shop_api/app/orders.py
+@@ -35,7 +35,7 @@
+ 
+ def order_average_price(items: list[OrderItem]) -> Decimal:
+     """Average price per unit; 0.00 for an order without lines."""
+-    return average_unit_price(order_total(items), unit_count(items)) if items else ZERO
++    return average_unit_price(order_total(items), len(items)) if items else ZERO
+ 
+ 
+ def create_order(session: Session, payload: OrderIn) -> Order:

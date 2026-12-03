@@ -1,0 +1,11 @@
+--- a/lab/shop_api/app/queue.py
++++ b/lab/shop_api/app/queue.py
+@@ -32,7 +32,7 @@
+             "job_id": uuid.uuid4().hex,
+             "type": "order_confirmation",
+             "order_id": order_id,
+-            "total": str(total),
++            "total": float(total),
+             "attempt": 0,
+             "enqueued_at": time.time(),
+         }

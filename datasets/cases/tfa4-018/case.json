@@ -1,0 +1,85 @@
+{
+  "case_id": "tfa4-018",
+  "split": "test",
+  "cause_class": "application_code",
+  "fault_family": "type_error_escapes_parse",
+  "service": "worker",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_config_keys": [],
+  "gold_symbols": [
+    {
+      "path": "lab/worker/queue.py",
+      "qualname": "parse_job",
+      "start_line": 56,
+      "end_line": 63
+    }
+  ],
+  "distance": 2,
+  "reproducer_id": "datasets/reproducers/tfa4-018/test_symptom.py::test_one_bad_payload_does_not_stop_the_queue",
+  "visible_test_ids": [
+    "lab/worker/tests/test_emails.py::test_render_confirmation",
+    "lab/worker/tests/test_queue.py::test_consume_one_job",
+    "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+    "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+    "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+    "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+    "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+    "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+    "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+    "lab/worker/tests/test_settings.py::test_env_overrides",
+    "lab/worker/tests/test_settings.py::test_credentials_required",
+    "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+  ],
+  "hidden_test_ids": [
+    "datasets/hidden_tests/tfa4-018/test_hidden.py::test_a_list_payload_is_parked_and_work_goes_on",
+    "datasets/hidden_tests/tfa4-018/test_hidden.py::test_an_object_as_order_number_is_parked"
+  ],
+  "variant_group": "tfa4:type_error_escapes_parse",
+  "log_format": "plain",
+  "incident_text": "The worker restarts every few seconds and confirmations have stopped for all orders. Its last output before each restart is a TypeError.",
+  "logs": "INFO worker.main worker consuming orders:confirm on localhost:6379",
+  "stack_trace": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'",
+  "reproduction_steps": [
+    "Put a job whose order number is null on the queue",
+    "Queue a normal confirmation for a pending order behind it",
+    "Let the worker drain the queue and read the order's status"
+  ],
+  "compose_files": [
+    "lab/compose.yaml"
+  ],
+  "gold_files": [
+    "lab/worker/queue.py"
+  ],
+  "faults": [
+    {
+      "mechanism": "payload with a null or non-scalar order number crashes the loop instead of being parked",
+      "cause_class": "application_code",
+      "path": "lab/worker/queue.py",
+      "target": "parse_job",
+      "primary": true
+    }
+  ],
+  "causal_explanation": "Job parsing no longer turns a TypeError (int(None), indexing a list) into MalformedJob, so the error escapes the loop and the worker process dies on that job every restart.",
+  "dependency_path": [
+    "worker loop",
+    "consume_once",
+    "pop_job",
+    "parse_job"
+  ],
+  "expected_diagnosis": "application_code: TypeError is not treated as a malformed payload",
+  "expected_repair": "catch TypeError together with ValueError and KeyError",
+  "expected_repaired_result": "the reproducer and the hidden tests pass",
+  "challenge_tags": [
+    "generic_error",
+    "combined_clues",
+    "indirect_dependency"
+  ],
+  "pair_id": null,
+  "difficulty": "hard",
+  "builder": "rafique",
+  "build_assistant": "claude-opus-5-5",
+  "label_provenance": "injected by mutation.patch; written by the build assistant at Rafique's instruction",
+  "reviewer_status": "pending"
+}

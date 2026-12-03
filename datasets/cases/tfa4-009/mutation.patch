@@ -1,0 +1,11 @@
+--- a/lab/billing/periods.py
++++ b/lab/billing/periods.py
+@@ -25,7 +25,7 @@
+ 
+ def as_utc(at: datetime) -> datetime:
+     """SQLite drops the zone; everything stored is UTC."""
+-    return at.replace(tzinfo=UTC) if at.tzinfo is None else at.astimezone(UTC)
++    return at.replace(tzinfo=UTC)
+ 
+ 
+ def falls_in(at: datetime, prd: Prd) -> bool:

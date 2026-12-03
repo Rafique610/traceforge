@@ -1,0 +1,10 @@
+--- a/lab/shop_api/app/health.py
++++ b/lab/shop_api/app/health.py
+@@ -30,6 +30,6 @@
+ 
+ def check_worker(queue: OrderQueue) -> str:
+     try:
+-        return "ok" if queue.worker_alive() else "missing"
++        return "ok" if queue.ping() else "missing"
+     except Exception:
+         return "unknown"

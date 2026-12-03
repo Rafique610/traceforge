@@ -1,0 +1,11 @@
+--- a/lab/billing/usage/intake.py
++++ b/lab/billing/usage/intake.py
+@@ -18,7 +18,7 @@
+     """Store the event unless this account already sent this id; True when stored."""
+     seen = session.scalar(
+         select(UsageEvent.id).where(
+-            UsageEvent.account_id == account_id, UsageEvent.event_id == event_id
++            UsageEvent.event_id == event_id
+         )
+     )
+     if seen is not None:

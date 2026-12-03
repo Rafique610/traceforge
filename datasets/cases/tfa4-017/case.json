@@ -1,0 +1,82 @@
+{
+  "case_id": "tfa4-017",
+  "split": "test",
+  "cause_class": "application_code",
+  "fault_family": "job_tries_from_connect_limit",
+  "service": "worker",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_config_keys": [],
+  "gold_symbols": [
+    {
+      "path": "lab/worker/queue.py",
+      "qualname": "consume_once",
+      "start_line": 84,
+      "end_line": 106
+    }
+  ],
+  "distance": 1,
+  "reproducer_id": "datasets/reproducers/tfa4-017/test_symptom.py::test_a_hopeless_job_is_retried_the_configured_number_of_times",
+  "visible_test_ids": [
+    "lab/worker/tests/test_emails.py::test_render_confirmation",
+    "lab/worker/tests/test_queue.py::test_consume_one_job",
+    "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+    "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+    "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+    "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+    "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+    "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+    "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+    "lab/worker/tests/test_settings.py::test_env_overrides",
+    "lab/worker/tests/test_settings.py::test_credentials_required",
+    "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+  ],
+  "hidden_test_ids": [
+    "datasets/hidden_tests/tfa4-017/test_hidden.py::test_one_retry_when_configured",
+    "datasets/hidden_tests/tfa4-017/test_hidden.py::test_job_retries_ignore_the_connect_setting"
+  ],
+  "variant_group": "tfa4:job_tries_from_connect_limit",
+  "log_format": "plain",
+  "incident_text": "A job that can never succeed is retried about ten times before it is parked, yet the line logged when the worker gives up says it failed after 3 retries.",
+  "logs": "INFO worker.main worker consuming orders:confirm on localhost:6379",
+  "stack_trace": "",
+  "reproduction_steps": [
+    "Queue a confirmation for an order that does not exist",
+    "Let the worker drain the queue",
+    "Count the retry lines it logged"
+  ],
+  "compose_files": [
+    "lab/compose.yaml"
+  ],
+  "gold_files": [
+    "lab/worker/queue.py"
+  ],
+  "faults": [
+    {
+      "mechanism": "job handling takes its retry limit from the broker-connect setting",
+      "cause_class": "application_code",
+      "path": "lab/worker/queue.py",
+      "target": "consume_once",
+      "primary": true
+    }
+  ],
+  "causal_explanation": "The job loop passes connect_attempts (10) as the retry limit instead of max_retries (3); the give-up log line still prints max_retries, so it understates the real count.",
+  "dependency_path": [
+    "worker loop",
+    "consume_once"
+  ],
+  "expected_diagnosis": "application_code: job retries use the connect-attempts setting",
+  "expected_repair": "pass settings.max_retries as the retry limit",
+  "expected_repaired_result": "the reproducer and the hidden tests pass",
+  "challenge_tags": [
+    "misleading_semantic",
+    "identifier_overlap"
+  ],
+  "pair_id": null,
+  "difficulty": "hard",
+  "builder": "rafique",
+  "build_assistant": "claude-opus-5-5",
+  "label_provenance": "injected by mutation.patch; written by the build assistant at Rafique's instruction",
+  "reviewer_status": "pending"
+}

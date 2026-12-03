@@ -1,0 +1,94 @@
+{
+  "case_id": "tfa4-010",
+  "split": "test",
+  "cause_class": "application_code",
+  "fault_family": "grace_edge_inclusive",
+  "service": "billing",
+  "base_sha": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+  "gold_config_keys": [],
+  "gold_symbols": [
+    {
+      "path": "lab/billing/dunning/due.py",
+      "qualname": "is_late",
+      "start_line": 11,
+      "end_line": 12
+    }
+  ],
+  "distance": 3,
+  "reproducer_id": "datasets/reproducers/tfa4-010/test_symptom.py::test_no_reminder_on_the_final_day_of_grace",
+  "visible_test_ids": [
+    "lab/billing/tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate",
+    "lab/billing/tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit",
+    "lab/billing/tests/test_amounts.py::test_half_a_cent_rounds_upward",
+    "lab/billing/tests/test_amounts.py::test_a_fee_line_comes_first_and_idle_meters_are_listed",
+    "lab/billing/tests/test_amounts.py::test_an_unknown_pricing_method_is_refused",
+    "lab/billing/tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+    "lab/billing/tests/test_configuration.py::test_the_environment_wins_over_the_file",
+    "lab/billing/tests/test_configuration.py::test_another_file_can_be_chosen",
+    "lab/billing/tests/test_configuration.py::test_login_details_are_required_and_not_printed",
+    "lab/billing/tests/test_invoices.py::test_a_resent_event_is_counted_only_once",
+    "lab/billing/tests/test_invoices.py::test_two_accounts_may_reuse_an_event_identifier",
+    "lab/billing/tests/test_invoices.py::test_month_edges_are_half_open_in_universal_time",
+    "lab/billing/tests/test_invoices.py::test_totals_apply_credit_before_tax",
+    "lab/billing/tests/test_invoices.py::test_leftover_credit_stays_for_the_following_month",
+    "lab/billing/tests/test_invoices.py::test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+    "lab/billing/tests/test_invoices.py::test_state_changes_follow_the_documented_order",
+    "lab/billing/tests/test_invoices.py::test_malformed_events_are_rejected",
+    "lab/billing/tests/test_invoices.py::test_unknown_things_and_bad_months_get_clear_codes",
+    "lab/billing/tests/test_reminders.py::test_nothing_goes_out_on_the_last_day_of_grace",
+    "lab/billing/tests/test_reminders.py::test_one_message_per_invoice_per_day",
+    "lab/billing/tests/test_reminders.py::test_a_short_relay_outage_is_retried",
+    "lab/billing/tests/test_reminders.py::test_a_long_relay_outage_leaves_the_invoice_waiting",
+    "lab/billing/tests/test_reminders.py::test_settled_invoices_are_left_alone"
+  ],
+  "hidden_test_ids": [
+    "datasets/hidden_tests/tfa4-010/test_hidden.py::test_a_longer_grace_is_respected_to_its_last_day",
+    "datasets/hidden_tests/tfa4-010/test_hidden.py::test_without_grace_the_due_day_itself_is_quiet"
+  ],
+  "variant_group": "tfa4:grace_edge_inclusive",
+  "log_format": "plain",
+  "incident_text": "Customers get their first payment reminder one day before the grace period is over.",
+  "logs": "INFO billing.invoicing draft 1 for account 1 total 6.00",
+  "stack_trace": "",
+  "reproduction_steps": [
+    "Open an account, build and issue its November invoice on 2 December",
+    "Move the clock to the last day of the grace period",
+    "Run the reminder pass and count what was sent"
+  ],
+  "compose_files": [
+    "lab/billing/compose.yaml"
+  ],
+  "gold_files": [
+    "lab/billing/dunning/due.py"
+  ],
+  "faults": [
+    {
+      "mechanism": "an invoice counts as overdue on the final day of its grace period",
+      "cause_class": "application_code",
+      "path": "lab/billing/dunning/due.py",
+      "target": "is_late",
+      "primary": true
+    }
+  ],
+  "causal_explanation": "The lateness check uses >= against due date plus grace, so an invoice is chased on the last day of grace instead of the day after.",
+  "dependency_path": [
+    "POST /dunning/run",
+    "chase",
+    "to_chase",
+    "is_late"
+  ],
+  "expected_diagnosis": "application_code: the overdue comparison includes the final grace day",
+  "expected_repair": "treat an invoice as late only when today is after due date plus grace (>)",
+  "expected_repaired_result": "the reproducer and the hidden tests pass",
+  "challenge_tags": [
+    "test_link_toward",
+    "indirect_dependency",
+    "semantic_similarity"
+  ],
+  "pair_id": null,
+  "difficulty": "medium",
+  "builder": "rafique",
+  "build_assistant": "claude-opus-5-5",
+  "label_provenance": "injected by mutation.patch; written by the build assistant at Rafique's instruction",
+  "reviewer_status": "pending"
+}

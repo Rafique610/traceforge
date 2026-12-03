@@ -1,0 +1,11 @@
+--- a/lab/worker/queue.py
++++ b/lab/worker/queue.py
+@@ -68,7 +68,7 @@
+     item = client.brpop(settings.order_queue, timeout=BRPOP_TIMEOUT_S)
+     if item is None:
+         return None
+-    _, raw = item
++    raw, _ = item
+     try:
+         return parse_job(raw)
+     except MalformedJob:

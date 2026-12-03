@@ -1,0 +1,11 @@
+--- a/lab/billing/invoicing/lifecycle.py
++++ b/lab/billing/invoicing/lifecycle.py
+@@ -27,7 +27,7 @@
+ 
+ 
+ def _set_due(inv: Invoice, acct: Account, today: date, net_days: int) -> None:
+-    inv.due_on = today + timedelta(days=net_days)
++    inv.due_on = today + timedelta(weeks=net_days)
+ 
+ 
+ def _refund(inv: Invoice, acct: Account, today: date, net_days: int) -> None:
