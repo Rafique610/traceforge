@@ -212,6 +212,23 @@ tasks:
     cmds:
       - backend/.venv/Scripts/python.exe -m traceforge.faultgen.freeze
 
+  lab:billing:up:
+    desc: Start the billing lab service with its own Postgres (needs lab/billing/.env)
+    cmds:
+      - docker compose -f lab/billing/compose.yaml --env-file lab/billing/.env up -d --wait --build
+
+  lab:billing:down:
+    desc: Stop the billing lab service
+    cmds:
+      - docker compose -f lab/billing/compose.yaml --env-file lab/billing/.env down
+
+  lab:suite:
+    desc: "A lab service's clean suite 3x in the real sandbox: task lab:suite SERVICE=billing"
+    requires:
+      vars: [SERVICE]
+    cmds:
+      - backend/.venv/Scripts/python.exe -m traceforge.tfa4.suite {{.SERVICE}}
+
   case:verify:
     desc: "TF-A4 builder check of one case in the real sandbox: task case:verify CASE=<id> [-- --fill | --static]"
     requires:

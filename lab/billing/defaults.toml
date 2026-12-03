@@ -1,0 +1,41 @@
+# Deployment defaults; BILLING_* environment variables win over this file.
+currency = "EUR"
+tax_rate = "0.20"
+net_days = 14
+grace_days = 3
+reminder_attempts = 3
+reminder_backoff_s = 0.5
+
+[plans.starter]
+base_fee = "5.00"
+charges = [
+  { meter = "api_calls", scheme = "graduated", tiers = [
+    { up_to = 1000, unit = "0" },
+    { up_to = 10000, unit = "0.002" },
+    { unit = "0.001" },
+  ] },
+]
+
+[plans.team]
+base_fee = "49.00"
+charges = [
+  { meter = "seats", scheme = "flat", tiers = [{ unit = "12.00" }] },
+  { meter = "storage_gb", scheme = "volume", tiers = [
+    { up_to = 100, unit = "0.10" },
+    { up_to = 500, unit = "0.08" },
+    { unit = "0.05" },
+  ] },
+]
+
+[plans.metered]
+base_fee = "0"
+charges = [
+  { meter = "api_calls", scheme = "volume", tiers = [
+    { up_to = 5000, unit = "0.003" },
+    { unit = "0.0025" },
+  ] },
+  { meter = "egress_gb", scheme = "graduated", tiers = [
+    { up_to = 50, unit = "0.09" },
+    { unit = "0.07" },
+  ] },
+]

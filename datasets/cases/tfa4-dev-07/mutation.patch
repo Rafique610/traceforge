@@ -1,0 +1,8 @@
+--- a/lab/billing/invoicing/credits.py
++++ b/lab/billing/invoicing/credits.py
+@@ -13,4 +13,4 @@
+ 
+ 
+ def give_back(acct: Account, inv: Invoice) -> None:
+-    acct.cr_bal = to_cents(acct.cr_bal + inv.credit)
++    acct.cr_bal = to_cents(acct.cr_bal + inv.subtotal)

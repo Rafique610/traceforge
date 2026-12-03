@@ -1,6 +1,5 @@
 """Fixtures. Evidence bundles here are hand-written UNIT-TEST inputs (not real collector output)."""
 
-import shutil
 from pathlib import Path
 
 import pytest
@@ -8,18 +7,18 @@ from retr_helpers import bundle, item
 
 from traceforge.codeintel import build_graph
 from traceforge.contracts.evidence import EvidenceBundle
+from traceforge.faultgen.lab_tree import copy_lab
 
 LAB = Path(__file__).resolve().parents[3] / "lab"
 
 
 @pytest.fixture(scope="session")
 def lab_tree(tmp_path_factory) -> Path:
-    """A copy of the real lab under `<root>/lab` (the layout manifests use)."""
+    """The snapshot a shop_api or worker case sees, under `<root>/lab` (the manifest layout)."""
     if not LAB.is_dir():
         pytest.skip("lab/ not present")
     root = tmp_path_factory.mktemp("tree")
-    shutil.copytree(LAB, root / "lab", ignore=shutil.ignore_patterns("__pycache__", ".env"))
-    return root
+    return copy_lab(LAB, root)
 
 
 @pytest.fixture(scope="session")

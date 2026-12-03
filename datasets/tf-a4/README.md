@@ -32,11 +32,29 @@ exactly one `primary` (the one the reproducer exposes).
 
 ## New lab service
 
+The third service is `lab/billing` (usage metering and invoicing; contract in
+`lab/billing/CONTRACT.md`). `task lab:suite SERVICE=billing` runs its clean suite 3x. A case's
+snapshot holds the shared lab files, `shop_api`, `worker` and its own service only, so billing
+files are absent from `shop_api` and `worker` cases.
+
 Any `lab/<name>/` with a `tests/` folder is picked up by the validator with the lab's usual
 requirements (`LAB_REQS` in `faultgen/validate.py`; add a package there if the service needs one).
 Adding it does not change the `base_sha` of `shop_api` or `worker` cases, **provided the existing
 shared files in `lab/` (`compose.yaml`, `conftest.py`, `pytest.ini`) are not edited**; keep the
 service's own Compose file inside `lab/<name>/`.
+
+## Dev set (TF-A4-dev)
+
+`tfa4-dev-01` to `-20`: 8 code, 6 configuration, 2 interacting, 2 outage controls, 2
+insufficient-evidence controls (`shop_api` 5, `worker` 6, `billing` 9). Used for tuning and the
+pilot only, never reported. Their mechanisms must not be reused in the final set. Logs are lines
+captured from a run of each reproducer in the sandbox image, with lines naming the cause removed.
+
+## Worker reproducers
+
+The sandbox puts `lab/worker` on the import path, so `lab/worker/queue.py` hides Python's `queue`
+module. A worker reproducer that imports the real `redis` package fails to load: replace
+`sys.modules["redis"]` with a stand-in, as the dev cases do.
 
 ## Not covered by these tools
 

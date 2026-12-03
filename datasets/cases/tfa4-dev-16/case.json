@@ -1,0 +1,87 @@
+{
+  "case_id": "tfa4-dev-16",
+  "split": "dev",
+  "cause_class": "configuration",
+  "fault_family": "retries_disabled",
+  "service": "worker",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_config_keys": [
+    "worker.MAX_RETRIES"
+  ],
+  "gold_symbols": [
+    {
+      "path": "lab/worker/settings.py",
+      "qualname": "WorkerSettings.max_retries",
+      "start_line": 20,
+      "end_line": 20
+    }
+  ],
+  "distance": 2,
+  "reproducer_id": "datasets/reproducers/tfa4-dev-16/test_symptom.py::test_one_blip_does_not_lose_the_order",
+  "visible_test_ids": [
+    "lab/worker/tests/test_emails.py::test_render_confirmation",
+    "lab/worker/tests/test_queue.py::test_consume_one_job",
+    "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+    "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+    "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+    "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+    "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+    "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+    "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+    "lab/worker/tests/test_settings.py::test_env_overrides",
+    "lab/worker/tests/test_settings.py::test_credentials_required",
+    "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+  ],
+  "hidden_test_ids": [
+    "datasets/hidden_tests/tfa4-dev-16/test_hidden.py::test_three_blips_are_survived",
+    "datasets/hidden_tests/tfa4-dev-16/test_hidden.py::test_a_fourth_failure_gives_up"
+  ],
+  "variant_group": "tfa4dev:retries_disabled",
+  "log_format": "plain",
+  "incident_text": "A one-second database blip last night moved a handful of orders straight to the failed list instead of confirming them once the database was back.",
+  "logs": "INFO worker.main worker consuming orders:confirm on localhost:6379\nERROR worker.queue job job-8 failed after 0 retries: server closed the connection unexpectedly",
+  "stack_trace": "",
+  "reproduction_steps": [
+    "Queue a confirmation",
+    "Make saving the order fail once",
+    "Read the order status and the failed list"
+  ],
+  "compose_files": [
+    "lab/compose.yaml"
+  ],
+  "gold_files": [
+    "lab/worker/settings.py"
+  ],
+  "faults": [
+    {
+      "mechanism": "default number of further attempts set to none",
+      "cause_class": "configuration",
+      "path": "lab/worker/settings.py",
+      "target": "worker.MAX_RETRIES",
+      "primary": true
+    }
+  ],
+  "causal_explanation": "The default number of further attempts is zero, so one transient failure is final.",
+  "dependency_path": [
+    "worker loop",
+    "consume_once",
+    "with_backoff",
+    "WorkerSettings.max_retries"
+  ],
+  "expected_diagnosis": "configuration: further attempts are disabled by default",
+  "expected_repair": "restore the documented three further attempts",
+  "expected_repaired_result": "the reproducer and the hidden tests pass",
+  "challenge_tags": [
+    "config_precedence",
+    "ambiguous_evidence",
+    "misleading_semantic"
+  ],
+  "pair_id": null,
+  "difficulty": "medium",
+  "builder": "rafique",
+  "build_assistant": "claude-sonnet-5-5",
+  "label_provenance": "injected by mutation.patch (controls: nothing injected); written by the build assistant at Rafique's instruction",
+  "reviewer_status": "pending"
+}

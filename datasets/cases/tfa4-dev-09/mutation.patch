@@ -1,0 +1,22 @@
+--- a/lab/billing/defaults.toml
++++ b/lab/billing/defaults.toml
+@@ -1,7 +1,7 @@
+ # Deployment defaults; BILLING_* environment variables win over this file.
+ currency = "EUR"
+ tax_rate = "0.20"
+-net_days = 14
++net_days = 4
+ grace_days = 3
+ reminder_attempts = 3
+ reminder_backoff_s = 0.5
+--- a/lab/billing/invoicing/assemble.py
++++ b/lab/billing/invoicing/assemble.py
+@@ -36,7 +36,7 @@
+     rows = priced_lines(cfg.plans[acct.plan], per_meter(session, acct.id, prd))
+     subtotal = add_up(r.amt for r in rows)
+     credit = spend(acct, subtotal)
+-    tax = tax_on(subtotal - credit, cfg.tax_rate)
++    tax = tax_on(subtotal, cfg.tax_rate)
+     inv = Invoice(
+         account_id=acct.id,
+         period=prd.label,

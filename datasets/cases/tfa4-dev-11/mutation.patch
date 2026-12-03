@@ -1,0 +1,12 @@
+--- a/lab/billing/settings.py
++++ b/lab/billing/settings.py
+@@ -40,7 +40,8 @@
+     ):
+         chosen = {**env_settings(), **init_settings()}.get("config_file", DEFAULT_FILE)
+         from_file = TomlConfigSettingsSource(settings_cls, toml_file=Path(chosen))
+-        return init_settings, env_settings, from_file
++        # the reviewed copy in the repository is authoritative for deployments
++        return init_settings, from_file, env_settings
+ 
+     @property
+     def database_url(self) -> URL:

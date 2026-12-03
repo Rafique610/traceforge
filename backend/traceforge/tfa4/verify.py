@@ -49,7 +49,7 @@ def derived(raw: dict, patch: str, datasets: Path, lab: Path) -> tuple[dict, lis
     problems = []
     scratch = Path(tempfile.mkdtemp(prefix="tf-case-"))
     try:
-        materialize(patch, scratch / "tree", lab)
+        materialize(patch, scratch / "tree", lab, service)
         spans = []
         for sym in raw.get("gold_symbols", []):
             src = lab_tree.read_lf(scratch / "tree" / sym["path"])

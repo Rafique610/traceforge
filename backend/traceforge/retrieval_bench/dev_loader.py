@@ -94,7 +94,7 @@ def load_dev(
             skipped.append({"case_id": m.case_id, "reason": "no v5 evidence (rebuild disabled)"})
             continue
         patch = (datasets / "cases" / m.case_id / "mutation.patch").read_text("utf-8")
-        tree = materialize(patch, trees_dir / m.case_id)
+        tree = materialize(patch, trees_dir / m.case_id, service=m.service)
         ctx = build_context(m.case_id, tree)
         text = query_text_from_evidence(ctx.graph, ev, m.service)
         qt = QueryText(text, m.case_id, ev, m.service)

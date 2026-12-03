@@ -23,11 +23,14 @@ def datasets_dir() -> Path:
     return repo_root() / "datasets"
 
 
-def lab_files(lab: Path) -> list[Path]:
+def lab_files(lab: Path, service: str | None = None) -> list[Path]:
+    """The files of one case snapshot: the shared lab files, the core services and `service`.
+    A service added later is left out, so older cases see (and hash) exactly what they did before."""
+    other = set(services(lab)) - {*CORE_SERVICES, service}
     out = []
     for p in sorted(lab.rglob("*")):
         rel = p.relative_to(lab)
-        if p.is_dir() or _SKIP_DIRS & set(rel.parts):
+        if p.is_dir() or _SKIP_DIRS & set(rel.parts) or rel.parts[0] in other:
             continue
         if p.name in _SKIP_FILES or p.suffix == ".pyc":
             continue
@@ -41,22 +44,18 @@ def services(lab: Path) -> list[str]:
 
 
 def base_sha(lab: Path, service: str | None = None) -> str:
-    """Hash of the shared lab files, the core services and `service`. A service added later is left
-    out, so it does not drift the cases already written for other services."""
-    other = set(services(lab)) - {*CORE_SERVICES, service}
+    """Hash of the snapshot of a case of `service` (see `lab_files`)."""
     h = hashlib.sha1()
-    for p in lab_files(lab):
-        if p.relative_to(lab).parts[0] in other:
-            continue
+    for p in lab_files(lab, service):
         rel = "lab/" + p.relative_to(lab).as_posix()
         digest = hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
         h.update(f"{rel}\0{digest}\n".encode())
     return h.hexdigest()
 
 
-def copy_lab(lab: Path, dest_root: Path) -> Path:
-    """Copy the pristine lab to `<dest_root>/lab` (the tree layout manifests use); returns dest_root."""
-    for p in lab_files(lab):
+def copy_lab(lab: Path, dest_root: Path, service: str | None = None) -> Path:
+    """Copy a pristine case snapshot to `<dest_root>/lab` (the manifest layout); returns dest_root."""
+    for p in lab_files(lab, service):
         target = dest_root / "lab" / p.relative_to(lab)
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(p, target)

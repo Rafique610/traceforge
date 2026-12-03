@@ -72,7 +72,7 @@ def build_repo(case: CaseManifest, datasets: Path, dest: Path) -> tuple[Path, st
         materialize_case(case, dest)
     else:
         patch = (datasets / "cases" / case.case_id / "mutation.patch").read_text("utf-8")
-        materialize(patch, dest)
+        materialize(patch, dest, service=case.service)
     subprocess.run(["git", "init", "-q", "-b", "main", str(dest)], check=True)  # noqa: S603,S607
     _git(dest, "config", "core.autocrlf", "false")
     _git(dest, "add", "-A")

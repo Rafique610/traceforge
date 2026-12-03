@@ -1,0 +1,56 @@
+# The billing lab service with its own Postgres. Kept apart from lab/compose.yaml on purpose:
+# editing the shared file would change the snapshot of every existing case.
+# Usage: copy .env.example to .env, then
+#   docker compose -f lab/billing/compose.yaml --env-file lab/billing/.env up -d --wait --build
+name: traceforge-lab-billing
+
+services:
+  billing_db:
+    image: postgres:16
+    user: postgres
+    environment:
+      POSTGRES_USER: ${BILLING_DB_USER:?set BILLING_DB_USER in lab/billing/.env}
+      POSTGRES_PASSWORD: ${BILLING_DB_PASSWORD:?set BILLING_DB_PASSWORD in lab/billing/.env}
+      POSTGRES_DB: ${BILLING_DB_NAME:?set BILLING_DB_NAME in lab/billing/.env}
+    # throwaway data, owned by the image's postgres user: every `up` starts empty
+    tmpfs: ["/var/lib/postgresql/data:uid=999,gid=999,mode=0700"]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 200
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  billing:
+    image: traceforge-lab/billing:dev
+    build:
+      context: ..
+      dockerfile: billing/Dockerfile
+    restart: "no"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 128
+    mem_limit: 256m
+    user: "10001"
+    environment:
+      BILLING_DB_HOST: billing_db
+      BILLING_DB_PORT: "5432"
+      BILLING_DB_NAME: ${BILLING_DB_NAME:?set BILLING_DB_NAME in lab/billing/.env}
+      BILLING_DB_USER: ${BILLING_DB_USER:?set BILLING_DB_USER in lab/billing/.env}
+      BILLING_DB_PASSWORD: ${BILLING_DB_PASSWORD:?set BILLING_DB_PASSWORD in lab/billing/.env}
+      BILLING_CURRENCY: EUR
+      BILLING_GRACE_DAYS: "5"
+    depends_on:
+      billing_db: {condition: service_healthy}
+    ports:
+      - "127.0.0.1:${BILLING_API_PORT:-8200}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health/live', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s

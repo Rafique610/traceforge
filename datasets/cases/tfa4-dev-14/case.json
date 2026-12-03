@@ -1,0 +1,85 @@
+{
+  "case_id": "tfa4-dev-14",
+  "split": "dev",
+  "cause_class": "configuration",
+  "fault_family": "consumer_list_mismatch",
+  "service": "worker",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_config_keys": [
+    "worker.ORDER_QUEUE"
+  ],
+  "gold_symbols": [
+    {
+      "path": "lab/worker/settings.py",
+      "qualname": "WorkerSettings.order_queue",
+      "start_line": 13,
+      "end_line": 13
+    }
+  ],
+  "distance": 2,
+  "reproducer_id": "datasets/reproducers/tfa4-dev-14/test_symptom.py::test_a_queued_order_gets_confirmed",
+  "visible_test_ids": [
+    "lab/worker/tests/test_emails.py::test_render_confirmation",
+    "lab/worker/tests/test_queue.py::test_consume_one_job",
+    "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+    "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+    "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+    "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+    "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+    "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+    "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+    "lab/worker/tests/test_settings.py::test_env_overrides",
+    "lab/worker/tests/test_settings.py::test_credentials_required",
+    "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+  ],
+  "hidden_test_ids": [
+    "datasets/hidden_tests/tfa4-dev-14/test_hidden.py::test_a_backlog_is_drained"
+  ],
+  "variant_group": "tfa4dev:consumer_list_mismatch",
+  "log_format": "plain",
+  "incident_text": "New orders sit in pending indefinitely. The worker container is up, its heartbeat is healthy and it logs no failures.",
+  "logs": "INFO worker.main worker consuming orders:confirmation on localhost:6379",
+  "stack_trace": "",
+  "reproduction_steps": [
+    "Place an order so that a confirmation job is queued",
+    "Let the worker run",
+    "Read the order status"
+  ],
+  "compose_files": [
+    "lab/compose.yaml"
+  ],
+  "gold_files": [
+    "lab/worker/settings.py"
+  ],
+  "faults": [
+    {
+      "mechanism": "consumer listens on a list the producer never writes",
+      "cause_class": "configuration",
+      "path": "lab/worker/settings.py",
+      "target": "worker.ORDER_QUEUE",
+      "primary": true
+    }
+  ],
+  "causal_explanation": "The consumer's default list name differs from the one the API pushes to.",
+  "dependency_path": [
+    "worker loop",
+    "pop_job",
+    "WorkerSettings.order_queue"
+  ],
+  "expected_diagnosis": "configuration: producer and consumer disagree on the list name",
+  "expected_repair": "restore the documented list name on the consumer",
+  "expected_repaired_result": "the reproducer and the hidden tests pass",
+  "challenge_tags": [
+    "config_precedence",
+    "similar_symptom_pair",
+    "ambiguous_evidence"
+  ],
+  "pair_id": "dev-orders-pending",
+  "difficulty": "medium",
+  "builder": "rafique",
+  "build_assistant": "claude-sonnet-5-5",
+  "label_provenance": "injected by mutation.patch (controls: nothing injected); written by the build assistant at Rafique's instruction",
+  "reviewer_status": "pending"
+}

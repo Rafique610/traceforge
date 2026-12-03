@@ -60,6 +60,8 @@ Check it works: open http://localhost:8000/docs, expand `GET /health`, click *Tr
 | `task db:migrate` | Apply Alembic migrations |
 | `task db:revision NAME=...` | Create a migration from model changes |
 | `task contracts:schema` | Regenerate JSON Schema for the contracts |
+| `task lab:suite SERVICE=billing` | A lab service's clean suite 3x in the sandbox (Docker); PASS only if green and identical |
+| `task lab:billing:up` / `task lab:billing:down` | Start / stop the third lab service, `billing` (usage metering and invoicing, port 8200) with its own Postgres. Copy `lab/billing/.env.example` to `lab/billing/.env` first. Contract: `lab/billing/CONTRACT.md` |
 | `task case:verify CASE=<id>` | TF-A4 builder check of one case: record, leak scan, patch policy, then 3x red/green runs in the sandbox (Docker). `-- --fill` writes the derived fields, `-- --static` skips the sandbox (not a verification). Exit 0 PASS, 1 FAIL, 2 BLOCKED. How to add a case: `datasets/tf-a4/README.md` |
 | `task case:coverage` | TF-A4 duplicate/reuse rules and quota shortfalls; `-- --write` saves the design matrix and candidate manifests, `-- --require-quotas` fails on shortfalls |
 | `task spike:retrieval` | Rerun the P0-S06 retrieval spike (needs ripgrep: `winget install BurntSushi.ripgrep.MSVC`); results in `docs/research/limits-report.md` |
@@ -109,7 +111,7 @@ docs/                   rules, project facts, the execution plan
 
 ## Shared contracts
 
-`backend/traceforge/contracts/` holds the five data shapes the two tracks exchange: `CaseManifest`, `EvidenceBundle`, `ContextBundle`, `TestRunRequest`/`TestRunResult`, `AgentRunRecord`. `contracts/samples/` has three realistic samples per contract (a distance-1 config case, a code case, an abstain case), so each side can build against them before the real producer exists. JSON Schema is in `contracts/schema/`. `TfA4Case` (ADR 0004) extends `CaseManifest` with the A4 per-case record; `CaseManifest.service` accepts any `lab/<service>` name.
+`backend/traceforge/contracts/` holds the five data shapes the two tracks exchange: `CaseManifest`, `EvidenceBundle`, `ContextBundle`, `TestRunRequest`/`TestRunResult`, `AgentRunRecord`. `contracts/samples/` has three realistic samples per contract (a distance-1 config case, a code case, an abstain case), so each side can build against them before the real producer exists. JSON Schema is in `contracts/schema/`. `TfA4Case` (ADR 0004) extends `CaseManifest` with the A4 per-case record; `CaseManifest.service` accepts any `lab/<service>` name. The 20-case dev set TF-A4-dev (`datasets/cases/tfa4-dev-*`, manifest `datasets/manifests/tf-a4-dev.json`) is for tuning and the pilot only; its results are never reported.
 
 ### Changing a contract
 - A contract change is its own small PR that touches only `contracts/` (and its samples and schema), merged before any work that needs it.

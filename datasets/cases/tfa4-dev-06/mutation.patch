@@ -1,0 +1,11 @@
+--- a/lab/billing/schemes/volume.py
++++ b/lab/billing/schemes/volume.py
+@@ -7,7 +7,7 @@
+ 
+ 
+ def reached(qty: int, tiers: list[Tier]) -> Tier:
+-    return next(t for t in tiers if t.up_to is None or qty <= t.up_to)
++    return next(t for t in tiers if t.up_to is None or qty < t.up_to)
+ 
+ 
+ @scheme("volume")

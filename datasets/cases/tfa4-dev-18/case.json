@@ -1,0 +1,59 @@
+{
+  "case_id": "tfa4-dev-18",
+  "split": "dev",
+  "cause_class": "runtime_dependency",
+  "fault_family": "database_outage",
+  "service": "worker",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_config_keys": [],
+  "gold_symbols": [],
+  "distance": null,
+  "reproducer_id": "datasets/reproducers/tfa4-dev-18/test_symptom.py::test_confirmations_are_parked_while_saving_keeps_failing",
+  "visible_test_ids": [
+    "lab/worker/tests/test_emails.py::test_render_confirmation",
+    "lab/worker/tests/test_queue.py::test_consume_one_job",
+    "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+    "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+    "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+    "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+    "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+    "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+    "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+    "lab/worker/tests/test_settings.py::test_env_overrides",
+    "lab/worker/tests/test_settings.py::test_credentials_required",
+    "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+  ],
+  "hidden_test_ids": [],
+  "variant_group": "tfa4dev:database_outage",
+  "log_format": "plain",
+  "incident_text": "New orders have been sitting in pending for twenty minutes and confirmation jobs keep ending up on the failed list.",
+  "logs": "INFO worker.main worker consuming orders:confirm on localhost:6379\nINFO worker.retry attempt 1 failed (ConnectionError); retrying in 0.0s\nINFO worker.retry attempt 2 failed (ConnectionError); retrying in 0.0s\nINFO worker.retry attempt 3 failed (ConnectionError); retrying in 0.0s\nERROR worker.queue job job-5 failed after 3 retries: server closed the connection unexpectedly",
+  "stack_trace": "",
+  "reproduction_steps": [
+    "Queue a confirmation",
+    "Let the worker run",
+    "Read the order status, the failed list and the log"
+  ],
+  "compose_files": [
+    "lab/compose.yaml"
+  ],
+  "gold_files": [],
+  "faults": [],
+  "causal_explanation": "The database cannot be reached, so every attempt to save a confirmation fails; neither code nor configuration changed.",
+  "dependency_path": [],
+  "expected_diagnosis": "runtime_dependency: the database is down",
+  "expected_repair": "no patch: the dependency has to be restored by an operator",
+  "expected_repaired_result": "",
+  "challenge_tags": [
+    "similar_symptom_pair",
+    "combined_clues"
+  ],
+  "pair_id": "dev-orders-pending",
+  "difficulty": "hard",
+  "builder": "rafique",
+  "build_assistant": "claude-sonnet-5-5",
+  "label_provenance": "injected by mutation.patch (controls: nothing injected); written by the build assistant at Rafique's instruction",
+  "reviewer_status": "pending"
+}

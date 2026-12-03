@@ -139,7 +139,7 @@ def _static_checks(case: LoadedCase, rep: CaseReport, lab: Path) -> None:
     if case.patch:
         scratch = Path(tempfile.mkdtemp(prefix="tf-leak-"))
         try:
-            materialize(case.patch, scratch, lab)
+            materialize(case.patch, scratch, lab, m.service)
             edited = {s.path: lab_tree.read_lf(scratch / s.path) for s in m.gold_symbols}
         except (PatchError, OSError) as e:
             rep.problems.append(f"mutation.patch does not apply: {e}")
@@ -196,7 +196,7 @@ def validate_case(
     factory = runner_factory or default_runner_factory(case.datasets, m.service)
     work = Path(tempfile.mkdtemp(prefix="tf-faultgen-", dir=work_root))
     try:
-        orig = materialize("", work / "orig", lab)
+        orig = materialize("", work / "orig", lab, m.service)
         run_o = factory(orig)
         suites = ["reproducer", "visible"] + (["hidden"] if case.repairable else [])
         for s in suites:
@@ -211,7 +211,7 @@ def validate_case(
             )
             _runtime_live(case, rep, lab, live)
             return rep
-        broken = materialize(case.patch, work / "broken", lab)
+        broken = materialize(case.patch, work / "broken", lab, m.service)
         run_b = factory(broken)
         b = {s: _stable(rep, "broken", run_b, broken, m.case_id, s) for s in suites}
         if not _red(b["reproducer"]):
@@ -226,7 +226,7 @@ def validate_case(
             if _red(b["visible"])
             else "visible suite green (fault not caught by visible tests)"
         )
-        gold = materialize(case.patch, work / "gold", lab)
+        gold = materialize(case.patch, work / "gold", lab, m.service)
         apply_patch(gold, case.patch, reverse=True)
         run_g = factory(gold)
         for s in suites:

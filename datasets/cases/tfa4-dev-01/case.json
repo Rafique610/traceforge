@@ -1,0 +1,107 @@
+{
+  "case_id": "tfa4-dev-01",
+  "split": "dev",
+  "cause_class": "application_code",
+  "fault_family": "rounding_mode_change",
+  "service": "shop_api",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_config_keys": [],
+  "gold_symbols": [
+    {
+      "path": "lab/shop_api/app/pricing.py",
+      "qualname": "money",
+      "start_line": 9,
+      "end_line": 11
+    }
+  ],
+  "distance": 3,
+  "reproducer_id": "datasets/reproducers/tfa4-dev-01/test_symptom.py::test_tax_on_a_half_cent_amount_goes_up",
+  "visible_test_ids": [
+    "lab/shop_api/tests/test_api.py::test_empty_catalogue_returns_empty_list",
+    "lab/shop_api/tests/test_api.py::test_list_and_get_product",
+    "lab/shop_api/tests/test_api.py::test_missing_product_is_404",
+    "lab/shop_api/tests/test_api.py::test_create_order_enqueues_job_and_reports_total",
+    "lab/shop_api/tests/test_api.py::test_create_order_validates_input",
+    "lab/shop_api/tests/test_api.py::test_create_order_unknown_product_is_404",
+    "lab/shop_api/tests/test_api.py::test_queue_down_returns_503_and_keeps_pending_order",
+    "lab/shop_api/tests/test_api.py::test_order_total_endpoint",
+    "lab/shop_api/tests/test_api.py::test_order_without_lines_totals_zero",
+    "lab/shop_api/tests/test_api.py::test_health_reports_redis_down",
+    "lab/shop_api/tests/test_api.py::test_health_live_always_ok",
+    "lab/shop_api/tests/test_api.py::test_queue_failure_is_logged_with_traceback",
+    "lab/shop_api/tests/test_api.py::test_validation_failure_is_logged_and_keeps_422_body",
+    "lab/shop_api/tests/test_orders.py::test_checkout_total",
+    "lab/shop_api/tests/test_orders.py::test_total_rounds_half_up_to_two_places",
+    "lab/shop_api/tests/test_orders.py::test_empty_order_total_is_zero",
+    "lab/shop_api/tests/test_orders.py::test_line_total_multiplies",
+    "lab/shop_api/tests/test_orders.py::test_headline_and_counts",
+    "lab/shop_api/tests/test_orders.py::test_average_unit_price",
+    "lab/shop_api/tests/test_orders.py::test_average_unit_price_rejects_zero_units",
+    "lab/shop_api/tests/test_pricing_rules.py::test_reserve_takes_units_and_refuses_shortfall",
+    "lab/shop_api/tests/test_pricing_rules.py::test_low_stock_lists_products_at_or_below_level",
+    "lab/shop_api/tests/test_pricing_rules.py::test_coupon_codes_parse_case_insensitively",
+    "lab/shop_api/tests/test_pricing_rules.py::test_coupon_is_capped_and_unknown_or_expired_is_refused",
+    "lab/shop_api/tests/test_pricing_rules.py::test_discount_shipping_and_tax_amounts",
+    "lab/shop_api/tests/test_pricing_rules.py::test_quote_chains_the_rules_with_default_settings",
+    "lab/shop_api/tests/test_pricing_rules.py::test_quote_with_coupon_and_free_shipping",
+    "lab/shop_api/tests/test_pricing_rules.py::test_order_beyond_stock_is_409_and_saves_nothing",
+    "lab/shop_api/tests/test_pricing_rules.py::test_quote_endpoint_and_unknown_coupon",
+    "lab/shop_api/tests/test_pricing_rules.py::test_low_stock_endpoint",
+    "lab/shop_api/tests/test_settings.py::test_loads_from_env",
+    "lab/shop_api/tests/test_settings.py::test_defaults",
+    "lab/shop_api/tests/test_settings.py::test_credentials_are_required",
+    "lab/shop_api/tests/test_settings.py::test_password_is_not_in_repr",
+    "lab/shop_api/tests/test_settings.py::test_bad_port_rejected"
+  ],
+  "hidden_test_ids": [
+    "datasets/hidden_tests/tfa4-dev-01/test_hidden.py::test_a_larger_half_cent_goes_up",
+    "datasets/hidden_tests/tfa4-dev-01/test_hidden.py::test_a_discounted_half_cent_goes_up"
+  ],
+  "variant_group": "tfa4dev:rounding_mode_change",
+  "log_format": "plain",
+  "incident_text": "Finance reconciliation flagged order quotes whose tax is one cent lower than their own spreadsheet. Only some amounts are affected and no request fails.",
+  "logs": "",
+  "stack_trace": "",
+  "reproduction_steps": [
+    "Place an order for a single low-priced item",
+    "Request the quote for that order",
+    "Compare the tax with 17 percent of the goods, rounded as the contract says"
+  ],
+  "compose_files": [
+    "lab/compose.yaml"
+  ],
+  "gold_files": [
+    "lab/shop_api/app/pricing.py"
+  ],
+  "faults": [
+    {
+      "mechanism": "shared rounding helper switched to banker's rounding",
+      "cause_class": "application_code",
+      "path": "lab/shop_api/app/pricing.py",
+      "target": "money",
+      "primary": true
+    }
+  ],
+  "causal_explanation": "The helper every amount passes through now rounds an exact half cent to the even neighbour, while the contract says half up.",
+  "dependency_path": [
+    "GET /orders/{id}/quote",
+    "quote",
+    "tax_amount",
+    "money"
+  ],
+  "expected_diagnosis": "application_code: the shared rounding helper uses the wrong rounding mode",
+  "expected_repair": "round half up again in the shared helper",
+  "expected_repaired_result": "the reproducer and the hidden tests pass",
+  "challenge_tags": [
+    "shared_utility",
+    "indirect_dependency",
+    "misleading_comment",
+    "generic_error"
+  ],
+  "pair_id": null,
+  "difficulty": "hard",
+  "builder": "rafique",
+  "build_assistant": "claude-sonnet-5-5",
+  "label_provenance": "injected by mutation.patch (controls: nothing injected); written by the build assistant at Rafique's instruction",
+  "reviewer_status": "pending"
+}

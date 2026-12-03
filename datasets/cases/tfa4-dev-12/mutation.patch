@@ -1,0 +1,11 @@
+--- a/lab/billing/compose.yaml
++++ b/lab/billing/compose.yaml
+@@ -43,7 +43,7 @@
+       BILLING_DB_USER: ${BILLING_DB_USER:?set BILLING_DB_USER in lab/billing/.env}
+       BILLING_DB_PASSWORD: ${BILLING_DB_PASSWORD:?set BILLING_DB_PASSWORD in lab/billing/.env}
+       BILLING_CURRENCY: EUR
+-      BILLING_GRACE_DAYS: "5"
++      BILLING_GRACE_DAYS: "45"
+     depends_on:
+       billing_db: {condition: service_healthy}
+     ports:

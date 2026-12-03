@@ -38,7 +38,7 @@ METHODS = ("R0", "trace_only", "L", "G")
 DEFAULT_BUDGET = 3000  # tokens (chars/4): about 12,000 chars, the agent's default context budget
 
 
-def _tree(repo_root: Path, case_id: str, scratch: Path) -> Path:
+def _tree(repo_root: Path, case_id: str, scratch: Path, service: str | None = None) -> Path:
     """Tree of one case: `<root>/<case_id>/lab`, else `<root>` itself (when it holds `lab/`), else
     generator output `<root>/<case_id>/mutation.patch` applied to the pristine lab in `scratch`."""
     per_case = repo_root / case_id
@@ -49,7 +49,8 @@ def _tree(repo_root: Path, case_id: str, scratch: Path) -> Path:
     if (per_case / "mutation.patch").is_file():
         from traceforge.faultgen.generate import materialize
 
-        return materialize((per_case / "mutation.patch").read_text("utf-8"), scratch / case_id)
+        patch = (per_case / "mutation.patch").read_text("utf-8")
+        return materialize(patch, scratch / case_id, service=service)
     return repo_root
 
 
@@ -107,7 +108,7 @@ def run_e1(
                 {"case_id": case.case_id, "reason": f"no retrieval target ({case.cause_class})"}
             )
             continue
-        tree = _tree(repo_root, case.case_id, out / "trees")
+        tree = _tree(repo_root, case.case_id, out / "trees", case.service)
         ev = _evidence(evidence_dir, case.case_id)
         if ev is None or not tree.is_dir():
             skipped.append(

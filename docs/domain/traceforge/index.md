@@ -39,7 +39,7 @@ The report is a deterministic template filled from the evidence ledger, not an A
 | Code intel | Python `ast`, Compose YAML parse, BM25 (`rank-bm25` or Postgres FTS, decided in its step), networkx |
 | LLM | One OpenAI-compatible gateway. Primary: Mistral free tier, pinned Devstral model. Comparator/offline: Qwen2.5-Coder-7B via Ollama. Spare: Groq free tier. |
 | Integration | GitHub REST (read issues from a fixtures repo) |
-| Lab | Docker Compose: `shop-api` (FastAPI), `worker` (Redis queue consumer), Postgres, Redis |
+| Lab | Docker Compose: `shop-api` (FastAPI), `worker` (Redis queue consumer), Postgres, Redis; third service for A4: `billing` (FastAPI usage metering and invoicing, own Compose file and Postgres) |
 
 ## Folder layout
 ```

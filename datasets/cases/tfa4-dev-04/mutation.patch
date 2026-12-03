@@ -1,0 +1,11 @@
+--- a/lab/worker/settings.py
++++ b/lab/worker/settings.py
+@@ -36,7 +36,7 @@
+ 
+     @property
+     def dead_queue(self) -> str:
+-        return f"{self.order_queue}:dead"
++        return f"{self.order_queue}.dead"
+ 
+ 
+ @lru_cache

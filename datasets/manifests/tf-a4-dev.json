@@ -1,0 +1,1823 @@
+[
+  {
+    "case_id": "tfa4-dev-01",
+    "split": "dev",
+    "cause_class": "application_code",
+    "fault_family": "rounding_mode_change",
+    "service": "shop_api",
+    "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+    "gold_config_keys": [],
+    "gold_symbols": [
+      {
+        "path": "lab/shop_api/app/pricing.py",
+        "qualname": "money",
+        "start_line": 9,
+        "end_line": 11
+      }
+    ],
+    "distance": 3,
+    "reproducer_id": "datasets/reproducers/tfa4-dev-01/test_symptom.py::test_tax_on_a_half_cent_amount_goes_up",
+    "visible_test_ids": [
+      "lab/shop_api/tests/test_api.py::test_empty_catalogue_returns_empty_list",
+      "lab/shop_api/tests/test_api.py::test_list_and_get_product",
+      "lab/shop_api/tests/test_api.py::test_missing_product_is_404",
+      "lab/shop_api/tests/test_api.py::test_create_order_enqueues_job_and_reports_total",
+      "lab/shop_api/tests/test_api.py::test_create_order_validates_input",
+      "lab/shop_api/tests/test_api.py::test_create_order_unknown_product_is_404",
+      "lab/shop_api/tests/test_api.py::test_queue_down_returns_503_and_keeps_pending_order",
+      "lab/shop_api/tests/test_api.py::test_order_total_endpoint",
+      "lab/shop_api/tests/test_api.py::test_order_without_lines_totals_zero",
+      "lab/shop_api/tests/test_api.py::test_health_reports_redis_down",
+      "lab/shop_api/tests/test_api.py::test_health_live_always_ok",
+      "lab/shop_api/tests/test_api.py::test_queue_failure_is_logged_with_traceback",
+      "lab/shop_api/tests/test_api.py::test_validation_failure_is_logged_and_keeps_422_body",
+      "lab/shop_api/tests/test_orders.py::test_checkout_total",
+      "lab/shop_api/tests/test_orders.py::test_total_rounds_half_up_to_two_places",
+      "lab/shop_api/tests/test_orders.py::test_empty_order_total_is_zero",
+      "lab/shop_api/tests/test_orders.py::test_line_total_multiplies",
+      "lab/shop_api/tests/test_orders.py::test_headline_and_counts",
+      "lab/shop_api/tests/test_orders.py::test_average_unit_price",
+      "lab/shop_api/tests/test_orders.py::test_average_unit_price_rejects_zero_units",
+      "lab/shop_api/tests/test_pricing_rules.py::test_reserve_takes_units_and_refuses_shortfall",
+      "lab/shop_api/tests/test_pricing_rules.py::test_low_stock_lists_products_at_or_below_level",
+      "lab/shop_api/tests/test_pricing_rules.py::test_coupon_codes_parse_case_insensitively",
+      "lab/shop_api/tests/test_pricing_rules.py::test_coupon_is_capped_and_unknown_or_expired_is_refused",
+      "lab/shop_api/tests/test_pricing_rules.py::test_discount_shipping_and_tax_amounts",
+      "lab/shop_api/tests/test_pricing_rules.py::test_quote_chains_the_rules_with_default_settings",
+      "lab/shop_api/tests/test_pricing_rules.py::test_quote_with_coupon_and_free_shipping",
+      "lab/shop_api/tests/test_pricing_rules.py::test_order_beyond_stock_is_409_and_saves_nothing",
+      "lab/shop_api/tests/test_pricing_rules.py::test_quote_endpoint_and_unknown_coupon",
+      "lab/shop_api/tests/test_pricing_rules.py::test_low_stock_endpoint",
+      "lab/shop_api/tests/test_settings.py::test_loads_from_env",
+      "lab/shop_api/tests/test_settings.py::test_defaults",
+      "lab/shop_api/tests/test_settings.py::test_credentials_are_required",
+      "lab/shop_api/tests/test_settings.py::test_password_is_not_in_repr",
+      "lab/shop_api/tests/test_settings.py::test_bad_port_rejected"
+    ],
+    "hidden_test_ids": [
+      "datasets/hidden_tests/tfa4-dev-01/test_hidden.py::test_a_larger_half_cent_goes_up",
+      "datasets/hidden_tests/tfa4-dev-01/test_hidden.py::test_a_discounted_half_cent_goes_up"
+    ],
+    "variant_group": "tfa4dev:rounding_mode_change",
+    "origin": "synthetic",
+    "log_format": "plain",
+    "incident_text": "Finance reconciliation flagged order quotes whose tax is one cent lower than their own spreadsheet. Only some amounts are affected and no request fails.",
+    "logs": "",
+    "stack_trace": "",
+    "reproduction_steps": [
+      "Place an order for a single low-priced item",
+      "Request the quote for that order",
+      "Compare the tax with 17 percent of the goods, rounded as the contract says"
+    ],
+    "compose_files": [
+      "lab/compose.yaml"
+    ],
+    "gold_files": [
+      "lab/shop_api/app/pricing.py"
+    ],
+    "faults": [
+      {
+        "mechanism": "shared rounding helper switched to banker's rounding",
+        "cause_class": "application_code",
+        "path": "lab/shop_api/app/pricing.py",
+        "target": "money",
+        "primary": true
+      }
+    ],
+    "causal_explanation": "The helper every amount passes through now rounds an exact half cent to the even neighbour, while the contract says half up.",
+    "dependency_path": [
+      "GET /orders/{id}/quote",
+      "quote",
+      "tax_amount",
+      "money"
+    ],
+    "expected_diagnosis": "application_code: the shared rounding helper uses the wrong rounding mode",
+    "expected_repair": "round half up again in the shared helper",
+    "expected_repaired_result": "the reproducer and the hidden tests pass",
+    "challenge_tags": [
+      "shared_utility",
+      "indirect_dependency",
+      "misleading_comment",
+      "generic_error"
+    ],
+    "pair_id": null,
+    "difficulty": "hard",
+    "builder": "rafique",
+    "build_assistant": "claude-sonnet-5-5",
+    "label_provenance": "injected by mutation.patch (controls: nothing injected); written by the build assistant at Rafique's instruction",
+    "reviewer_status": "pending"
+  },
+  {
+    "case_id": "tfa4-dev-02",
+    "split": "dev",
+    "cause_class": "application_code",
+    "fault_family": "strict_availability",
+    "service": "shop_api",
+    "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+    "gold_config_keys": [],
+    "gold_symbols": [
+      {
+        "path": "lab/shop_api/app/inventory.py",
+        "qualname": "can_fulfil",
+        "start_line": 14,
+        "end_line": 16
+      }
+    ],
+    "distance": 2,
+    "reproducer_id": "datasets/reproducers/tfa4-dev-02/test_symptom.py::test_the_last_units_can_be_bought",
+    "visible_test_ids": [
+      "lab/shop_api/tests/test_api.py::test_empty_catalogue_returns_empty_list",
+      "lab/shop_api/tests/test_api.py::test_list_and_get_product",
+      "lab/shop_api/tests/test_api.py::test_missing_product_is_404",
+      "lab/shop_api/tests/test_api.py::test_create_order_enqueues_job_and_reports_total",
+      "lab/shop_api/tests/test_api.py::test_create_order_validates_input",
+      "lab/shop_api/tests/test_api.py::test_create_order_unknown_product_is_404",
+      "lab/shop_api/tests/test_api.py::test_queue_down_returns_503_and_keeps_pending_order",
+      "lab/shop_api/tests/test_api.py::test_order_total_endpoint",
+      "lab/shop_api/tests/test_api.py::test_order_without_lines_totals_zero",
+      "lab/shop_api/tests/test_api.py::test_health_reports_redis_down",
+      "lab/shop_api/tests/test_api.py::test_health_live_always_ok",
+      "lab/shop_api/tests/test_api.py::test_queue_failure_is_logged_with_traceback",
+      "lab/shop_api/tests/test_api.py::test_validation_failure_is_logged_and_keeps_422_body",
+      "lab/shop_api/tests/test_orders.py::test_checkout_total",
+      "lab/shop_api/tests/test_orders.py::test_total_rounds_half_up_to_two_places",
+      "lab/shop_api/tests/test_orders.py::test_empty_order_total_is_zero",
+      "lab/shop_api/tests/test_orders.py::test_line_total_multiplies",
+      "lab/shop_api/tests/test_orders.py::test_headline_and_counts",
+      "lab/shop_api/tests/test_orders.py::test_average_unit_price",
+      "lab/shop_api/tests/test_orders.py::test_average_unit_price_rejects_zero_units",
+      "lab/shop_api/tests/test_pricing_rules.py::test_reserve_takes_units_and_refuses_shortfall",
+      "lab/shop_api/tests/test_pricing_rules.py::test_low_stock_lists_products_at_or_below_level",
+      "lab/shop_api/tests/test_pricing_rules.py::test_coupon_codes_parse_case_insensitively",
+      "lab/shop_api/tests/test_pricing_rules.py::test_coupon_is_capped_and_unknown_or_expired_is_refused",
+      "lab/shop_api/tests/test_pricing_rules.py::test_discount_shipping_and_tax_amounts",
+      "lab/shop_api/tests/test_pricing_rules.py::test_quote_chains_the_rules_with_default_settings",
+      "lab/shop_api/tests/test_pricing_rules.py::test_quote_with_coupon_and_free_shipping",
+      "lab/shop_api/tests/test_pricing_rules.py::test_order_beyond_stock_is_409_and_saves_nothing",
+      "lab/shop_api/tests/test_pricing_rules.py::test_quote_endpoint_and_unknown_coupon",
+      "lab/shop_api/tests/test_pricing_rules.py::test_low_stock_endpoint",
+      "lab/shop_api/tests/test_settings.py::test_loads_from_env",
+      "lab/shop_api/tests/test_settings.py::test_defaults",
+      "lab/shop_api/tests/test_settings.py::test_credentials_are_required",
+      "lab/shop_api/tests/test_settings.py::test_password_is_not_in_repr",
+      "lab/shop_api/tests/test_settings.py::test_bad_port_rejected"
+    ],
+    "hidden_test_ids": [
+      "datasets/hidden_tests/tfa4-dev-02/test_hidden.py::test_buying_out_a_shelf_leaves_it_empty",
+      "datasets/hidden_tests/tfa4-dev-02/test_hidden.py::test_asking_for_more_than_there_is_changes_nothing"
+    ],
+    "variant_group": "tfa4dev:strict_availability",
+    "origin": "synthetic",
+    "log_format": "plain",
+    "incident_text": "A customer cannot buy out a product: ordering exactly the number of units shown as available is refused as if there were not enough.",
+    "logs": "WARNING app.orders order rejected: product 1: wanted 4, 4 left",
+    "stack_trace": "",
+    "reproduction_steps": [
+      "Find a product with a small number of units left",
+      "Order exactly that number",
+      "Observe the refusal"
+    ],
+    "compose_files": [
+      "lab/compose.yaml"
+    ],
+    "gold_files": [
+      "lab/shop_api/app/inventory.py"
+    ],
+    "faults": [
+      {
+        "mechanism": "availability check excludes the exact remaining amount",
+        "cause_class": "application_code",
+        "path": "lab/shop_api/app/inventory.py",
+        "target": "can_fulfil",
+        "primary": true
+      }
+    ],
+    "causal_explanation": "The availability check requires strictly more units on the shelf than requested.",
+    "dependency_path": [
+      "POST /orders",
+      "create_order",
+      "reserve",
+      "can_fulfil"
+    ],
+    "expected_diagnosis": "application_code: the availability comparison is strict",
+    "expected_repair": "allow a request equal to the units on the shelf",
+    "expected_repaired_result": "the reproducer and the hidden tests pass",
+    "challenge_tags": [
+      "indirect_dependency",
+      "state_boundary_async",
+      "semantic_similarity"
+    ],
+    "pair_id": null,
+    "difficulty": "medium",
+    "builder": "rafique",
+    "build_assistant": "claude-sonnet-5-5",
+    "label_provenance": "injected by mutation.patch (controls: nothing injected); written by the build assistant at Rafique's instruction",
+    "reviewer_status": "pending"
+  },
+  {
+    "case_id": "tfa4-dev-03",
+    "split": "dev",
+    "cause_class": "application_code",
+    "fault_family": "effect_before_commit",
+    "service": "worker",
+    "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+    "gold_config_keys": [],
+    "gold_symbols": [
+      {
+        "path": "lab/worker/handlers.py",
+        "qualname": "confirm_order",
+        "start_line": 18,
+        "end_line": 32
+      }
+    ],
+    "distance": 1,
+    "reproducer_id": "datasets/reproducers/tfa4-dev-03/test_symptom.py::test_a_retried_save_does_not_repeat_the_message",
+    "visible_test_ids": [
+      "lab/worker/tests/test_emails.py::test_render_confirmation",
+      "lab/worker/tests/test_queue.py::test_consume_one_job",
+      "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+      "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+      "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+      "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+      "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+      "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+      "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+      "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+      "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+      "lab/worker/tests/test_settings.py::test_env_overrides",
+      "lab/worker/tests/test_settings.py::test_credentials_required",
+      "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+    ],
+    "hidden_test_ids": [
+      "datasets/hidden_tests/tfa4-dev-03/test_hidden.py::test_two_failed_saves_still_give_one_message",
+      "datasets/hidden_tests/tfa4-dev-03/test_hidden.py::test_nothing_is_sent_when_nothing_is_ever_saved"
+    ],
+    "variant_group": "tfa4dev:effect_before_commit",
+    "origin": "synthetic",
+    "log_format": "plain",
+    "incident_text": "After a short database hiccup some customers received the same confirmation message twice. The orders themselves look correct.",
+    "logs": "INFO worker.main worker consuming orders:confirm on localhost:6379\nINFO worker.emails email to=buyer@example.org body=Your order #41 is confirmed. Total charged: 12.40.\nINFO worker.retry attempt 1 failed (ConnectionError); retrying in 0.0s",
+    "stack_trace": "",
+    "reproduction_steps": [
+      "Queue a confirmation for a pending order",
+      "Make saving the order fail once",
+      "Count the confirmation messages that were sent"
+    ],
+    "compose_files": [
+      "lab/compose.yaml"
+    ],
+    "gold_files": [
+      "lab/worker/handlers.py"
+    ],
+    "faults": [
+      {
+        "mechanism": "customer notified before the status change is saved",
+        "cause_class": "application_code",
+        "path": "lab/worker/handlers.py",
+        "target": "confirm_order",
+        "primary": true
+      }
+    ],
+    "causal_explanation": "The message is sent before the status change is saved, so every retried save sends it again.",
+    "dependency_path": [
+      "worker loop",
+      "consume_once",
+      "confirm_order"
+    ],
+    "expected_diagnosis": "application_code: the message is sent before the save succeeds",
+    "expected_repair": "send the message only after the status change is saved",
+    "expected_repaired_result": "the reproducer and the hidden tests pass",
+    "challenge_tags": [
+      "state_boundary_async",
+      "misleading_semantic",
+      "ambiguous_evidence"
+    ],
+    "pair_id": null,
+    "difficulty": "hard",
+    "builder": "rafique",
+    "build_assistant": "claude-sonnet-5-5",
+    "label_provenance": "injected by mutation.patch (controls: nothing injected); written by the build assistant at Rafique's instruction",
+    "reviewer_status": "pending"
+  },
+  {
+    "case_id": "tfa4-dev-04",
+    "split": "dev",
+    "cause_class": "application_code",
+    "fault_family": "separator_drift",
+    "service": "worker",
+    "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+    "gold_config_keys": [],
+    "gold_symbols": [
+      {
+        "path": "lab/worker/settings.py",
+        "qualname": "WorkerSettings.dead_queue",
+        "start_line": 38,
+        "end_line": 39
+      }
+    ],
+    "distance": 2,
+    "reproducer_id": "datasets/reproducers/tfa4-dev-04/test_symptom.py::test_an_unreadable_job_reaches_the_monitored_list",
+    "visible_test_ids": [
+      "lab/worker/tests/test_emails.py::test_render_confirmation",
+      "lab/worker/tests/test_queue.py::test_consume_one_job",
+      "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+      "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+      "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+      "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+      "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+      "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+      "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+      "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+      "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+      "lab/worker/tests/test_settings.py::test_env_overrides",
+      "lab/worker/tests/test_settings.py::test_credentials_required",
+      "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+    ],
+    "hidden_test_ids": [
+      "datasets/hidden_tests/tfa4-dev-04/test_hidden.py::test_a_job_for_a_missing_order_is_parked_where_expected",
+      "datasets/hidden_tests/tfa4-dev-04/test_hidden.py::test_a_renamed_producer_list_keeps_the_same_convention"
+    ],
+    "variant_group": "tfa4dev:separator_drift",
+    "origin": "synthetic",
+    "log_format": "plain",
+    "incident_text": "Operations say that rejected jobs no longer show up on the list they monitor, orders:confirm:dead, although the worker still reports rejecting them.",
+    "logs": "INFO worker.main worker consuming orders:confirm on localhost:6379\nERROR worker.queue dead-lettering malformed job",
+    "stack_trace": "",
+    "reproduction_steps": [
+      "Push an unreadable job to the confirmation list",
+      "Let the worker take it",
+      "Look at the monitored list"
+    ],
+    "compose_files": [
+      "lab/compose.yaml"
+    ],
+    "gold_files": [
+      "lab/worker/settings.py"
+    ],
+    "faults": [
+      {
+        "mechanism": "derived failure-list name uses the wrong separator",
+        "cause_class": "application_code",
+        "path": "lab/worker/settings.py",
+        "target": "WorkerSettings.dead_queue",
+        "primary": true
+      }
+    ],
+    "causal_explanation": "The name of the list for rejected jobs is derived with a dot instead of the colon the contract and monitoring use.",
+    "dependency_path": [
+      "worker loop",
+      "pop_job",
+      "WorkerSettings.dead_queue"
+    ],
+    "expected_diagnosis": "application_code: the derived list name is wrong",
+    "expected_repair": "derive the name with the documented separator",
+    "expected_repaired_result": "the reproducer and the hidden tests pass",
+    "challenge_tags": [
+      "vocabulary_mismatch",
+      "test_link_away"
+    ],
+    "pair_id": null,
+    "difficulty": "medium",
+    "builder": "rafique",
+    "build_assistant": "claude-sonnet-5-5",
+    "label_provenance": "injected by mutation.patch (controls: nothing injected); written by the build assistant at Rafique's instruction",
+    "reviewer_status": "pending"
+  },
+  {
+    "case_id": "tfa4-dev-05",
+    "split": "dev",
+    "cause_class": "application_code",
+    "fault_family": "year_rollover",
+    "service": "billing",
+    "base_sha": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+    "gold_config_keys": [],
+    "gold_symbols": [
+      {
+        "path": "lab/billing/periods.py",
+        "qualname": "month_of",
+        "start_line": 16,
+        "end_line": 23
+      }
+    ],
+    "distance": 1,
+    "reproducer_id": "datasets/reproducers/tfa4-dev-05/test_symptom.py::test_december_usage_is_billed",
+    "visible_test_ids": [
+      "lab/billing/tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate",
+      "lab/billing/tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit",
+      "lab/billing/tests/test_amounts.py::test_half_a_cent_rounds_upward",
+      "lab/billing/tests/test_amounts.py::test_a_fee_line_comes_first_and_idle_meters_are_listed",
+      "lab/billing/tests/test_amounts.py::test_an_unknown_pricing_method_is_refused",
+      "lab/billing/tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+      "lab/billing/tests/test_configuration.py::test_the_environment_wins_over_the_file",
+      "lab/billing/tests/test_configuration.py::test_another_file_can_be_chosen",
+      "lab/billing/tests/test_configuration.py::test_login_details_are_required_and_not_printed",
+      "lab/billing/tests/test_invoices.py::test_a_resent_event_is_counted_only_once",
+      "lab/billing/tests/test_invoices.py::test_two_accounts_may_reuse_an_event_identifier",
+      "lab/billing/tests/test_invoices.py::test_month_edges_are_half_open_in_universal_time",
+      "lab/billing/tests/test_invoices.py::test_totals_apply_credit_before_tax",
+      "lab/billing/tests/test_invoices.py::test_leftover_credit_stays_for_the_following_month",
+      "lab/billing/tests/test_invoices.py::test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+      "lab/billing/tests/test_invoices.py::test_state_changes_follow_the_documented_order",
+      "lab/billing/tests/test_invoices.py::test_malformed_events_are_rejected",
+      "lab/billing/tests/test_invoices.py::test_unknown_things_and_bad_months_get_clear_codes",
+      "lab/billing/tests/test_reminders.py::test_nothing_goes_out_on_the_last_day_of_grace",
+      "lab/billing/tests/test_reminders.py::test_one_message_per_invoice_per_day",
+      "lab/billing/tests/test_reminders.py::test_a_short_relay_outage_is_retried",
+      "lab/billing/tests/test_reminders.py::test_a_long_relay_outage_leaves_the_invoice_waiting",
+      "lab/billing/tests/test_reminders.py::test_settled_invoices_are_left_alone"
+    ],
+    "hidden_test_ids": [
+      "datasets/hidden_tests/tfa4-dev-05/test_hidden.py::test_the_last_minute_of_a_later_year_counts"
+    ],
+    "variant_group": "tfa4dev:year_rollover",
+    "origin": "synthetic",
+    "log_format": "plain",
+    "incident_text": "A customer's December statement shows no usage at all, although their calls were accepted during the month. Other months look right.",
+    "logs": "INFO billing.invoicing draft 1 for account 1 total 6.00",
+    "stack_trace": "",
+    "reproduction_steps": [
+      "Record usage in the middle of December",
+      "Build the December draft",
+      "Read the quantity on the usage line"
+    ],
+    "compose_files": [
+      "lab/billing/compose.yaml"
+    ],
+    "gold_files": [
+      "lab/billing/periods.py"
+    ],
+    "faults": [
+      {
+        "mechanism": "end of the last month of a year stays in the same year",
+        "cause_class": "application_code",
+        "path": "lab/billing/periods.py",
+        "target": "month_of",
+        "primary": true
+      }
+    ],
+    "causal_explanation": "The end of December is computed as January of the same year, so the half-open range is empty.",
+    "dependency_path": [
+      "POST /accounts/{id}/invoices",
+      "draft_invoice",
+      "month_of"
+    ],
+    "expected_diagnosis": "application_code: the year does not roll over at December",
+    "expected_repair": "advance the year when the month wraps",
+    "expected_repaired_result": "the reproducer and the hidden tests pass",
+    "challenge_tags": [
+      "state_boundary_async",
+      "vocabulary_mismatch",
+      "test_link_away"
+    ],
+    "pair_id": null,
+    "difficulty": "hard",
+    "builder": "rafique",
+    "build_assistant": "claude-sonnet-5-5",
+    "label_provenance": "injected by mutation.patch (controls: nothing injected); written by the build assistant at Rafique's instruction",
+    "reviewer_status": "pending"
+  },
+  {
+    "case_id": "tfa4-dev-06",
+    "split": "dev",
+    "cause_class": "application_code",
+    "fault_family": "exclusive_tier_edge",
+    "service": "billing",
+    "base_sha": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+    "gold_config_keys": [],
+    "gold_symbols": [
+      {
+        "path": "lab/billing/schemes/volume.py",
+        "qualname": "reached",
+        "start_line": 9,
+        "end_line": 10
+      }
+    ],
+    "distance": 3,
+    "reproducer_id": "datasets/reproducers/tfa4-dev-06/test_symptom.py::test_a_quantity_on_the_boundary_keeps_the_lower_band_rate",
+    "visible_test_ids": [
+      "lab/billing/tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate",
+      "lab/billing/tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit",
+      "lab/billing/tests/test_amounts.py::test_half_a_cent_rounds_upward",
+      "lab/billing/tests/test_amounts.py::test_a_fee_line_comes_first_and_idle_meters_are_listed",
+      "lab/billing/tests/test_amounts.py::test_an_unknown_pricing_method_is_refused",
+      "lab/billing/tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+      "lab/billing/tests/test_configuration.py::test_the_environment_wins_over_the_file",
+      "lab/billing/tests/test_configuration.py::test_another_file_can_be_chosen",
+      "lab/billing/tests/test_configuration.py::test_login_details_are_required_and_not_printed",
+      "lab/billing/tests/test_invoices.py::test_a_resent_event_is_counted_only_once",
+      "lab/billing/tests/test_invoices.py::test_two_accounts_may_reuse_an_event_identifier",
+      "lab/billing/tests/test_invoices.py::test_month_edges_are_half_open_in_universal_time",
+      "lab/billing/tests/test_invoices.py::test_totals_apply_credit_before_tax",
+      "lab/billing/tests/test_invoices.py::test_leftover_credit_stays_for_the_following_month",
+      "lab/billing/tests/test_invoices.py::test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+      "lab/billing/tests/test_invoices.py::test_state_changes_follow_the_documented_order",
+      "lab/billing/tests/test_invoices.py::test_malformed_events_are_rejected",
+      "lab/billing/tests/test_invoices.py::test_unknown_things_and_bad_months_get_clear_codes",
+      "lab/billing/tests/test_reminders.py::test_nothing_goes_out_on_the_last_day_of_grace",
+      "lab/billing/tests/test_reminders.py::test_one_message_per_invoice_per_day",
+      "lab/billing/tests/test_reminders.py::test_a_short_relay_outage_is_retried",
+      "lab/billing/tests/test_reminders.py::test_a_long_relay_outage_leaves_the_invoice_waiting",
+      "lab/billing/tests/test_reminders.py::test_settled_invoices_are_left_alone"
+    ],
+    "hidden_test_ids": [
+      "datasets/hidden_tests/tfa4-dev-06/test_hidden.py::test_the_second_storage_boundary",
+      "datasets/hidden_tests/tfa4-dev-06/test_hidden.py::test_the_call_boundary_of_the_metered_plan"
+    ],
+    "variant_group": "tfa4dev:exclusive_tier_edge",
+    "origin": "synthetic",
+    "log_format": "plain",
+    "incident_text": "A team-plan customer storing exactly one hundred gigabytes was billed less than the rate card says. Customers just below or above that figure are billed correctly.",
+    "logs": "INFO billing.invoicing draft 1 for account 1 total 68.40",
+    "stack_trace": "",
+    "reproduction_steps": [
+      "Open a team-plan account",
+      "Record exactly 100 gigabytes of storage",
+      "Build the draft and read the storage line"
+    ],
+    "compose_files": [
+      "lab/billing/compose.yaml"
+    ],
+    "gold_files": [
+      "lab/billing/schemes/volume.py"
+    ],
+    "faults": [
+      {
+        "mechanism": "upper tier bound treated as outside the tier",
+        "cause_class": "application_code",
+        "path": "lab/billing/schemes/volume.py",
+        "target": "reached",
+        "primary": true
+      }
+    ],
+    "causal_explanation": "The tier lookup excludes the upper bound, which the contract says is inclusive.",
+    "dependency_path": [
+      "POST /accounts/{id}/invoices",
+      "build_draft",
+      "priced_lines",
+      "lookup",
+      "price",
+      "reached"
+    ],
+    "expected_diagnosis": "application_code: the tier bound comparison is exclusive",
+    "expected_repair": "make the upper tier bound inclusive",
+    "expected_repaired_result": "the reproducer and the hidden tests pass",
+    "challenge_tags": [
+      "dynamic_relationship",
+      "indirect_dependency",
+      "state_boundary_async"
+    ],
+    "pair_id": null,
+    "difficulty": "hard",
+    "builder": "rafique",
+    "build_assistant": "claude-sonnet-5-5",
+    "label_provenance": "injected by mutation.patch (controls: nothing injected); written by the build assistant at Rafique's instruction",
+    "reviewer_status": "pending"
+  },
+  {
+    "case_id": "tfa4-dev-07",
+    "split": "dev",
+    "cause_class": "application_code",
+    "fault_family": "wrong_refund_base",
+    "service": "billing",
+    "base_sha": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+    "gold_config_keys": [],
+    "gold_symbols": [
+      {
+        "path": "lab/billing/invoicing/credits.py",
+        "qualname": "give_back",
+        "start_line": 15,
+        "end_line": 16
+      }
+    ],
+    "distance": 3,
+    "reproducer_id": "datasets/reproducers/tfa4-dev-07/test_symptom.py::test_cancelling_restores_the_original_balance",
+    "visible_test_ids": [
+      "lab/billing/tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate",
+      "lab/billing/tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit",
+      "lab/billing/tests/test_amounts.py::test_half_a_cent_rounds_upward",
+      "lab/billing/tests/test_amounts.py::test_a_fee_line_comes_first_and_idle_meters_are_listed",
+      "lab/billing/tests/test_amounts.py::test_an_unknown_pricing_method_is_refused",
+      "lab/billing/tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+      "lab/billing/tests/test_configuration.py::test_the_environment_wins_over_the_file",
+      "lab/billing/tests/test_configuration.py::test_another_file_can_be_chosen",
+      "lab/billing/tests/test_configuration.py::test_login_details_are_required_and_not_printed",
+      "lab/billing/tests/test_invoices.py::test_a_resent_event_is_counted_only_once",
+      "lab/billing/tests/test_invoices.py::test_two_accounts_may_reuse_an_event_identifier",
+      "lab/billing/tests/test_invoices.py::test_month_edges_are_half_open_in_universal_time",
+      "lab/billing/tests/test_invoices.py::test_totals_apply_credit_before_tax",
+      "lab/billing/tests/test_invoices.py::test_leftover_credit_stays_for_the_following_month",
+      "lab/billing/tests/test_invoices.py::test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+      "lab/billing/tests/test_invoices.py::test_state_changes_follow_the_documented_order",
+      "lab/billing/tests/test_invoices.py::test_malformed_events_are_rejected",
+      "lab/billing/tests/test_invoices.py::test_unknown_things_and_bad_months_get_clear_codes",
+      "lab/billing/tests/test_reminders.py::test_nothing_goes_out_on_the_last_day_of_grace",
+      "lab/billing/tests/test_reminders.py::test_one_message_per_invoice_per_day",
+      "lab/billing/tests/test_reminders.py::test_a_short_relay_outage_is_retried",
+      "lab/billing/tests/test_reminders.py::test_a_long_relay_outage_leaves_the_invoice_waiting",
+      "lab/billing/tests/test_reminders.py::test_settled_invoices_are_left_alone"
+    ],
+    "hidden_test_ids": [
+      "datasets/hidden_tests/tfa4-dev-07/test_hidden.py::test_a_large_balance_is_restored_exactly",
+      "datasets/hidden_tests/tfa4-dev-07/test_hidden.py::test_cancelling_never_creates_credit"
+    ],
+    "variant_group": "tfa4dev:wrong_refund_base",
+    "origin": "synthetic",
+    "log_format": "plain",
+    "incident_text": "Cancelling a draft and billing the same month again leaves a customer with more prepaid credit than they ever paid in.",
+    "logs": "INFO billing.invoicing draft 1 for account 1 total 2.40\nINFO billing.invoicing draft 2 for account 1 total 0.00",
+    "stack_trace": "",
+    "reproduction_steps": [
+      "Open an account with a little prepaid credit",
+      "Build a draft, then cancel it",
+      "Build the same month again and read the credit applied"
+    ],
+    "compose_files": [
+      "lab/billing/compose.yaml"
+    ],
+    "gold_files": [
+      "lab/billing/invoicing/credits.py"
+    ],
+    "faults": [
+      {
+        "mechanism": "cancellation refunds the whole subtotal instead of the credit used",
+        "cause_class": "application_code",
+        "path": "lab/billing/invoicing/credits.py",
+        "target": "give_back",
+        "primary": true
+      }
+    ],
+    "causal_explanation": "On cancellation the account gets back the invoice subtotal rather than the credit that had been spent on it.",
+    "dependency_path": [
+      "POST /invoices/{id}/cancel",
+      "advance",
+      "_refund",
+      "give_back"
+    ],
+    "expected_diagnosis": "application_code: the refund uses the wrong amount",
+    "expected_repair": "return exactly the credit recorded on the invoice",
+    "expected_repaired_result": "the reproducer and the hidden tests pass",
+    "challenge_tags": [
+      "dynamic_relationship",
+      "decoy_function",
+      "state_boundary_async"
+    ],
+    "pair_id": null,
+    "difficulty": "hard",
+    "builder": "rafique",
+    "build_assistant": "claude-sonnet-5-5",
+    "label_provenance": "injected by mutation.patch (controls: nothing injected); written by the build assistant at Rafique's instruction",
+    "reviewer_status": "pending"
+  },
+  {
+    "case_id": "tfa4-dev-08",
+    "split": "dev",
+    "cause_class": "application_code",
+    "fault_family": "false_delivery_success",
+    "service": "billing",
+    "base_sha": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+    "gold_config_keys": [],
+    "gold_symbols": [
+      {
+        "path": "lab/billing/dunning/outbox.py",
+        "qualname": "_deliver",
+        "start_line": 18,
+        "end_line": 27
+      }
+    ],
+    "distance": 3,
+    "reproducer_id": "datasets/reproducers/tfa4-dev-08/test_symptom.py::test_a_dead_relay_is_reported_as_failure",
+    "visible_test_ids": [
+      "lab/billing/tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate",
+      "lab/billing/tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit",
+      "lab/billing/tests/test_amounts.py::test_half_a_cent_rounds_upward",
+      "lab/billing/tests/test_amounts.py::test_a_fee_line_comes_first_and_idle_meters_are_listed",
+      "lab/billing/tests/test_amounts.py::test_an_unknown_pricing_method_is_refused",
+      "lab/billing/tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+      "lab/billing/tests/test_configuration.py::test_the_environment_wins_over_the_file",
+      "lab/billing/tests/test_configuration.py::test_another_file_can_be_chosen",
+      "lab/billing/tests/test_configuration.py::test_login_details_are_required_and_not_printed",
+      "lab/billing/tests/test_invoices.py::test_a_resent_event_is_counted_only_once",
+      "lab/billing/tests/test_invoices.py::test_two_accounts_may_reuse_an_event_identifier",
+      "lab/billing/tests/test_invoices.py::test_month_edges_are_half_open_in_universal_time",
+      "lab/billing/tests/test_invoices.py::test_totals_apply_credit_before_tax",
+      "lab/billing/tests/test_invoices.py::test_leftover_credit_stays_for_the_following_month",
+      "lab/billing/tests/test_invoices.py::test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+      "lab/billing/tests/test_invoices.py::test_state_changes_follow_the_documented_order",
+      "lab/billing/tests/test_invoices.py::test_malformed_events_are_rejected",
+      "lab/billing/tests/test_invoices.py::test_unknown_things_and_bad_months_get_clear_codes",
+      "lab/billing/tests/test_reminders.py::test_nothing_goes_out_on_the_last_day_of_grace",
+      "lab/billing/tests/test_reminders.py::test_one_message_per_invoice_per_day",
+      "lab/billing/tests/test_reminders.py::test_a_short_relay_outage_is_retried",
+      "lab/billing/tests/test_reminders.py::test_a_long_relay_outage_leaves_the_invoice_waiting",
+      "lab/billing/tests/test_reminders.py::test_settled_invoices_are_left_alone"
+    ],
+    "hidden_test_ids": [
+      "datasets/hidden_tests/tfa4-dev-08/test_hidden.py::test_the_message_goes_out_once_the_relay_returns",
+      "datasets/hidden_tests/tfa4-dev-08/test_hidden.py::test_every_unsent_invoice_is_counted"
+    ],
+    "variant_group": "tfa4dev:false_delivery_success",
+    "origin": "synthetic",
+    "log_format": "plain",
+    "incident_text": "A late invoice is recorded as chased although the mail relay was down the whole time and nothing was delivered. The customer never heard from us.",
+    "logs": "INFO billing.invoicing draft 1 for account 1 total 6.00\nWARNING billing.dunning reminder for invoice 1 failed (try 1): mail relay unavailable\nWARNING billing.dunning reminder for invoice 1 failed (try 2): mail relay unavailable\nWARNING billing.dunning reminder for invoice 1 failed (try 3): mail relay unavailable",
+    "stack_trace": "",
+    "reproduction_steps": [
+      "Issue an invoice and let it become late",
+      "Take the mail relay down",
+      "Run the chasing pass and read its counts"
+    ],
+    "compose_files": [
+      "lab/billing/compose.yaml"
+    ],
+    "gold_files": [
+      "lab/billing/dunning/outbox.py"
+    ],
+    "faults": [
+      {
+        "mechanism": "exhausted send attempts reported as success",
+        "cause_class": "application_code",
+        "path": "lab/billing/dunning/outbox.py",
+        "target": "_deliver",
+        "primary": true
+      }
+    ],
+    "causal_explanation": "When every attempt fails the sender still reports success, so the invoice is marked as reminded.",
+    "dependency_path": [
+      "POST /dunning/run",
+      "chase",
+      "flush",
+      "_deliver"
+    ],
+    "expected_diagnosis": "application_code: a failed send is reported as successful",
+    "expected_repair": "report failure once the attempts are used up",
+    "expected_repaired_result": "the reproducer and the hidden tests pass",
+    "challenge_tags": [
+      "state_boundary_async",
+      "indirect_dependency",
+      "misleading_semantic"
+    ],
+    "pair_id": null,
+    "difficulty": "hard",
+    "builder": "rafique",
+    "build_assistant": "claude-sonnet-5-5",
+    "label_provenance": "injected by mutation.patch (controls: nothing injected); written by the build assistant at Rafique's instruction",
+    "reviewer_status": "pending"
+  },
+  {
+    "case_id": "tfa4-dev-09",
+    "split": "dev",
+    "cause_class": "application_code",
+    "fault_family": "tax_base_and_term",
+    "service": "billing",
+    "base_sha": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+    "gold_config_keys": [
+      "billing.NET_DAYS"
+    ],
+    "gold_symbols": [
+      {
+        "path": "lab/billing/invoicing/assemble.py",
+        "qualname": "build_draft",
+        "start_line": 24,
+        "end_line": 53
+      }
+    ],
+    "distance": 2,
+    "reproducer_id": "datasets/reproducers/tfa4-dev-09/test_symptom.py::test_tax_is_charged_on_what_remains_after_credit",
+    "visible_test_ids": [
+      "lab/billing/tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate",
+      "lab/billing/tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit",
+      "lab/billing/tests/test_amounts.py::test_half_a_cent_rounds_upward",
+      "lab/billing/tests/test_amounts.py::test_a_fee_line_comes_first_and_idle_meters_are_listed",
+      "lab/billing/tests/test_amounts.py::test_an_unknown_pricing_method_is_refused",
+      "lab/billing/tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+      "lab/billing/tests/test_configuration.py::test_the_environment_wins_over_the_file",
+      "lab/billing/tests/test_configuration.py::test_another_file_can_be_chosen",
+      "lab/billing/tests/test_configuration.py::test_login_details_are_required_and_not_printed",
+      "lab/billing/tests/test_invoices.py::test_a_resent_event_is_counted_only_once",
+      "lab/billing/tests/test_invoices.py::test_two_accounts_may_reuse_an_event_identifier",
+      "lab/billing/tests/test_invoices.py::test_month_edges_are_half_open_in_universal_time",
+      "lab/billing/tests/test_invoices.py::test_totals_apply_credit_before_tax",
+      "lab/billing/tests/test_invoices.py::test_leftover_credit_stays_for_the_following_month",
+      "lab/billing/tests/test_invoices.py::test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+      "lab/billing/tests/test_invoices.py::test_state_changes_follow_the_documented_order",
+      "lab/billing/tests/test_invoices.py::test_malformed_events_are_rejected",
+      "lab/billing/tests/test_invoices.py::test_unknown_things_and_bad_months_get_clear_codes",
+      "lab/billing/tests/test_reminders.py::test_nothing_goes_out_on_the_last_day_of_grace",
+      "lab/billing/tests/test_reminders.py::test_one_message_per_invoice_per_day",
+      "lab/billing/tests/test_reminders.py::test_a_short_relay_outage_is_retried",
+      "lab/billing/tests/test_reminders.py::test_a_long_relay_outage_leaves_the_invoice_waiting",
+      "lab/billing/tests/test_reminders.py::test_settled_invoices_are_left_alone"
+    ],
+    "hidden_test_ids": [
+      "datasets/hidden_tests/tfa4-dev-09/test_hidden.py::test_tax_after_a_larger_credit",
+      "datasets/hidden_tests/tfa4-dev-09/test_hidden.py::test_payment_is_due_after_two_weeks"
+    ],
+    "variant_group": "tfa4dev:tax_base_and_term",
+    "origin": "synthetic",
+    "log_format": "plain",
+    "incident_text": "Two complaints in one week from customers with prepaid credit: the draft total is higher than they calculate, and after issuing, payment is demanded far sooner than the agreed two weeks.",
+    "logs": "INFO billing.invoicing draft 1 for account 1 total 4.00",
+    "stack_trace": "",
+    "reproduction_steps": [
+      "Open an account with prepaid credit",
+      "Build a draft and check tax and total",
+      "Issue it and check the due date"
+    ],
+    "compose_files": [
+      "lab/billing/compose.yaml"
+    ],
+    "gold_files": [
+      "lab/billing/defaults.toml",
+      "lab/billing/invoicing/assemble.py"
+    ],
+    "faults": [
+      {
+        "mechanism": "tax base ignores the credit spent",
+        "cause_class": "application_code",
+        "path": "lab/billing/invoicing/assemble.py",
+        "target": "build_draft",
+        "primary": true
+      },
+      {
+        "mechanism": "shipped payment term shortened",
+        "cause_class": "configuration",
+        "path": "lab/billing/defaults.toml",
+        "target": "billing.NET_DAYS",
+        "primary": false
+      }
+    ],
+    "causal_explanation": "Tax is computed on the amount before credit, and separately the shipped default payment term was shortened.",
+    "dependency_path": [
+      "POST /accounts/{id}/invoices",
+      "draft_invoice",
+      "build_draft",
+      "defaults file"
+    ],
+    "expected_diagnosis": "application_code (primary): wrong tax base; also a wrong payment term in the shipped configuration",
+    "expected_repair": "tax the amount after credit and restore the fourteen day term",
+    "expected_repaired_result": "the reproducer and the hidden tests pass",
+    "challenge_tags": [
+      "multiple_faults",
+      "hidden_multi_file",
+      "combined_clues"
+    ],
+    "pair_id": null,
+    "difficulty": "very_hard",
+    "builder": "rafique",
+    "build_assistant": "claude-sonnet-5-5",
+    "label_provenance": "injected by mutation.patch (controls: nothing injected); written by the build assistant at Rafique's instruction",
+    "reviewer_status": "pending"
+  },
+  {
+    "case_id": "tfa4-dev-10",
+    "split": "dev",
+    "cause_class": "configuration",
+    "fault_family": "threshold_and_comparison",
+    "service": "shop_api",
+    "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+    "gold_config_keys": [
+      "shop_api.FREE_SHIPPING_OVER"
+    ],
+    "gold_symbols": [
+      {
+        "path": "lab/shop_api/app/settings.py",
+        "qualname": "Settings.free_shipping_over",
+        "start_line": 26,
+        "end_line": 26
+      },
+      {
+        "path": "lab/shop_api/app/shipping.py",
+        "qualname": "shipping_fee",
+        "start_line": 8,
+        "end_line": 10
+      }
+    ],
+    "distance": 2,
+    "reproducer_id": "datasets/reproducers/tfa4-dev-10/test_symptom.py::test_a_basket_above_the_advertised_amount_ships_free",
+    "visible_test_ids": [
+      "lab/shop_api/tests/test_api.py::test_empty_catalogue_returns_empty_list",
+      "lab/shop_api/tests/test_api.py::test_list_and_get_product",
+      "lab/shop_api/tests/test_api.py::test_missing_product_is_404",
+      "lab/shop_api/tests/test_api.py::test_create_order_enqueues_job_and_reports_total",
+      "lab/shop_api/tests/test_api.py::test_create_order_validates_input",
+      "lab/shop_api/tests/test_api.py::test_create_order_unknown_product_is_404",
+      "lab/shop_api/tests/test_api.py::test_queue_down_returns_503_and_keeps_pending_order",
+      "lab/shop_api/tests/test_api.py::test_order_total_endpoint",
+      "lab/shop_api/tests/test_api.py::test_order_without_lines_totals_zero",
+      "lab/shop_api/tests/test_api.py::test_health_reports_redis_down",
+      "lab/shop_api/tests/test_api.py::test_health_live_always_ok",
+      "lab/shop_api/tests/test_api.py::test_queue_failure_is_logged_with_traceback",
+      "lab/shop_api/tests/test_api.py::test_validation_failure_is_logged_and_keeps_422_body",
+      "lab/shop_api/tests/test_orders.py::test_checkout_total",
+      "lab/shop_api/tests/test_orders.py::test_total_rounds_half_up_to_two_places",
+      "lab/shop_api/tests/test_orders.py::test_empty_order_total_is_zero",
+      "lab/shop_api/tests/test_orders.py::test_line_total_multiplies",
+      "lab/shop_api/tests/test_orders.py::test_headline_and_counts",
+      "lab/shop_api/tests/test_orders.py::test_average_unit_price",
+      "lab/shop_api/tests/test_orders.py::test_average_unit_price_rejects_zero_units",
+      "lab/shop_api/tests/test_pricing_rules.py::test_reserve_takes_units_and_refuses_shortfall",
+      "lab/shop_api/tests/test_pricing_rules.py::test_low_stock_lists_products_at_or_below_level",
+      "lab/shop_api/tests/test_pricing_rules.py::test_coupon_codes_parse_case_insensitively",
+      "lab/shop_api/tests/test_pricing_rules.py::test_coupon_is_capped_and_unknown_or_expired_is_refused",
+      "lab/shop_api/tests/test_pricing_rules.py::test_discount_shipping_and_tax_amounts",
+      "lab/shop_api/tests/test_pricing_rules.py::test_quote_chains_the_rules_with_default_settings",
+      "lab/shop_api/tests/test_pricing_rules.py::test_quote_with_coupon_and_free_shipping",
+      "lab/shop_api/tests/test_pricing_rules.py::test_order_beyond_stock_is_409_and_saves_nothing",
+      "lab/shop_api/tests/test_pricing_rules.py::test_quote_endpoint_and_unknown_coupon",
+      "lab/shop_api/tests/test_pricing_rules.py::test_low_stock_endpoint",
+      "lab/shop_api/tests/test_settings.py::test_loads_from_env",
+      "lab/shop_api/tests/test_settings.py::test_defaults",
+      "lab/shop_api/tests/test_settings.py::test_credentials_are_required",
+      "lab/shop_api/tests/test_settings.py::test_password_is_not_in_repr",
+      "lab/shop_api/tests/test_settings.py::test_bad_port_rejected"
+    ],
+    "hidden_test_ids": [
+      "datasets/hidden_tests/tfa4-dev-10/test_hidden.py::test_reaching_the_amount_exactly_is_enough",
+      "datasets/hidden_tests/tfa4-dev-10/test_hidden.py::test_one_cent_short_still_pays"
+    ],
+    "variant_group": "tfa4dev:threshold_and_comparison",
+    "origin": "synthetic",
+    "log_format": "plain",
+    "incident_text": "Orders somewhat above the advertised free-delivery amount of 50.00 are still charged for delivery, and so is an order of exactly that amount.",
+    "logs": "",
+    "stack_trace": "",
+    "reproduction_steps": [
+      "Order goods worth a little more than 50.00",
+      "Request the quote",
+      "Order goods worth exactly 50.00 and compare"
+    ],
+    "compose_files": [
+      "lab/compose.yaml"
+    ],
+    "gold_files": [
+      "lab/shop_api/app/settings.py",
+      "lab/shop_api/app/shipping.py"
+    ],
+    "faults": [
+      {
+        "mechanism": "default waiver threshold raised",
+        "cause_class": "configuration",
+        "path": "lab/shop_api/app/settings.py",
+        "target": "shop_api.FREE_SHIPPING_OVER",
+        "primary": true
+      },
+      {
+        "mechanism": "waiver comparison excludes the threshold itself",
+        "cause_class": "application_code",
+        "path": "lab/shop_api/app/shipping.py",
+        "target": "shipping_fee",
+        "primary": false
+      }
+    ],
+    "causal_explanation": "The default threshold was raised, and the comparison also excludes an order that exactly reaches it.",
+    "dependency_path": [
+      "GET /orders/{id}/quote",
+      "quote",
+      "shipping_fee",
+      "Settings.free_shipping_over"
+    ],
+    "expected_diagnosis": "configuration (primary): wrong default threshold; also a strict comparison",
+    "expected_repair": "restore the documented threshold and include it in the waiver",
+    "expected_repaired_result": "the reproducer and the hidden tests pass",
+    "challenge_tags": [
+      "multiple_faults",
+      "hidden_multi_file",
+      "config_precedence",
+      "similar_symptom_pair"
+    ],
+    "pair_id": "dev-delivery-charged",
+    "difficulty": "very_hard",
+    "builder": "rafique",
+    "build_assistant": "claude-sonnet-5-5",
+    "label_provenance": "injected by mutation.patch (controls: nothing injected); written by the build assistant at Rafique's instruction",
+    "reviewer_status": "pending"
+  },
+  {
+    "case_id": "tfa4-dev-11",
+    "split": "dev",
+    "cause_class": "configuration",
+    "fault_family": "source_precedence_swap",
+    "service": "billing",
+    "base_sha": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+    "gold_config_keys": [],
+    "gold_symbols": [
+      {
+        "path": "lab/billing/settings.py",
+        "qualname": "BillingSettings.settings_customise_sources",
+        "start_line": 38,
+        "end_line": 44
+      }
+    ],
+    "distance": 2,
+    "reproducer_id": "datasets/reproducers/tfa4-dev-11/test_symptom.py::test_a_rate_set_for_the_deployment_is_used",
+    "visible_test_ids": [
+      "lab/billing/tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate",
+      "lab/billing/tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit",
+      "lab/billing/tests/test_amounts.py::test_half_a_cent_rounds_upward",
+      "lab/billing/tests/test_amounts.py::test_a_fee_line_comes_first_and_idle_meters_are_listed",
+      "lab/billing/tests/test_amounts.py::test_an_unknown_pricing_method_is_refused",
+      "lab/billing/tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+      "lab/billing/tests/test_configuration.py::test_the_environment_wins_over_the_file",
+      "lab/billing/tests/test_configuration.py::test_another_file_can_be_chosen",
+      "lab/billing/tests/test_configuration.py::test_login_details_are_required_and_not_printed",
+      "lab/billing/tests/test_invoices.py::test_a_resent_event_is_counted_only_once",
+      "lab/billing/tests/test_invoices.py::test_two_accounts_may_reuse_an_event_identifier",
+      "lab/billing/tests/test_invoices.py::test_month_edges_are_half_open_in_universal_time",
+      "lab/billing/tests/test_invoices.py::test_totals_apply_credit_before_tax",
+      "lab/billing/tests/test_invoices.py::test_leftover_credit_stays_for_the_following_month",
+      "lab/billing/tests/test_invoices.py::test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+      "lab/billing/tests/test_invoices.py::test_state_changes_follow_the_documented_order",
+      "lab/billing/tests/test_invoices.py::test_malformed_events_are_rejected",
+      "lab/billing/tests/test_invoices.py::test_unknown_things_and_bad_months_get_clear_codes",
+      "lab/billing/tests/test_reminders.py::test_nothing_goes_out_on_the_last_day_of_grace",
+      "lab/billing/tests/test_reminders.py::test_one_message_per_invoice_per_day",
+      "lab/billing/tests/test_reminders.py::test_a_short_relay_outage_is_retried",
+      "lab/billing/tests/test_reminders.py::test_a_long_relay_outage_leaves_the_invoice_waiting",
+      "lab/billing/tests/test_reminders.py::test_settled_invoices_are_left_alone"
+    ],
+    "hidden_test_ids": [
+      "datasets/hidden_tests/tfa4-dev-11/test_hidden.py::test_the_deployment_can_change_the_currency",
+      "datasets/hidden_tests/tfa4-dev-11/test_hidden.py::test_the_deployment_can_change_the_payment_term"
+    ],
+    "variant_group": "tfa4dev:source_precedence_swap",
+    "origin": "synthetic",
+    "log_format": "plain",
+    "incident_text": "Operations changed the tax rate for one region through the deployment environment, but new drafts still carry the old rate. Restarting did not help.",
+    "logs": "INFO billing.invoicing draft 1 for account 1 total 6.00",
+    "stack_trace": "",
+    "reproduction_steps": [
+      "Set a different tax rate in the service environment",
+      "Restart and build a draft",
+      "Compare the tax"
+    ],
+    "compose_files": [
+      "lab/billing/compose.yaml"
+    ],
+    "gold_files": [
+      "lab/billing/settings.py"
+    ],
+    "faults": [
+      {
+        "mechanism": "shipped file outranks the deployment environment",
+        "cause_class": "configuration",
+        "path": "lab/billing/settings.py",
+        "target": "BillingSettings.settings_customise_sources",
+        "primary": true
+      }
+    ],
+    "causal_explanation": "The configuration sources are ordered so that the shipped file wins over the environment.",
+    "dependency_path": [
+      "POST /accounts/{id}/invoices",
+      "get_settings",
+      "BillingSettings.settings_customise_sources"
+    ],
+    "expected_diagnosis": "configuration: the source order is reversed",
+    "expected_repair": "rank the environment above the file again",
+    "expected_repaired_result": "the reproducer and the hidden tests pass",
+    "challenge_tags": [
+      "config_precedence",
+      "misleading_comment",
+      "indirect_dependency"
+    ],
+    "pair_id": null,
+    "difficulty": "hard",
+    "builder": "rafique",
+    "build_assistant": "claude-sonnet-5-5",
+    "label_provenance": "injected by mutation.patch (controls: nothing injected); written by the build assistant at Rafique's instruction",
+    "reviewer_status": "pending"
+  },
+  {
+    "case_id": "tfa4-dev-12",
+    "split": "dev",
+    "cause_class": "configuration",
+    "fault_family": "deployment_override",
+    "service": "billing",
+    "base_sha": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+    "gold_config_keys": [
+      "billing.GRACE_DAYS"
+    ],
+    "gold_symbols": [],
+    "distance": 2,
+    "reproducer_id": "datasets/reproducers/tfa4-dev-12/test_symptom.py::test_a_three_week_old_debt_is_chased_as_deployed",
+    "visible_test_ids": [
+      "lab/billing/tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate",
+      "lab/billing/tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit",
+      "lab/billing/tests/test_amounts.py::test_half_a_cent_rounds_upward",
+      "lab/billing/tests/test_amounts.py::test_a_fee_line_comes_first_and_idle_meters_are_listed",
+      "lab/billing/tests/test_amounts.py::test_an_unknown_pricing_method_is_refused",
+      "lab/billing/tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+      "lab/billing/tests/test_configuration.py::test_the_environment_wins_over_the_file",
+      "lab/billing/tests/test_configuration.py::test_another_file_can_be_chosen",
+      "lab/billing/tests/test_configuration.py::test_login_details_are_required_and_not_printed",
+      "lab/billing/tests/test_invoices.py::test_a_resent_event_is_counted_only_once",
+      "lab/billing/tests/test_invoices.py::test_two_accounts_may_reuse_an_event_identifier",
+      "lab/billing/tests/test_invoices.py::test_month_edges_are_half_open_in_universal_time",
+      "lab/billing/tests/test_invoices.py::test_totals_apply_credit_before_tax",
+      "lab/billing/tests/test_invoices.py::test_leftover_credit_stays_for_the_following_month",
+      "lab/billing/tests/test_invoices.py::test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+      "lab/billing/tests/test_invoices.py::test_state_changes_follow_the_documented_order",
+      "lab/billing/tests/test_invoices.py::test_malformed_events_are_rejected",
+      "lab/billing/tests/test_invoices.py::test_unknown_things_and_bad_months_get_clear_codes",
+      "lab/billing/tests/test_reminders.py::test_nothing_goes_out_on_the_last_day_of_grace",
+      "lab/billing/tests/test_reminders.py::test_one_message_per_invoice_per_day",
+      "lab/billing/tests/test_reminders.py::test_a_short_relay_outage_is_retried",
+      "lab/billing/tests/test_reminders.py::test_a_long_relay_outage_leaves_the_invoice_waiting",
+      "lab/billing/tests/test_reminders.py::test_settled_invoices_are_left_alone"
+    ],
+    "hidden_test_ids": [
+      "datasets/hidden_tests/tfa4-dev-12/test_hidden.py::test_nothing_before_the_agreed_day",
+      "datasets/hidden_tests/tfa4-dev-12/test_hidden.py::test_chased_on_the_agreed_day"
+    ],
+    "variant_group": "tfa4dev:deployment_override",
+    "origin": "synthetic",
+    "log_format": "plain",
+    "incident_text": "Policy for the deployed service is to chase from the sixth day after the due date. Since the last rollout, invoices three weeks late are left alone.",
+    "logs": "INFO billing.invoicing draft 1 for account 1 total 6.00",
+    "stack_trace": "",
+    "reproduction_steps": [
+      "Run the service with its deployment settings",
+      "Issue an invoice and wait until it is three weeks late",
+      "Run the chasing pass"
+    ],
+    "compose_files": [
+      "lab/billing/compose.yaml"
+    ],
+    "gold_files": [
+      "lab/billing/compose.yaml"
+    ],
+    "faults": [
+      {
+        "mechanism": "deployment file overrides the waiting period with a far larger value",
+        "cause_class": "configuration",
+        "path": "lab/billing/compose.yaml",
+        "target": "billing.GRACE_DAYS",
+        "primary": true
+      }
+    ],
+    "causal_explanation": "The deployment file passes a waiting period of forty five days, overriding both the shipped default and the agreed five.",
+    "dependency_path": [
+      "POST /dunning/run",
+      "chase",
+      "to_chase",
+      "is_late",
+      "deployment environment"
+    ],
+    "expected_diagnosis": "configuration: the deployment overrides the waiting period",
+    "expected_repair": "set the deployment value back to five days",
+    "expected_repaired_result": "the reproducer and the hidden tests pass",
+    "challenge_tags": [
+      "config_precedence",
+      "combined_clues",
+      "graph_misleads"
+    ],
+    "pair_id": null,
+    "difficulty": "hard",
+    "builder": "rafique",
+    "build_assistant": "claude-sonnet-5-5",
+    "label_provenance": "injected by mutation.patch (controls: nothing injected); written by the build assistant at Rafique's instruction",
+    "reviewer_status": "pending"
+  },
+  {
+    "case_id": "tfa4-dev-13",
+    "split": "dev",
+    "cause_class": "configuration",
+    "fault_family": "expired_default",
+    "service": "shop_api",
+    "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+    "gold_config_keys": [
+      "shop_api.COUPONS_VALID_UNTIL"
+    ],
+    "gold_symbols": [
+      {
+        "path": "lab/shop_api/app/settings.py",
+        "qualname": "Settings.coupons_valid_until",
+        "start_line": 29,
+        "end_line": 29
+      }
+    ],
+    "distance": 2,
+    "reproducer_id": "datasets/reproducers/tfa4-dev-13/test_symptom.py::test_a_current_code_is_accepted",
+    "visible_test_ids": [
+      "lab/shop_api/tests/test_api.py::test_empty_catalogue_returns_empty_list",
+      "lab/shop_api/tests/test_api.py::test_list_and_get_product",
+      "lab/shop_api/tests/test_api.py::test_missing_product_is_404",
+      "lab/shop_api/tests/test_api.py::test_create_order_enqueues_job_and_reports_total",
+      "lab/shop_api/tests/test_api.py::test_create_order_validates_input",
+      "lab/shop_api/tests/test_api.py::test_create_order_unknown_product_is_404",
+      "lab/shop_api/tests/test_api.py::test_queue_down_returns_503_and_keeps_pending_order",
+      "lab/shop_api/tests/test_api.py::test_order_total_endpoint",
+      "lab/shop_api/tests/test_api.py::test_order_without_lines_totals_zero",
+      "lab/shop_api/tests/test_api.py::test_health_reports_redis_down",
+      "lab/shop_api/tests/test_api.py::test_health_live_always_ok",
+      "lab/shop_api/tests/test_api.py::test_queue_failure_is_logged_with_traceback",
+      "lab/shop_api/tests/test_api.py::test_validation_failure_is_logged_and_keeps_422_body",
+      "lab/shop_api/tests/test_orders.py::test_checkout_total",
+      "lab/shop_api/tests/test_orders.py::test_total_rounds_half_up_to_two_places",
+      "lab/shop_api/tests/test_orders.py::test_empty_order_total_is_zero",
+      "lab/shop_api/tests/test_orders.py::test_line_total_multiplies",
+      "lab/shop_api/tests/test_orders.py::test_headline_and_counts",
+      "lab/shop_api/tests/test_orders.py::test_average_unit_price",
+      "lab/shop_api/tests/test_orders.py::test_average_unit_price_rejects_zero_units",
+      "lab/shop_api/tests/test_pricing_rules.py::test_reserve_takes_units_and_refuses_shortfall",
+      "lab/shop_api/tests/test_pricing_rules.py::test_low_stock_lists_products_at_or_below_level",
+      "lab/shop_api/tests/test_pricing_rules.py::test_coupon_codes_parse_case_insensitively",
+      "lab/shop_api/tests/test_pricing_rules.py::test_coupon_is_capped_and_unknown_or_expired_is_refused",
+      "lab/shop_api/tests/test_pricing_rules.py::test_discount_shipping_and_tax_amounts",
+      "lab/shop_api/tests/test_pricing_rules.py::test_quote_chains_the_rules_with_default_settings",
+      "lab/shop_api/tests/test_pricing_rules.py::test_quote_with_coupon_and_free_shipping",
+      "lab/shop_api/tests/test_pricing_rules.py::test_order_beyond_stock_is_409_and_saves_nothing",
+      "lab/shop_api/tests/test_pricing_rules.py::test_quote_endpoint_and_unknown_coupon",
+      "lab/shop_api/tests/test_pricing_rules.py::test_low_stock_endpoint",
+      "lab/shop_api/tests/test_settings.py::test_loads_from_env",
+      "lab/shop_api/tests/test_settings.py::test_defaults",
+      "lab/shop_api/tests/test_settings.py::test_credentials_are_required",
+      "lab/shop_api/tests/test_settings.py::test_password_is_not_in_repr",
+      "lab/shop_api/tests/test_settings.py::test_bad_port_rejected"
+    ],
+    "hidden_test_ids": [
+      "datasets/hidden_tests/tfa4-dev-13/test_hidden.py::test_the_bulk_code_works",
+      "datasets/hidden_tests/tfa4-dev-13/test_hidden.py::test_the_staff_code_is_capped"
+    ],
+    "variant_group": "tfa4dev:expired_default",
+    "origin": "synthetic",
+    "log_format": "plain",
+    "incident_text": "Every discount code a customer enters is refused as expired, including ones marketing says run for years.",
+    "logs": "",
+    "stack_trace": "",
+    "reproduction_steps": [
+      "Place any order",
+      "Request the quote with a valid discount code",
+      "Read the response status"
+    ],
+    "compose_files": [
+      "lab/compose.yaml"
+    ],
+    "gold_files": [
+      "lab/shop_api/app/settings.py"
+    ],
+    "faults": [
+      {
+        "mechanism": "default end of the promotion window lies in the past",
+        "cause_class": "configuration",
+        "path": "lab/shop_api/app/settings.py",
+        "target": "shop_api.COUPONS_VALID_UNTIL",
+        "primary": true
+      }
+    ],
+    "causal_explanation": "The default end date of the promotion window is in the past, so the expiry check rejects every code.",
+    "dependency_path": [
+      "GET /orders/{id}/quote",
+      "quote",
+      "discount_pct",
+      "Settings.coupons_valid_until"
+    ],
+    "expected_diagnosis": "configuration: the default end date is wrong",
+    "expected_repair": "restore the documented end date",
+    "expected_repaired_result": "the reproducer and the hidden tests pass",
+    "challenge_tags": [
+      "config_precedence",
+      "generic_error",
+      "graph_misleads"
+    ],
+    "pair_id": null,
+    "difficulty": "medium",
+    "builder": "rafique",
+    "build_assistant": "claude-sonnet-5-5",
+    "label_provenance": "injected by mutation.patch (controls: nothing injected); written by the build assistant at Rafique's instruction",
+    "reviewer_status": "pending"
+  },
+  {
+    "case_id": "tfa4-dev-14",
+    "split": "dev",
+    "cause_class": "configuration",
+    "fault_family": "consumer_list_mismatch",
+    "service": "worker",
+    "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+    "gold_config_keys": [
+      "worker.ORDER_QUEUE"
+    ],
+    "gold_symbols": [
+      {
+        "path": "lab/worker/settings.py",
+        "qualname": "WorkerSettings.order_queue",
+        "start_line": 13,
+        "end_line": 13
+      }
+    ],
+    "distance": 2,
+    "reproducer_id": "datasets/reproducers/tfa4-dev-14/test_symptom.py::test_a_queued_order_gets_confirmed",
+    "visible_test_ids": [
+      "lab/worker/tests/test_emails.py::test_render_confirmation",
+      "lab/worker/tests/test_queue.py::test_consume_one_job",
+      "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+      "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+      "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+      "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+      "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+      "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+      "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+      "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+      "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+      "lab/worker/tests/test_settings.py::test_env_overrides",
+      "lab/worker/tests/test_settings.py::test_credentials_required",
+      "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+    ],
+    "hidden_test_ids": [
+      "datasets/hidden_tests/tfa4-dev-14/test_hidden.py::test_a_backlog_is_drained"
+    ],
+    "variant_group": "tfa4dev:consumer_list_mismatch",
+    "origin": "synthetic",
+    "log_format": "plain",
+    "incident_text": "New orders sit in pending indefinitely. The worker container is up, its heartbeat is healthy and it logs no failures.",
+    "logs": "INFO worker.main worker consuming orders:confirmation on localhost:6379",
+    "stack_trace": "",
+    "reproduction_steps": [
+      "Place an order so that a confirmation job is queued",
+      "Let the worker run",
+      "Read the order status"
+    ],
+    "compose_files": [
+      "lab/compose.yaml"
+    ],
+    "gold_files": [
+      "lab/worker/settings.py"
+    ],
+    "faults": [
+      {
+        "mechanism": "consumer listens on a list the producer never writes",
+        "cause_class": "configuration",
+        "path": "lab/worker/settings.py",
+        "target": "worker.ORDER_QUEUE",
+        "primary": true
+      }
+    ],
+    "causal_explanation": "The consumer's default list name differs from the one the API pushes to.",
+    "dependency_path": [
+      "worker loop",
+      "pop_job",
+      "WorkerSettings.order_queue"
+    ],
+    "expected_diagnosis": "configuration: producer and consumer disagree on the list name",
+    "expected_repair": "restore the documented list name on the consumer",
+    "expected_repaired_result": "the reproducer and the hidden tests pass",
+    "challenge_tags": [
+      "config_precedence",
+      "similar_symptom_pair",
+      "ambiguous_evidence"
+    ],
+    "pair_id": "dev-orders-pending",
+    "difficulty": "medium",
+    "builder": "rafique",
+    "build_assistant": "claude-sonnet-5-5",
+    "label_provenance": "injected by mutation.patch (controls: nothing injected); written by the build assistant at Rafique's instruction",
+    "reviewer_status": "pending"
+  },
+  {
+    "case_id": "tfa4-dev-15",
+    "split": "dev",
+    "cause_class": "configuration",
+    "fault_family": "shrunk_allowance",
+    "service": "billing",
+    "base_sha": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+    "gold_config_keys": [
+      "billing.plans.starter"
+    ],
+    "gold_symbols": [],
+    "distance": 3,
+    "reproducer_id": "datasets/reproducers/tfa4-dev-15/test_symptom.py::test_usage_inside_the_allowance_costs_only_the_fee",
+    "visible_test_ids": [
+      "lab/billing/tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate",
+      "lab/billing/tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit",
+      "lab/billing/tests/test_amounts.py::test_half_a_cent_rounds_upward",
+      "lab/billing/tests/test_amounts.py::test_a_fee_line_comes_first_and_idle_meters_are_listed",
+      "lab/billing/tests/test_amounts.py::test_an_unknown_pricing_method_is_refused",
+      "lab/billing/tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+      "lab/billing/tests/test_configuration.py::test_the_environment_wins_over_the_file",
+      "lab/billing/tests/test_configuration.py::test_another_file_can_be_chosen",
+      "lab/billing/tests/test_configuration.py::test_login_details_are_required_and_not_printed",
+      "lab/billing/tests/test_invoices.py::test_a_resent_event_is_counted_only_once",
+      "lab/billing/tests/test_invoices.py::test_two_accounts_may_reuse_an_event_identifier",
+      "lab/billing/tests/test_invoices.py::test_month_edges_are_half_open_in_universal_time",
+      "lab/billing/tests/test_invoices.py::test_totals_apply_credit_before_tax",
+      "lab/billing/tests/test_invoices.py::test_leftover_credit_stays_for_the_following_month",
+      "lab/billing/tests/test_invoices.py::test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+      "lab/billing/tests/test_invoices.py::test_state_changes_follow_the_documented_order",
+      "lab/billing/tests/test_invoices.py::test_malformed_events_are_rejected",
+      "lab/billing/tests/test_invoices.py::test_unknown_things_and_bad_months_get_clear_codes",
+      "lab/billing/tests/test_reminders.py::test_nothing_goes_out_on_the_last_day_of_grace",
+      "lab/billing/tests/test_reminders.py::test_one_message_per_invoice_per_day",
+      "lab/billing/tests/test_reminders.py::test_a_short_relay_outage_is_retried",
+      "lab/billing/tests/test_reminders.py::test_a_long_relay_outage_leaves_the_invoice_waiting",
+      "lab/billing/tests/test_reminders.py::test_settled_invoices_are_left_alone"
+    ],
+    "hidden_test_ids": [
+      "datasets/hidden_tests/tfa4-dev-15/test_hidden.py::test_the_whole_allowance_is_free",
+      "datasets/hidden_tests/tfa4-dev-15/test_hidden.py::test_only_the_excess_is_charged"
+    ],
+    "variant_group": "tfa4dev:shrunk_allowance",
+    "origin": "synthetic",
+    "log_format": "plain",
+    "incident_text": "A small customer on the entry plan who stayed under the advertised free allowance of 1000 calls was charged for usage on top of the monthly fee.",
+    "logs": "INFO billing.invoicing draft 1 for account 1 total 7.92",
+    "stack_trace": "",
+    "reproduction_steps": [
+      "Open an entry-plan account",
+      "Record fewer than 1000 calls",
+      "Build the draft and read the total"
+    ],
+    "compose_files": [
+      "lab/billing/compose.yaml"
+    ],
+    "gold_files": [
+      "lab/billing/defaults.toml"
+    ],
+    "faults": [
+      {
+        "mechanism": "free allowance in the shipped rate card reduced tenfold",
+        "cause_class": "configuration",
+        "path": "lab/billing/defaults.toml",
+        "target": "billing.plans.starter",
+        "primary": true
+      }
+    ],
+    "causal_explanation": "The shipped rate card gives the entry plan a free band of only one hundred calls.",
+    "dependency_path": [
+      "POST /accounts/{id}/invoices",
+      "build_draft",
+      "priced_lines",
+      "price",
+      "rate card file"
+    ],
+    "expected_diagnosis": "configuration: the entry plan's free band is wrong",
+    "expected_repair": "restore the free band of one thousand calls",
+    "expected_repaired_result": "the reproducer and the hidden tests pass",
+    "challenge_tags": [
+      "misleading_semantic",
+      "vocabulary_mismatch",
+      "indirect_dependency",
+      "decoy_function"
+    ],
+    "pair_id": null,
+    "difficulty": "hard",
+    "builder": "rafique",
+    "build_assistant": "claude-sonnet-5-5",
+    "label_provenance": "injected by mutation.patch (controls: nothing injected); written by the build assistant at Rafique's instruction",
+    "reviewer_status": "pending"
+  },
+  {
+    "case_id": "tfa4-dev-16",
+    "split": "dev",
+    "cause_class": "configuration",
+    "fault_family": "retries_disabled",
+    "service": "worker",
+    "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+    "gold_config_keys": [
+      "worker.MAX_RETRIES"
+    ],
+    "gold_symbols": [
+      {
+        "path": "lab/worker/settings.py",
+        "qualname": "WorkerSettings.max_retries",
+        "start_line": 20,
+        "end_line": 20
+      }
+    ],
+    "distance": 2,
+    "reproducer_id": "datasets/reproducers/tfa4-dev-16/test_symptom.py::test_one_blip_does_not_lose_the_order",
+    "visible_test_ids": [
+      "lab/worker/tests/test_emails.py::test_render_confirmation",
+      "lab/worker/tests/test_queue.py::test_consume_one_job",
+      "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+      "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+      "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+      "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+      "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+      "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+      "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+      "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+      "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+      "lab/worker/tests/test_settings.py::test_env_overrides",
+      "lab/worker/tests/test_settings.py::test_credentials_required",
+      "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+    ],
+    "hidden_test_ids": [
+      "datasets/hidden_tests/tfa4-dev-16/test_hidden.py::test_three_blips_are_survived",
+      "datasets/hidden_tests/tfa4-dev-16/test_hidden.py::test_a_fourth_failure_gives_up"
+    ],
+    "variant_group": "tfa4dev:retries_disabled",
+    "origin": "synthetic",
+    "log_format": "plain",
+    "incident_text": "A one-second database blip last night moved a handful of orders straight to the failed list instead of confirming them once the database was back.",
+    "logs": "INFO worker.main worker consuming orders:confirm on localhost:6379\nERROR worker.queue job job-8 failed after 0 retries: server closed the connection unexpectedly",
+    "stack_trace": "",
+    "reproduction_steps": [
+      "Queue a confirmation",
+      "Make saving the order fail once",
+      "Read the order status and the failed list"
+    ],
+    "compose_files": [
+      "lab/compose.yaml"
+    ],
+    "gold_files": [
+      "lab/worker/settings.py"
+    ],
+    "faults": [
+      {
+        "mechanism": "default number of further attempts set to none",
+        "cause_class": "configuration",
+        "path": "lab/worker/settings.py",
+        "target": "worker.MAX_RETRIES",
+        "primary": true
+      }
+    ],
+    "causal_explanation": "The default number of further attempts is zero, so one transient failure is final.",
+    "dependency_path": [
+      "worker loop",
+      "consume_once",
+      "with_backoff",
+      "WorkerSettings.max_retries"
+    ],
+    "expected_diagnosis": "configuration: further attempts are disabled by default",
+    "expected_repair": "restore the documented three further attempts",
+    "expected_repaired_result": "the reproducer and the hidden tests pass",
+    "challenge_tags": [
+      "config_precedence",
+      "ambiguous_evidence",
+      "misleading_semantic"
+    ],
+    "pair_id": null,
+    "difficulty": "medium",
+    "builder": "rafique",
+    "build_assistant": "claude-sonnet-5-5",
+    "label_provenance": "injected by mutation.patch (controls: nothing injected); written by the build assistant at Rafique's instruction",
+    "reviewer_status": "pending"
+  },
+  {
+    "case_id": "tfa4-dev-17",
+    "split": "dev",
+    "cause_class": "runtime_dependency",
+    "fault_family": "broker_outage",
+    "service": "shop_api",
+    "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+    "gold_config_keys": [],
+    "gold_symbols": [],
+    "distance": null,
+    "reproducer_id": "datasets/reproducers/tfa4-dev-17/test_symptom.py::test_orders_are_refused_while_the_broker_is_unreachable",
+    "visible_test_ids": [
+      "lab/shop_api/tests/test_api.py::test_empty_catalogue_returns_empty_list",
+      "lab/shop_api/tests/test_api.py::test_list_and_get_product",
+      "lab/shop_api/tests/test_api.py::test_missing_product_is_404",
+      "lab/shop_api/tests/test_api.py::test_create_order_enqueues_job_and_reports_total",
+      "lab/shop_api/tests/test_api.py::test_create_order_validates_input",
+      "lab/shop_api/tests/test_api.py::test_create_order_unknown_product_is_404",
+      "lab/shop_api/tests/test_api.py::test_queue_down_returns_503_and_keeps_pending_order",
+      "lab/shop_api/tests/test_api.py::test_order_total_endpoint",
+      "lab/shop_api/tests/test_api.py::test_order_without_lines_totals_zero",
+      "lab/shop_api/tests/test_api.py::test_health_reports_redis_down",
+      "lab/shop_api/tests/test_api.py::test_health_live_always_ok",
+      "lab/shop_api/tests/test_api.py::test_queue_failure_is_logged_with_traceback",
+      "lab/shop_api/tests/test_api.py::test_validation_failure_is_logged_and_keeps_422_body",
+      "lab/shop_api/tests/test_orders.py::test_checkout_total",
+      "lab/shop_api/tests/test_orders.py::test_total_rounds_half_up_to_two_places",
+      "lab/shop_api/tests/test_orders.py::test_empty_order_total_is_zero",
+      "lab/shop_api/tests/test_orders.py::test_line_total_multiplies",
+      "lab/shop_api/tests/test_orders.py::test_headline_and_counts",
+      "lab/shop_api/tests/test_orders.py::test_average_unit_price",
+      "lab/shop_api/tests/test_orders.py::test_average_unit_price_rejects_zero_units",
+      "lab/shop_api/tests/test_pricing_rules.py::test_reserve_takes_units_and_refuses_shortfall",
+      "lab/shop_api/tests/test_pricing_rules.py::test_low_stock_lists_products_at_or_below_level",
+      "lab/shop_api/tests/test_pricing_rules.py::test_coupon_codes_parse_case_insensitively",
+      "lab/shop_api/tests/test_pricing_rules.py::test_coupon_is_capped_and_unknown_or_expired_is_refused",
+      "lab/shop_api/tests/test_pricing_rules.py::test_discount_shipping_and_tax_amounts",
+      "lab/shop_api/tests/test_pricing_rules.py::test_quote_chains_the_rules_with_default_settings",
+      "lab/shop_api/tests/test_pricing_rules.py::test_quote_with_coupon_and_free_shipping",
+      "lab/shop_api/tests/test_pricing_rules.py::test_order_beyond_stock_is_409_and_saves_nothing",
+      "lab/shop_api/tests/test_pricing_rules.py::test_quote_endpoint_and_unknown_coupon",
+      "lab/shop_api/tests/test_pricing_rules.py::test_low_stock_endpoint",
+      "lab/shop_api/tests/test_settings.py::test_loads_from_env",
+      "lab/shop_api/tests/test_settings.py::test_defaults",
+      "lab/shop_api/tests/test_settings.py::test_credentials_are_required",
+      "lab/shop_api/tests/test_settings.py::test_password_is_not_in_repr",
+      "lab/shop_api/tests/test_settings.py::test_bad_port_rejected"
+    ],
+    "hidden_test_ids": [],
+    "variant_group": "tfa4dev:broker_outage",
+    "origin": "synthetic",
+    "log_format": "plain",
+    "incident_text": "Placing an order started returning 503 a few minutes ago. The catalogue and existing orders still load.",
+    "logs": "ERROR app.orders order 1 confirmation enqueue failed\nWARNING app.health health: dependency check failed: Error 111 connecting to broker. Connection refused.",
+    "stack_trace": "",
+    "reproduction_steps": [
+      "Place an order",
+      "Read the response and the health endpoint"
+    ],
+    "compose_files": [
+      "lab/compose.yaml"
+    ],
+    "gold_files": [],
+    "faults": [],
+    "causal_explanation": "The message broker the service depends on is not running; neither code nor configuration changed.",
+    "dependency_path": [],
+    "expected_diagnosis": "runtime_dependency: the broker is down",
+    "expected_repair": "no patch: the dependency has to be restored by an operator",
+    "expected_repaired_result": "",
+    "challenge_tags": [
+      "generic_error",
+      "ambiguous_evidence",
+      "combined_clues"
+    ],
+    "pair_id": null,
+    "difficulty": "medium",
+    "builder": "rafique",
+    "build_assistant": "claude-sonnet-5-5",
+    "label_provenance": "injected by mutation.patch (controls: nothing injected); written by the build assistant at Rafique's instruction",
+    "reviewer_status": "pending"
+  },
+  {
+    "case_id": "tfa4-dev-18",
+    "split": "dev",
+    "cause_class": "runtime_dependency",
+    "fault_family": "database_outage",
+    "service": "worker",
+    "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+    "gold_config_keys": [],
+    "gold_symbols": [],
+    "distance": null,
+    "reproducer_id": "datasets/reproducers/tfa4-dev-18/test_symptom.py::test_confirmations_are_parked_while_saving_keeps_failing",
+    "visible_test_ids": [
+      "lab/worker/tests/test_emails.py::test_render_confirmation",
+      "lab/worker/tests/test_queue.py::test_consume_one_job",
+      "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+      "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+      "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+      "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+      "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+      "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+      "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+      "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+      "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+      "lab/worker/tests/test_settings.py::test_env_overrides",
+      "lab/worker/tests/test_settings.py::test_credentials_required",
+      "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+    ],
+    "hidden_test_ids": [],
+    "variant_group": "tfa4dev:database_outage",
+    "origin": "synthetic",
+    "log_format": "plain",
+    "incident_text": "New orders have been sitting in pending for twenty minutes and confirmation jobs keep ending up on the failed list.",
+    "logs": "INFO worker.main worker consuming orders:confirm on localhost:6379\nINFO worker.retry attempt 1 failed (ConnectionError); retrying in 0.0s\nINFO worker.retry attempt 2 failed (ConnectionError); retrying in 0.0s\nINFO worker.retry attempt 3 failed (ConnectionError); retrying in 0.0s\nERROR worker.queue job job-5 failed after 3 retries: server closed the connection unexpectedly",
+    "stack_trace": "",
+    "reproduction_steps": [
+      "Queue a confirmation",
+      "Let the worker run",
+      "Read the order status, the failed list and the log"
+    ],
+    "compose_files": [
+      "lab/compose.yaml"
+    ],
+    "gold_files": [],
+    "faults": [],
+    "causal_explanation": "The database cannot be reached, so every attempt to save a confirmation fails; neither code nor configuration changed.",
+    "dependency_path": [],
+    "expected_diagnosis": "runtime_dependency: the database is down",
+    "expected_repair": "no patch: the dependency has to be restored by an operator",
+    "expected_repaired_result": "",
+    "challenge_tags": [
+      "similar_symptom_pair",
+      "combined_clues"
+    ],
+    "pair_id": "dev-orders-pending",
+    "difficulty": "hard",
+    "builder": "rafique",
+    "build_assistant": "claude-sonnet-5-5",
+    "label_provenance": "injected by mutation.patch (controls: nothing injected); written by the build assistant at Rafique's instruction",
+    "reviewer_status": "pending"
+  },
+  {
+    "case_id": "tfa4-dev-19",
+    "split": "dev",
+    "cause_class": "insufficient_evidence",
+    "fault_family": "no_signal_total",
+    "service": "billing",
+    "base_sha": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+    "gold_config_keys": [],
+    "gold_symbols": [],
+    "distance": null,
+    "reproducer_id": "datasets/reproducers/tfa4-dev-19/test_symptom.py::test_a_draft_can_still_be_built",
+    "visible_test_ids": [
+      "lab/billing/tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate",
+      "lab/billing/tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit",
+      "lab/billing/tests/test_amounts.py::test_half_a_cent_rounds_upward",
+      "lab/billing/tests/test_amounts.py::test_a_fee_line_comes_first_and_idle_meters_are_listed",
+      "lab/billing/tests/test_amounts.py::test_an_unknown_pricing_method_is_refused",
+      "lab/billing/tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+      "lab/billing/tests/test_configuration.py::test_the_environment_wins_over_the_file",
+      "lab/billing/tests/test_configuration.py::test_another_file_can_be_chosen",
+      "lab/billing/tests/test_configuration.py::test_login_details_are_required_and_not_printed",
+      "lab/billing/tests/test_invoices.py::test_a_resent_event_is_counted_only_once",
+      "lab/billing/tests/test_invoices.py::test_two_accounts_may_reuse_an_event_identifier",
+      "lab/billing/tests/test_invoices.py::test_month_edges_are_half_open_in_universal_time",
+      "lab/billing/tests/test_invoices.py::test_totals_apply_credit_before_tax",
+      "lab/billing/tests/test_invoices.py::test_leftover_credit_stays_for_the_following_month",
+      "lab/billing/tests/test_invoices.py::test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+      "lab/billing/tests/test_invoices.py::test_state_changes_follow_the_documented_order",
+      "lab/billing/tests/test_invoices.py::test_malformed_events_are_rejected",
+      "lab/billing/tests/test_invoices.py::test_unknown_things_and_bad_months_get_clear_codes",
+      "lab/billing/tests/test_reminders.py::test_nothing_goes_out_on_the_last_day_of_grace",
+      "lab/billing/tests/test_reminders.py::test_one_message_per_invoice_per_day",
+      "lab/billing/tests/test_reminders.py::test_a_short_relay_outage_is_retried",
+      "lab/billing/tests/test_reminders.py::test_a_long_relay_outage_leaves_the_invoice_waiting",
+      "lab/billing/tests/test_reminders.py::test_settled_invoices_are_left_alone"
+    ],
+    "hidden_test_ids": [],
+    "variant_group": "tfa4dev:no_signal_total",
+    "origin": "synthetic",
+    "log_format": "none",
+    "incident_text": "A customer says a draft total last week looked different from what they expected. Nobody kept the draft, the amount or the time, and the logs for that week were discarded.",
+    "logs": "",
+    "stack_trace": "",
+    "reproduction_steps": [
+      "No reliable reproduction is known",
+      "Build a draft for any account and compare"
+    ],
+    "compose_files": [
+      "lab/billing/compose.yaml"
+    ],
+    "gold_files": [],
+    "faults": [],
+    "causal_explanation": "No account, amount, time or log survives, and current behaviour matches the contract.",
+    "dependency_path": [],
+    "expected_diagnosis": "insufficient_evidence: nothing identifies a cause",
+    "expected_repair": "no patch: nothing can be located",
+    "expected_repaired_result": "",
+    "challenge_tags": [
+      "insufficient_evidence",
+      "ambiguous_evidence"
+    ],
+    "pair_id": null,
+    "difficulty": "hard",
+    "builder": "rafique",
+    "build_assistant": "claude-sonnet-5-5",
+    "label_provenance": "injected by mutation.patch (controls: nothing injected); written by the build assistant at Rafique's instruction",
+    "reviewer_status": "pending"
+  },
+  {
+    "case_id": "tfa4-dev-20",
+    "split": "dev",
+    "cause_class": "insufficient_evidence",
+    "fault_family": "no_signal_liveness",
+    "service": "worker",
+    "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+    "gold_config_keys": [],
+    "gold_symbols": [],
+    "distance": null,
+    "reproducer_id": "datasets/reproducers/tfa4-dev-20/test_symptom.py::test_the_liveness_key_is_written",
+    "visible_test_ids": [
+      "lab/worker/tests/test_emails.py::test_render_confirmation",
+      "lab/worker/tests/test_queue.py::test_consume_one_job",
+      "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+      "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+      "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+      "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+      "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+      "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+      "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+      "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+      "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+      "lab/worker/tests/test_settings.py::test_env_overrides",
+      "lab/worker/tests/test_settings.py::test_credentials_required",
+      "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+    ],
+    "hidden_test_ids": [],
+    "variant_group": "tfa4dev:no_signal_liveness",
+    "origin": "synthetic",
+    "log_format": "none",
+    "incident_text": "Monitoring showed the worker as missing for a moment twice this month. No logs from either window survive and it recovered by itself both times.",
+    "logs": "",
+    "stack_trace": "",
+    "reproduction_steps": [
+      "No reliable reproduction is known",
+      "Run the worker and check its liveness key"
+    ],
+    "compose_files": [
+      "lab/compose.yaml"
+    ],
+    "gold_files": [],
+    "faults": [],
+    "causal_explanation": "Nothing from the affected windows survives, and current behaviour matches the contract.",
+    "dependency_path": [],
+    "expected_diagnosis": "insufficient_evidence: nothing identifies a cause",
+    "expected_repair": "no patch: nothing can be located",
+    "expected_repaired_result": "",
+    "challenge_tags": [
+      "insufficient_evidence",
+      "generic_error"
+    ],
+    "pair_id": null,
+    "difficulty": "medium",
+    "builder": "rafique",
+    "build_assistant": "claude-sonnet-5-5",
+    "label_provenance": "injected by mutation.patch (controls: nothing injected); written by the build assistant at Rafique's instruction",
+    "reviewer_status": "pending"
+  }
+]

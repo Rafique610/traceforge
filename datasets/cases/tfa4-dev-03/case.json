@@ -1,0 +1,84 @@
+{
+  "case_id": "tfa4-dev-03",
+  "split": "dev",
+  "cause_class": "application_code",
+  "fault_family": "effect_before_commit",
+  "service": "worker",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_config_keys": [],
+  "gold_symbols": [
+    {
+      "path": "lab/worker/handlers.py",
+      "qualname": "confirm_order",
+      "start_line": 18,
+      "end_line": 32
+    }
+  ],
+  "distance": 1,
+  "reproducer_id": "datasets/reproducers/tfa4-dev-03/test_symptom.py::test_a_retried_save_does_not_repeat_the_message",
+  "visible_test_ids": [
+    "lab/worker/tests/test_emails.py::test_render_confirmation",
+    "lab/worker/tests/test_queue.py::test_consume_one_job",
+    "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+    "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+    "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+    "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+    "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+    "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+    "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+    "lab/worker/tests/test_settings.py::test_env_overrides",
+    "lab/worker/tests/test_settings.py::test_credentials_required",
+    "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+  ],
+  "hidden_test_ids": [
+    "datasets/hidden_tests/tfa4-dev-03/test_hidden.py::test_two_failed_saves_still_give_one_message",
+    "datasets/hidden_tests/tfa4-dev-03/test_hidden.py::test_nothing_is_sent_when_nothing_is_ever_saved"
+  ],
+  "variant_group": "tfa4dev:effect_before_commit",
+  "log_format": "plain",
+  "incident_text": "After a short database hiccup some customers received the same confirmation message twice. The orders themselves look correct.",
+  "logs": "INFO worker.main worker consuming orders:confirm on localhost:6379\nINFO worker.emails email to=buyer@example.org body=Your order #41 is confirmed. Total charged: 12.40.\nINFO worker.retry attempt 1 failed (ConnectionError); retrying in 0.0s",
+  "stack_trace": "",
+  "reproduction_steps": [
+    "Queue a confirmation for a pending order",
+    "Make saving the order fail once",
+    "Count the confirmation messages that were sent"
+  ],
+  "compose_files": [
+    "lab/compose.yaml"
+  ],
+  "gold_files": [
+    "lab/worker/handlers.py"
+  ],
+  "faults": [
+    {
+      "mechanism": "customer notified before the status change is saved",
+      "cause_class": "application_code",
+      "path": "lab/worker/handlers.py",
+      "target": "confirm_order",
+      "primary": true
+    }
+  ],
+  "causal_explanation": "The message is sent before the status change is saved, so every retried save sends it again.",
+  "dependency_path": [
+    "worker loop",
+    "consume_once",
+    "confirm_order"
+  ],
+  "expected_diagnosis": "application_code: the message is sent before the save succeeds",
+  "expected_repair": "send the message only after the status change is saved",
+  "expected_repaired_result": "the reproducer and the hidden tests pass",
+  "challenge_tags": [
+    "state_boundary_async",
+    "misleading_semantic",
+    "ambiguous_evidence"
+  ],
+  "pair_id": null,
+  "difficulty": "hard",
+  "builder": "rafique",
+  "build_assistant": "claude-sonnet-5-5",
+  "label_provenance": "injected by mutation.patch (controls: nothing injected); written by the build assistant at Rafique's instruction",
+  "reviewer_status": "pending"
+}

@@ -1,0 +1,83 @@
+{
+  "case_id": "tfa4-dev-04",
+  "split": "dev",
+  "cause_class": "application_code",
+  "fault_family": "separator_drift",
+  "service": "worker",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_config_keys": [],
+  "gold_symbols": [
+    {
+      "path": "lab/worker/settings.py",
+      "qualname": "WorkerSettings.dead_queue",
+      "start_line": 38,
+      "end_line": 39
+    }
+  ],
+  "distance": 2,
+  "reproducer_id": "datasets/reproducers/tfa4-dev-04/test_symptom.py::test_an_unreadable_job_reaches_the_monitored_list",
+  "visible_test_ids": [
+    "lab/worker/tests/test_emails.py::test_render_confirmation",
+    "lab/worker/tests/test_queue.py::test_consume_one_job",
+    "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+    "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+    "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+    "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+    "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+    "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+    "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+    "lab/worker/tests/test_settings.py::test_env_overrides",
+    "lab/worker/tests/test_settings.py::test_credentials_required",
+    "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+  ],
+  "hidden_test_ids": [
+    "datasets/hidden_tests/tfa4-dev-04/test_hidden.py::test_a_job_for_a_missing_order_is_parked_where_expected",
+    "datasets/hidden_tests/tfa4-dev-04/test_hidden.py::test_a_renamed_producer_list_keeps_the_same_convention"
+  ],
+  "variant_group": "tfa4dev:separator_drift",
+  "log_format": "plain",
+  "incident_text": "Operations say that rejected jobs no longer show up on the list they monitor, orders:confirm:dead, although the worker still reports rejecting them.",
+  "logs": "INFO worker.main worker consuming orders:confirm on localhost:6379\nERROR worker.queue dead-lettering malformed job",
+  "stack_trace": "",
+  "reproduction_steps": [
+    "Push an unreadable job to the confirmation list",
+    "Let the worker take it",
+    "Look at the monitored list"
+  ],
+  "compose_files": [
+    "lab/compose.yaml"
+  ],
+  "gold_files": [
+    "lab/worker/settings.py"
+  ],
+  "faults": [
+    {
+      "mechanism": "derived failure-list name uses the wrong separator",
+      "cause_class": "application_code",
+      "path": "lab/worker/settings.py",
+      "target": "WorkerSettings.dead_queue",
+      "primary": true
+    }
+  ],
+  "causal_explanation": "The name of the list for rejected jobs is derived with a dot instead of the colon the contract and monitoring use.",
+  "dependency_path": [
+    "worker loop",
+    "pop_job",
+    "WorkerSettings.dead_queue"
+  ],
+  "expected_diagnosis": "application_code: the derived list name is wrong",
+  "expected_repair": "derive the name with the documented separator",
+  "expected_repaired_result": "the reproducer and the hidden tests pass",
+  "challenge_tags": [
+    "vocabulary_mismatch",
+    "test_link_away"
+  ],
+  "pair_id": null,
+  "difficulty": "medium",
+  "builder": "rafique",
+  "build_assistant": "claude-sonnet-5-5",
+  "label_provenance": "injected by mutation.patch (controls: nothing injected); written by the build assistant at Rafique's instruction",
+  "reviewer_status": "pending"
+}

@@ -1,0 +1,8 @@
+{
+  "runtime": {
+    "stop": [
+      "lab_db"
+    ]
+  },
+  "notes": "nothing injected"
+}

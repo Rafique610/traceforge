@@ -1,0 +1,11 @@
+--- a/lab/billing/periods.py
++++ b/lab/billing/periods.py
+@@ -19,7 +19,7 @@
+         raise ValueError(f"period must look like 2026-11, got {label!r}")
+     yr, mon = int(m[1]), int(m[2])
+     start = datetime(yr, mon, 1, tzinfo=UTC)
+-    end = datetime(yr + mon // 12, mon % 12 + 1, 1, tzinfo=UTC)
++    end = datetime(yr + mon // 13, mon % 12 + 1, 1, tzinfo=UTC)
+     return Prd(label, start, end)
+ 
+ 

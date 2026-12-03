@@ -78,10 +78,10 @@ def _commentary(path: Path) -> list[str]:
     return out
 
 
-def _tree_commentary(root: Path) -> set[tuple[str, str]]:
+def _tree_commentary(root: Path, service: str) -> set[tuple[str, str]]:
     return {
         (p.relative_to(root).as_posix(), line.strip())
-        for p in lab_tree.lab_files(root / "lab")
+        for p in lab_tree.lab_files(root / "lab", service)
         for line in _commentary(p)
         if "tests" not in p.parts
     }
@@ -95,13 +95,13 @@ def scan_case(m: TfA4Case, patch: str, meta: dict, datasets: Path, lab: Path) ->
     repro, hidden = read("reproducers"), read("hidden_tests")
     scratch = Path(tempfile.mkdtemp(prefix="tf-leak-"))
     try:
-        lab_tree.copy_lab(lab, scratch / "clean")
-        lab_tree.copy_lab(lab, scratch / "faulty")
+        lab_tree.copy_lab(lab, scratch / "clean", m.service)
+        lab_tree.copy_lab(lab, scratch / "faulty", m.service)
         if patch:
             apply_patch(scratch / "faulty", patch)
         edited = {s.path: lab_tree.read_lf(scratch / "faulty" / s.path) for s in m.gold_symbols}
-        new_prose = _tree_commentary(scratch / "faulty")
-        old_prose = _tree_commentary(scratch / "clean")
+        new_prose = _tree_commentary(scratch / "faulty", m.service)
+        old_prose = _tree_commentary(scratch / "clean", m.service)
         visible_tests = [
             lab_tree.read_lf(p)
             for p in (scratch / "faulty" / "lab" / m.service / "tests").glob("*.py")

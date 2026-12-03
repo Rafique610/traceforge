@@ -1,0 +1,90 @@
+{
+  "case_id": "tfa4-dev-12",
+  "split": "dev",
+  "cause_class": "configuration",
+  "fault_family": "deployment_override",
+  "service": "billing",
+  "base_sha": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+  "gold_config_keys": [
+    "billing.GRACE_DAYS"
+  ],
+  "gold_symbols": [],
+  "distance": 2,
+  "reproducer_id": "datasets/reproducers/tfa4-dev-12/test_symptom.py::test_a_three_week_old_debt_is_chased_as_deployed",
+  "visible_test_ids": [
+    "lab/billing/tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate",
+    "lab/billing/tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit",
+    "lab/billing/tests/test_amounts.py::test_half_a_cent_rounds_upward",
+    "lab/billing/tests/test_amounts.py::test_a_fee_line_comes_first_and_idle_meters_are_listed",
+    "lab/billing/tests/test_amounts.py::test_an_unknown_pricing_method_is_refused",
+    "lab/billing/tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+    "lab/billing/tests/test_configuration.py::test_the_environment_wins_over_the_file",
+    "lab/billing/tests/test_configuration.py::test_another_file_can_be_chosen",
+    "lab/billing/tests/test_configuration.py::test_login_details_are_required_and_not_printed",
+    "lab/billing/tests/test_invoices.py::test_a_resent_event_is_counted_only_once",
+    "lab/billing/tests/test_invoices.py::test_two_accounts_may_reuse_an_event_identifier",
+    "lab/billing/tests/test_invoices.py::test_month_edges_are_half_open_in_universal_time",
+    "lab/billing/tests/test_invoices.py::test_totals_apply_credit_before_tax",
+    "lab/billing/tests/test_invoices.py::test_leftover_credit_stays_for_the_following_month",
+    "lab/billing/tests/test_invoices.py::test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+    "lab/billing/tests/test_invoices.py::test_state_changes_follow_the_documented_order",
+    "lab/billing/tests/test_invoices.py::test_malformed_events_are_rejected",
+    "lab/billing/tests/test_invoices.py::test_unknown_things_and_bad_months_get_clear_codes",
+    "lab/billing/tests/test_reminders.py::test_nothing_goes_out_on_the_last_day_of_grace",
+    "lab/billing/tests/test_reminders.py::test_one_message_per_invoice_per_day",
+    "lab/billing/tests/test_reminders.py::test_a_short_relay_outage_is_retried",
+    "lab/billing/tests/test_reminders.py::test_a_long_relay_outage_leaves_the_invoice_waiting",
+    "lab/billing/tests/test_reminders.py::test_settled_invoices_are_left_alone"
+  ],
+  "hidden_test_ids": [
+    "datasets/hidden_tests/tfa4-dev-12/test_hidden.py::test_nothing_before_the_agreed_day",
+    "datasets/hidden_tests/tfa4-dev-12/test_hidden.py::test_chased_on_the_agreed_day"
+  ],
+  "variant_group": "tfa4dev:deployment_override",
+  "log_format": "plain",
+  "incident_text": "Policy for the deployed service is to chase from the sixth day after the due date. Since the last rollout, invoices three weeks late are left alone.",
+  "logs": "INFO billing.invoicing draft 1 for account 1 total 6.00",
+  "stack_trace": "",
+  "reproduction_steps": [
+    "Run the service with its deployment settings",
+    "Issue an invoice and wait until it is three weeks late",
+    "Run the chasing pass"
+  ],
+  "compose_files": [
+    "lab/billing/compose.yaml"
+  ],
+  "gold_files": [
+    "lab/billing/compose.yaml"
+  ],
+  "faults": [
+    {
+      "mechanism": "deployment file overrides the waiting period with a far larger value",
+      "cause_class": "configuration",
+      "path": "lab/billing/compose.yaml",
+      "target": "billing.GRACE_DAYS",
+      "primary": true
+    }
+  ],
+  "causal_explanation": "The deployment file passes a waiting period of forty five days, overriding both the shipped default and the agreed five.",
+  "dependency_path": [
+    "POST /dunning/run",
+    "chase",
+    "to_chase",
+    "is_late",
+    "deployment environment"
+  ],
+  "expected_diagnosis": "configuration: the deployment overrides the waiting period",
+  "expected_repair": "set the deployment value back to five days",
+  "expected_repaired_result": "the reproducer and the hidden tests pass",
+  "challenge_tags": [
+    "config_precedence",
+    "combined_clues",
+    "graph_misleads"
+  ],
+  "pair_id": null,
+  "difficulty": "hard",
+  "builder": "rafique",
+  "build_assistant": "claude-sonnet-5-5",
+  "label_provenance": "injected by mutation.patch (controls: nothing injected); written by the build assistant at Rafique's instruction",
+  "reviewer_status": "pending"
+}

@@ -65,12 +65,12 @@ def write_manifest(builts: list[BuiltCase], path: Path) -> None:
     _write(path, json.dumps(rows, indent=2) + "\n")
 
 
-def materialize(patch: str, out: Path, lab: Path | None = None) -> Path:
-    """Fresh copy of the pristine lab at `out/lab` with the mutation applied; returns `out`."""
+def materialize(patch: str, out: Path, lab: Path | None = None, service: str | None = None) -> Path:
+    """Fresh copy of the case snapshot at `out/lab` with the mutation applied; returns `out`."""
     lab = lab or lab_tree.repo_root() / "lab"
     if out.exists():
         shutil.rmtree(out)
-    lab_tree.copy_lab(lab, out)
+    lab_tree.copy_lab(lab, out, service)
     if patch:
         apply_patch(out, patch)
     return out
