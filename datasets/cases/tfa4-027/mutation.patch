@@ -1,0 +1,11 @@
+--- a/lab/worker/handlers.py
++++ b/lab/worker/handlers.py
+@@ -21,8 +21,6 @@
+         order = session.get(Order, job["order_id"])
+         if order is None:
+             raise OrderNotFound(job["order_id"])
+-        if order.status == "confirmed":
+-            return
+         order.status = "confirmed"
+         order.confirmed_at = datetime.now(UTC).replace(tzinfo=None)
+         session.commit()

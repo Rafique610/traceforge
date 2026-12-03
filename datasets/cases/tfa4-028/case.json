@@ -1,0 +1,84 @@
+{
+  "case_id": "tfa4-028",
+  "split": "test",
+  "cause_class": "application_code",
+  "fault_family": "ping_failure_swallowed",
+  "service": "worker",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_config_keys": [],
+  "gold_symbols": [
+    {
+      "path": "lab/worker/queue.py",
+      "qualname": "connect_with_retry",
+      "start_line": 31,
+      "end_line": 52
+    }
+  ],
+  "distance": 1,
+  "reproducer_id": "datasets/reproducers/tfa4-028/test_symptom.py::test_an_unreachable_broker_stops_the_start_up",
+  "visible_test_ids": [
+    "lab/worker/tests/test_emails.py::test_render_confirmation",
+    "lab/worker/tests/test_queue.py::test_consume_one_job",
+    "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+    "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+    "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+    "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+    "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+    "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+    "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+    "lab/worker/tests/test_settings.py::test_env_overrides",
+    "lab/worker/tests/test_settings.py::test_credentials_required",
+    "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+  ],
+  "hidden_test_ids": [
+    "datasets/hidden_tests/tfa4-028/test_hidden.py::test_start_up_waits_for_a_slow_broker",
+    "datasets/hidden_tests/tfa4-028/test_hidden.py::test_gives_up_after_the_configured_attempts"
+  ],
+  "variant_group": "tfa4:ping_failure_swallowed",
+  "log_format": "plain",
+  "incident_text": "When the broker is down at start-up, the worker logs a single warning and then dies in its main loop with a connection error, instead of waiting, retrying and finally giving up with a clear error.",
+  "logs": "",
+  "stack_trace": "redis.exceptions.ConnectionError: Error 111 connecting to localhost:6379. Connection refused.",
+  "reproduction_steps": [
+    "Make the broker refuse connections",
+    "Start the worker",
+    "Check whether start-up fails"
+  ],
+  "compose_files": [
+    "lab/compose.yaml"
+  ],
+  "gold_files": [
+    "lab/worker/queue.py"
+  ],
+  "faults": [
+    {
+      "mechanism": "failed broker check logged but not re-raised, so start-up never waits or gives up",
+      "cause_class": "application_code",
+      "path": "lab/worker/queue.py",
+      "target": "connect_with_retry",
+      "primary": true
+    }
+  ],
+  "causal_explanation": "The broker check inside the connect loop logs the failure but no longer re-raises it, so the backoff helper sees success on the first try; the worker starts against a dead broker and crashes later in the loop.",
+  "dependency_path": [
+    "worker start-up",
+    "main",
+    "connect_with_retry"
+  ],
+  "expected_diagnosis": "application_code: the connect check swallows the ping exception",
+  "expected_repair": "re-raise after logging so the backoff helper retries and finally gives up",
+  "expected_repaired_result": "the reproducer and the hidden tests pass",
+  "challenge_tags": [
+    "generic_error",
+    "state_boundary_async",
+    "test_link_toward"
+  ],
+  "pair_id": null,
+  "difficulty": "medium",
+  "builder": "rafique",
+  "build_assistant": "claude-opus-5-5",
+  "label_provenance": "injected by mutation.patch; written by the build assistant at Rafique's instruction",
+  "reviewer_status": "pending"
+}

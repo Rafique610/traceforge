@@ -1,0 +1,10 @@
+--- a/lab/worker/queue.py
++++ b/lab/worker/queue.py
+@@ -42,7 +42,6 @@
+                 settings.redis_port,
+                 exc,
+             )
+-            raise
+ 
+     with_backoff(
+         ping,

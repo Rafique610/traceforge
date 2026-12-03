@@ -1,0 +1,8 @@
+--- a/lab/billing/periods.py
++++ b/lab/billing/periods.py
+@@ -29,4 +29,4 @@
+ 
+ 
+ def falls_in(at: datetime, prd: Prd) -> bool:
+-    return prd.start <= as_utc(at) < prd.end
++    return prd.start <= as_utc(at) <= prd.end

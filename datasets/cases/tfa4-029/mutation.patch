@@ -1,0 +1,11 @@
+--- a/lab/billing/routes/accounts.py
++++ b/lab/billing/routes/accounts.py
+@@ -25,8 +25,6 @@
+     session: Session = Depends(get_session),
+     cfg: BillingSettings = Depends(get_settings),
+ ):
+-    if body.plan not in cfg.plans:
+-        raise HTTPException(422, f"unknown plan {body.plan!r}")
+     acct = Account(name=body.name, plan=body.plan, cr_bal=body.credit)
+     session.add(acct)
+     session.commit()

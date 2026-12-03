@@ -1,0 +1,11 @@
+--- a/lab/billing/invoicing/lifecycle.py
++++ b/lab/billing/invoicing/lifecycle.py
+@@ -21,7 +21,7 @@
+     if inv.status not in allowed:
+         raise BadState(f"cannot {action} an invoice that is {inv.status}")
+     inv.status = target
+-    hook = _ON_ENTER.get(target)
++    hook = _ON_ENTER.get(action)
+     if hook:
+         hook(inv, acct, today, net_days)
+ 

@@ -1,0 +1,11 @@
+--- a/lab/shop_api/app/coupons.py
++++ b/lab/shop_api/app/coupons.py
+@@ -31,7 +31,7 @@
+ 
+ def discount_pct(code: str, codes: dict[str, int], cap: int, expires: date, today: date) -> int:
+     """Percentage for `code` (case-insensitive), never above `cap`."""
+-    if today > expires:
++    if today >= expires:
+         raise ExpiredCoupon(code)
+     pct = codes.get(code.strip().upper())
+     if pct is None:

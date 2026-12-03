@@ -1,0 +1,10 @@
+--- a/lab/billing/dunning/outbox.py
++++ b/lab/billing/dunning/outbox.py
+@@ -31,5 +31,6 @@
+     batch: Sequence[Invoice], send: Sender, attempts: int, backoff_s: float
+ ) -> list[bool]:
+     return list(
+-        await asyncio.gather(*(_deliver(i, send, attempts, backoff_s) for i in batch))
++        # newest first; gather hands the results back in batch order
++        await asyncio.gather(*(_deliver(i, send, attempts, backoff_s) for i in reversed(batch)))
+     )

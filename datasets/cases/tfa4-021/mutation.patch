@@ -1,0 +1,11 @@
+--- a/lab/billing/dunning/outbox.py
++++ b/lab/billing/dunning/outbox.py
+@@ -20,7 +20,7 @@
+         try:
+             await send(inv)
+             return True
+-        except OSError as e:
++        except ConnectionError as e:
+             log.warning("reminder for invoice %s failed (try %s): %s", inv.id, n + 1, e)
+             if n + 1 < attempts:
+                 await asyncio.sleep(backoff_s * 2**n)

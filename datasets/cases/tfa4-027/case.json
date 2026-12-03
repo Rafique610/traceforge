@@ -1,0 +1,83 @@
+{
+  "case_id": "tfa4-027",
+  "split": "test",
+  "cause_class": "application_code",
+  "fault_family": "redelivery_not_skipped",
+  "service": "worker",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_config_keys": [],
+  "gold_symbols": [
+    {
+      "path": "lab/worker/handlers.py",
+      "qualname": "confirm_order",
+      "start_line": 18,
+      "end_line": 30
+    }
+  ],
+  "distance": 1,
+  "reproducer_id": "datasets/reproducers/tfa4-027/test_symptom.py::test_a_redelivered_job_sends_one_message",
+  "visible_test_ids": [
+    "lab/worker/tests/test_emails.py::test_render_confirmation",
+    "lab/worker/tests/test_queue.py::test_consume_one_job",
+    "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+    "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+    "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+    "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+    "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+    "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+    "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+    "lab/worker/tests/test_settings.py::test_env_overrides",
+    "lab/worker/tests/test_settings.py::test_credentials_required",
+    "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+  ],
+  "hidden_test_ids": [
+    "datasets/hidden_tests/tfa4-027/test_hidden.py::test_a_second_job_keeps_the_first_confirmation_time",
+    "datasets/hidden_tests/tfa4-027/test_hidden.py::test_three_deliveries_one_message"
+  ],
+  "variant_group": "tfa4:redelivery_not_skipped",
+  "log_format": "plain",
+  "incident_text": "Some customers received their order confirmation two or three times after the broker redelivered jobs following a network blip.",
+  "logs": "INFO worker.main worker consuming orders:confirm on localhost:6379\nINFO worker.emails email to=buyer@example.org body=Your order #14 is confirmed. Total charged: 6.20.\nINFO worker.emails email to=buyer@example.org body=Your order #14 is confirmed. Total charged: 6.20.",
+  "stack_trace": "",
+  "reproduction_steps": [
+    "Create a pending order",
+    "Queue its confirmation twice",
+    "Let the worker drain the queue and count the messages"
+  ],
+  "compose_files": [
+    "lab/compose.yaml"
+  ],
+  "gold_files": [
+    "lab/worker/handlers.py"
+  ],
+  "faults": [
+    {
+      "mechanism": "already-confirmed order handled again, repeating the message and the timestamp",
+      "cause_class": "application_code",
+      "path": "lab/worker/handlers.py",
+      "target": "confirm_order",
+      "primary": true
+    }
+  ],
+  "causal_explanation": "The early return for an already-confirmed order was removed, so a redelivered job confirms it again, resets the confirmation time and sends another message; the docstring still claims the handler is idempotent.",
+  "dependency_path": [
+    "worker loop",
+    "consume_once",
+    "confirm_order"
+  ],
+  "expected_diagnosis": "application_code: the handler lost its already-confirmed guard",
+  "expected_repair": "return early when the order is already confirmed",
+  "expected_repaired_result": "the reproducer and the hidden tests pass",
+  "challenge_tags": [
+    "misleading_comment",
+    "state_boundary_async"
+  ],
+  "pair_id": null,
+  "difficulty": "medium",
+  "builder": "rafique",
+  "build_assistant": "claude-opus-5-5",
+  "label_provenance": "injected by mutation.patch; written by the build assistant at Rafique's instruction",
+  "reviewer_status": "pending"
+}
