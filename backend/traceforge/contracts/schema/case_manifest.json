@@ -61,11 +61,7 @@
       "type": "string"
     },
     "service": {
-      "enum": [
-        "shop_api",
-        "worker",
-        "fastapi"
-      ],
+      "pattern": "^[a-z][a-z0-9_]*$",
       "title": "Service",
       "type": "string"
     },

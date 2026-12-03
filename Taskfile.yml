@@ -212,6 +212,18 @@ tasks:
     cmds:
       - backend/.venv/Scripts/python.exe -m traceforge.faultgen.freeze
 
+  case:verify:
+    desc: "TF-A4 builder check of one case in the real sandbox: task case:verify CASE=<id> [-- --fill | --static]"
+    requires:
+      vars: [CASE]
+    cmds:
+      - backend/.venv/Scripts/python.exe -m traceforge.tfa4.verify {{.CASE}} {{.CLI_ARGS}}
+
+  case:coverage:
+    desc: "TF-A4 design matrix and coverage: task case:coverage [-- --write --require-quotas]"
+    cmds:
+      - backend/.venv/Scripts/python.exe -m traceforge.tfa4.coverage {{.CLI_ARGS}}
+
   dataset:validate:
     desc: "Validate cases in the real sandbox (3x each; ~3 min per repairable case): task dataset:validate -- --case shop_api-001"
     cmds:

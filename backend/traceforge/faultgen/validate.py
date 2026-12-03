@@ -20,23 +20,25 @@ from pathlib import Path
 
 from traceforge.contracts.case_manifest import REPAIRABLE, CaseManifest
 from traceforge.contracts.test_run import TestRunRequest, TestRunResult
+from traceforge.contracts.tfa4_case import TfA4Case
 from traceforge.faultgen import lab_tree
 from traceforge.faultgen.generate import materialize
 from traceforge.faultgen.leakage import gold_terms, scan_visible, shared_inputs
 from traceforge.faultgen.patching import PatchError, apply_patch
 from traceforge.sandbox import make_run_tests
 from traceforge.sandbox.config import SandboxConfig
+from traceforge.tfa4.leakscan import scan_case
 
 RunFn = Callable[[TestRunRequest], TestRunResult]
 LAB_REQS = (
     "pytest==8.3.4 fastapi==0.165.0 sqlalchemy==2.1.9 pydantic-settings==2.16.3 "
     "redis==8.1.0 httpx==0.28.1 psycopg[binary]==3.3.9"
 )
-SANDBOX_CFG = SandboxConfig(requirements=LAB_REQS, workdir_rel="lab/shop_api")
 SANDBOX_CFGS = {
-    "shop_api": SANDBOX_CFG,
-    "worker": SandboxConfig(requirements=LAB_REQS, workdir_rel="lab/worker"),
+    s: SandboxConfig(requirements=LAB_REQS, workdir_rel=f"lab/{s}")
+    for s in (*lab_tree.CORE_SERVICES, *lab_tree.services(lab_tree.repo_root() / "lab"))
 }
+SANDBOX_CFG = SANDBOX_CFGS["shop_api"]
 RUNS = 3
 
 
@@ -70,14 +72,19 @@ def load_cases(datasets: Path, manifest: str = "dev.json") -> list[LoadedCase]:
     rows = json.loads((datasets / "manifests" / manifest).read_text("utf-8"))
     out = []
     for row in rows:
-        m = CaseManifest.model_validate(row)
-        cdir = datasets / "cases" / m.case_id
-        patch_file = cdir / "mutation.patch"
-        patch = patch_file.read_text("utf-8") if patch_file.is_file() else ""
-        out.append(
-            LoadedCase(m, patch, json.loads((cdir / "meta.json").read_text("utf-8")), datasets)
-        )
+        model = TfA4Case if "challenge_tags" in row else CaseManifest
+        out.append(load_case(model.model_validate(row), datasets))
     return out
+
+
+def load_case(m: CaseManifest, datasets: Path) -> LoadedCase:
+    cdir = datasets / "cases" / m.case_id
+    patch_file, meta_file = cdir / "mutation.patch", cdir / "meta.json"
+    patch = patch_file.read_text("utf-8") if patch_file.is_file() else ""
+    # meta.json is written by the generator; hand-built TF-A4 cases may leave it out
+    optional = isinstance(m, TfA4Case) and not meta_file.is_file()
+    meta = {} if optional else json.loads(meta_file.read_text("utf-8"))
+    return LoadedCase(m, patch, meta, datasets)
 
 
 def _obs(r: TestRunResult) -> tuple:
@@ -118,7 +125,7 @@ def default_runner_factory(datasets: Path, service: str = "shop_api") -> Callabl
 
 def _static_checks(case: LoadedCase, rep: CaseReport, lab: Path) -> None:
     m = case.manifest
-    sha = lab_tree.base_sha(lab)
+    sha = lab_tree.base_sha(lab, m.service)
     rep.checks["base_sha"] = "ok" if sha == m.base_sha else "drift"
     if sha != m.base_sha:
         rep.problems.append(
@@ -139,12 +146,17 @@ def _static_checks(case: LoadedCase, rep: CaseReport, lab: Path) -> None:
         finally:
             shutil.rmtree(scratch, ignore_errors=True)
     try:
-        leaks = scan_visible(
-            repro,
-            gold_terms(m, edited, case.meta.get("runtime", {}))
-            - set(case.meta.get("allowed_terms", {})),
-        )
-    except LookupError as e:
+        if isinstance(m, TfA4Case):  # wider scan: incident, logs, test names, comments (§3.7)
+            findings = scan_case(m, case.patch, case.meta, case.datasets, lab)
+            leaks = [f.text for f in findings if f.fail]
+            rep.checks["leak_review"] = "; ".join(f.text for f in findings if not f.fail) or "none"
+        else:
+            leaks = scan_visible(
+                repro,
+                gold_terms(m, edited, case.meta.get("runtime", {}))
+                - set(case.meta.get("allowed_terms", {})),
+            )
+    except (LookupError, PatchError, OSError, SyntaxError) as e:
         leaks = [f"cannot scan: {e}"]
     rep.checks["leakage"] = "ok" if not leaks else "; ".join(leaks)
     rep.problems += [f"leakage: {x}" for x in leaks]

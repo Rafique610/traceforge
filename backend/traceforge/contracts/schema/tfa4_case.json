@@ -1,0 +1,375 @@
+{
+  "$defs": {
+    "Fault": {
+      "description": "One injected fault. `target` is a gold symbol qualname or a gold config key.",
+      "properties": {
+        "mechanism": {
+          "minLength": 5,
+          "title": "Mechanism",
+          "type": "string"
+        },
+        "cause_class": {
+          "enum": [
+            "configuration",
+            "application_code"
+          ],
+          "title": "Cause Class",
+          "type": "string"
+        },
+        "path": {
+          "pattern": "^[^\\\\:]+$",
+          "title": "Path",
+          "type": "string"
+        },
+        "target": {
+          "minLength": 1,
+          "title": "Target",
+          "type": "string"
+        },
+        "primary": {
+          "default": false,
+          "title": "Primary",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "mechanism",
+        "cause_class",
+        "path",
+        "target"
+      ],
+      "title": "Fault",
+      "type": "object"
+    },
+    "GoldSymbol": {
+      "description": "Where the cause lives in code. `path` is repo-relative POSIX, e.g. `lab/worker/queue.py`.",
+      "properties": {
+        "path": {
+          "pattern": "^[^\\\\:]+$",
+          "title": "Path",
+          "type": "string"
+        },
+        "qualname": {
+          "title": "Qualname",
+          "type": "string"
+        },
+        "start_line": {
+          "minimum": 1,
+          "title": "Start Line",
+          "type": "integer"
+        },
+        "end_line": {
+          "minimum": 1,
+          "title": "End Line",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "qualname",
+        "start_line",
+        "end_line"
+      ],
+      "title": "GoldSymbol",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "split": {
+      "enum": [
+        "dev",
+        "test"
+      ],
+      "title": "Split",
+      "type": "string"
+    },
+    "cause_class": {
+      "enum": [
+        "configuration",
+        "application_code",
+        "runtime_dependency",
+        "insufficient_evidence"
+      ],
+      "title": "Cause Class",
+      "type": "string"
+    },
+    "fault_family": {
+      "title": "Fault Family",
+      "type": "string"
+    },
+    "service": {
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "title": "Service",
+      "type": "string"
+    },
+    "base_sha": {
+      "title": "Base Sha",
+      "type": "string"
+    },
+    "gold_config_keys": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Gold Config Keys",
+      "type": "array"
+    },
+    "gold_symbols": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/GoldSymbol"
+      },
+      "title": "Gold Symbols",
+      "type": "array"
+    },
+    "distance": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Graph hops from where the symptom shows to where the cause lives. None when there is no target (runtime_dependency, insufficient_evidence).",
+      "title": "Distance"
+    },
+    "reproducer_id": {
+      "title": "Reproducer Id",
+      "type": "string"
+    },
+    "visible_test_ids": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Visible Test Ids",
+      "type": "array"
+    },
+    "hidden_test_ids": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Hidden Test Ids",
+      "type": "array"
+    },
+    "variant_group": {
+      "title": "Variant Group",
+      "type": "string"
+    },
+    "origin": {
+      "default": "synthetic",
+      "enum": [
+        "synthetic",
+        "bugsinpy"
+      ],
+      "title": "Origin",
+      "type": "string"
+    },
+    "log_format": {
+      "default": "plain",
+      "description": "How the faulty service logs; results are broken down by it",
+      "enum": [
+        "plain",
+        "json",
+        "uvicorn_access",
+        "none"
+      ],
+      "title": "Log Format",
+      "type": "string"
+    },
+    "incident_text": {
+      "minLength": 20,
+      "title": "Incident Text",
+      "type": "string"
+    },
+    "logs": {
+      "default": "",
+      "title": "Logs",
+      "type": "string"
+    },
+    "stack_trace": {
+      "default": "",
+      "title": "Stack Trace",
+      "type": "string"
+    },
+    "reproduction_steps": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Reproduction Steps",
+      "type": "array"
+    },
+    "compose_files": {
+      "default": [
+        "lab/compose.yaml"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "title": "Compose Files",
+      "type": "array"
+    },
+    "gold_files": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Gold Files",
+      "type": "array"
+    },
+    "faults": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Fault"
+      },
+      "title": "Faults",
+      "type": "array"
+    },
+    "causal_explanation": {
+      "minLength": 20,
+      "title": "Causal Explanation",
+      "type": "string"
+    },
+    "dependency_path": {
+      "default": [],
+      "description": "anchor -> ... -> cause",
+      "items": {
+        "type": "string"
+      },
+      "title": "Dependency Path",
+      "type": "array"
+    },
+    "expected_diagnosis": {
+      "minLength": 3,
+      "title": "Expected Diagnosis",
+      "type": "string"
+    },
+    "expected_repair": {
+      "description": "for controls: why there is no patch",
+      "minLength": 3,
+      "title": "Expected Repair",
+      "type": "string"
+    },
+    "expected_repaired_result": {
+      "default": "",
+      "title": "Expected Repaired Result",
+      "type": "string"
+    },
+    "challenge_tags": {
+      "items": {
+        "enum": [
+          "vocabulary_mismatch",
+          "identifier_overlap",
+          "hidden_multi_file",
+          "indirect_dependency",
+          "misleading_comment",
+          "decoy_function",
+          "config_precedence",
+          "shared_utility",
+          "graph_leads_to_cause",
+          "graph_misleads",
+          "dynamic_relationship",
+          "test_link_toward",
+          "test_link_away",
+          "similar_symptom_pair",
+          "ambiguous_evidence",
+          "state_boundary_async",
+          "multiple_faults",
+          "semantic_similarity",
+          "misleading_semantic",
+          "insufficient_evidence",
+          "generic_error",
+          "combined_clues"
+        ],
+        "type": "string"
+      },
+      "minItems": 2,
+      "title": "Challenge Tags",
+      "type": "array"
+    },
+    "pair_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "shared by a similar-symptom pair",
+      "title": "Pair Id"
+    },
+    "difficulty": {
+      "enum": [
+        "medium",
+        "hard",
+        "very_hard"
+      ],
+      "title": "Difficulty",
+      "type": "string"
+    },
+    "builder": {
+      "enum": [
+        "rafique",
+        "taha"
+      ],
+      "title": "Builder",
+      "type": "string"
+    },
+    "build_assistant": {
+      "description": "AI assistant and model, or 'none'",
+      "minLength": 1,
+      "title": "Build Assistant",
+      "type": "string"
+    },
+    "label_provenance": {
+      "minLength": 10,
+      "title": "Label Provenance",
+      "type": "string"
+    },
+    "reviewer_status": {
+      "default": "pending",
+      "description": "datasets/tf-a4/review_log.csv is authoritative",
+      "enum": [
+        "pending",
+        "accept",
+        "reject",
+        "blocked"
+      ],
+      "title": "Reviewer Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "case_id",
+    "split",
+    "cause_class",
+    "fault_family",
+    "service",
+    "base_sha",
+    "reproducer_id",
+    "variant_group",
+    "incident_text",
+    "reproduction_steps",
+    "causal_explanation",
+    "expected_diagnosis",
+    "expected_repair",
+    "challenge_tags",
+    "difficulty",
+    "builder",
+    "build_assistant",
+    "label_provenance"
+  ],
+  "title": "TfA4Case",
+  "type": "object"
+}

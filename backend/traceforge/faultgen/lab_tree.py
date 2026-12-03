@@ -12,6 +12,7 @@ from pathlib import Path
 
 _SKIP_DIRS = {"__pycache__", ".pytest_cache", ".ruff_cache", ".venv", "node_modules"}
 _SKIP_FILES = {".env"}
+CORE_SERVICES = ("shop_api", "worker")
 
 
 def repo_root() -> Path:
@@ -34,9 +35,19 @@ def lab_files(lab: Path) -> list[Path]:
     return out
 
 
-def base_sha(lab: Path) -> str:
+def services(lab: Path) -> list[str]:
+    """Lab services: every `lab/<name>/` with its own test suite."""
+    return sorted(p.parent.name for p in lab.glob("*/tests") if p.is_dir())
+
+
+def base_sha(lab: Path, service: str | None = None) -> str:
+    """Hash of the shared lab files, the core services and `service`. A service added later is left
+    out, so it does not drift the cases already written for other services."""
+    other = set(services(lab)) - {*CORE_SERVICES, service}
     h = hashlib.sha1()
     for p in lab_files(lab):
+        if p.relative_to(lab).parts[0] in other:
+            continue
         rel = "lab/" + p.relative_to(lab).as_posix()
         digest = hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
         h.update(f"{rel}\0{digest}\n".encode())

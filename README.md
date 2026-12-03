@@ -60,6 +60,8 @@ Check it works: open http://localhost:8000/docs, expand `GET /health`, click *Tr
 | `task db:migrate` | Apply Alembic migrations |
 | `task db:revision NAME=...` | Create a migration from model changes |
 | `task contracts:schema` | Regenerate JSON Schema for the contracts |
+| `task case:verify CASE=<id>` | TF-A4 builder check of one case: record, leak scan, patch policy, then 3x red/green runs in the sandbox (Docker). `-- --fill` writes the derived fields, `-- --static` skips the sandbox (not a verification). Exit 0 PASS, 1 FAIL, 2 BLOCKED. How to add a case: `datasets/tf-a4/README.md` |
+| `task case:coverage` | TF-A4 duplicate/reuse rules and quota shortfalls; `-- --write` saves the design matrix and candidate manifests, `-- --require-quotas` fails on shortfalls |
 | `task spike:retrieval` | Rerun the P0-S06 retrieval spike (needs ripgrep: `winget install BurntSushi.ripgrep.MSVC`); results in `docs/research/limits-report.md` |
 | `task bench:retrieval SUITE=both` | P5-S06 retrieval benchmark, RET-L vs RET-G, zero tokens. Needs the pinned clones (`benchmarks/retrieval/README.md`) and dev bundles (`python -m traceforge.agent.lab_collect`); writes `results/retrieval/<run_id>/` |
 | `task llm:smoke PROVIDER=ollama` | One tool-call round trip through the gateway, then a cache-hit check |
@@ -107,7 +109,7 @@ docs/                   rules, project facts, the execution plan
 
 ## Shared contracts
 
-`backend/traceforge/contracts/` holds the five data shapes the two tracks exchange: `CaseManifest`, `EvidenceBundle`, `ContextBundle`, `TestRunRequest`/`TestRunResult`, `AgentRunRecord`. `contracts/samples/` has three realistic samples per contract (a distance-1 config case, a code case, an abstain case), so each side can build against them before the real producer exists. JSON Schema is in `contracts/schema/`.
+`backend/traceforge/contracts/` holds the five data shapes the two tracks exchange: `CaseManifest`, `EvidenceBundle`, `ContextBundle`, `TestRunRequest`/`TestRunResult`, `AgentRunRecord`. `contracts/samples/` has three realistic samples per contract (a distance-1 config case, a code case, an abstain case), so each side can build against them before the real producer exists. JSON Schema is in `contracts/schema/`. `TfA4Case` (ADR 0004) extends `CaseManifest` with the A4 per-case record; `CaseManifest.service` accepts any `lab/<service>` name.
 
 ### Changing a contract
 - A contract change is its own small PR that touches only `contracts/` (and its samples and schema), merged before any work that needs it.
