@@ -1,0 +1,11 @@
+--- a/lab/worker/settings.py
++++ b/lab/worker/settings.py
+@@ -31,7 +31,7 @@
+             password=self.db_password.get_secret_value(),
+             host=self.db_host,
+             port=self.db_port,
+-            database=self.db_name,
++            database=self.db_user,
+         )
+ 
+     @property

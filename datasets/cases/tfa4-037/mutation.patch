@@ -1,0 +1,8 @@
+--- a/lab/worker/emails.py
++++ b/lab/worker/emails.py
+@@ -10,4 +10,4 @@
+ 
+ 
+ def deliver(to: str, body: str) -> None:
+-    log.info("email to=%s body=%s", to, body)
++    log.debug("email to=%s body=%s", to, body)

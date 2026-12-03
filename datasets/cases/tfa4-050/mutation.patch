@@ -1,0 +1,8 @@
+--- a/lab/worker/queue.py
++++ b/lab/worker/queue.py
+@@ -102,5 +102,4 @@
+             settings.max_retries,
+             exc,
+         )
+-        dead_letter(client, settings, job, f"{type(exc).__name__}: {exc}")
+     return True

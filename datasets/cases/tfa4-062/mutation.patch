@@ -1,0 +1,22 @@
+--- a/lab/billing/defaults.toml
++++ b/lab/billing/defaults.toml
+@@ -7,7 +7,7 @@
+ reminder_backoff_s = 0.5
+ 
+ [plans.starter]
+-base_fee = "5.00"
++base_fee = "15.00"
+ charges = [
+   { meter = "api_calls", scheme = "graduated", tiers = [
+     { up_to = 1000, unit = "0" },
+--- a/lab/billing/invoicing/lines.py
++++ b/lab/billing/invoicing/lines.py
+@@ -10,7 +10,7 @@
+ 
+ def priced_lines(plan: Plan, used: Mapping[str, int]) -> list[Line]:
+     out = []
+-    if plan.base_fee > 0:
++    if plan.base_fee > 0 and any(used.values()):
+         out.append(Line(label="base fee", qty=1, amt=to_cents(plan.base_fee)))
+     for ch in plan.charges:
+         qty = used.get(ch.meter, 0)

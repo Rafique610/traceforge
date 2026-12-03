@@ -1,0 +1,22 @@
+--- a/lab/worker/settings.py
++++ b/lab/worker/settings.py
+@@ -19,7 +19,7 @@
+     db_pool_size: int = 2
+     max_retries: int = 3
+     backoff_base_s: float = 1.0
+-    connect_attempts: int = 10
++    connect_attempts: int = 2
+ 
+     model_config = SettingsConfigDict(extra="ignore")
+ 
+--- a/lab/worker/queue.py
++++ b/lab/worker/queue.py
+@@ -46,7 +46,7 @@
+ 
+     with_backoff(
+         ping,
+-        retries=settings.connect_attempts,
++        retries=settings.max_retries,
+         base=settings.backoff_base_s,
+         sleep=sleep,
+     )

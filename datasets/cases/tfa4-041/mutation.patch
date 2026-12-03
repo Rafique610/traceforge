@@ -1,0 +1,11 @@
+--- a/lab/billing/invoicing/lines.py
++++ b/lab/billing/invoicing/lines.py
+@@ -13,7 +13,7 @@
+     if plan.base_fee > 0:
+         out.append(Line(label="base fee", qty=1, amt=to_cents(plan.base_fee)))
+     for ch in plan.charges:
+-        qty = used.get(ch.meter, 0)
++        qty = used.get(ch.scheme, 0)
+         amt = to_cents(lookup(ch.scheme)(qty, ch.tiers))
+         out.append(Line(label=ch.meter, qty=qty, amt=amt))
+     return out

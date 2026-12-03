@@ -1,0 +1,11 @@
+--- a/lab/shop_api/app/catalog.py
++++ b/lab/shop_api/app/catalog.py
+@@ -7,7 +7,7 @@
+ 
+ 
+ def list_products(session: Session) -> list[Product]:
+-    return list(session.scalars(select(Product).order_by(Product.id)))
++    return list(session.scalars(select(Product).order_by(Product.price)))
+ 
+ 
+ def get_product(session: Session, product_id: int) -> Product | None:

@@ -1,0 +1,108 @@
+{
+  "case_id": "tfa4-063",
+  "split": "test",
+  "cause_class": "application_code",
+  "fault_family": "bulk_rate_and_tier_search",
+  "service": "billing",
+  "base_sha": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+  "gold_config_keys": [
+    "billing.plans.metered"
+  ],
+  "gold_symbols": [
+    {
+      "path": "lab/billing/schemes/volume.py",
+      "qualname": "reached",
+      "start_line": 9,
+      "end_line": 10
+    }
+  ],
+  "distance": 4,
+  "reproducer_id": "datasets/reproducers/tfa4-063/test_symptom.py::test_a_thousand_metered_calls_use_the_entry_rate",
+  "visible_test_ids": [
+    "lab/billing/tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate",
+    "lab/billing/tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit",
+    "lab/billing/tests/test_amounts.py::test_half_a_cent_rounds_upward",
+    "lab/billing/tests/test_amounts.py::test_a_fee_line_comes_first_and_idle_meters_are_listed",
+    "lab/billing/tests/test_amounts.py::test_an_unknown_pricing_method_is_refused",
+    "lab/billing/tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+    "lab/billing/tests/test_configuration.py::test_the_environment_wins_over_the_file",
+    "lab/billing/tests/test_configuration.py::test_another_file_can_be_chosen",
+    "lab/billing/tests/test_configuration.py::test_login_details_are_required_and_not_printed",
+    "lab/billing/tests/test_invoices.py::test_a_resent_event_is_counted_only_once",
+    "lab/billing/tests/test_invoices.py::test_two_accounts_may_reuse_an_event_identifier",
+    "lab/billing/tests/test_invoices.py::test_month_edges_are_half_open_in_universal_time",
+    "lab/billing/tests/test_invoices.py::test_totals_apply_credit_before_tax",
+    "lab/billing/tests/test_invoices.py::test_leftover_credit_stays_for_the_following_month",
+    "lab/billing/tests/test_invoices.py::test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+    "lab/billing/tests/test_invoices.py::test_state_changes_follow_the_documented_order",
+    "lab/billing/tests/test_invoices.py::test_malformed_events_are_rejected",
+    "lab/billing/tests/test_invoices.py::test_unknown_things_and_bad_months_get_clear_codes",
+    "lab/billing/tests/test_reminders.py::test_nothing_goes_out_on_the_last_day_of_grace",
+    "lab/billing/tests/test_reminders.py::test_one_message_per_invoice_per_day",
+    "lab/billing/tests/test_reminders.py::test_a_short_relay_outage_is_retried",
+    "lab/billing/tests/test_reminders.py::test_a_long_relay_outage_leaves_the_invoice_waiting",
+    "lab/billing/tests/test_reminders.py::test_settled_invoices_are_left_alone"
+  ],
+  "hidden_test_ids": [
+    "datasets/hidden_tests/tfa4-063/test_hidden.py::test_heavy_metered_use_gets_the_advertised_bulk_rate",
+    "datasets/hidden_tests/tfa4-063/test_hidden.py::test_light_team_storage_pays_the_first_band_rate"
+  ],
+  "variant_group": "tfa4:bulk_rate_and_tier_search",
+  "log_format": "plain",
+  "incident_text": "Small metered customers are charged the bulk call rate, and that bulk rate is now ten times what the rate card advertises. Team storage bills look too low.",
+  "logs": "",
+  "stack_trace": "",
+  "reproduction_steps": [
+    "Open a metered account",
+    "Report 1000 calls in November",
+    "Build the November invoice and read the calls line"
+  ],
+  "compose_files": [
+    "lab/billing/compose.yaml"
+  ],
+  "gold_files": [
+    "lab/billing/defaults.toml",
+    "lab/billing/schemes/volume.py"
+  ],
+  "faults": [
+    {
+      "mechanism": "tier search starts from the open top tier, so it always wins",
+      "cause_class": "application_code",
+      "path": "lab/billing/schemes/volume.py",
+      "target": "reached",
+      "primary": true
+    },
+    {
+      "mechanism": "discounted call rate in the shipped rate card ten times too high",
+      "cause_class": "configuration",
+      "path": "lab/billing/defaults.toml",
+      "target": "billing.plans.metered",
+      "primary": false
+    }
+  ],
+  "causal_explanation": "reached() walks the tiers in reverse, so the open top tier always matches; and the shipped metered top-tier unit is 0.025 instead of 0.0025.",
+  "dependency_path": [
+    "POST /accounts/{id}/invoices",
+    "build_draft",
+    "priced_lines",
+    "price",
+    "reached"
+  ],
+  "expected_diagnosis": "application_code (primary): tier lookup always picks the top tier; also the shipped bulk call rate is wrong",
+  "expected_repair": "search the tiers in rising order and restore unit \"0.0025\"",
+  "expected_repaired_result": "the reproducer and the hidden tests pass",
+  "challenge_tags": [
+    "multiple_faults",
+    "hidden_multi_file",
+    "config_precedence",
+    "dynamic_relationship",
+    "similar_symptom_pair",
+    "indirect_dependency"
+  ],
+  "pair_id": "a4-volume-rate",
+  "difficulty": "very_hard",
+  "builder": "rafique",
+  "build_assistant": "claude-opus-5-5",
+  "label_provenance": "injected by mutation.patch; written by the build assistant at Rafique's instruction",
+  "reviewer_status": "pending"
+}

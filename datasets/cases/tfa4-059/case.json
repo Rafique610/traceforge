@@ -1,0 +1,103 @@
+{
+  "case_id": "tfa4-059",
+  "split": "test",
+  "cause_class": "application_code",
+  "fault_family": "broker_address_default_and_host",
+  "service": "worker",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_config_keys": [
+    "worker.REDIS_PORT"
+  ],
+  "gold_symbols": [
+    {
+      "path": "lab/worker/settings.py",
+      "qualname": "WorkerSettings.redis_port",
+      "start_line": 12,
+      "end_line": 12
+    },
+    {
+      "path": "lab/worker/queue.py",
+      "qualname": "make_client",
+      "start_line": 19,
+      "end_line": 28
+    }
+  ],
+  "distance": 2,
+  "reproducer_id": "datasets/reproducers/tfa4-059/test_symptom.py::test_the_worker_dials_the_broker_it_was_given",
+  "visible_test_ids": [
+    "lab/worker/tests/test_emails.py::test_render_confirmation",
+    "lab/worker/tests/test_queue.py::test_consume_one_job",
+    "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+    "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+    "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+    "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+    "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+    "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+    "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+    "lab/worker/tests/test_settings.py::test_env_overrides",
+    "lab/worker/tests/test_settings.py::test_credentials_required",
+    "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+  ],
+  "hidden_test_ids": [
+    "datasets/hidden_tests/tfa4-059/test_hidden.py::test_the_standard_broker_port_is_announced",
+    "datasets/hidden_tests/tfa4-059/test_hidden.py::test_the_broker_host_is_not_the_database_host"
+  ],
+  "variant_group": "tfa4:broker_address_default_and_host",
+  "log_format": "plain",
+  "incident_text": "On the new host, where the broker and the database run on separate machines, the worker never picks up a confirmation; its log names the broker machine and still nothing arrives.",
+  "logs": "INFO worker.main worker consuming orders:confirm on cache.lab:6380",
+  "stack_trace": "",
+  "reproduction_steps": [
+    "Point the worker at broker host cache.lab",
+    "Start the worker",
+    "Record which address the broker client is opened with"
+  ],
+  "compose_files": [
+    "lab/compose.yaml"
+  ],
+  "gold_files": [
+    "lab/worker/queue.py",
+    "lab/worker/settings.py"
+  ],
+  "faults": [
+    {
+      "mechanism": "broker client opened against the database machine",
+      "cause_class": "application_code",
+      "path": "lab/worker/queue.py",
+      "target": "make_client",
+      "primary": true
+    },
+    {
+      "mechanism": "default broker port off by one",
+      "cause_class": "configuration",
+      "path": "lab/worker/settings.py",
+      "target": "worker.REDIS_PORT",
+      "primary": false
+    }
+  ],
+  "causal_explanation": "make_client passes settings.db_host as the broker host, and the broker port default is 6380 instead of 6379; the startup log prints the configured broker host, which hides the first fault.",
+  "dependency_path": [
+    "worker main",
+    "connect_with_retry",
+    "make_client",
+    "WorkerSettings.redis_port"
+  ],
+  "expected_diagnosis": "application_code (primary): the broker client uses the database host; also the broker port default is wrong",
+  "expected_repair": "use settings.redis_host in make_client and restore redis_port = 6379",
+  "expected_repaired_result": "the reproducer and the hidden tests pass",
+  "challenge_tags": [
+    "multiple_faults",
+    "hidden_multi_file",
+    "config_precedence",
+    "graph_misleads",
+    "identifier_overlap"
+  ],
+  "pair_id": null,
+  "difficulty": "very_hard",
+  "builder": "rafique",
+  "build_assistant": "claude-opus-5-5",
+  "label_provenance": "injected by mutation.patch; written by the build assistant at Rafique's instruction",
+  "reviewer_status": "pending"
+}

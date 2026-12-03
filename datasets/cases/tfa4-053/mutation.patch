@@ -1,0 +1,10 @@
+--- a/lab/worker/queue.py
++++ b/lab/worker/queue.py
+@@ -57,7 +57,6 @@
+     try:
+         job = json.loads(raw)
+         job["order_id"] = int(job["order_id"])
+-        job["type"]
+     except (ValueError, KeyError, TypeError) as exc:
+         raise MalformedJob(f"bad job payload: {raw[:80]!r}") from exc
+     return job

@@ -1,0 +1,11 @@
+--- a/lab/shop_api/app/queue.py
++++ b/lab/shop_api/app/queue.py
+@@ -43,7 +43,7 @@
+         return bool(self.client.ping())
+ 
+     def worker_alive(self) -> bool:
+-        return bool(self.client.exists("worker:heartbeat"))
++        return bool(self.client.exists("worker:heartbeats"))
+ 
+ 
+ def get_queue() -> OrderQueue:

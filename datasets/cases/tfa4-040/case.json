@@ -1,0 +1,84 @@
+{
+  "case_id": "tfa4-040",
+  "split": "test",
+  "cause_class": "application_code",
+  "fault_family": "database_name_from_login",
+  "service": "worker",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_config_keys": [],
+  "gold_symbols": [
+    {
+      "path": "lab/worker/settings.py",
+      "qualname": "WorkerSettings.database_url",
+      "start_line": 27,
+      "end_line": 35
+    }
+  ],
+  "distance": 2,
+  "reproducer_id": "datasets/reproducers/tfa4-040/test_symptom.py::test_the_worker_opens_the_configured_database",
+  "visible_test_ids": [
+    "lab/worker/tests/test_emails.py::test_render_confirmation",
+    "lab/worker/tests/test_queue.py::test_consume_one_job",
+    "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+    "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+    "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+    "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+    "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+    "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+    "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+    "lab/worker/tests/test_settings.py::test_env_overrides",
+    "lab/worker/tests/test_settings.py::test_credentials_required",
+    "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+  ],
+  "hidden_test_ids": [
+    "datasets/hidden_tests/tfa4-040/test_hidden.py::test_name_and_login_stay_separate",
+    "datasets/hidden_tests/tfa4-040/test_hidden.py::test_the_default_database_is_shop"
+  ],
+  "variant_group": "tfa4:database_name_from_login",
+  "log_format": "plain",
+  "incident_text": "Since the release every confirmation job fails with: database \"shopuser\" does not exist. The shop API, configured from the same environment, works.",
+  "logs": "",
+  "stack_trace": "psycopg.OperationalError: connection failed: FATAL:  database \"shopuser\" does not exist",
+  "reproduction_steps": [
+    "Configure the worker with database name orders_live and login probe",
+    "Start the worker",
+    "Read which database it connects to"
+  ],
+  "compose_files": [
+    "lab/compose.yaml"
+  ],
+  "gold_files": [
+    "lab/worker/settings.py"
+  ],
+  "faults": [
+    {
+      "mechanism": "connection address built with the login name as the database name",
+      "cause_class": "application_code",
+      "path": "lab/worker/settings.py",
+      "target": "WorkerSettings.database_url",
+      "primary": true
+    }
+  ],
+  "causal_explanation": "The worker's connection URL passes db_user as the database name, so it connects to a database named after the login, which does not exist.",
+  "dependency_path": [
+    "worker start-up",
+    "main",
+    "WorkerSettings.database_url"
+  ],
+  "expected_diagnosis": "application_code: the connection URL uses the user name as the database",
+  "expected_repair": "pass db_name as the database",
+  "expected_repaired_result": "the reproducer and the hidden tests pass",
+  "challenge_tags": [
+    "identifier_overlap",
+    "combined_clues",
+    "indirect_dependency"
+  ],
+  "pair_id": null,
+  "difficulty": "hard",
+  "builder": "rafique",
+  "build_assistant": "claude-opus-5-5",
+  "label_provenance": "injected by mutation.patch; written by the build assistant at Rafique's instruction",
+  "reviewer_status": "pending"
+}

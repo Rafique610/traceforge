@@ -1,0 +1,8 @@
+--- a/lab/billing/invoicing/levy.py
++++ b/lab/billing/invoicing/levy.py
+@@ -6,4 +6,4 @@
+ 
+ 
+ def tax_on(net: Decimal, rate: Decimal) -> Decimal:
+-    return to_cents(net * rate)
++    return to_cents(net + net * rate)

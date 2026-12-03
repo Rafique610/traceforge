@@ -1,0 +1,11 @@
+--- a/lab/worker/queue.py
++++ b/lab/worker/queue.py
+@@ -23,7 +23,7 @@
+         host=settings.redis_host,
+         port=settings.redis_port,
+         socket_connect_timeout=2,
+-        socket_timeout=BRPOP_TIMEOUT_S + 5,
++        socket_timeout=2,
+         decode_responses=True,
+     )
+ 

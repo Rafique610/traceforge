@@ -1,0 +1,9 @@
+--- a/lab/billing/routes/accounts.py
++++ b/lab/billing/routes/accounts.py
+@@ -39,6 +39,4 @@
+     stored = record_once(
+         session, body.account_id, body.event_id, body.meter, body.quantity, body.at
+     )
+-    if not stored:
+-        response.status_code = 200
+     return {"accepted": stored}

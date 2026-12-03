@@ -1,0 +1,21 @@
+--- a/lab/billing/defaults.toml
++++ b/lab/billing/defaults.toml
+@@ -35,7 +35,7 @@
+     { unit = "0.0025" },
+   ] },
+   { meter = "egress_gb", scheme = "graduated", tiers = [
+-    { up_to = 50, unit = "0.09" },
++    { up_to = 500, unit = "0.09" },
+     { unit = "0.07" },
+   ] },
+ ]
+--- a/lab/billing/usage/rollup.py
++++ b/lab/billing/usage/rollup.py
+@@ -13,6 +13,5 @@
+     rows = session.scalars(select(UsageEvent).where(UsageEvent.account_id == account_id))
+     acc: Counter = Counter()
+     for ev in rows:
+-        if falls_in(ev.at, prd):
+-            acc[ev.meter] += ev.qty
++        acc[ev.meter] += ev.qty
+     return acc

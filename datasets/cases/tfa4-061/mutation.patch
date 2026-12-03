@@ -1,0 +1,19 @@
+--- a/lab/billing/defaults.toml
++++ b/lab/billing/defaults.toml
+@@ -19,7 +19,7 @@
+ [plans.team]
+ base_fee = "49.00"
+ charges = [
+-  { meter = "seats", scheme = "flat", tiers = [{ unit = "12.00" }] },
++  { meter = "seats", scheme = "flat", tiers = [{ unit = "1.20" }] },
+   { meter = "storage_gb", scheme = "volume", tiers = [
+     { up_to = 100, unit = "0.10" },
+     { up_to = 500, unit = "0.08" },
+--- a/lab/billing/schemes/flat.py
++++ b/lab/billing/schemes/flat.py
+@@ -8,4 +8,4 @@
+ 
+ @scheme("flat")
+ def price(qty: int, tiers: list[Tier]) -> Decimal:
+-    return qty * tiers[0].unit
++    return tiers[0].unit

@@ -1,0 +1,11 @@
+--- a/lab/shop_api/app/routes/orders.py
++++ b/lab/shop_api/app/routes/orders.py
+@@ -47,7 +47,7 @@
+ def get_order(order_id: int, session: Session = Depends(get_session)):
+     order = _load(session, order_id)
+     return OrderOut(
+-        id=order.id, status=order.status, total=orders.order_total(order.items)
++        id=order.id, status=order.status, total=sum(i.unit_price for i in order.items)
+     )
+ 
+ 

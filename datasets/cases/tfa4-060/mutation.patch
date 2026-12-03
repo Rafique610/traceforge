@@ -1,0 +1,21 @@
+--- a/lab/billing/defaults.toml
++++ b/lab/billing/defaults.toml
+@@ -1,6 +1,6 @@
+ # Deployment defaults; BILLING_* environment variables win over this file.
+ currency = "EUR"
+-tax_rate = "0.20"
++tax_rate = "0.02"
+ net_days = 14
+ grace_days = 3
+ reminder_attempts = 3
+--- a/lab/billing/invoicing/credits.py
++++ b/lab/billing/invoicing/credits.py
+@@ -7,7 +7,7 @@
+ 
+ 
+ def spend(acct: Account, subtotal: Decimal) -> Decimal:
+-    used = to_cents(max(min(acct.cr_bal, subtotal), ZERO))
++    used = to_cents(subtotal if acct.cr_bal >= subtotal else ZERO)
+     acct.cr_bal = to_cents(acct.cr_bal - used)
+     return used
+ 

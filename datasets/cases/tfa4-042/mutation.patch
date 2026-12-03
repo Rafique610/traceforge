@@ -1,0 +1,8 @@
+--- a/lab/billing/schemes/volume.py
++++ b/lab/billing/schemes/volume.py
+@@ -12,4 +12,4 @@
+ 
+ @scheme("volume")
+ def price(qty: int, tiers: list[Tier]) -> Decimal:
+-    return qty * reached(qty, tiers).unit
++    return qty * tiers[0].unit

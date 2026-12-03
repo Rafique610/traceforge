@@ -1,0 +1,22 @@
+--- a/lab/billing/defaults.toml
++++ b/lab/billing/defaults.toml
+@@ -32,7 +32,7 @@
+ charges = [
+   { meter = "api_calls", scheme = "volume", tiers = [
+     { up_to = 5000, unit = "0.003" },
+-    { unit = "0.0025" },
++    { unit = "0.025" },
+   ] },
+   { meter = "egress_gb", scheme = "graduated", tiers = [
+     { up_to = 50, unit = "0.09" },
+--- a/lab/billing/schemes/volume.py
++++ b/lab/billing/schemes/volume.py
+@@ -7,7 +7,7 @@
+ 
+ 
+ def reached(qty: int, tiers: list[Tier]) -> Tier:
+-    return next(t for t in tiers if t.up_to is None or qty <= t.up_to)
++    return next(t for t in reversed(tiers) if t.up_to is None or qty <= t.up_to)
+ 
+ 
+ @scheme("volume")

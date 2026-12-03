@@ -93,9 +93,10 @@
   "expected_repaired_result": "the reproducer and the hidden tests pass",
   "challenge_tags": [
     "decoy_function",
-    "identifier_overlap"
+    "identifier_overlap",
+    "similar_symptom_pair"
   ],
-  "pair_id": null,
+  "pair_id": "a4-per-piece-wrong",
   "difficulty": "medium",
   "builder": "rafique",
   "build_assistant": "claude-opus-5-5",

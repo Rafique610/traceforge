@@ -83,9 +83,10 @@
   "challenge_tags": [
     "generic_error",
     "state_boundary_async",
-    "indirect_dependency"
+    "indirect_dependency",
+    "similar_symptom_pair"
   ],
-  "pair_id": null,
+  "pair_id": "a4-reminder-not-retried",
   "difficulty": "hard",
   "builder": "rafique",
   "build_assistant": "claude-opus-5-5",

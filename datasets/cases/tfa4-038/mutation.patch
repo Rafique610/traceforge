@@ -1,0 +1,11 @@
+--- a/lab/worker/handlers.py
++++ b/lab/worker/handlers.py
+@@ -20,7 +20,7 @@
+     with factory() as session:
+         order = session.get(Order, job["order_id"])
+         if order is None:
+-            raise OrderNotFound(job["order_id"])
++            return
+         if order.status == "confirmed":
+             return
+         order.status = "confirmed"

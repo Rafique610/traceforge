@@ -1,0 +1,105 @@
+{
+  "case_id": "tfa4-045",
+  "split": "test",
+  "cause_class": "application_code",
+  "fault_family": "catalogue_sorted_by_amount",
+  "service": "shop_api",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_config_keys": [],
+  "gold_symbols": [
+    {
+      "path": "lab/shop_api/app/catalog.py",
+      "qualname": "list_products",
+      "start_line": 9,
+      "end_line": 10
+    }
+  ],
+  "distance": 1,
+  "reproducer_id": "datasets/reproducers/tfa4-045/test_symptom.py::test_the_catalogue_lists_products_in_the_order_they_were_added",
+  "visible_test_ids": [
+    "lab/shop_api/tests/test_api.py::test_empty_catalogue_returns_empty_list",
+    "lab/shop_api/tests/test_api.py::test_list_and_get_product",
+    "lab/shop_api/tests/test_api.py::test_missing_product_is_404",
+    "lab/shop_api/tests/test_api.py::test_create_order_enqueues_job_and_reports_total",
+    "lab/shop_api/tests/test_api.py::test_create_order_validates_input",
+    "lab/shop_api/tests/test_api.py::test_create_order_unknown_product_is_404",
+    "lab/shop_api/tests/test_api.py::test_queue_down_returns_503_and_keeps_pending_order",
+    "lab/shop_api/tests/test_api.py::test_order_total_endpoint",
+    "lab/shop_api/tests/test_api.py::test_order_without_lines_totals_zero",
+    "lab/shop_api/tests/test_api.py::test_health_reports_redis_down",
+    "lab/shop_api/tests/test_api.py::test_health_live_always_ok",
+    "lab/shop_api/tests/test_api.py::test_queue_failure_is_logged_with_traceback",
+    "lab/shop_api/tests/test_api.py::test_validation_failure_is_logged_and_keeps_422_body",
+    "lab/shop_api/tests/test_orders.py::test_checkout_total",
+    "lab/shop_api/tests/test_orders.py::test_total_rounds_half_up_to_two_places",
+    "lab/shop_api/tests/test_orders.py::test_empty_order_total_is_zero",
+    "lab/shop_api/tests/test_orders.py::test_line_total_multiplies",
+    "lab/shop_api/tests/test_orders.py::test_headline_and_counts",
+    "lab/shop_api/tests/test_orders.py::test_average_unit_price",
+    "lab/shop_api/tests/test_orders.py::test_average_unit_price_rejects_zero_units",
+    "lab/shop_api/tests/test_pricing_rules.py::test_reserve_takes_units_and_refuses_shortfall",
+    "lab/shop_api/tests/test_pricing_rules.py::test_low_stock_lists_products_at_or_below_level",
+    "lab/shop_api/tests/test_pricing_rules.py::test_coupon_codes_parse_case_insensitively",
+    "lab/shop_api/tests/test_pricing_rules.py::test_coupon_is_capped_and_unknown_or_expired_is_refused",
+    "lab/shop_api/tests/test_pricing_rules.py::test_discount_shipping_and_tax_amounts",
+    "lab/shop_api/tests/test_pricing_rules.py::test_quote_chains_the_rules_with_default_settings",
+    "lab/shop_api/tests/test_pricing_rules.py::test_quote_with_coupon_and_free_shipping",
+    "lab/shop_api/tests/test_pricing_rules.py::test_order_beyond_stock_is_409_and_saves_nothing",
+    "lab/shop_api/tests/test_pricing_rules.py::test_quote_endpoint_and_unknown_coupon",
+    "lab/shop_api/tests/test_pricing_rules.py::test_low_stock_endpoint",
+    "lab/shop_api/tests/test_settings.py::test_loads_from_env",
+    "lab/shop_api/tests/test_settings.py::test_defaults",
+    "lab/shop_api/tests/test_settings.py::test_credentials_are_required",
+    "lab/shop_api/tests/test_settings.py::test_password_is_not_in_repr",
+    "lab/shop_api/tests/test_settings.py::test_bad_port_rejected"
+  ],
+  "hidden_test_ids": [
+    "datasets/hidden_tests/tfa4-045/test_hidden.py::test_four_products_keep_catalogue_order",
+    "datasets/hidden_tests/tfa4-045/test_hidden.py::test_the_first_listed_is_the_first_added"
+  ],
+  "variant_group": "tfa4:catalogue_sorted_by_amount",
+  "log_format": "plain",
+  "incident_text": "The storefront's product list changes order whenever a product's figure changes; it is supposed to stay in the order products were added.",
+  "logs": "",
+  "stack_trace": "",
+  "reproduction_steps": [
+    "Add three products costing 9.00, 2.00 and 5.00, in that order",
+    "List the products",
+    "Compare the order with the order they were added in"
+  ],
+  "compose_files": [
+    "lab/compose.yaml"
+  ],
+  "gold_files": [
+    "lab/shop_api/app/catalog.py"
+  ],
+  "faults": [
+    {
+      "mechanism": "catalogue read sorted by amount instead of catalogue order",
+      "cause_class": "application_code",
+      "path": "lab/shop_api/app/catalog.py",
+      "target": "list_products",
+      "primary": true
+    }
+  ],
+  "causal_explanation": "The catalogue query orders by price instead of id, so the listing follows the amounts rather than catalogue order.",
+  "dependency_path": [
+    "GET /products",
+    "routes.products.list_products",
+    "catalog.list_products"
+  ],
+  "expected_diagnosis": "application_code: the catalogue query sorts by the wrong column",
+  "expected_repair": "order by Product.id",
+  "expected_repaired_result": "the reproducer and the hidden tests pass",
+  "challenge_tags": [
+    "graph_leads_to_cause",
+    "vocabulary_mismatch",
+    "identifier_overlap"
+  ],
+  "pair_id": null,
+  "difficulty": "medium",
+  "builder": "rafique",
+  "build_assistant": "claude-opus-5-5",
+  "label_provenance": "injected by mutation.patch; written by the build assistant at Rafique's instruction",
+  "reviewer_status": "pending"
+}

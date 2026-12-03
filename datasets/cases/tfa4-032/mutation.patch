@@ -1,0 +1,19 @@
+--- a/lab/shop_api/app/coupons.py
++++ b/lab/shop_api/app/coupons.py
+@@ -1,6 +1,6 @@
+ """Coupon codes: parsed from settings, capped, and only valid until a configured date."""
+ 
+-from datetime import date
++from datetime import date, datetime
+ from decimal import Decimal
+ 
+ from app.pricing import money
+@@ -26,7 +26,7 @@
+ 
+ 
+ def valid_until(raw: str) -> date:
+-    return date.fromisoformat(raw)
++    return datetime.strptime(raw, "%Y-%d-%m").date()
+ 
+ 
+ def discount_pct(code: str, codes: dict[str, int], cap: int, expires: date, today: date) -> int:

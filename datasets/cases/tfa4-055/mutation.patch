@@ -1,0 +1,11 @@
+--- a/lab/billing/routes/accounts.py
++++ b/lab/billing/routes/accounts.py
+@@ -14,8 +14,6 @@
+ 
+ def find_account(session: Session, account_id: int) -> Account:
+     acct = session.get(Account, account_id)
+-    if acct is None:
+-        raise HTTPException(404, "account not found")
+     return acct
+ 
+ 

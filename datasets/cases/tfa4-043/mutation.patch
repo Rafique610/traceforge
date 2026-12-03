@@ -1,0 +1,9 @@
+--- a/lab/billing/dunning/due.py
++++ b/lab/billing/dunning/due.py
+@@ -15,5 +15,5 @@
+ def to_chase(session: Session, today: date, grace_days: int) -> list[Invoice]:
+     open_ones = session.scalars(select(Invoice).where(Invoice.status == "issued"))
+     return [
+-        i for i in open_ones if is_late(i, today, grace_days) and i.reminded_on != today
++        i for i in open_ones if is_late(i, today, grace_days) and i.reminded_on is None
+     ]

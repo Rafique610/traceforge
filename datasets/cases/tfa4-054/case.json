@@ -1,0 +1,85 @@
+{
+  "case_id": "tfa4-054",
+  "split": "test",
+  "cause_class": "application_code",
+  "fault_family": "log_fields_swapped",
+  "service": "worker",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_config_keys": [],
+  "gold_symbols": [
+    {
+      "path": "lab/worker/emails.py",
+      "qualname": "deliver",
+      "start_line": 12,
+      "end_line": 13
+    }
+  ],
+  "distance": 3,
+  "reproducer_id": "datasets/reproducers/tfa4-054/test_symptom.py::test_the_mail_record_names_the_customer",
+  "visible_test_ids": [
+    "lab/worker/tests/test_emails.py::test_render_confirmation",
+    "lab/worker/tests/test_queue.py::test_consume_one_job",
+    "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+    "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+    "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+    "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+    "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+    "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+    "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+    "lab/worker/tests/test_settings.py::test_env_overrides",
+    "lab/worker/tests/test_settings.py::test_credentials_required",
+    "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+  ],
+  "hidden_test_ids": [
+    "datasets/hidden_tests/tfa4-054/test_hidden.py::test_the_record_starts_with_the_address",
+    "datasets/hidden_tests/tfa4-054/test_hidden.py::test_the_record_ends_with_the_message"
+  ],
+  "variant_group": "tfa4:log_fields_swapped",
+  "log_format": "plain",
+  "incident_text": "Support cannot find which customer a confirmation went to: the mail record lists the whole message text as the recipient.",
+  "logs": "INFO worker.handlers confirmed order 66",
+  "stack_trace": "",
+  "reproduction_steps": [
+    "Create a pending order",
+    "Queue its confirmation and run the worker",
+    "Read the mail record"
+  ],
+  "compose_files": [
+    "lab/compose.yaml"
+  ],
+  "gold_files": [
+    "lab/worker/emails.py"
+  ],
+  "faults": [
+    {
+      "mechanism": "recipient and message written into each other's place in the record",
+      "cause_class": "application_code",
+      "path": "lab/worker/emails.py",
+      "target": "deliver",
+      "primary": true
+    }
+  ],
+  "causal_explanation": "The mail log call passes body and recipient in the wrong order, so 'to=' shows the message and 'body=' shows the address.",
+  "dependency_path": [
+    "worker loop",
+    "consume_once",
+    "confirm_order",
+    "deliver"
+  ],
+  "expected_diagnosis": "application_code: the mail log arguments are swapped",
+  "expected_repair": "log to before body",
+  "expected_repaired_result": "the reproducer and the hidden tests pass",
+  "challenge_tags": [
+    "identifier_overlap",
+    "indirect_dependency",
+    "decoy_function"
+  ],
+  "pair_id": null,
+  "difficulty": "medium",
+  "builder": "rafique",
+  "build_assistant": "claude-opus-5-5",
+  "label_provenance": "injected by mutation.patch; written by the build assistant at Rafique's instruction",
+  "reviewer_status": "pending"
+}

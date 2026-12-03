@@ -1,0 +1,11 @@
+--- a/lab/shop_api/app/health.py
++++ b/lab/shop_api/app/health.py
+@@ -21,7 +21,7 @@
+ 
+ def check_redis(queue: OrderQueue) -> str:
+     try:
+-        queue.ping()
++        queue.client
+         return "ok"
+     except Exception as exc:
+         logger.warning("health: dependency check failed: %s", exc)

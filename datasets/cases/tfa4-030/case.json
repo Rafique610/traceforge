@@ -83,9 +83,10 @@
   "challenge_tags": [
     "state_boundary_async",
     "test_link_toward",
-    "indirect_dependency"
+    "indirect_dependency",
+    "similar_symptom_pair"
   ],
-  "pair_id": null,
+  "pair_id": "a4-other-month-usage",
   "difficulty": "medium",
   "builder": "rafique",
   "build_assistant": "claude-opus-5-5",
