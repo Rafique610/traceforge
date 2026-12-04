@@ -1,0 +1,8 @@
+{"case_id": "tfa4-046", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.5, "graph_distance": 1, "semantic_similarity": 0.422}
+broken_reproducer [(0, 1, None, ['test_a_small_order_pays_for_delivery']), (0, 1, None, ['test_a_small_order_pays_for_delivery']), (0, 1, None, ['test_a_small_order_pays_for_delivery'])]
+broken_hidden [(0, 2, None, ['test_a_large_order_is_delivered_free', 'test_the_threshold_itself_is_free'])]
+broken_visible [(31, 4, None, ['test_discount_shipping_and_tax_amounts', 'test_quote_chains_the_rules_with_default_settings', 'test_quote_endpoint_and_unknown_coupon', 'test_quote_with_coupon_and_free_shipping'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(35, 0, None, [])]
+review exit=0

@@ -1,0 +1,128 @@
+{
+  "case_id": "tfa4-050",
+  "manifest_sha256": "0ff810068ba7df4d9bfcc8954298b744d310137c40039d1d88036ea2f573a684",
+  "base_sha_recorded": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "base_sha_now": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_tree_equals_clean": true,
+  "gold_tree_diffs": [],
+  "broken_reproducer": [
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_job_that_keeps_failing_is_kept_for_inspection"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_job_that_keeps_failing_is_kept_for_inspection"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_job_that_keeps_failing_is_kept_for_inspection"
+      ]
+    }
+  ],
+  "broken_hidden": [
+    {
+      "passed": 0,
+      "failed": 2,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_every_exhausted_job_is_parked",
+        "test_the_parked_job_keeps_its_reason"
+      ]
+    }
+  ],
+  "broken_visible": [
+    {
+      "passed": 12,
+      "failed": 2,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_failing_job_retries_three_times_then_dead_letters",
+        "test_unknown_order_is_dead_lettered"
+      ]
+    }
+  ],
+  "gold_reproducer": [
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_hidden": [
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_visible": [
+    {
+      "passed": 14,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "partial_fixes": [],
+  "sandbox_ok": true,
+  "lexical_overlap": 0.0,
+  "graph_distance": 1,
+  "graph_anchors": [
+    "func:main.py::main",
+    "func:tests/conftest.py::FakeRedis.lpush"
+  ],
+  "graph_gold_nodes": [
+    "func:queue.py::consume_once"
+  ],
+  "semantic_similarity": 0.32
+}

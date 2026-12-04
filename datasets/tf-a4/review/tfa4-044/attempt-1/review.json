@@ -1,0 +1,130 @@
+{
+  "case_id": "tfa4-044",
+  "manifest_sha256": "63efa7b2f0623e2ff5ecc39cb2b9ef31f18109368274d2517bff94482d5d471e",
+  "base_sha_recorded": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+  "base_sha_now": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+  "gold_tree_equals_clean": true,
+  "gold_tree_diffs": [],
+  "broken_reproducer": [
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_resent_event_is_not_reported_as_new"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_resent_event_is_not_reported_as_new"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_resent_event_is_not_reported_as_new"
+      ]
+    }
+  ],
+  "broken_hidden": [
+    {
+      "passed": 1,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_repeat_says_it_was_not_taken"
+      ]
+    }
+  ],
+  "broken_visible": [
+    {
+      "passed": 31,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_resent_event_is_counted_only_once"
+      ]
+    }
+  ],
+  "gold_reproducer": [
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_hidden": [
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_visible": [
+    {
+      "passed": 32,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "partial_fixes": [],
+  "sandbox_ok": true,
+  "lexical_overlap": 0.5,
+  "graph_distance": 0,
+  "graph_anchors": [
+    "func:routes/accounts.py::open_account",
+    "func:routes/accounts.py::take_usage",
+    "func:routes/invoices.py::draft_invoice",
+    "func:routes/invoices.py::run_dunning",
+    "func:tests/conftest.py::account",
+    "func:tests/conftest.py::use"
+  ],
+  "graph_gold_nodes": [
+    "func:routes/accounts.py::take_usage"
+  ],
+  "semantic_similarity": 0.37
+}

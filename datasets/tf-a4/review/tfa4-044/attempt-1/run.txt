@@ -1,0 +1,8 @@
+{"case_id": "tfa4-044", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.5, "graph_distance": 0, "semantic_similarity": 0.37}
+broken_reproducer [(0, 1, None, ['test_a_resent_event_is_not_reported_as_new']), (0, 1, None, ['test_a_resent_event_is_not_reported_as_new']), (0, 1, None, ['test_a_resent_event_is_not_reported_as_new'])]
+broken_hidden [(1, 1, None, ['test_a_repeat_says_it_was_not_taken'])]
+broken_visible [(31, 1, None, ['test_a_resent_event_is_counted_only_once'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(32, 0, None, [])]
+review exit=0

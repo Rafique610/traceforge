@@ -1,0 +1,8 @@
+{"case_id": "tfa4-041", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.5, "graph_distance": 2, "semantic_similarity": 0.297}
+broken_reproducer [(0, 1, None, ['test_reported_calls_appear_on_the_invoice']), (0, 1, None, ['test_reported_calls_appear_on_the_invoice']), (0, 1, None, ['test_reported_calls_appear_on_the_invoice'])]
+broken_hidden [(0, 2, None, ['test_metered_transfer_is_charged', 'test_team_seats_are_counted'])]
+broken_visible [(20, 12, None, ['test_a_resent_event_is_counted_only_once', 'test_half_a_cent_rounds_upward', 'test_month_edges_are_half_open_in_universal_time', 'test_stepped_tiers_charge_each_slice_at_its_own_rate[10-10.00]', 'test_stepped_tiers_charge_each_slice_at_its_own_rate[11-10.50]', 'test_stepped_tiers_charge_each_slice_at_its_own_rate[20-15.00]'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(32, 0, None, [])]
+review exit=0

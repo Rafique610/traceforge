@@ -1,0 +1,8 @@
+{"case_id": "tfa4-049", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.0, "graph_distance": 2, "semantic_similarity": 0.273}
+broken_reproducer [(0, 1, None, ['test_a_hopeless_job_gets_every_configured_try']), (0, 1, None, ['test_a_hopeless_job_gets_every_configured_try']), (0, 1, None, ['test_a_hopeless_job_gets_every_configured_try'])]
+broken_hidden [(0, 2, None, ['test_no_retries_means_one_clean_try', 'test_the_last_connect_attempt_is_used'])]
+broken_visible [(12, 2, None, ['test_backoff_delays_double', 'test_failing_job_retries_three_times_then_dead_letters'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(14, 0, None, [])]
+review exit=0

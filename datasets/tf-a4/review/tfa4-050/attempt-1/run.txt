@@ -1,0 +1,8 @@
+{"case_id": "tfa4-050", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.0, "graph_distance": 1, "semantic_similarity": 0.32}
+broken_reproducer [(0, 1, None, ['test_a_job_that_keeps_failing_is_kept_for_inspection']), (0, 1, None, ['test_a_job_that_keeps_failing_is_kept_for_inspection']), (0, 1, None, ['test_a_job_that_keeps_failing_is_kept_for_inspection'])]
+broken_hidden [(0, 2, None, ['test_every_exhausted_job_is_parked', 'test_the_parked_job_keeps_its_reason'])]
+broken_visible [(12, 2, None, ['test_failing_job_retries_three_times_then_dead_letters', 'test_unknown_order_is_dead_lettered'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(14, 0, None, [])]
+review exit=0

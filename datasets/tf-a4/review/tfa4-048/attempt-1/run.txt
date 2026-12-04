@@ -1,0 +1,8 @@
+{"case_id": "tfa4-048", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.25, "graph_distance": 2, "semantic_similarity": 0.45}
+broken_reproducer [(0, 1, None, ['test_a_running_worker_is_reported_healthy']), (0, 1, None, ['test_a_running_worker_is_reported_healthy']), (0, 1, None, ['test_a_running_worker_is_reported_healthy'])]
+broken_hidden [(0, 2, None, ['test_health_is_ok_with_a_live_worker', 'test_the_probe_asks_for_the_worker_key'])]
+broken_visible [(35, 0, None, [])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(35, 0, None, [])]
+review exit=0
