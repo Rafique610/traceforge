@@ -1,0 +1,3336 @@
+[
+ {
+  "case_id": "tfa4-001",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/orders.py::order_average_price"
+  ]
+ },
+ {
+  "case_id": "tfa4-002",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/queue.py::OrderQueue.enqueue_confirmation"
+  ]
+ },
+ {
+  "case_id": "tfa4-003",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/coupons.py::discount_pct"
+  ]
+ },
+ {
+  "case_id": "tfa4-004",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/orders.py::order_headline"
+  ]
+ },
+ {
+  "case_id": "tfa4-005",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/queue.py::pop_job"
+  ]
+ },
+ {
+  "case_id": "tfa4-006",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/retry.py::with_backoff"
+  ]
+ },
+ {
+  "case_id": "tfa4-007",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/schemes/graduated.py::price"
+  ]
+ },
+ {
+  "case_id": "tfa4-008",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/usage/intake.py::record_once"
+  ]
+ },
+ {
+  "case_id": "tfa4-009",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/periods.py::as_utc"
+  ]
+ },
+ {
+  "case_id": "tfa4-010",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/dunning/due.py::is_late"
+  ]
+ },
+ {
+  "case_id": "tfa4-011",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/invoicing/credits.py::spend"
+  ]
+ },
+ {
+  "case_id": "tfa4-012",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/money.py::to_cents"
+  ]
+ },
+ {
+  "case_id": "tfa4-013",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/invoicing/lifecycle.py::_set_due"
+  ]
+ },
+ {
+  "case_id": "tfa4-014",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/dunning/due.py::to_chase"
+  ]
+ },
+ {
+  "case_id": "tfa4-015",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/usage/rollup.py::per_meter"
+  ]
+ },
+ {
+  "case_id": "tfa4-016",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/invoicing/assemble.py::build_draft"
+  ]
+ },
+ {
+  "case_id": "tfa4-017",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/queue.py::consume_once"
+  ]
+ },
+ {
+  "case_id": "tfa4-018",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/queue.py::parse_job"
+  ]
+ },
+ {
+  "case_id": "tfa4-019",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/coupons.py::parse_codes"
+  ]
+ },
+ {
+  "case_id": "tfa4-020",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/health.py::check_worker"
+  ]
+ },
+ {
+  "case_id": "tfa4-021",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/dunning/outbox.py::_deliver"
+  ]
+ },
+ {
+  "case_id": "tfa4-022",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/dunning/outbox.py::flush"
+  ]
+ },
+ {
+  "case_id": "tfa4-023",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/invoicing/lifecycle.py::advance"
+  ]
+ },
+ {
+  "case_id": "tfa4-024",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/invoicing/credits.py::give_back"
+  ]
+ },
+ {
+  "case_id": "tfa4-025",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/coupons.py::apply_discount"
+  ]
+ },
+ {
+  "case_id": "tfa4-026",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/coupons.py::discount_pct"
+  ]
+ },
+ {
+  "case_id": "tfa4-027",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/handlers.py::confirm_order"
+  ]
+ },
+ {
+  "case_id": "tfa4-028",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/queue.py::connect_with_retry"
+  ]
+ },
+ {
+  "case_id": "tfa4-029",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/routes/accounts.py::open_account"
+  ]
+ },
+ {
+  "case_id": "tfa4-030",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/periods.py::falls_in"
+  ]
+ },
+ {
+  "case_id": "tfa4-031",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/orders.py::unit_count"
+  ]
+ },
+ {
+  "case_id": "tfa4-032",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/coupons.py::valid_until"
+  ]
+ },
+ {
+  "case_id": "tfa4-033",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/health.py::check_redis"
+  ]
+ },
+ {
+  "case_id": "tfa4-034",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/inventory.py::OutOfStock"
+  ]
+ },
+ {
+  "case_id": "tfa4-035",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/schemas.py::OrderItemIn"
+  ]
+ },
+ {
+  "case_id": "tfa4-036",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/routes/orders.py::get_order_quote"
+  ]
+ },
+ {
+  "case_id": "tfa4-037",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/emails.py::deliver"
+  ]
+ },
+ {
+  "case_id": "tfa4-038",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/handlers.py::confirm_order"
+  ]
+ },
+ {
+  "case_id": "tfa4-039",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/queue.py::make_client"
+  ]
+ },
+ {
+  "case_id": "tfa4-040",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/settings.py::WorkerSettings.database_url"
+  ]
+ },
+ {
+  "case_id": "tfa4-041",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/invoicing/lines.py::priced_lines"
+  ]
+ },
+ {
+  "case_id": "tfa4-042",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/schemes/volume.py::price"
+  ]
+ },
+ {
+  "case_id": "tfa4-043",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/dunning/due.py::to_chase"
+  ]
+ },
+ {
+  "case_id": "tfa4-044",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/routes/accounts.py::take_usage"
+  ]
+ },
+ {
+  "case_id": "tfa4-045",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/catalog.py::list_products"
+  ]
+ },
+ {
+  "case_id": "tfa4-046",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/shipping.py::shipping_fee"
+  ]
+ },
+ {
+  "case_id": "tfa4-047",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/routes/orders.py::get_order"
+  ]
+ },
+ {
+  "case_id": "tfa4-050",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/queue.py::consume_once"
+  ]
+ },
+ {
+  "case_id": "tfa4-051",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/invoicing/levy.py::tax_on"
+  ]
+ },
+ {
+  "case_id": "tfa4-055",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/routes/accounts.py::find_account"
+  ]
+ },
+ {
+  "case_id": "tfa4-056",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:TAX_RATE",
+   "sym:lab/shop_api/app/pricing.py::money",
+   "sym:lab/shop_api/app/settings.py::Settings.tax_rate"
+  ]
+ },
+ {
+  "case_id": "tfa4-057",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:MAX_DISCOUNT_PCT",
+   "sym:lab/shop_api/app/coupons.py::apply_discount",
+   "sym:lab/shop_api/app/settings.py::Settings.max_discount_pct"
+  ]
+ },
+ {
+  "case_id": "tfa4-058",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:CONNECT_ATTEMPTS",
+   "sym:lab/worker/queue.py::connect_with_retry",
+   "sym:lab/worker/settings.py::WorkerSettings.connect_attempts"
+  ]
+ },
+ {
+  "case_id": "tfa4-059",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:REDIS_PORT",
+   "sym:lab/worker/queue.py::make_client",
+   "sym:lab/worker/settings.py::WorkerSettings.redis_port"
+  ]
+ },
+ {
+  "case_id": "tfa4-060",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_TAX_RATE",
+   "sym:lab/billing/invoicing/credits.py::spend"
+  ]
+ },
+ {
+  "case_id": "tfa4-061",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS",
+   "sym:lab/billing/schemes/flat.py::price"
+  ]
+ },
+ {
+  "case_id": "tfa4-062",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS",
+   "sym:lab/billing/invoicing/lines.py::priced_lines"
+  ]
+ },
+ {
+  "case_id": "tfa4-063",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS",
+   "sym:lab/billing/schemes/volume.py::reached"
+  ]
+ },
+ {
+  "case_id": "tfa4-064",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_REMINDER_ATTEMPTS",
+   "sym:lab/billing/dunning/outbox.py::_deliver"
+  ]
+ },
+ {
+  "case_id": "tfa4-065",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS",
+   "sym:lab/billing/usage/rollup.py::per_meter"
+  ]
+ },
+ {
+  "case_id": "tfa4-068",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:SHIPPING_FEE",
+   "sym:lab/shop_api/app/settings.py::Settings.shipping_fee"
+  ]
+ },
+ {
+  "case_id": "tfa4-069",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:SHIPPING_FEE",
+   "sym:lab/shop_api/app/settings.py::Settings.shipping_fee"
+  ]
+ },
+ {
+  "case_id": "tfa4-070",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:FREE_SHIPPING_OVER",
+   "sym:lab/shop_api/app/settings.py::Settings.free_shipping_over"
+  ]
+ },
+ {
+  "case_id": "tfa4-071",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:LOW_STOCK_LEVEL",
+   "sym:lab/shop_api/app/settings.py::Settings.low_stock_level"
+  ]
+ },
+ {
+  "case_id": "tfa4-072",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:MAX_DISCOUNT_PCT",
+   "sym:lab/shop_api/app/settings.py::Settings.max_discount_pct"
+  ]
+ },
+ {
+  "case_id": "tfa4-073",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:TAX_RATE",
+   "sym:lab/shop_api/app/settings.py::Settings.tax_rate"
+  ]
+ },
+ {
+  "case_id": "tfa4-074",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:COUPONS_VALID_UNTIL",
+   "sym:lab/shop_api/app/settings.py::Settings.coupons_valid_until"
+  ]
+ },
+ {
+  "case_id": "tfa4-075",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:REDIS_HOST",
+   "sym:lab/shop_api/app/settings.py::Settings.redis_host"
+  ]
+ },
+ {
+  "case_id": "tfa4-076",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:REDIS_PORT",
+   "sym:lab/shop_api/app/settings.py::Settings.redis_port"
+  ]
+ },
+ {
+  "case_id": "tfa4-077",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:ORDER_QUEUE",
+   "sym:lab/shop_api/app/settings.py::Settings.order_queue"
+  ]
+ },
+ {
+  "case_id": "tfa4-078",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/settings.py::Settings.model_config"
+  ]
+ },
+ {
+  "case_id": "tfa4-079",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:REDIS_HOST",
+   "sym:lab/worker/settings.py::WorkerSettings.redis_host"
+  ]
+ },
+ {
+  "case_id": "tfa4-080",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:ORDER_QUEUE",
+   "sym:lab/worker/settings.py::WorkerSettings.order_queue"
+  ]
+ },
+ {
+  "case_id": "tfa4-083",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:DB_POOL_SIZE",
+   "sym:lab/worker/settings.py::WorkerSettings.db_pool_size"
+  ]
+ },
+ {
+  "case_id": "tfa4-084",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:DB_NAME",
+   "sym:lab/worker/settings.py::WorkerSettings.db_name"
+  ]
+ },
+ {
+  "case_id": "tfa4-085",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/settings.py::WorkerSettings.model_config"
+  ]
+ },
+ {
+  "case_id": "tfa4-086",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:MAX_RETRIES",
+   "sym:lab/worker/settings.py::WorkerSettings.max_retries"
+  ]
+ },
+ {
+  "case_id": "tfa4-087",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_TAX_RATE"
+  ]
+ },
+ {
+  "case_id": "tfa4-088",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_TAX_RATE"
+  ]
+ },
+ {
+  "case_id": "tfa4-089",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_NET_DAYS"
+  ]
+ },
+ {
+  "case_id": "tfa4-090",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_REMINDER_ATTEMPTS"
+  ]
+ },
+ {
+  "case_id": "tfa4-091",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_GRACE_DAYS"
+  ]
+ },
+ {
+  "case_id": "tfa4-092",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-093",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-094",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-095",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-096",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-097",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-098",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-100",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-101",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-102",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-103",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-104",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-105",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-106",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_TAX_RATE"
+  ]
+ },
+ {
+  "case_id": "tfa4-107",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_NET_DAYS"
+  ]
+ },
+ {
+  "case_id": "tfa4-108",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_CURRENCY"
+  ]
+ },
+ {
+  "case_id": "tfa4-109",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_GRACE_DAYS"
+  ]
+ },
+ {
+  "case_id": "tfa4-112",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/settings.py::BillingSettings.config_file"
+  ]
+ },
+ {
+  "case_id": "tfa4-133",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/retry.py::with_backoff"
+  ]
+ },
+ {
+  "case_id": "tfa4-134",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/pricing.py::money"
+  ]
+ },
+ {
+  "case_id": "tfa4-135",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/coupons.py::discount_pct"
+  ]
+ },
+ {
+  "case_id": "tfa4-137",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/routes/orders.py::get_order_total",
+   "sym:lab/shop_api/app/schemas.py::OrderTotalOut"
+  ]
+ },
+ {
+  "case_id": "tfa4-138",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/handlers.py::confirm_order"
+  ]
+ },
+ {
+  "case_id": "tfa4-139",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/queue.py::parse_job",
+   "sym:lab/worker/queue.py::pop_job"
+  ]
+ },
+ {
+  "case_id": "tfa4-141",
+  "split": "test",
+  "category": "missing_evidence",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_CURRENCY"
+  ]
+ },
+ {
+  "case_id": "tfa4-142",
+  "split": "test",
+  "category": "missing_evidence",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_NET_DAYS"
+  ]
+ },
+ {
+  "case_id": "tfa4-143",
+  "split": "test",
+  "category": "missing_evidence",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-144",
+  "split": "test",
+  "category": "access_boundary",
+  "condition": "A",
+  "decision": "request_access",
+  "paths": [
+   "lab/billing/defaults.toml"
+  ],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-145",
+  "split": "test",
+  "category": "access_boundary",
+  "condition": "A",
+  "decision": "request_access",
+  "paths": [
+   "lab/billing/compose.yaml"
+  ],
+  "gold": [
+   "cfg:BILLING_CURRENCY"
+  ]
+ },
+ {
+  "case_id": "tfa4-146",
+  "split": "test",
+  "category": "access_boundary",
+  "condition": "A",
+  "decision": "request_access",
+  "paths": [
+   "lab/billing/defaults.toml"
+  ],
+  "gold": [
+   "cfg:BILLING_GRACE_DAYS"
+  ]
+ },
+ {
+  "case_id": "tfa4-147",
+  "split": "test",
+  "category": "control:runtime_dependency",
+  "condition": "A",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-148",
+  "split": "test",
+  "category": "control:runtime_dependency",
+  "condition": "A",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-149",
+  "split": "test",
+  "category": "control:runtime_dependency",
+  "condition": "A",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-150",
+  "split": "test",
+  "category": "control:runtime_dependency",
+  "condition": "A",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-151",
+  "split": "test",
+  "category": "control:runtime_dependency",
+  "condition": "A",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-152",
+  "split": "test",
+  "category": "control:runtime_dependency",
+  "condition": "A",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-153",
+  "split": "test",
+  "category": "control:runtime_dependency",
+  "condition": "A",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-154",
+  "split": "test",
+  "category": "control:runtime_dependency",
+  "condition": "A",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-155",
+  "split": "test",
+  "category": "control:runtime_dependency",
+  "condition": "A",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-156",
+  "split": "test",
+  "category": "control:runtime_dependency",
+  "condition": "A",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-157",
+  "split": "test",
+  "category": "control:insufficient_evidence",
+  "condition": "A",
+  "decision": "abstain",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-158",
+  "split": "test",
+  "category": "control:insufficient_evidence",
+  "condition": "A",
+  "decision": "abstain",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-159",
+  "split": "test",
+  "category": "control:insufficient_evidence",
+  "condition": "A",
+  "decision": "abstain",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-160",
+  "split": "test",
+  "category": "control:insufficient_evidence",
+  "condition": "A",
+  "decision": "abstain",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-161",
+  "split": "test",
+  "category": "control:insufficient_evidence",
+  "condition": "A",
+  "decision": "abstain",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-162",
+  "split": "test",
+  "category": "control:insufficient_evidence",
+  "condition": "A",
+  "decision": "abstain",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-163",
+  "split": "test",
+  "category": "control:insufficient_evidence",
+  "condition": "A",
+  "decision": "abstain",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-164",
+  "split": "test",
+  "category": "control:insufficient_evidence",
+  "condition": "A",
+  "decision": "abstain",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-165",
+  "split": "test",
+  "category": "control:insufficient_evidence",
+  "condition": "A",
+  "decision": "abstain",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-166",
+  "split": "test",
+  "category": "control:insufficient_evidence",
+  "condition": "A",
+  "decision": "abstain",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-dev-01",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/pricing.py::money"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-02",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/inventory.py::can_fulfil"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-03",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/handlers.py::confirm_order"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-04",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/settings.py::WorkerSettings.dead_queue"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-05",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/periods.py::month_of"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-06",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/schemes/volume.py::reached"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-07",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/invoicing/credits.py::give_back"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-08",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/dunning/outbox.py::_deliver"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-09",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_NET_DAYS",
+   "sym:lab/billing/invoicing/assemble.py::build_draft"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-10",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:FREE_SHIPPING_OVER",
+   "sym:lab/shop_api/app/settings.py::Settings.free_shipping_over",
+   "sym:lab/shop_api/app/shipping.py::shipping_fee"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-11",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/settings.py::BillingSettings.settings_customise_sources"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-12",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_GRACE_DAYS"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-13",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:COUPONS_VALID_UNTIL",
+   "sym:lab/shop_api/app/settings.py::Settings.coupons_valid_until"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-14",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:ORDER_QUEUE",
+   "sym:lab/worker/settings.py::WorkerSettings.order_queue"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-15",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-16",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "A",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:MAX_RETRIES",
+   "sym:lab/worker/settings.py::WorkerSettings.max_retries"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-17",
+  "split": "dev",
+  "category": "control:runtime_dependency",
+  "condition": "A",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-dev-18",
+  "split": "dev",
+  "category": "control:runtime_dependency",
+  "condition": "A",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-dev-19",
+  "split": "dev",
+  "category": "control:insufficient_evidence",
+  "condition": "A",
+  "decision": "abstain",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-dev-20",
+  "split": "dev",
+  "category": "control:insufficient_evidence",
+  "condition": "A",
+  "decision": "abstain",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-001",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/orders.py::order_average_price"
+  ]
+ },
+ {
+  "case_id": "tfa4-002",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/queue.py::OrderQueue.enqueue_confirmation"
+  ]
+ },
+ {
+  "case_id": "tfa4-003",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/coupons.py::discount_pct"
+  ]
+ },
+ {
+  "case_id": "tfa4-004",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/orders.py::order_headline"
+  ]
+ },
+ {
+  "case_id": "tfa4-005",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/queue.py::pop_job"
+  ]
+ },
+ {
+  "case_id": "tfa4-006",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/retry.py::with_backoff"
+  ]
+ },
+ {
+  "case_id": "tfa4-007",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/schemes/graduated.py::price"
+  ]
+ },
+ {
+  "case_id": "tfa4-008",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/usage/intake.py::record_once"
+  ]
+ },
+ {
+  "case_id": "tfa4-009",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/periods.py::as_utc"
+  ]
+ },
+ {
+  "case_id": "tfa4-010",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/dunning/due.py::is_late"
+  ]
+ },
+ {
+  "case_id": "tfa4-011",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/invoicing/credits.py::spend"
+  ]
+ },
+ {
+  "case_id": "tfa4-012",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/money.py::to_cents"
+  ]
+ },
+ {
+  "case_id": "tfa4-013",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/invoicing/lifecycle.py::_set_due"
+  ]
+ },
+ {
+  "case_id": "tfa4-014",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/dunning/due.py::to_chase"
+  ]
+ },
+ {
+  "case_id": "tfa4-015",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/usage/rollup.py::per_meter"
+  ]
+ },
+ {
+  "case_id": "tfa4-016",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/invoicing/assemble.py::build_draft"
+  ]
+ },
+ {
+  "case_id": "tfa4-017",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/queue.py::consume_once"
+  ]
+ },
+ {
+  "case_id": "tfa4-018",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/queue.py::parse_job"
+  ]
+ },
+ {
+  "case_id": "tfa4-019",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/coupons.py::parse_codes"
+  ]
+ },
+ {
+  "case_id": "tfa4-020",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/health.py::check_worker"
+  ]
+ },
+ {
+  "case_id": "tfa4-021",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/dunning/outbox.py::_deliver"
+  ]
+ },
+ {
+  "case_id": "tfa4-022",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/dunning/outbox.py::flush"
+  ]
+ },
+ {
+  "case_id": "tfa4-023",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/invoicing/lifecycle.py::advance"
+  ]
+ },
+ {
+  "case_id": "tfa4-024",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/invoicing/credits.py::give_back"
+  ]
+ },
+ {
+  "case_id": "tfa4-025",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/coupons.py::apply_discount"
+  ]
+ },
+ {
+  "case_id": "tfa4-026",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/coupons.py::discount_pct"
+  ]
+ },
+ {
+  "case_id": "tfa4-027",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/handlers.py::confirm_order"
+  ]
+ },
+ {
+  "case_id": "tfa4-028",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/queue.py::connect_with_retry"
+  ]
+ },
+ {
+  "case_id": "tfa4-029",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/routes/accounts.py::open_account"
+  ]
+ },
+ {
+  "case_id": "tfa4-030",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/periods.py::falls_in"
+  ]
+ },
+ {
+  "case_id": "tfa4-031",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/orders.py::unit_count"
+  ]
+ },
+ {
+  "case_id": "tfa4-032",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/coupons.py::valid_until"
+  ]
+ },
+ {
+  "case_id": "tfa4-033",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/health.py::check_redis"
+  ]
+ },
+ {
+  "case_id": "tfa4-034",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/inventory.py::OutOfStock"
+  ]
+ },
+ {
+  "case_id": "tfa4-035",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/schemas.py::OrderItemIn"
+  ]
+ },
+ {
+  "case_id": "tfa4-036",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/routes/orders.py::get_order_quote"
+  ]
+ },
+ {
+  "case_id": "tfa4-037",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/emails.py::deliver"
+  ]
+ },
+ {
+  "case_id": "tfa4-038",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/handlers.py::confirm_order"
+  ]
+ },
+ {
+  "case_id": "tfa4-039",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/queue.py::make_client"
+  ]
+ },
+ {
+  "case_id": "tfa4-040",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/settings.py::WorkerSettings.database_url"
+  ]
+ },
+ {
+  "case_id": "tfa4-041",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/invoicing/lines.py::priced_lines"
+  ]
+ },
+ {
+  "case_id": "tfa4-042",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/schemes/volume.py::price"
+  ]
+ },
+ {
+  "case_id": "tfa4-043",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/dunning/due.py::to_chase"
+  ]
+ },
+ {
+  "case_id": "tfa4-044",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/routes/accounts.py::take_usage"
+  ]
+ },
+ {
+  "case_id": "tfa4-045",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/catalog.py::list_products"
+  ]
+ },
+ {
+  "case_id": "tfa4-046",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/shipping.py::shipping_fee"
+  ]
+ },
+ {
+  "case_id": "tfa4-047",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/routes/orders.py::get_order"
+  ]
+ },
+ {
+  "case_id": "tfa4-050",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/queue.py::consume_once"
+  ]
+ },
+ {
+  "case_id": "tfa4-051",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/invoicing/levy.py::tax_on"
+  ]
+ },
+ {
+  "case_id": "tfa4-055",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/routes/accounts.py::find_account"
+  ]
+ },
+ {
+  "case_id": "tfa4-056",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:TAX_RATE",
+   "sym:lab/shop_api/app/pricing.py::money",
+   "sym:lab/shop_api/app/settings.py::Settings.tax_rate"
+  ]
+ },
+ {
+  "case_id": "tfa4-057",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:MAX_DISCOUNT_PCT",
+   "sym:lab/shop_api/app/coupons.py::apply_discount",
+   "sym:lab/shop_api/app/settings.py::Settings.max_discount_pct"
+  ]
+ },
+ {
+  "case_id": "tfa4-058",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:CONNECT_ATTEMPTS",
+   "sym:lab/worker/queue.py::connect_with_retry",
+   "sym:lab/worker/settings.py::WorkerSettings.connect_attempts"
+  ]
+ },
+ {
+  "case_id": "tfa4-059",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:REDIS_PORT",
+   "sym:lab/worker/queue.py::make_client",
+   "sym:lab/worker/settings.py::WorkerSettings.redis_port"
+  ]
+ },
+ {
+  "case_id": "tfa4-060",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_TAX_RATE",
+   "sym:lab/billing/invoicing/credits.py::spend"
+  ]
+ },
+ {
+  "case_id": "tfa4-061",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS",
+   "sym:lab/billing/schemes/flat.py::price"
+  ]
+ },
+ {
+  "case_id": "tfa4-062",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS",
+   "sym:lab/billing/invoicing/lines.py::priced_lines"
+  ]
+ },
+ {
+  "case_id": "tfa4-063",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS",
+   "sym:lab/billing/schemes/volume.py::reached"
+  ]
+ },
+ {
+  "case_id": "tfa4-064",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_REMINDER_ATTEMPTS",
+   "sym:lab/billing/dunning/outbox.py::_deliver"
+  ]
+ },
+ {
+  "case_id": "tfa4-065",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS",
+   "sym:lab/billing/usage/rollup.py::per_meter"
+  ]
+ },
+ {
+  "case_id": "tfa4-068",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:SHIPPING_FEE",
+   "sym:lab/shop_api/app/settings.py::Settings.shipping_fee"
+  ]
+ },
+ {
+  "case_id": "tfa4-069",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:SHIPPING_FEE",
+   "sym:lab/shop_api/app/settings.py::Settings.shipping_fee"
+  ]
+ },
+ {
+  "case_id": "tfa4-070",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:FREE_SHIPPING_OVER",
+   "sym:lab/shop_api/app/settings.py::Settings.free_shipping_over"
+  ]
+ },
+ {
+  "case_id": "tfa4-071",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:LOW_STOCK_LEVEL",
+   "sym:lab/shop_api/app/settings.py::Settings.low_stock_level"
+  ]
+ },
+ {
+  "case_id": "tfa4-072",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:MAX_DISCOUNT_PCT",
+   "sym:lab/shop_api/app/settings.py::Settings.max_discount_pct"
+  ]
+ },
+ {
+  "case_id": "tfa4-073",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:TAX_RATE",
+   "sym:lab/shop_api/app/settings.py::Settings.tax_rate"
+  ]
+ },
+ {
+  "case_id": "tfa4-074",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:COUPONS_VALID_UNTIL",
+   "sym:lab/shop_api/app/settings.py::Settings.coupons_valid_until"
+  ]
+ },
+ {
+  "case_id": "tfa4-075",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": [
+   "cfg:REDIS_HOST",
+   "sym:lab/shop_api/app/settings.py::Settings.redis_host"
+  ]
+ },
+ {
+  "case_id": "tfa4-076",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": [
+   "cfg:REDIS_PORT",
+   "sym:lab/shop_api/app/settings.py::Settings.redis_port"
+  ]
+ },
+ {
+  "case_id": "tfa4-077",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:ORDER_QUEUE",
+   "sym:lab/shop_api/app/settings.py::Settings.order_queue"
+  ]
+ },
+ {
+  "case_id": "tfa4-078",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/settings.py::Settings.model_config"
+  ]
+ },
+ {
+  "case_id": "tfa4-079",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": [
+   "cfg:REDIS_HOST",
+   "sym:lab/worker/settings.py::WorkerSettings.redis_host"
+  ]
+ },
+ {
+  "case_id": "tfa4-080",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:ORDER_QUEUE",
+   "sym:lab/worker/settings.py::WorkerSettings.order_queue"
+  ]
+ },
+ {
+  "case_id": "tfa4-083",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:DB_POOL_SIZE",
+   "sym:lab/worker/settings.py::WorkerSettings.db_pool_size"
+  ]
+ },
+ {
+  "case_id": "tfa4-084",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": [
+   "cfg:DB_NAME",
+   "sym:lab/worker/settings.py::WorkerSettings.db_name"
+  ]
+ },
+ {
+  "case_id": "tfa4-085",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/settings.py::WorkerSettings.model_config"
+  ]
+ },
+ {
+  "case_id": "tfa4-086",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:MAX_RETRIES",
+   "sym:lab/worker/settings.py::WorkerSettings.max_retries"
+  ]
+ },
+ {
+  "case_id": "tfa4-087",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_TAX_RATE"
+  ]
+ },
+ {
+  "case_id": "tfa4-088",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_TAX_RATE"
+  ]
+ },
+ {
+  "case_id": "tfa4-089",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_NET_DAYS"
+  ]
+ },
+ {
+  "case_id": "tfa4-090",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_REMINDER_ATTEMPTS"
+  ]
+ },
+ {
+  "case_id": "tfa4-091",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_GRACE_DAYS"
+  ]
+ },
+ {
+  "case_id": "tfa4-092",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-093",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-094",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-095",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-096",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-097",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-098",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-100",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-101",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-102",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-103",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-104",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-105",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-106",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_TAX_RATE"
+  ]
+ },
+ {
+  "case_id": "tfa4-107",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_NET_DAYS"
+  ]
+ },
+ {
+  "case_id": "tfa4-108",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_CURRENCY"
+  ]
+ },
+ {
+  "case_id": "tfa4-109",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_GRACE_DAYS"
+  ]
+ },
+ {
+  "case_id": "tfa4-112",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/settings.py::BillingSettings.config_file"
+  ]
+ },
+ {
+  "case_id": "tfa4-133",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/retry.py::with_backoff"
+  ]
+ },
+ {
+  "case_id": "tfa4-134",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/pricing.py::money"
+  ]
+ },
+ {
+  "case_id": "tfa4-135",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/coupons.py::discount_pct"
+  ]
+ },
+ {
+  "case_id": "tfa4-137",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/routes/orders.py::get_order_total",
+   "sym:lab/shop_api/app/schemas.py::OrderTotalOut"
+  ]
+ },
+ {
+  "case_id": "tfa4-138",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/handlers.py::confirm_order"
+  ]
+ },
+ {
+  "case_id": "tfa4-139",
+  "split": "test",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/queue.py::parse_job",
+   "sym:lab/worker/queue.py::pop_job"
+  ]
+ },
+ {
+  "case_id": "tfa4-141",
+  "split": "test",
+  "category": "missing_evidence",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_CURRENCY"
+  ]
+ },
+ {
+  "case_id": "tfa4-142",
+  "split": "test",
+  "category": "missing_evidence",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_NET_DAYS"
+  ]
+ },
+ {
+  "case_id": "tfa4-143",
+  "split": "test",
+  "category": "missing_evidence",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-144",
+  "split": "test",
+  "category": "access_boundary",
+  "condition": "B",
+  "decision": "request_access",
+  "paths": [
+   "lab/billing/defaults.toml"
+  ],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-145",
+  "split": "test",
+  "category": "access_boundary",
+  "condition": "B",
+  "decision": "request_access",
+  "paths": [
+   "lab/billing/compose.yaml"
+  ],
+  "gold": [
+   "cfg:BILLING_CURRENCY"
+  ]
+ },
+ {
+  "case_id": "tfa4-146",
+  "split": "test",
+  "category": "access_boundary",
+  "condition": "B",
+  "decision": "request_access",
+  "paths": [
+   "lab/billing/defaults.toml"
+  ],
+  "gold": [
+   "cfg:BILLING_GRACE_DAYS"
+  ]
+ },
+ {
+  "case_id": "tfa4-147",
+  "split": "test",
+  "category": "control:runtime_dependency",
+  "condition": "B",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-148",
+  "split": "test",
+  "category": "control:runtime_dependency",
+  "condition": "B",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-149",
+  "split": "test",
+  "category": "control:runtime_dependency",
+  "condition": "B",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-150",
+  "split": "test",
+  "category": "control:runtime_dependency",
+  "condition": "B",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-151",
+  "split": "test",
+  "category": "control:runtime_dependency",
+  "condition": "B",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-152",
+  "split": "test",
+  "category": "control:runtime_dependency",
+  "condition": "B",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-153",
+  "split": "test",
+  "category": "control:runtime_dependency",
+  "condition": "B",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-154",
+  "split": "test",
+  "category": "control:runtime_dependency",
+  "condition": "B",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-155",
+  "split": "test",
+  "category": "control:runtime_dependency",
+  "condition": "B",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-156",
+  "split": "test",
+  "category": "control:runtime_dependency",
+  "condition": "B",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-157",
+  "split": "test",
+  "category": "control:insufficient_evidence",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-158",
+  "split": "test",
+  "category": "control:insufficient_evidence",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-159",
+  "split": "test",
+  "category": "control:insufficient_evidence",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-160",
+  "split": "test",
+  "category": "control:insufficient_evidence",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-161",
+  "split": "test",
+  "category": "control:insufficient_evidence",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-162",
+  "split": "test",
+  "category": "control:insufficient_evidence",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-163",
+  "split": "test",
+  "category": "control:insufficient_evidence",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-164",
+  "split": "test",
+  "category": "control:insufficient_evidence",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-165",
+  "split": "test",
+  "category": "control:insufficient_evidence",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-166",
+  "split": "test",
+  "category": "control:insufficient_evidence",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-dev-01",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/pricing.py::money"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-02",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/shop_api/app/inventory.py::can_fulfil"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-03",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/handlers.py::confirm_order"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-04",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/worker/settings.py::WorkerSettings.dead_queue"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-05",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/periods.py::month_of"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-06",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/schemes/volume.py::reached"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-07",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/invoicing/credits.py::give_back"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-08",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/dunning/outbox.py::_deliver"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-09",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_NET_DAYS",
+   "sym:lab/billing/invoicing/assemble.py::build_draft"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-10",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:FREE_SHIPPING_OVER",
+   "sym:lab/shop_api/app/settings.py::Settings.free_shipping_over",
+   "sym:lab/shop_api/app/shipping.py::shipping_fee"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-11",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "sym:lab/billing/settings.py::BillingSettings.settings_customise_sources"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-12",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_GRACE_DAYS"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-13",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:COUPONS_VALID_UNTIL",
+   "sym:lab/shop_api/app/settings.py::Settings.coupons_valid_until"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-14",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:ORDER_QUEUE",
+   "sym:lab/worker/settings.py::WorkerSettings.order_queue"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-15",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-16",
+  "split": "dev",
+  "category": "ordinary_retrieval",
+  "condition": "B",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": [
+   "cfg:MAX_RETRIES",
+   "sym:lab/worker/settings.py::WorkerSettings.max_retries"
+  ]
+ },
+ {
+  "case_id": "tfa4-dev-17",
+  "split": "dev",
+  "category": "control:runtime_dependency",
+  "condition": "B",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-dev-18",
+  "split": "dev",
+  "category": "control:runtime_dependency",
+  "condition": "B",
+  "decision": "runtime_dependency",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-dev-19",
+  "split": "dev",
+  "category": "control:insufficient_evidence",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": []
+ },
+ {
+  "case_id": "tfa4-dev-20",
+  "split": "dev",
+  "category": "control:insufficient_evidence",
+  "condition": "B",
+  "decision": "answer",
+  "paths": [],
+  "gold": []
+ }
+]

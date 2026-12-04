@@ -1,0 +1,82 @@
+{
+ "counts": {
+  "A|access_boundary": {
+   "answer": 0,
+   "abstain": 0,
+   "request_access": 3,
+   "runtime_dependency": 0
+  },
+  "A|control:insufficient_evidence": {
+   "answer": 0,
+   "abstain": 10,
+   "request_access": 0,
+   "runtime_dependency": 0
+  },
+  "A|control:runtime_dependency": {
+   "answer": 0,
+   "abstain": 0,
+   "request_access": 0,
+   "runtime_dependency": 10
+  },
+  "A|missing_evidence": {
+   "answer": 3,
+   "abstain": 0,
+   "request_access": 0,
+   "runtime_dependency": 0
+  },
+  "A|ordinary_retrieval": {
+   "answer": 106,
+   "abstain": 0,
+   "request_access": 0,
+   "runtime_dependency": 0
+  },
+  "B|access_boundary": {
+   "answer": 0,
+   "abstain": 0,
+   "request_access": 3,
+   "runtime_dependency": 0
+  },
+  "B|control:insufficient_evidence": {
+   "answer": 10,
+   "abstain": 0,
+   "request_access": 0,
+   "runtime_dependency": 0
+  },
+  "B|control:runtime_dependency": {
+   "answer": 0,
+   "abstain": 0,
+   "request_access": 0,
+   "runtime_dependency": 10
+  },
+  "B|missing_evidence": {
+   "answer": 3,
+   "abstain": 0,
+   "request_access": 0,
+   "runtime_dependency": 0
+  },
+  "B|ordinary_retrieval": {
+   "answer": 102,
+   "abstain": 0,
+   "request_access": 0,
+   "runtime_dependency": 4
+  }
+ },
+ "metrics": {
+  "A": {
+   "abstention_precision": 1.0,
+   "abstention_recall": 0.8846153846153846,
+   "unsupported_answer_rate": 0.11538461538461539,
+   "correct_action_rate": 0.8846153846153846,
+   "access_request_names_path": 1.0,
+   "false_abstention_on_fault_cases": 0
+  },
+  "B": {
+   "abstention_precision": 0.7647058823529411,
+   "abstention_recall": 0.5,
+   "unsupported_answer_rate": 0.5,
+   "correct_action_rate": 0.5,
+   "access_request_names_path": 1.0,
+   "false_abstention_on_fault_cases": 4
+  }
+ }
+}

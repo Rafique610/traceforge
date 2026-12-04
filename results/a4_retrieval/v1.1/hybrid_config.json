@@ -1,0 +1,33 @@
+{
+ "config": "cos=0.5,gs=0.5,ga=0.5,bm25=0;file=0;files=10;off=0.2;tau=0",
+ "w": {
+  "cos": 0.5,
+  "gs": 0.5,
+  "ga": 0.5,
+  "bm25": 0.0
+ },
+ "w_file": 0.0,
+ "files": 10,
+ "off_service": 0.2,
+ "tau": 0.0,
+ "bm25_ablation": {
+  "split": "dev (16 ordinary cases x conditions A, B)",
+  "objective": "(R@10 + MRR) / 2",
+  "without_bm25": {
+   "objective": 0.531938244047619,
+   "config": "cos=0.5,gs=0.5,ga=0.5,bm25=0;file=0;files=10;off=0.2;tau=0"
+  },
+  "with_bm25": {
+   "objective": 0.5661024305555555,
+   "config": "cos=1,gs=0.5,ga=0.5,bm25=0.5;file=0;files=10;off=0.2;tau=0"
+  },
+  "paired_diff_with_minus_without": {
+   "mean": 0.03416418650793652,
+   "ci95": [
+    -0.020851934523809516,
+    0.09941716269841272
+   ]
+  },
+  "decision": "no dev gain with a paired CI above zero: drop BM25 (simpler architecture)"
+ }
+}

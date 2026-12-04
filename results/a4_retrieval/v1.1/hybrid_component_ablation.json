@@ -1,0 +1,123 @@
+{
+ "note": "post-hoc component ablation on the test split, fixed config, no tuning; descriptive only",
+ "final (cos+gs+ga) | v1.1 test ordinary (106) | A": {
+  "R@10": 0.745,
+  "MRR": 0.329,
+  "R@1": 0.189
+ },
+ "final (cos+gs+ga) | v1.1 test ordinary (106) | B": {
+  "R@10": 0.632,
+  "MRR": 0.309,
+  "R@1": 0.189
+ },
+ "final (cos+gs+ga) | v1 test ordinary (100) | A": {
+  "R@10": 0.75,
+  "MRR": 0.339,
+  "R@1": 0.2
+ },
+ "final (cos+gs+ga) | v1 test ordinary (100) | B": {
+  "R@10": 0.63,
+  "MRR": 0.319,
+  "R@1": 0.2
+ },
+ "graph OFF (cos only, hierarchy on) | v1.1 test ordinary (106) | A": {
+  "R@10": 0.623,
+  "MRR": 0.274,
+  "R@1": 0.142
+ },
+ "graph OFF (cos only, hierarchy on) | v1.1 test ordinary (106) | B": {
+  "R@10": 0.623,
+  "MRR": 0.274,
+  "R@1": 0.142
+ },
+ "graph OFF (cos only, hierarchy on) | v1 test ordinary (100) | A": {
+  "R@10": 0.62,
+  "MRR": 0.279,
+  "R@1": 0.15
+ },
+ "graph OFF (cos only, hierarchy on) | v1 test ordinary (100) | B": {
+  "R@10": 0.62,
+  "MRR": 0.279,
+  "R@1": 0.15
+ },
+ "no semantic anchors (cos+gs) | v1.1 test ordinary (106) | A": {
+  "R@10": 0.774,
+  "MRR": 0.316,
+  "R@1": 0.151
+ },
+ "no semantic anchors (cos+gs) | v1.1 test ordinary (106) | B": {
+  "R@10": 0.623,
+  "MRR": 0.274,
+  "R@1": 0.142
+ },
+ "no semantic anchors (cos+gs) | v1 test ordinary (100) | A": {
+  "R@10": 0.77,
+  "MRR": 0.325,
+  "R@1": 0.16
+ },
+ "no semantic anchors (cos+gs) | v1 test ordinary (100) | B": {
+  "R@10": 0.62,
+  "MRR": 0.279,
+  "R@1": 0.15
+ },
+ "no evidence-anchor graph (cos+ga) | v1.1 test ordinary (106) | A": {
+  "R@10": 0.632,
+  "MRR": 0.309,
+  "R@1": 0.189
+ },
+ "no evidence-anchor graph (cos+ga) | v1.1 test ordinary (106) | B": {
+  "R@10": 0.632,
+  "MRR": 0.309,
+  "R@1": 0.189
+ },
+ "no evidence-anchor graph (cos+ga) | v1 test ordinary (100) | A": {
+  "R@10": 0.63,
+  "MRR": 0.319,
+  "R@1": 0.2
+ },
+ "no evidence-anchor graph (cos+ga) | v1 test ordinary (100) | B": {
+  "R@10": 0.63,
+  "MRR": 0.319,
+  "R@1": 0.2
+ },
+ "no direct semantic score (gs+ga) | v1.1 test ordinary (106) | A": {
+  "R@10": 0.66,
+  "MRR": 0.325,
+  "R@1": 0.179
+ },
+ "no direct semantic score (gs+ga) | v1.1 test ordinary (106) | B": {
+  "R@10": 0.642,
+  "MRR": 0.309,
+  "R@1": 0.189
+ },
+ "no direct semantic score (gs+ga) | v1 test ordinary (100) | A": {
+  "R@10": 0.67,
+  "MRR": 0.332,
+  "R@1": 0.18
+ },
+ "no direct semantic score (gs+ga) | v1 test ordinary (100) | B": {
+  "R@10": 0.64,
+  "MRR": 0.312,
+  "R@1": 0.19
+ },
+ "final + BM25 (dev-best with BM25) | v1.1 test ordinary (106) | A": {
+  "R@10": 0.698,
+  "MRR": 0.32,
+  "R@1": 0.17
+ },
+ "final + BM25 (dev-best with BM25) | v1.1 test ordinary (106) | B": {
+  "R@10": 0.632,
+  "MRR": 0.314,
+  "R@1": 0.179
+ },
+ "final + BM25 (dev-best with BM25) | v1 test ordinary (100) | A": {
+  "R@10": 0.7,
+  "MRR": 0.33,
+  "R@1": 0.18
+ },
+ "final + BM25 (dev-best with BM25) | v1 test ordinary (100) | B": {
+  "R@10": 0.63,
+  "MRR": 0.325,
+  "R@1": 0.19
+ }
+}
