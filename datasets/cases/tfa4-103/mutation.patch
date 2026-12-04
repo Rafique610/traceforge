@@ -1,0 +1,11 @@
+--- a/lab/billing/defaults.toml
++++ b/lab/billing/defaults.toml
+@@ -28,7 +28,7 @@
+ ]
+ 
+ [plans.metered]
+-base_fee = "0"
++base_fee = "10.00"
+ charges = [
+   { meter = "api_calls", scheme = "volume", tiers = [
+     { up_to = 5000, unit = "0.003" },

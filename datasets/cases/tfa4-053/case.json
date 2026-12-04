@@ -72,7 +72,7 @@
   "expected_repair": "require job['type'] again inside the try block",
   "expected_repaired_result": "the reproducer and the hidden tests pass",
   "challenge_tags": [
-    "vocabulary_mismatch",
+    "identifier_overlap",
     "indirect_dependency",
     "graph_leads_to_cause"
   ],

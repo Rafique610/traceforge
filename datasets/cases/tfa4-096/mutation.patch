@@ -1,0 +1,11 @@
+--- a/lab/billing/defaults.toml
++++ b/lab/billing/defaults.toml
+@@ -12,7 +12,7 @@
+   { meter = "api_calls", scheme = "graduated", tiers = [
+     { up_to = 1000, unit = "0" },
+     { up_to = 10000, unit = "0.002" },
+-    { unit = "0.001" },
++    { unit = "0.01" },
+   ] },
+ ]
+ 

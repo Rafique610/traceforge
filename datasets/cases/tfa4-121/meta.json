@@ -1,0 +1,8 @@
+{
+  "runtime": {
+    "stop": [
+      "lab_redis"
+    ]
+  },
+  "notes": "nothing injected"
+}

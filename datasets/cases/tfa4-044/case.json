@@ -80,7 +80,7 @@
   "expected_repaired_result": "the reproducer and the hidden tests pass",
   "challenge_tags": [
     "misleading_semantic",
-    "vocabulary_mismatch",
+    "identifier_overlap",
     "similar_symptom_pair"
   ],
   "pair_id": "a4-usage-status-wrong",

@@ -1,0 +1,89 @@
+{
+  "case_id": "tfa4-088",
+  "split": "test",
+  "cause_class": "configuration",
+  "fault_family": "tax_inside_plan_table",
+  "service": "billing",
+  "base_sha": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+  "gold_config_keys": [
+    "billing.TAX_RATE"
+  ],
+  "gold_symbols": [],
+  "distance": 2,
+  "reproducer_id": "datasets/reproducers/tfa4-088/test_symptom.py::test_a_quiet_starter_month_carries_tax",
+  "visible_test_ids": [
+    "lab/billing/tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate",
+    "lab/billing/tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit",
+    "lab/billing/tests/test_amounts.py::test_half_a_cent_rounds_upward",
+    "lab/billing/tests/test_amounts.py::test_a_fee_line_comes_first_and_idle_meters_are_listed",
+    "lab/billing/tests/test_amounts.py::test_an_unknown_pricing_method_is_refused",
+    "lab/billing/tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+    "lab/billing/tests/test_configuration.py::test_the_environment_wins_over_the_file",
+    "lab/billing/tests/test_configuration.py::test_another_file_can_be_chosen",
+    "lab/billing/tests/test_configuration.py::test_login_details_are_required_and_not_printed",
+    "lab/billing/tests/test_invoices.py::test_a_resent_event_is_counted_only_once",
+    "lab/billing/tests/test_invoices.py::test_two_accounts_may_reuse_an_event_identifier",
+    "lab/billing/tests/test_invoices.py::test_month_edges_are_half_open_in_universal_time",
+    "lab/billing/tests/test_invoices.py::test_totals_apply_credit_before_tax",
+    "lab/billing/tests/test_invoices.py::test_leftover_credit_stays_for_the_following_month",
+    "lab/billing/tests/test_invoices.py::test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+    "lab/billing/tests/test_invoices.py::test_state_changes_follow_the_documented_order",
+    "lab/billing/tests/test_invoices.py::test_malformed_events_are_rejected",
+    "lab/billing/tests/test_invoices.py::test_unknown_things_and_bad_months_get_clear_codes",
+    "lab/billing/tests/test_reminders.py::test_nothing_goes_out_on_the_last_day_of_grace",
+    "lab/billing/tests/test_reminders.py::test_one_message_per_invoice_per_day",
+    "lab/billing/tests/test_reminders.py::test_a_short_relay_outage_is_retried",
+    "lab/billing/tests/test_reminders.py::test_a_long_relay_outage_leaves_the_invoice_waiting",
+    "lab/billing/tests/test_reminders.py::test_settled_invoices_are_left_alone"
+  ],
+  "hidden_test_ids": [
+    "datasets/hidden_tests/tfa4-088/test_hidden.py::test_a_team_seat_month_includes_tax_in_the_total",
+    "datasets/hidden_tests/tfa4-088/test_hidden.py::test_starter_usage_is_taxed"
+  ],
+  "variant_group": "tfa4:tax_inside_plan_table",
+  "log_format": "plain",
+  "incident_text": "New invoices carry no tax at all. The rate card file still contains the 0.20 tax line.",
+  "logs": "",
+  "stack_trace": "",
+  "reproduction_steps": [
+    "Open a starter account with no usage",
+    "Build the November invoice",
+    "Read the tax"
+  ],
+  "compose_files": [
+    "lab/billing/compose.yaml"
+  ],
+  "gold_files": [
+    "lab/billing/defaults.toml"
+  ],
+  "faults": [
+    {
+      "mechanism": "tax setting moved inside a plan table, so the built-in zero default applies",
+      "cause_class": "configuration",
+      "path": "lab/billing/defaults.toml",
+      "target": "billing.TAX_RATE",
+      "primary": true
+    }
+  ],
+  "causal_explanation": "The tax_rate line in defaults.toml was moved under [plans.starter], where the plan model ignores it, so the settings fall back to the class default tax_rate of 0.",
+  "dependency_path": [
+    "POST /accounts/{id}/invoices",
+    "build_draft",
+    "tax_on",
+    "tax_rate"
+  ],
+  "expected_diagnosis": "configuration: the tax line sits inside a plan table instead of at the top level",
+  "expected_repair": "move tax_rate back to the top level of defaults.toml",
+  "expected_repaired_result": "the reproducer and the hidden tests pass",
+  "challenge_tags": [
+    "config_precedence",
+    "misleading_semantic",
+    "ambiguous_evidence"
+  ],
+  "pair_id": null,
+  "difficulty": "hard",
+  "builder": "rafique",
+  "build_assistant": "claude-opus-5-5",
+  "label_provenance": "injected by mutation.patch; written by the build assistant at Rafique's instruction",
+  "reviewer_status": "pending"
+}

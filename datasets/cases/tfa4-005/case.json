@@ -72,7 +72,7 @@
   "expected_repaired_result": "the reproducer and the hidden tests pass",
   "challenge_tags": [
     "ambiguous_evidence",
-    "identifier_overlap"
+    "vocabulary_mismatch"
   ],
   "pair_id": null,
   "difficulty": "medium",

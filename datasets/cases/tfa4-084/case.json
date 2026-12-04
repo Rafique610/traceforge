@@ -1,0 +1,85 @@
+{
+  "case_id": "tfa4-084",
+  "split": "test",
+  "cause_class": "configuration",
+  "fault_family": "database_name_default",
+  "service": "worker",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_config_keys": [
+    "worker.DB_NAME"
+  ],
+  "gold_symbols": [
+    {
+      "path": "lab/worker/settings.py",
+      "qualname": "WorkerSettings.db_name",
+      "start_line": 16,
+      "end_line": 16
+    }
+  ],
+  "distance": 2,
+  "reproducer_id": "datasets/reproducers/tfa4-084/test_symptom.py::test_the_worker_opens_the_shop_database",
+  "visible_test_ids": [
+    "lab/worker/tests/test_emails.py::test_render_confirmation",
+    "lab/worker/tests/test_queue.py::test_consume_one_job",
+    "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+    "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+    "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+    "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+    "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+    "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+    "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+    "lab/worker/tests/test_settings.py::test_env_overrides",
+    "lab/worker/tests/test_settings.py::test_credentials_required",
+    "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+  ],
+  "hidden_test_ids": [
+    "datasets/hidden_tests/tfa4-084/test_hidden.py::test_the_address_ends_with_the_shop_database"
+  ],
+  "variant_group": "tfa4:database_name_default",
+  "log_format": "plain",
+  "incident_text": "Every confirmation now ends on the failed list. The worker's log says the database it connects to does not exist; the shop itself works.",
+  "logs": "psycopg.OperationalError: connection failed: FATAL:  database \"shop_db\" does not exist",
+  "stack_trace": "",
+  "reproduction_steps": [
+    "Start the worker without a database-name variable",
+    "Record the database its engine opens"
+  ],
+  "compose_files": [
+    "lab/compose.yaml"
+  ],
+  "gold_files": [
+    "lab/worker/settings.py"
+  ],
+  "faults": [
+    {
+      "mechanism": "default database name does not match the shop's database",
+      "cause_class": "configuration",
+      "path": "lab/worker/settings.py",
+      "target": "worker.DB_NAME",
+      "primary": true
+    }
+  ],
+  "causal_explanation": "The worker's default db_name is 'shop_db', so database_url points at a database that does not exist when no variable overrides it.",
+  "dependency_path": [
+    "worker main",
+    "create_engine",
+    "WorkerSettings.database_url",
+    "WorkerSettings.db_name"
+  ],
+  "expected_diagnosis": "configuration: the database name default is wrong",
+  "expected_repair": "restore db_name = 'shop'",
+  "expected_repaired_result": "the reproducer and the hidden tests pass",
+  "challenge_tags": [
+    "similar_symptom_pair",
+    "decoy_function",
+    "indirect_dependency"
+  ],
+  "pair_id": "c-wrong-database",
+  "difficulty": "hard",
+  "builder": "rafique",
+  "build_assistant": "claude-opus-5-5",
+  "label_provenance": "injected by mutation.patch; written by the build assistant at Rafique's instruction",
+  "reviewer_status": "pending"
+}

@@ -1,0 +1,82 @@
+{
+  "case_id": "tfa4-085",
+  "split": "test",
+  "cause_class": "configuration",
+  "fault_family": "worker_variable_prefix",
+  "service": "worker",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_config_keys": [],
+  "gold_symbols": [
+    {
+      "path": "lab/worker/settings.py",
+      "qualname": "WorkerSettings.model_config",
+      "start_line": 24,
+      "end_line": 24
+    }
+  ],
+  "distance": 2,
+  "reproducer_id": "datasets/reproducers/tfa4-085/test_symptom.py::test_the_worker_starts_with_its_usual_variables",
+  "visible_test_ids": [
+    "lab/worker/tests/test_emails.py::test_render_confirmation",
+    "lab/worker/tests/test_queue.py::test_consume_one_job",
+    "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+    "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+    "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+    "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+    "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+    "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+    "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+    "lab/worker/tests/test_settings.py::test_env_overrides",
+    "lab/worker/tests/test_settings.py::test_credentials_required",
+    "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+  ],
+  "hidden_test_ids": [
+    "datasets/hidden_tests/tfa4-085/test_hidden.py::test_a_list_name_from_the_environment_is_used"
+  ],
+  "variant_group": "tfa4:worker_variable_prefix",
+  "log_format": "plain",
+  "incident_text": "The worker container restarts in a loop right after start-up with a validation error about missing fields, although the deployment variables are unchanged.",
+  "logs": "",
+  "stack_trace": "pydantic_core._pydantic_core.ValidationError: 2 validation errors for WorkerSettings\ndb_user\n  Field required",
+  "reproduction_steps": [
+    "Start the worker with its usual variables",
+    "Queue a confirmation",
+    "Read the order status"
+  ],
+  "compose_files": [
+    "lab/compose.yaml"
+  ],
+  "gold_files": [
+    "lab/worker/settings.py"
+  ],
+  "faults": [
+    {
+      "mechanism": "worker settings read only from prefixed variables the deployment never sets",
+      "cause_class": "configuration",
+      "path": "lab/worker/settings.py",
+      "target": "WorkerSettings.model_config",
+      "primary": true
+    }
+  ],
+  "causal_explanation": "WorkerSettings now has env_prefix='WORKER_', so DB_USER and DB_PASSWORD are not read and the settings fail validation at start-up.",
+  "dependency_path": [
+    "worker main",
+    "get_settings",
+    "WorkerSettings.model_config"
+  ],
+  "expected_diagnosis": "configuration: the worker settings expect prefixed variables",
+  "expected_repair": "remove env_prefix from WorkerSettings.model_config",
+  "expected_repaired_result": "the reproducer and the hidden tests pass",
+  "challenge_tags": [
+    "config_precedence",
+    "test_link_toward"
+  ],
+  "pair_id": null,
+  "difficulty": "medium",
+  "builder": "rafique",
+  "build_assistant": "claude-opus-5-5",
+  "label_provenance": "injected by mutation.patch; written by the build assistant at Rafique's instruction",
+  "reviewer_status": "pending"
+}

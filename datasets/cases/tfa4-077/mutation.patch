@@ -1,0 +1,11 @@
+--- a/lab/shop_api/app/settings.py
++++ b/lab/shop_api/app/settings.py
+@@ -19,7 +19,7 @@
+     db_pool_size: int = 5
+     redis_host: str = "localhost"
+     redis_port: int = 6379
+-    order_queue: str = "orders:confirm"
++    order_queue: str = "order:confirm"
+     # pricing rules (see app/quote.py)
+     tax_rate: Decimal = Decimal("0.17")
+     shipping_fee: Decimal = Decimal("4.99")

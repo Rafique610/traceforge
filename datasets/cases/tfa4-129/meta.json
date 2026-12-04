@@ -1,0 +1,7 @@
+{
+  "runtime": {
+    "logs": "suppressed",
+    "symptom": "intermittent"
+  },
+  "notes": "nothing injected"
+}

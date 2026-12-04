@@ -1,0 +1,11 @@
+--- a/lab/billing/defaults.toml
++++ b/lab/billing/defaults.toml
+@@ -34,7 +34,7 @@
+     { up_to = 5000, unit = "0.003" },
+     { unit = "0.0025" },
+   ] },
+-  { meter = "egress_gb", scheme = "graduated", tiers = [
++  { meter = "egress_gb", scheme = "volume", tiers = [
+     { up_to = 50, unit = "0.09" },
+     { unit = "0.07" },
+   ] },

@@ -73,9 +73,10 @@
   "challenge_tags": [
     "identifier_overlap",
     "combined_clues",
-    "indirect_dependency"
+    "indirect_dependency",
+    "similar_symptom_pair"
   ],
-  "pair_id": null,
+  "pair_id": "c-wrong-database",
   "difficulty": "hard",
   "builder": "rafique",
   "build_assistant": "claude-opus-5-5",

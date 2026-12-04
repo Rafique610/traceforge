@@ -78,7 +78,7 @@
   "expected_repair": "restore ge=0 on AccountIn.credit",
   "expected_repaired_result": "the reproducer and the hidden tests pass",
   "challenge_tags": [
-    "vocabulary_mismatch",
+    "identifier_overlap",
     "graph_leads_to_cause"
   ],
   "pair_id": null,

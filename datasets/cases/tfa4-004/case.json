@@ -92,7 +92,7 @@
   "expected_repair": "take the product name of the first order line",
   "expected_repaired_result": "the reproducer and the hidden tests pass",
   "challenge_tags": [
-    "vocabulary_mismatch",
+    "identifier_overlap",
     "graph_leads_to_cause"
   ],
   "pair_id": null,

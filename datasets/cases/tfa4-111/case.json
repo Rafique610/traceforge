@@ -1,0 +1,92 @@
+{
+  "case_id": "tfa4-111",
+  "split": "test",
+  "cause_class": "configuration",
+  "fault_family": "billing_prefix_changed",
+  "service": "billing",
+  "base_sha": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+  "gold_config_keys": [],
+  "gold_symbols": [
+    {
+      "path": "lab/billing/settings.py",
+      "qualname": "BillingSettings.model_config",
+      "start_line": 35,
+      "end_line": 35
+    }
+  ],
+  "distance": 2,
+  "reproducer_id": "datasets/reproducers/tfa4-111/test_symptom.py::test_a_signup_works_with_the_usual_variables",
+  "visible_test_ids": [
+    "lab/billing/tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate",
+    "lab/billing/tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit",
+    "lab/billing/tests/test_amounts.py::test_half_a_cent_rounds_upward",
+    "lab/billing/tests/test_amounts.py::test_a_fee_line_comes_first_and_idle_meters_are_listed",
+    "lab/billing/tests/test_amounts.py::test_an_unknown_pricing_method_is_refused",
+    "lab/billing/tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+    "lab/billing/tests/test_configuration.py::test_the_environment_wins_over_the_file",
+    "lab/billing/tests/test_configuration.py::test_another_file_can_be_chosen",
+    "lab/billing/tests/test_configuration.py::test_login_details_are_required_and_not_printed",
+    "lab/billing/tests/test_invoices.py::test_a_resent_event_is_counted_only_once",
+    "lab/billing/tests/test_invoices.py::test_two_accounts_may_reuse_an_event_identifier",
+    "lab/billing/tests/test_invoices.py::test_month_edges_are_half_open_in_universal_time",
+    "lab/billing/tests/test_invoices.py::test_totals_apply_credit_before_tax",
+    "lab/billing/tests/test_invoices.py::test_leftover_credit_stays_for_the_following_month",
+    "lab/billing/tests/test_invoices.py::test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+    "lab/billing/tests/test_invoices.py::test_state_changes_follow_the_documented_order",
+    "lab/billing/tests/test_invoices.py::test_malformed_events_are_rejected",
+    "lab/billing/tests/test_invoices.py::test_unknown_things_and_bad_months_get_clear_codes",
+    "lab/billing/tests/test_reminders.py::test_nothing_goes_out_on_the_last_day_of_grace",
+    "lab/billing/tests/test_reminders.py::test_one_message_per_invoice_per_day",
+    "lab/billing/tests/test_reminders.py::test_a_short_relay_outage_is_retried",
+    "lab/billing/tests/test_reminders.py::test_a_long_relay_outage_leaves_the_invoice_waiting",
+    "lab/billing/tests/test_reminders.py::test_settled_invoices_are_left_alone"
+  ],
+  "hidden_test_ids": [
+    "datasets/hidden_tests/tfa4-111/test_hidden.py::test_a_payment_term_from_the_environment_is_used"
+  ],
+  "variant_group": "tfa4:billing_prefix_changed",
+  "log_format": "plain",
+  "incident_text": "The billing service answers 500 to every request after a refactor, and complains that the database login is missing, although the deployment sets it.",
+  "logs": "",
+  "stack_trace": "pydantic_core._pydantic_core.ValidationError: 2 validation errors for BillingSettings\ndb_user\n  Field required",
+  "reproduction_steps": [
+    "Start the desk with its usual variables",
+    "Sign up a starter customer",
+    "Look at the response status"
+  ],
+  "compose_files": [
+    "lab/billing/compose.yaml"
+  ],
+  "gold_files": [
+    "lab/billing/settings.py"
+  ],
+  "faults": [
+    {
+      "mechanism": "settings read from a shorter variable prefix the deployment does not use",
+      "cause_class": "configuration",
+      "path": "lab/billing/settings.py",
+      "target": "BillingSettings.model_config",
+      "primary": true
+    }
+  ],
+  "causal_explanation": "BillingSettings now uses env_prefix 'BILL_', so BILLING_DB_USER and BILLING_DB_PASSWORD are ignored and the settings fail validation.",
+  "dependency_path": [
+    "POST /accounts",
+    "get_settings",
+    "BillingSettings.model_config"
+  ],
+  "expected_diagnosis": "configuration: the settings read the wrong variable prefix",
+  "expected_repair": "restore env_prefix=\"BILLING_\"",
+  "expected_repaired_result": "the reproducer and the hidden tests pass",
+  "challenge_tags": [
+    "config_precedence",
+    "test_link_toward",
+    "generic_error"
+  ],
+  "pair_id": null,
+  "difficulty": "medium",
+  "builder": "rafique",
+  "build_assistant": "claude-opus-5-5",
+  "label_provenance": "injected by mutation.patch; written by the build assistant at Rafique's instruction",
+  "reviewer_status": "pending"
+}

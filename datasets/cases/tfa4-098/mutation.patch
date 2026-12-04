@@ -1,0 +1,11 @@
+--- a/lab/billing/defaults.toml
++++ b/lab/billing/defaults.toml
+@@ -19,7 +19,7 @@
+ [plans.team]
+ base_fee = "49.00"
+ charges = [
+-  { meter = "seats", scheme = "flat", tiers = [{ unit = "12.00" }] },
++  { meter = "seats", scheme = "flatrate", tiers = [{ unit = "12.00" }] },
+   { meter = "storage_gb", scheme = "volume", tiers = [
+     { up_to = 100, unit = "0.10" },
+     { up_to = 500, unit = "0.08" },

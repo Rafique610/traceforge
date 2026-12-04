@@ -92,7 +92,7 @@
   "expected_repair": "restore le=100 on the line quantity",
   "expected_repaired_result": "the reproducer and the hidden tests pass",
   "challenge_tags": [
-    "vocabulary_mismatch",
+    "identifier_overlap",
     "graph_leads_to_cause",
     "decoy_function"
   ],

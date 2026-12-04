@@ -72,7 +72,7 @@
   "expected_repair": "log to before body",
   "expected_repaired_result": "the reproducer and the hidden tests pass",
   "challenge_tags": [
-    "identifier_overlap",
+    "vocabulary_mismatch",
     "indirect_dependency",
     "decoy_function"
   ],

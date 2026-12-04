@@ -1,0 +1,11 @@
+--- a/lab/billing/settings.py
++++ b/lab/billing/settings.py
+@@ -32,7 +32,7 @@
+     reminder_backoff_s: float = 1.0
+     plans: dict[str, Plan] = {}
+ 
+-    model_config = SettingsConfigDict(env_prefix="BILLING_", extra="ignore")
++    model_config = SettingsConfigDict(env_prefix="BILL_", extra="ignore")
+ 
+     @classmethod
+     def settings_customise_sources(

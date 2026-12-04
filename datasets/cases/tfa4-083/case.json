@@ -1,0 +1,83 @@
+{
+  "case_id": "tfa4-083",
+  "split": "test",
+  "cause_class": "configuration",
+  "fault_family": "pool_size_inflated",
+  "service": "worker",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_config_keys": [
+    "worker.DB_POOL_SIZE"
+  ],
+  "gold_symbols": [
+    {
+      "path": "lab/worker/settings.py",
+      "qualname": "WorkerSettings.db_pool_size",
+      "start_line": 19,
+      "end_line": 19
+    }
+  ],
+  "distance": 1,
+  "reproducer_id": "datasets/reproducers/tfa4-083/test_symptom.py::test_the_worker_keeps_a_small_connection_pool",
+  "visible_test_ids": [
+    "lab/worker/tests/test_emails.py::test_render_confirmation",
+    "lab/worker/tests/test_queue.py::test_consume_one_job",
+    "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+    "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+    "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+    "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+    "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+    "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+    "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+    "lab/worker/tests/test_settings.py::test_env_overrides",
+    "lab/worker/tests/test_settings.py::test_credentials_required",
+    "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+  ],
+  "hidden_test_ids": [
+    "datasets/hidden_tests/tfa4-083/test_hidden.py::test_the_pool_stays_within_the_database_share"
+  ],
+  "variant_group": "tfa4:pool_size_inflated",
+  "log_format": "plain",
+  "incident_text": "Since the release the database refuses new clients during busy hours with 'too many clients already'. Only the worker was redeployed.",
+  "logs": "FATAL: sorry, too many clients already",
+  "stack_trace": "",
+  "reproduction_steps": [
+    "Start the worker",
+    "Record the pool size its database engine is built with"
+  ],
+  "compose_files": [
+    "lab/compose.yaml"
+  ],
+  "gold_files": [
+    "lab/worker/settings.py"
+  ],
+  "faults": [
+    {
+      "mechanism": "default database pool sized a hundred times too large",
+      "cause_class": "configuration",
+      "path": "lab/worker/settings.py",
+      "target": "worker.DB_POOL_SIZE",
+      "primary": true
+    }
+  ],
+  "causal_explanation": "The default db_pool_size is 200, so every worker process may hold up to 200 database connections and exhausts the server's limit.",
+  "dependency_path": [
+    "worker main",
+    "create_engine",
+    "WorkerSettings.db_pool_size"
+  ],
+  "expected_diagnosis": "configuration: the pool size default is far too large",
+  "expected_repair": "restore db_pool_size = 2",
+  "expected_repaired_result": "the reproducer and the hidden tests pass",
+  "challenge_tags": [
+    "identifier_overlap",
+    "graph_leads_to_cause"
+  ],
+  "pair_id": null,
+  "difficulty": "medium",
+  "builder": "rafique",
+  "build_assistant": "claude-opus-5-5",
+  "label_provenance": "injected by mutation.patch; written by the build assistant at Rafique's instruction",
+  "reviewer_status": "pending"
+}

@@ -1,0 +1,11 @@
+--- a/lab/worker/settings.py
++++ b/lab/worker/settings.py
+@@ -13,7 +13,7 @@
+     order_queue: str = "orders:confirm"
+     db_host: str = "localhost"
+     db_port: int = 5432
+-    db_name: str = "shop"
++    db_name: str = "shop_db"
+     db_user: str
+     db_password: SecretStr
+     db_pool_size: int = 2

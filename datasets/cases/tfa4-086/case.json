@@ -1,0 +1,87 @@
+{
+  "case_id": "tfa4-086",
+  "split": "test",
+  "cause_class": "configuration",
+  "fault_family": "retry_count_negative",
+  "service": "worker",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_config_keys": [
+    "worker.MAX_RETRIES"
+  ],
+  "gold_symbols": [
+    {
+      "path": "lab/worker/settings.py",
+      "qualname": "WorkerSettings.max_retries",
+      "start_line": 20,
+      "end_line": 20
+    }
+  ],
+  "distance": 3,
+  "reproducer_id": "datasets/reproducers/tfa4-086/test_symptom.py::test_a_healthy_order_gets_confirmed",
+  "visible_test_ids": [
+    "lab/worker/tests/test_emails.py::test_render_confirmation",
+    "lab/worker/tests/test_queue.py::test_consume_one_job",
+    "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+    "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+    "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+    "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+    "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+    "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+    "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+    "lab/worker/tests/test_settings.py::test_env_overrides",
+    "lab/worker/tests/test_settings.py::test_credentials_required",
+    "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+  ],
+  "hidden_test_ids": [
+    "datasets/hidden_tests/tfa4-086/test_hidden.py::test_a_healthy_job_is_not_parked",
+    "datasets/hidden_tests/tfa4-086/test_hidden.py::test_one_blip_is_retried"
+  ],
+  "variant_group": "tfa4:retry_count_negative",
+  "log_format": "plain",
+  "incident_text": "Every confirmation goes straight to the failed list with the reason 'AssertionError: unreachable', even for orders that exist and are fine.",
+  "logs": "ERROR worker.queue job job-24 failed after -1 retries: unreachable",
+  "stack_trace": "",
+  "reproduction_steps": [
+    "Create a pending order and queue its confirmation",
+    "Run the worker",
+    "Read the order status"
+  ],
+  "compose_files": [
+    "lab/compose.yaml"
+  ],
+  "gold_files": [
+    "lab/worker/settings.py"
+  ],
+  "faults": [
+    {
+      "mechanism": "default retry count negative, so no attempt is made at all",
+      "cause_class": "configuration",
+      "path": "lab/worker/settings.py",
+      "target": "worker.MAX_RETRIES",
+      "primary": true
+    }
+  ],
+  "causal_explanation": "The default max_retries is -1, so with_backoff's loop never calls the handler and ends in its 'unreachable' assertion, which consume_once dead-letters.",
+  "dependency_path": [
+    "worker loop",
+    "consume_once",
+    "with_backoff",
+    "WorkerSettings.max_retries"
+  ],
+  "expected_diagnosis": "configuration: the retry count default is negative",
+  "expected_repair": "restore max_retries = 3",
+  "expected_repaired_result": "the reproducer and the hidden tests pass",
+  "challenge_tags": [
+    "generic_error",
+    "misleading_semantic",
+    "shared_utility"
+  ],
+  "pair_id": null,
+  "difficulty": "hard",
+  "builder": "rafique",
+  "build_assistant": "claude-opus-5-5",
+  "label_provenance": "injected by mutation.patch; written by the build assistant at Rafique's instruction",
+  "reviewer_status": "pending"
+}

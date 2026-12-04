@@ -1,0 +1,11 @@
+--- a/lab/shop_api/app/settings.py
++++ b/lab/shop_api/app/settings.py
+@@ -9,7 +9,7 @@
+ 
+ 
+ class Settings(BaseSettings):
+-    model_config = SettingsConfigDict(extra="ignore")
++    model_config = SettingsConfigDict(extra="ignore", env_prefix="SHOP_")
+ 
+     db_host: str = "localhost"
+     db_port: int = 5432

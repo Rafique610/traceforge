@@ -1,0 +1,11 @@
+--- a/lab/worker/settings.py
++++ b/lab/worker/settings.py
+@@ -8,7 +8,7 @@
+ 
+ 
+ class WorkerSettings(BaseSettings):
+-    redis_host: str = "localhost"
++    redis_host: str = "broker"
+     redis_port: int = 6379
+     order_queue: str = "orders:confirm"
+     db_host: str = "localhost"

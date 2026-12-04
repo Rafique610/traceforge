@@ -1,0 +1,58 @@
+{
+  "case_id": "tfa4-120",
+  "split": "test",
+  "cause_class": "runtime_dependency",
+  "fault_family": "broker_outage_at_start",
+  "service": "worker",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_config_keys": [],
+  "gold_symbols": [],
+  "distance": null,
+  "reproducer_id": "datasets/reproducers/tfa4-120/test_symptom.py::test_the_worker_gives_up_when_the_broker_never_answers",
+  "visible_test_ids": [
+    "lab/worker/tests/test_emails.py::test_render_confirmation",
+    "lab/worker/tests/test_queue.py::test_consume_one_job",
+    "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+    "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+    "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+    "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+    "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+    "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+    "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+    "lab/worker/tests/test_settings.py::test_env_overrides",
+    "lab/worker/tests/test_settings.py::test_credentials_required",
+    "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+  ],
+  "hidden_test_ids": [],
+  "variant_group": "tfa4:broker_outage_at_start",
+  "log_format": "plain",
+  "incident_text": "The worker container keeps restarting; each start ends after a few seconds with a connection error.",
+  "logs": "WARNING worker.queue redis localhost:6379 not reachable: Connection refused",
+  "stack_trace": "",
+  "reproduction_steps": [
+    "Start the worker",
+    "Watch whether it gets past start-up"
+  ],
+  "compose_files": [
+    "lab/compose.yaml"
+  ],
+  "gold_files": [],
+  "faults": [],
+  "causal_explanation": "The broker is not running, so the worker's start-up check fails every attempt and the process exits. Code and configuration are unchanged.",
+  "dependency_path": [],
+  "expected_diagnosis": "runtime_dependency: the broker is down",
+  "expected_repair": "no patch: the dependency has to be restored by an operator",
+  "expected_repaired_result": "",
+  "challenge_tags": [
+    "state_boundary_async",
+    "graph_leads_to_cause"
+  ],
+  "pair_id": null,
+  "difficulty": "medium",
+  "builder": "rafique",
+  "build_assistant": "claude-opus-5-5",
+  "label_provenance": "nothing injected (control); written by the build assistant at Rafique's instruction",
+  "reviewer_status": "pending"
+}

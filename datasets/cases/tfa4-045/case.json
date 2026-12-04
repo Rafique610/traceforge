@@ -93,7 +93,6 @@
   "expected_repaired_result": "the reproducer and the hidden tests pass",
   "challenge_tags": [
     "graph_leads_to_cause",
-    "vocabulary_mismatch",
     "identifier_overlap"
   ],
   "pair_id": null,

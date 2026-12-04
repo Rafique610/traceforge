@@ -1,0 +1,85 @@
+{
+  "case_id": "tfa4-082",
+  "split": "test",
+  "cause_class": "configuration",
+  "fault_family": "connect_budget_zero",
+  "service": "worker",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_config_keys": [
+    "worker.CONNECT_ATTEMPTS"
+  ],
+  "gold_symbols": [
+    {
+      "path": "lab/worker/settings.py",
+      "qualname": "WorkerSettings.connect_attempts",
+      "start_line": 22,
+      "end_line": 22
+    }
+  ],
+  "distance": 2,
+  "reproducer_id": "datasets/reproducers/tfa4-082/test_symptom.py::test_one_refused_check_is_waited_out",
+  "visible_test_ids": [
+    "lab/worker/tests/test_emails.py::test_render_confirmation",
+    "lab/worker/tests/test_queue.py::test_consume_one_job",
+    "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+    "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+    "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+    "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+    "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+    "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+    "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+    "lab/worker/tests/test_settings.py::test_env_overrides",
+    "lab/worker/tests/test_settings.py::test_credentials_required",
+    "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+  ],
+  "hidden_test_ids": [
+    "datasets/hidden_tests/tfa4-082/test_hidden.py::test_seven_refusals_are_still_waited_out"
+  ],
+  "variant_group": "tfa4:connect_budget_zero",
+  "log_format": "plain",
+  "incident_text": "Whenever the broker restarts a fraction of a second after the worker, the worker dies immediately instead of waiting.",
+  "logs": "WARNING redis localhost:6379 not reachable: Connection refused",
+  "stack_trace": "",
+  "reproduction_steps": [
+    "Let the broker refuse the first check",
+    "Start the worker",
+    "Read the order status"
+  ],
+  "compose_files": [
+    "lab/compose.yaml"
+  ],
+  "gold_files": [
+    "lab/worker/settings.py"
+  ],
+  "faults": [
+    {
+      "mechanism": "no broker reconnection attempts by default",
+      "cause_class": "configuration",
+      "path": "lab/worker/settings.py",
+      "target": "worker.CONNECT_ATTEMPTS",
+      "primary": true
+    }
+  ],
+  "causal_explanation": "The default connect_attempts is 0, so connect_with_retry gives the broker a single check and gives up at the first refusal.",
+  "dependency_path": [
+    "worker main",
+    "connect_with_retry",
+    "with_backoff",
+    "WorkerSettings.connect_attempts"
+  ],
+  "expected_diagnosis": "configuration: the broker reconnection budget default is zero",
+  "expected_repair": "restore connect_attempts = 10",
+  "expected_repaired_result": "the reproducer and the hidden tests pass",
+  "challenge_tags": [
+    "state_boundary_async",
+    "shared_utility"
+  ],
+  "pair_id": null,
+  "difficulty": "medium",
+  "builder": "rafique",
+  "build_assistant": "claude-opus-5-5",
+  "label_provenance": "injected by mutation.patch; written by the build assistant at Rafique's instruction",
+  "reviewer_status": "pending"
+}

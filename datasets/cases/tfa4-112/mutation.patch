@@ -1,0 +1,11 @@
+--- a/lab/billing/settings.py
++++ b/lab/billing/settings.py
+@@ -14,7 +14,7 @@
+ 
+ from billing.plans import Plan
+ 
+-DEFAULT_FILE = Path(__file__).with_name("defaults.toml")
++DEFAULT_FILE = Path(__file__).with_name("default.toml")
+ 
+ 
+ class BillingSettings(BaseSettings):

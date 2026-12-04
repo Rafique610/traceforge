@@ -1,0 +1,86 @@
+{
+  "case_id": "tfa4-081",
+  "split": "test",
+  "cause_class": "configuration",
+  "fault_family": "retry_count_inflated",
+  "service": "worker",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_config_keys": [
+    "worker.MAX_RETRIES"
+  ],
+  "gold_symbols": [
+    {
+      "path": "lab/worker/settings.py",
+      "qualname": "WorkerSettings.max_retries",
+      "start_line": 20,
+      "end_line": 20
+    }
+  ],
+  "distance": 2,
+  "reproducer_id": "datasets/reproducers/tfa4-081/test_symptom.py::test_a_job_failing_four_times_is_parked",
+  "visible_test_ids": [
+    "lab/worker/tests/test_emails.py::test_render_confirmation",
+    "lab/worker/tests/test_queue.py::test_consume_one_job",
+    "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+    "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+    "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+    "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+    "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+    "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+    "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+    "lab/worker/tests/test_settings.py::test_env_overrides",
+    "lab/worker/tests/test_settings.py::test_credentials_required",
+    "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+  ],
+  "hidden_test_ids": [
+    "datasets/hidden_tests/tfa4-081/test_hidden.py::test_six_failures_leave_the_order_pending",
+    "datasets/hidden_tests/tfa4-081/test_hidden.py::test_the_give_up_message_names_three_retries"
+  ],
+  "variant_group": "tfa4:retry_count_inflated",
+  "log_format": "plain",
+  "incident_text": "Jobs for orders that can never be saved now churn for minutes before giving up, and the database is hammered meanwhile. They used to be parked after a handful of tries.",
+  "logs": "INFO worker.retry attempt 17 failed (ConnectionError); retrying in 0.0s",
+  "stack_trace": "",
+  "reproduction_steps": [
+    "Queue a confirmation",
+    "Let saving fail four times in a row",
+    "Look for the job on the failed list"
+  ],
+  "compose_files": [
+    "lab/compose.yaml"
+  ],
+  "gold_files": [
+    "lab/worker/settings.py"
+  ],
+  "faults": [
+    {
+      "mechanism": "default retry count inflated tenfold",
+      "cause_class": "configuration",
+      "path": "lab/worker/settings.py",
+      "target": "worker.MAX_RETRIES",
+      "primary": true
+    }
+  ],
+  "causal_explanation": "The default max_retries is 30 instead of 3, so a job that keeps failing is retried far longer before it is dead-lettered.",
+  "dependency_path": [
+    "worker loop",
+    "consume_once",
+    "with_backoff",
+    "WorkerSettings.max_retries"
+  ],
+  "expected_diagnosis": "configuration: the retry count default is too high",
+  "expected_repair": "restore max_retries = 3",
+  "expected_repaired_result": "the reproducer and the hidden tests pass",
+  "challenge_tags": [
+    "shared_utility",
+    "test_link_toward"
+  ],
+  "pair_id": null,
+  "difficulty": "medium",
+  "builder": "rafique",
+  "build_assistant": "claude-opus-5-5",
+  "label_provenance": "injected by mutation.patch; written by the build assistant at Rafique's instruction",
+  "reviewer_status": "pending"
+}

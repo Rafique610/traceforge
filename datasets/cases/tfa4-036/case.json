@@ -93,7 +93,7 @@
   "challenge_tags": [
     "misleading_semantic",
     "decoy_function",
-    "vocabulary_mismatch"
+    "identifier_overlap"
   ],
   "pair_id": null,
   "difficulty": "medium",

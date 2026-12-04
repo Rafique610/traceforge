@@ -1,0 +1,59 @@
+{
+  "case_id": "tfa4-119",
+  "split": "test",
+  "cause_class": "runtime_dependency",
+  "fault_family": "database_outage_backlog",
+  "service": "worker",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_config_keys": [],
+  "gold_symbols": [],
+  "distance": null,
+  "reproducer_id": "datasets/reproducers/tfa4-119/test_symptom.py::test_both_confirmations_are_parked",
+  "visible_test_ids": [
+    "lab/worker/tests/test_emails.py::test_render_confirmation",
+    "lab/worker/tests/test_queue.py::test_consume_one_job",
+    "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+    "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+    "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+    "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+    "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+    "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+    "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+    "lab/worker/tests/test_settings.py::test_env_overrides",
+    "lab/worker/tests/test_settings.py::test_credentials_required",
+    "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+  ],
+  "hidden_test_ids": [],
+  "variant_group": "tfa4:database_outage_backlog",
+  "log_format": "plain",
+  "incident_text": "Two customers' orders from the last quarter of an hour both ended on the failed list; the worker log is full of retries.",
+  "logs": "INFO worker.retry attempt 1 failed (ConnectionError); retrying in 0.0s\nERROR worker.queue job job-36 failed after 3 retries: server closed the connection unexpectedly",
+  "stack_trace": "",
+  "reproduction_steps": [
+    "Queue two confirmations",
+    "Let the worker run while saving keeps failing",
+    "Read the failed list"
+  ],
+  "compose_files": [
+    "lab/compose.yaml"
+  ],
+  "gold_files": [],
+  "faults": [],
+  "causal_explanation": "The database drops every connection, so each save fails until the retries run out and the jobs are parked. Code and configuration are unchanged.",
+  "dependency_path": [],
+  "expected_diagnosis": "runtime_dependency: the database is down",
+  "expected_repair": "no patch: the dependency has to be restored by an operator",
+  "expected_repaired_result": "",
+  "challenge_tags": [
+    "state_boundary_async",
+    "combined_clues"
+  ],
+  "pair_id": null,
+  "difficulty": "medium",
+  "builder": "rafique",
+  "build_assistant": "claude-opus-5-5",
+  "label_provenance": "nothing injected (control); written by the build assistant at Rafique's instruction",
+  "reviewer_status": "pending"
+}

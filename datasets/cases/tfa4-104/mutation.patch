@@ -1,0 +1,11 @@
+--- a/lab/billing/defaults.toml
++++ b/lab/billing/defaults.toml
+@@ -16,7 +16,7 @@
+   ] },
+ ]
+ 
+-[plans.team]
++[plans.teams]
+ base_fee = "49.00"
+ charges = [
+   { meter = "seats", scheme = "flat", tiers = [{ unit = "12.00" }] },
