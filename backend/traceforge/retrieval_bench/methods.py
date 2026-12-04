@@ -8,6 +8,9 @@ packer is applied afterwards by the harness, not here."""
 from __future__ import annotations
 
 from traceforge.retrieval.anchors import build_query
+from traceforge.retrieval.pure_graph import MAX_HOPS as PG_MAX_HOPS
+from traceforge.retrieval.pure_graph import WALK_TYPES as PG_WALK_TYPES
+from traceforge.retrieval.pure_graph import anchors_of, rank_graph
 from traceforge.retrieval.retrieve import G_WEIGHTS, L_WEIGHTS, TOP_K, rank
 from traceforge.retrieval_bench.registry import register
 from traceforge.retrieval_bench.repo_ctx import RepoContext, synth_evidence
@@ -32,3 +35,11 @@ def ret_l(ctx: RepoContext, query_text: QueryText, k: int) -> list[str]:
 @register("RET-G", settings={"bm25_top_k": TOP_K, "weights": vars(G_WEIGHTS), "mode": "G"})
 def ret_g(ctx: RepoContext, query_text: QueryText, k: int) -> list[str]:
     return _ranked_ids(ctx, query_text, k, "G")
+
+
+@register("RET-GRAPH", settings={"max_hops": PG_MAX_HOPS, "walk_types": list(PG_WALK_TYPES), "uses_bm25": False})
+def ret_graph(ctx: RepoContext, query_text: QueryText, k: int) -> list[str]:
+    """Pure Graph (ADR 0004 §4.1): evidence anchors -> bounded traversal; no BM25 (P5-S18)."""
+    ev = query_text.evidence or synth_evidence(query_text.qid, str(query_text), query_text.service)
+    anchors = anchors_of(ev, ctx.graph, query_text.service)
+    return [h.hit_id for h in rank_graph(ctx.graph, ctx.corpus, anchors, k)]

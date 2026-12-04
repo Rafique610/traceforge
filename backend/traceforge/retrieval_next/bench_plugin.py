@@ -51,6 +51,7 @@ def register_arms(
             )
         if tag == PRIMARY:
             variants += [(f"{prefix}RET-E", dense, {}),
+                         (f"{prefix}RET-SEM", dense, {"alias_of": "RET-E", "adr0004": "Semantic"}),
                          (f"{prefix}RET-LE", HybridRetriever("L", dense, 60), {"rrf_k": 60}),
                          (f"{prefix}RET-LGE", HybridRetriever("G", dense, 60), {"rrf_k": 60})]  # fmt: skip
         for name, obj, extra in variants:
