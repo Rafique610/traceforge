@@ -1,0 +1,142 @@
+[
+ {
+  "final": "tfa4-016",
+  "dev": "tfa4-dev-09",
+  "symbol": "lab/billing/invoicing/assemble.py::build_draft",
+  "incident_jaccard": 0.08,
+  "same_family": false,
+  "same_mechanism": false,
+  "identical_patch_lines": 0,
+  "same_removed_line": false
+ },
+ {
+  "final": "tfa4-021",
+  "dev": "tfa4-dev-08",
+  "symbol": "lab/billing/dunning/outbox.py::_deliver",
+  "incident_jaccard": 0.12,
+  "same_family": false,
+  "same_mechanism": false,
+  "identical_patch_lines": 0,
+  "same_removed_line": false
+ },
+ {
+  "final": "tfa4-024",
+  "dev": "tfa4-dev-07",
+  "symbol": "lab/billing/invoicing/credits.py::give_back",
+  "incident_jaccard": 0.11,
+  "same_family": false,
+  "same_mechanism": false,
+  "identical_patch_lines": 1,
+  "same_removed_line": true
+ },
+ {
+  "final": "tfa4-027",
+  "dev": "tfa4-dev-03",
+  "symbol": "lab/worker/handlers.py::confirm_order",
+  "incident_jaccard": 0.24,
+  "same_family": false,
+  "same_mechanism": false,
+  "identical_patch_lines": 0,
+  "same_removed_line": false
+ },
+ {
+  "final": "tfa4-038",
+  "dev": "tfa4-dev-03",
+  "symbol": "lab/worker/handlers.py::confirm_order",
+  "incident_jaccard": 0.14,
+  "same_family": false,
+  "same_mechanism": false,
+  "identical_patch_lines": 0,
+  "same_removed_line": false
+ },
+ {
+  "final": "tfa4-046",
+  "dev": "tfa4-dev-10",
+  "symbol": "lab/shop_api/app/shipping.py::shipping_fee",
+  "incident_jaccard": 0.23,
+  "same_family": false,
+  "same_mechanism": false,
+  "identical_patch_lines": 1,
+  "same_removed_line": true
+ },
+ {
+  "final": "tfa4-056",
+  "dev": "tfa4-dev-01",
+  "symbol": "lab/shop_api/app/pricing.py::money",
+  "incident_jaccard": 0.13,
+  "same_family": false,
+  "same_mechanism": false,
+  "identical_patch_lines": 2,
+  "same_removed_line": true
+ },
+ {
+  "final": "tfa4-063",
+  "dev": "tfa4-dev-06",
+  "symbol": "lab/billing/schemes/volume.py::reached",
+  "incident_jaccard": 0.16,
+  "same_family": false,
+  "same_mechanism": false,
+  "identical_patch_lines": 1,
+  "same_removed_line": true
+ },
+ {
+  "final": "tfa4-064",
+  "dev": "tfa4-dev-08",
+  "symbol": "lab/billing/dunning/outbox.py::_deliver",
+  "incident_jaccard": 0.15,
+  "same_family": false,
+  "same_mechanism": false,
+  "identical_patch_lines": 0,
+  "same_removed_line": false
+ },
+ {
+  "final": "tfa4-070",
+  "dev": "tfa4-dev-10",
+  "symbol": "lab/shop_api/app/settings.py::Settings.free_shipping_over",
+  "incident_jaccard": 0.11,
+  "same_family": false,
+  "same_mechanism": false,
+  "identical_patch_lines": 1,
+  "same_removed_line": true
+ },
+ {
+  "final": "tfa4-074",
+  "dev": "tfa4-dev-13",
+  "symbol": "lab/shop_api/app/settings.py::Settings.coupons_valid_until",
+  "incident_jaccard": 0.06,
+  "same_family": false,
+  "same_mechanism": false,
+  "identical_patch_lines": 1,
+  "same_removed_line": true
+ },
+ {
+  "final": "tfa4-080",
+  "dev": "tfa4-dev-14",
+  "symbol": "lab/worker/settings.py::WorkerSettings.order_queue",
+  "incident_jaccard": 0.21,
+  "same_family": false,
+  "same_mechanism": false,
+  "identical_patch_lines": 1,
+  "same_removed_line": true
+ },
+ {
+  "final": "tfa4-081",
+  "dev": "tfa4-dev-16",
+  "symbol": "lab/worker/settings.py::WorkerSettings.max_retries",
+  "incident_jaccard": 0.16,
+  "same_family": false,
+  "same_mechanism": false,
+  "identical_patch_lines": 1,
+  "same_removed_line": true
+ },
+ {
+  "final": "tfa4-086",
+  "dev": "tfa4-dev-16",
+  "symbol": "lab/worker/settings.py::WorkerSettings.max_retries",
+  "incident_jaccard": 0.17,
+  "same_family": false,
+  "same_mechanism": false,
+  "identical_patch_lines": 1,
+  "same_removed_line": true
+ }
+]

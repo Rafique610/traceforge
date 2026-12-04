@@ -1,0 +1,1316 @@
+{
+ "tfa4-001": {
+  "label": "none",
+  "shared_gold_tokens": [
+   "order"
+  ],
+  "rare_shared": [],
+  "cosine": 0.245,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/shop_api/app/orders.py::order_average_price"
+  ],
+  "incident_words": 27
+ },
+ "tfa4-002": {
+  "label": "combination",
+  "shared_gold_tokens": [
+   "confirmation",
+   "order"
+  ],
+  "rare_shared": [
+   "confirmation"
+  ],
+  "cosine": 0.431,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/shop_api/app/queue.py::OrderQueue.enqueue_confirmation"
+  ],
+  "incident_words": 29
+ },
+ "tfa4-003": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.347,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/shop_api/app/coupons.py::discount_pct"
+  ],
+  "incident_words": 23
+ },
+ "tfa4-004": {
+  "label": "semantic",
+  "shared_gold_tokens": [
+   "order"
+  ],
+  "rare_shared": [],
+  "cosine": 0.411,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/shop_api/app/orders.py::order_headline"
+  ],
+  "incident_words": 26
+ },
+ "tfa4-005": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.357,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/worker/queue.py::pop_job"
+  ],
+  "incident_words": 28
+ },
+ "tfa4-006": {
+  "label": "semantic",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.43,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/worker/retry.py::with_backoff"
+  ],
+  "incident_words": 24
+ },
+ "tfa4-007": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.166,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/billing/schemes/graduated.py::price"
+  ],
+  "incident_words": 23
+ },
+ "tfa4-008": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.119,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/billing/usage/intake.py::record_once"
+  ],
+  "incident_words": 23
+ },
+ "tfa4-009": {
+  "label": "semantic",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.441,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/billing/periods.py::as_utc"
+  ],
+  "incident_words": 35
+ },
+ "tfa4-010": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.376,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/billing/dunning/due.py::is_late"
+  ],
+  "incident_words": 14
+ },
+ "tfa4-011": {
+  "label": "semantic",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.451,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/billing/invoicing/credits.py::spend"
+  ],
+  "incident_words": 24
+ },
+ "tfa4-012": {
+  "label": "semantic",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.408,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/billing/money.py::to_cents"
+  ],
+  "incident_words": 22
+ },
+ "tfa4-013": {
+  "label": "semantic",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.435,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/billing/invoicing/lifecycle.py::_set_due"
+  ],
+  "incident_words": 16
+ },
+ "tfa4-014": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.324,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/billing/dunning/due.py::to_chase"
+  ],
+  "incident_words": 20
+ },
+ "tfa4-015": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.39,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/billing/usage/rollup.py::per_meter"
+  ],
+  "incident_words": 26
+ },
+ "tfa4-016": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.329,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/billing/invoicing/assemble.py::build_draft"
+  ],
+  "incident_words": 12
+ },
+ "tfa4-017": {
+  "label": "semantic",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.473,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/worker/queue.py::consume_once"
+  ],
+  "incident_words": 30
+ },
+ "tfa4-018": {
+  "label": "semantic",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.512,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/worker/queue.py::parse_job"
+  ],
+  "incident_words": 22
+ },
+ "tfa4-019": {
+  "label": "lexical",
+  "shared_gold_tokens": [
+   "codes"
+  ],
+  "rare_shared": [
+   "codes"
+  ],
+  "cosine": 0.372,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/shop_api/app/coupons.py::parse_codes"
+  ],
+  "incident_words": 22
+ },
+ "tfa4-020": {
+  "label": "combination",
+  "shared_gold_tokens": [
+   "worker"
+  ],
+  "rare_shared": [
+   "worker"
+  ],
+  "cosine": 0.507,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/shop_api/app/health.py::check_worker"
+  ],
+  "incident_words": 21
+ },
+ "tfa4-021": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.328,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/billing/dunning/outbox.py::_deliver"
+  ],
+  "incident_words": 25
+ },
+ "tfa4-022": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.216,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/billing/dunning/outbox.py::flush"
+  ],
+  "incident_words": 29
+ },
+ "tfa4-023": {
+  "label": "semantic",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.413,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/billing/invoicing/lifecycle.py::advance"
+  ],
+  "incident_words": 26
+ },
+ "tfa4-024": {
+  "label": "combination",
+  "shared_gold_tokens": [
+   "back"
+  ],
+  "rare_shared": [
+   "back"
+  ],
+  "cosine": 0.49,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/billing/invoicing/credits.py::give_back"
+  ],
+  "incident_words": 25
+ },
+ "tfa4-025": {
+  "label": "semantic",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.406,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/shop_api/app/coupons.py::apply_discount"
+  ],
+  "incident_words": 31
+ },
+ "tfa4-026": {
+  "label": "semantic",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.454,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/shop_api/app/coupons.py::discount_pct"
+  ],
+  "incident_words": 15
+ },
+ "tfa4-027": {
+  "label": "semantic",
+  "shared_gold_tokens": [
+   "order"
+  ],
+  "rare_shared": [],
+  "cosine": 0.424,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/worker/handlers.py::confirm_order"
+  ],
+  "incident_words": 19
+ },
+ "tfa4-028": {
+  "label": "semantic",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.596,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/worker/queue.py::connect_with_retry"
+  ],
+  "incident_words": 36
+ },
+ "tfa4-029": {
+  "label": "semantic",
+  "shared_gold_tokens": [
+   "account"
+  ],
+  "rare_shared": [],
+  "cosine": 0.412,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/billing/routes/accounts.py::open_account"
+  ],
+  "incident_words": 18
+ },
+ "tfa4-030": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.391,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/billing/periods.py::falls_in"
+  ],
+  "incident_words": 24
+ },
+ "tfa4-031": {
+  "label": "lexical",
+  "shared_gold_tokens": [
+   "count"
+  ],
+  "rare_shared": [
+   "count"
+  ],
+  "cosine": 0.339,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/shop_api/app/orders.py::unit_count"
+  ],
+  "incident_words": 26
+ },
+ "tfa4-032": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.176,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/shop_api/app/coupons.py::valid_until"
+  ],
+  "incident_words": 20
+ },
+ "tfa4-033": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.357,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/shop_api/app/health.py::check_redis"
+  ],
+  "incident_words": 16
+ },
+ "tfa4-034": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.268,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/shop_api/app/inventory.py::OutOfStock"
+  ],
+  "incident_words": 26
+ },
+ "tfa4-035": {
+  "label": "none",
+  "shared_gold_tokens": [
+   "order"
+  ],
+  "rare_shared": [],
+  "cosine": 0.287,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/shop_api/app/schemas.py::OrderItemIn"
+  ],
+  "incident_words": 27
+ },
+ "tfa4-036": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.227,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/shop_api/app/routes/orders.py::get_order_quote"
+  ],
+  "incident_words": 28
+ },
+ "tfa4-037": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.183,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/worker/emails.py::deliver"
+  ],
+  "incident_words": 20
+ },
+ "tfa4-038": {
+  "label": "semantic",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.417,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/worker/handlers.py::confirm_order"
+  ],
+  "incident_words": 24
+ },
+ "tfa4-039": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.372,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/worker/queue.py::make_client"
+  ],
+  "incident_words": 27
+ },
+ "tfa4-040": {
+  "label": "lexical",
+  "shared_gold_tokens": [
+   "database"
+  ],
+  "rare_shared": [
+   "database"
+  ],
+  "cosine": 0.276,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/worker/settings.py::WorkerSettings.database_url"
+  ],
+  "incident_words": 22
+ },
+ "tfa4-041": {
+  "label": "lexical",
+  "shared_gold_tokens": [
+   "lines"
+  ],
+  "rare_shared": [
+   "lines"
+  ],
+  "cosine": 0.39,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/billing/invoicing/lines.py::priced_lines"
+  ],
+  "incident_words": 24
+ },
+ "tfa4-042": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.285,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/billing/schemes/volume.py::price"
+  ],
+  "incident_words": 25
+ },
+ "tfa4-043": {
+  "label": "semantic",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.448,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/billing/dunning/due.py::to_chase"
+  ],
+  "incident_words": 18
+ },
+ "tfa4-044": {
+  "label": "none",
+  "shared_gold_tokens": [
+   "usage"
+  ],
+  "rare_shared": [],
+  "cosine": 0.296,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/billing/routes/accounts.py::take_usage"
+  ],
+  "incident_words": 24
+ },
+ "tfa4-045": {
+  "label": "lexical",
+  "shared_gold_tokens": [
+   "list",
+   "products"
+  ],
+  "rare_shared": [
+   "list",
+   "products"
+  ],
+  "cosine": 0.367,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/shop_api/app/catalog.py::list_products"
+  ],
+  "incident_words": 22
+ },
+ "tfa4-046": {
+  "label": "lexical",
+  "shared_gold_tokens": [
+   "fee"
+  ],
+  "rare_shared": [
+   "fee"
+  ],
+  "cosine": 0.391,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/shop_api/app/shipping.py::shipping_fee"
+  ],
+  "incident_words": 16
+ },
+ "tfa4-047": {
+  "label": "none",
+  "shared_gold_tokens": [
+   "order"
+  ],
+  "rare_shared": [],
+  "cosine": 0.368,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/shop_api/app/routes/orders.py::get_order"
+  ],
+  "incident_words": 27
+ },
+ "tfa4-050": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.312,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/worker/queue.py::consume_once"
+  ],
+  "incident_words": 16
+ },
+ "tfa4-051": {
+  "label": "semantic",
+  "shared_gold_tokens": [
+   "tax"
+  ],
+  "rare_shared": [],
+  "cosine": 0.509,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/billing/invoicing/levy.py::tax_on"
+  ],
+  "incident_words": 23
+ },
+ "tfa4-055": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.221,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/billing/routes/accounts.py::find_account"
+  ],
+  "incident_words": 25
+ },
+ "tfa4-056": {
+  "label": "semantic",
+  "shared_gold_tokens": [
+   "tax"
+  ],
+  "rare_shared": [],
+  "cosine": 0.432,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:TAX_RATE",
+   "sym:lab/shop_api/app/pricing.py::money",
+   "sym:lab/shop_api/app/settings.py::Settings.tax_rate"
+  ],
+  "incident_words": 22
+ },
+ "tfa4-057": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.367,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:MAX_DISCOUNT_PCT",
+   "sym:lab/shop_api/app/coupons.py::apply_discount",
+   "sym:lab/shop_api/app/settings.py::Settings.max_discount_pct"
+  ],
+  "incident_words": 20
+ },
+ "tfa4-058": {
+  "label": "semantic",
+  "shared_gold_tokens": [
+   "worker"
+  ],
+  "rare_shared": [],
+  "cosine": 0.465,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:CONNECT_ATTEMPTS",
+   "sym:lab/worker/queue.py::connect_with_retry",
+   "sym:lab/worker/settings.py::WorkerSettings.connect_attempts"
+  ],
+  "incident_words": 25
+ },
+ "tfa4-059": {
+  "label": "none",
+  "shared_gold_tokens": [
+   "worker"
+  ],
+  "rare_shared": [],
+  "cosine": 0.276,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:REDIS_PORT",
+   "sym:lab/worker/queue.py::make_client",
+   "sym:lab/worker/settings.py::WorkerSettings.redis_port"
+  ],
+  "incident_words": 31
+ },
+ "tfa4-060": {
+  "label": "none",
+  "shared_gold_tokens": [
+   "tax"
+  ],
+  "rare_shared": [],
+  "cosine": 0.355,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:BILLING_TAX_RATE",
+   "sym:lab/billing/invoicing/credits.py::spend"
+  ],
+  "incident_words": 25
+ },
+ "tfa4-061": {
+  "label": "lexical",
+  "shared_gold_tokens": [
+   "team"
+  ],
+  "rare_shared": [
+   "team"
+  ],
+  "cosine": 0.254,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:BILLING_PLANS",
+   "sym:lab/billing/schemes/flat.py::price"
+  ],
+  "incident_words": 18
+ },
+ "tfa4-062": {
+  "label": "lexical",
+  "shared_gold_tokens": [
+   "starter"
+  ],
+  "rare_shared": [
+   "starter"
+  ],
+  "cosine": 0.285,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:BILLING_PLANS",
+   "sym:lab/billing/invoicing/lines.py::priced_lines"
+  ],
+  "incident_words": 22
+ },
+ "tfa4-063": {
+  "label": "lexical",
+  "shared_gold_tokens": [
+   "metered"
+  ],
+  "rare_shared": [
+   "metered"
+  ],
+  "cosine": 0.295,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:BILLING_PLANS",
+   "sym:lab/billing/schemes/volume.py::reached"
+  ],
+  "incident_words": 28
+ },
+ "tfa4-064": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.373,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:BILLING_REMINDER_ATTEMPTS",
+   "sym:lab/billing/dunning/outbox.py::_deliver"
+  ],
+  "incident_words": 34
+ },
+ "tfa4-065": {
+  "label": "lexical",
+  "shared_gold_tokens": [
+   "metered"
+  ],
+  "rare_shared": [
+   "metered"
+  ],
+  "cosine": 0.195,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:BILLING_PLANS",
+   "sym:lab/billing/usage/rollup.py::per_meter"
+  ],
+  "incident_words": 21
+ },
+ "tfa4-068": {
+  "label": "semantic",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.426,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:SHIPPING_FEE",
+   "sym:lab/shop_api/app/settings.py::Settings.shipping_fee"
+  ],
+  "incident_words": 19
+ },
+ "tfa4-069": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.274,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:SHIPPING_FEE",
+   "sym:lab/shop_api/app/settings.py::Settings.shipping_fee"
+  ],
+  "incident_words": 19
+ },
+ "tfa4-070": {
+  "label": "lexical",
+  "shared_gold_tokens": [
+   "free"
+  ],
+  "rare_shared": [
+   "free"
+  ],
+  "cosine": 0.348,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:FREE_SHIPPING_OVER",
+   "sym:lab/shop_api/app/settings.py::Settings.free_shipping_over"
+  ],
+  "incident_words": 17
+ },
+ "tfa4-071": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.157,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:LOW_STOCK_LEVEL",
+   "sym:lab/shop_api/app/settings.py::Settings.low_stock_level"
+  ],
+  "incident_words": 19
+ },
+ "tfa4-072": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.33,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:MAX_DISCOUNT_PCT",
+   "sym:lab/shop_api/app/settings.py::Settings.max_discount_pct"
+  ],
+  "incident_words": 16
+ },
+ "tfa4-073": {
+  "label": "semantic",
+  "shared_gold_tokens": [
+   "tax"
+  ],
+  "rare_shared": [],
+  "cosine": 0.504,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:TAX_RATE",
+   "sym:lab/shop_api/app/settings.py::Settings.tax_rate"
+  ],
+  "incident_words": 13
+ },
+ "tfa4-074": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.27,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:COUPONS_VALID_UNTIL",
+   "sym:lab/shop_api/app/settings.py::Settings.coupons_valid_until"
+  ],
+  "incident_words": 19
+ },
+ "tfa4-075": {
+  "label": "combination",
+  "shared_gold_tokens": [
+   "redis"
+  ],
+  "rare_shared": [
+   "redis"
+  ],
+  "cosine": 0.453,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:REDIS_HOST",
+   "sym:lab/shop_api/app/settings.py::Settings.redis_host"
+  ],
+  "incident_words": 33
+ },
+ "tfa4-076": {
+  "label": "combination",
+  "shared_gold_tokens": [
+   "port",
+   "redis"
+  ],
+  "rare_shared": [
+   "port",
+   "redis"
+  ],
+  "cosine": 0.704,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:REDIS_PORT",
+   "sym:lab/shop_api/app/settings.py::Settings.redis_port"
+  ],
+  "incident_words": 28
+ },
+ "tfa4-077": {
+  "label": "semantic",
+  "shared_gold_tokens": [
+   "queue"
+  ],
+  "rare_shared": [],
+  "cosine": 0.475,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:ORDER_QUEUE",
+   "sym:lab/shop_api/app/settings.py::Settings.order_queue"
+  ],
+  "incident_words": 24
+ },
+ "tfa4-078": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.087,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/shop_api/app/settings.py::Settings.model_config"
+  ],
+  "incident_words": 27
+ },
+ "tfa4-079": {
+  "label": "lexical",
+  "shared_gold_tokens": [
+   "host",
+   "worker"
+  ],
+  "rare_shared": [
+   "host"
+  ],
+  "cosine": 0.382,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:REDIS_HOST",
+   "sym:lab/worker/settings.py::WorkerSettings.redis_host"
+  ],
+  "incident_words": 22
+ },
+ "tfa4-080": {
+  "label": "combination",
+  "shared_gold_tokens": [
+   "order",
+   "queue",
+   "worker"
+  ],
+  "rare_shared": [
+   "queue"
+  ],
+  "cosine": 0.422,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:ORDER_QUEUE",
+   "sym:lab/worker/settings.py::WorkerSettings.order_queue"
+  ],
+  "incident_words": 24
+ },
+ "tfa4-083": {
+  "label": "none",
+  "shared_gold_tokens": [
+   "worker"
+  ],
+  "rare_shared": [],
+  "cosine": 0.327,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:DB_POOL_SIZE",
+   "sym:lab/worker/settings.py::WorkerSettings.db_pool_size"
+  ],
+  "incident_words": 21
+ },
+ "tfa4-084": {
+  "label": "semantic",
+  "shared_gold_tokens": [
+   "worker"
+  ],
+  "rare_shared": [],
+  "cosine": 0.417,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:DB_NAME",
+   "sym:lab/worker/settings.py::WorkerSettings.db_name"
+  ],
+  "incident_words": 24
+ },
+ "tfa4-085": {
+  "label": "none",
+  "shared_gold_tokens": [
+   "worker"
+  ],
+  "rare_shared": [],
+  "cosine": 0.294,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/worker/settings.py::WorkerSettings.model_config"
+  ],
+  "incident_words": 23
+ },
+ "tfa4-086": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.206,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:MAX_RETRIES",
+   "sym:lab/worker/settings.py::WorkerSettings.max_retries"
+  ],
+  "incident_words": 21
+ },
+ "tfa4-087": {
+  "label": "semantic",
+  "shared_gold_tokens": [
+   "tax"
+  ],
+  "rare_shared": [],
+  "cosine": 0.437,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:BILLING_TAX_RATE"
+  ],
+  "incident_words": 20
+ },
+ "tfa4-088": {
+  "label": "combination",
+  "shared_gold_tokens": [
+   "rate",
+   "tax"
+  ],
+  "rare_shared": [
+   "rate"
+  ],
+  "cosine": 0.492,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:BILLING_TAX_RATE"
+  ],
+  "incident_words": 17
+ },
+ "tfa4-089": {
+  "label": "none",
+  "shared_gold_tokens": [
+   "billing"
+  ],
+  "rare_shared": [],
+  "cosine": 0.185,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:BILLING_NET_DAYS"
+  ],
+  "incident_words": 23
+ },
+ "tfa4-090": {
+  "label": "semantic",
+  "shared_gold_tokens": [
+   "reminder"
+  ],
+  "rare_shared": [],
+  "cosine": 0.479,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:BILLING_REMINDER_ATTEMPTS"
+  ],
+  "incident_words": 19
+ },
+ "tfa4-091": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.243,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:BILLING_GRACE_DAYS"
+  ],
+  "incident_words": 18
+ },
+ "tfa4-092": {
+  "label": "lexical",
+  "shared_gold_tokens": [
+   "starter"
+  ],
+  "rare_shared": [
+   "starter"
+  ],
+  "cosine": 0.213,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ],
+  "incident_words": 15
+ },
+ "tfa4-093": {
+  "label": "lexical",
+  "shared_gold_tokens": [
+   "starter"
+  ],
+  "rare_shared": [
+   "starter"
+  ],
+  "cosine": 0.242,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ],
+  "incident_words": 18
+ },
+ "tfa4-094": {
+  "label": "lexical",
+  "shared_gold_tokens": [
+   "starter"
+  ],
+  "rare_shared": [
+   "starter"
+  ],
+  "cosine": 0.284,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ],
+  "incident_words": 19
+ },
+ "tfa4-095": {
+  "label": "lexical",
+  "shared_gold_tokens": [
+   "starter"
+  ],
+  "rare_shared": [
+   "starter"
+  ],
+  "cosine": 0.233,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ],
+  "incident_words": 16
+ },
+ "tfa4-096": {
+  "label": "lexical",
+  "shared_gold_tokens": [
+   "starter"
+  ],
+  "rare_shared": [
+   "starter"
+  ],
+  "cosine": 0.224,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ],
+  "incident_words": 25
+ },
+ "tfa4-097": {
+  "label": "lexical",
+  "shared_gold_tokens": [
+   "team"
+  ],
+  "rare_shared": [
+   "team"
+  ],
+  "cosine": 0.315,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ],
+  "incident_words": 13
+ },
+ "tfa4-098": {
+  "label": "lexical",
+  "shared_gold_tokens": [
+   "team"
+  ],
+  "rare_shared": [
+   "team"
+  ],
+  "cosine": 0.273,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ],
+  "incident_words": 16
+ },
+ "tfa4-100": {
+  "label": "lexical",
+  "shared_gold_tokens": [
+   "team"
+  ],
+  "rare_shared": [
+   "team"
+  ],
+  "cosine": 0.099,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ],
+  "incident_words": 16
+ },
+ "tfa4-101": {
+  "label": "lexical",
+  "shared_gold_tokens": [
+   "metered"
+  ],
+  "rare_shared": [
+   "metered"
+  ],
+  "cosine": 0.276,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ],
+  "incident_words": 20
+ },
+ "tfa4-102": {
+  "label": "lexical",
+  "shared_gold_tokens": [
+   "metered"
+  ],
+  "rare_shared": [
+   "metered"
+  ],
+  "cosine": 0.178,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ],
+  "incident_words": 17
+ },
+ "tfa4-103": {
+  "label": "lexical",
+  "shared_gold_tokens": [
+   "metered"
+  ],
+  "rare_shared": [
+   "metered"
+  ],
+  "cosine": 0.345,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ],
+  "incident_words": 18
+ },
+ "tfa4-104": {
+  "label": "lexical",
+  "shared_gold_tokens": [
+   "team"
+  ],
+  "rare_shared": [
+   "team"
+  ],
+  "cosine": 0.271,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ],
+  "incident_words": 19
+ },
+ "tfa4-105": {
+  "label": "lexical",
+  "shared_gold_tokens": [
+   "metered"
+  ],
+  "rare_shared": [
+   "metered"
+  ],
+  "cosine": 0.115,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:BILLING_PLANS"
+  ],
+  "incident_words": 12
+ },
+ "tfa4-106": {
+  "label": "semantic",
+  "shared_gold_tokens": [
+   "tax"
+  ],
+  "rare_shared": [],
+  "cosine": 0.524,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:BILLING_TAX_RATE"
+  ],
+  "incident_words": 25
+ },
+ "tfa4-107": {
+  "label": "none",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.26,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:BILLING_NET_DAYS"
+  ],
+  "incident_words": 15
+ },
+ "tfa4-108": {
+  "label": "semantic",
+  "shared_gold_tokens": [],
+  "rare_shared": [],
+  "cosine": 0.474,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:BILLING_CURRENCY"
+  ],
+  "incident_words": 23
+ },
+ "tfa4-109": {
+  "label": "none",
+  "shared_gold_tokens": [
+   "billing"
+  ],
+  "rare_shared": [],
+  "cosine": 0.387,
+  "module_or_path_mentions": [],
+  "gold": [
+   "cfg:BILLING_GRACE_DAYS"
+  ],
+  "incident_words": 20
+ },
+ "tfa4-112": {
+  "label": "lexical",
+  "shared_gold_tokens": [
+   "file"
+  ],
+  "rare_shared": [
+   "file"
+  ],
+  "cosine": 0.347,
+  "module_or_path_mentions": [],
+  "gold": [
+   "sym:lab/billing/settings.py::BillingSettings.config_file"
+  ],
+  "incident_words": 27
+ }
+}
