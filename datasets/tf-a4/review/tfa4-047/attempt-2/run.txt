@@ -1,0 +1,8 @@
+{"case_id": "tfa4-047", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.5, "graph_distance": 0, "semantic_similarity": 0.405}
+broken_reproducer [(0, 1, None, ['test_the_detail_total_matches_the_confirmation']), (0, 1, None, ['test_the_detail_total_matches_the_confirmation']), (0, 1, None, ['test_the_detail_total_matches_the_confirmation'])]
+broken_hidden [(0, 2, None, ['test_detail_rounds_like_the_summary', 'test_two_lines_with_several_pieces'])]
+broken_visible [(35, 0, None, [])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(35, 0, None, [])]
+review exit=0

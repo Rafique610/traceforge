@@ -1,0 +1,8 @@
+{"case_id": "tfa4-015", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.0, "graph_distance": 2, "semantic_similarity": 0.335}
+broken_reproducer [(0, 1, None, ['test_every_report_in_the_month_is_counted']), (0, 1, None, ['test_every_report_in_the_month_is_counted']), (0, 1, None, ['test_every_report_in_the_month_is_counted'])]
+broken_hidden [(0, 2, None, ['test_seats_from_two_reports_add_up', 'test_storage_reports_add_up_per_meter'])]
+broken_visible [(31, 1, None, ['test_month_edges_are_half_open_in_universal_time'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(32, 0, None, [])]
+review exit=0

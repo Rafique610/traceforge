@@ -1,0 +1,8 @@
+{"case_id": "tfa4-038", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 1.0, "graph_distance": 1, "semantic_similarity": 0.434}
+broken_reproducer [(0, 1, None, ['test_a_job_for_an_unseen_order_is_parked']), (0, 1, None, ['test_a_job_for_an_unseen_order_is_parked']), (0, 1, None, ['test_a_job_for_an_unseen_order_is_parked'])]
+broken_hidden [(0, 2, None, ['test_an_unseen_order_is_retried_before_parking', 'test_the_parked_entry_names_the_order'])]
+broken_visible [(13, 1, None, ['test_unknown_order_is_dead_lettered'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(14, 0, None, [])]
+review exit=0

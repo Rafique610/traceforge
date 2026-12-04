@@ -1,0 +1,102 @@
+[
+ {
+  "case_id": "tfa4-015",
+  "attempt": 2,
+  "status": "ACCEPT",
+  "bias_label": "semantic",
+  "bias_justification": "'many small batches ... a fraction' describes overwritten sums; lexical 0.0",
+  "note": "Re-review after the builder side changed challenge_tags only; full sandbox rerun clean (red x3 broken, gold green x3, visible and hidden green). Tags now ambiguous_evidence, vocabulary_mismatch; both hold.",
+  "correction_history": "attempt 1 REJECT: decoy_function false; replaced by vocabulary_mismatch"
+ },
+ {
+  "case_id": "tfa4-019",
+  "attempt": 2,
+  "status": "ACCEPT",
+  "bias_label": "combination",
+  "bias_justification": "'promotion list was edited' plus the COUPON_CODES env and the quote route",
+  "note": "Re-review after the builder side changed challenge_tags only; full sandbox rerun clean (red x3 broken, gold green x3, visible and hidden green). Tags now similar_symptom_pair (with tfa4-003), combined_clues; both hold.",
+  "correction_history": "attempt 1 REJECT: decoy_function false; dropped"
+ },
+ {
+  "case_id": "tfa4-038",
+  "attempt": 2,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "the failing visible test names the removed behaviour",
+  "note": "Re-review after the builder side changed challenge_tags only; full sandbox rerun clean (red x3 broken, gold green x3, visible and hidden green). Tags now include test_link_toward, which holds (test_unknown_order_is_dead_lettered fails); the other three hold; pair a4-silent-drop with tfa4-050 holds.",
+  "correction_history": "attempt 1 REJECT: test_link_away false; replaced by test_link_toward"
+ },
+ {
+  "case_id": "tfa4-047",
+  "attempt": 2,
+  "status": "ACCEPT",
+  "bias_label": "structural",
+  "bias_justification": "the reproducer's route handler is the gold (distance 0)",
+  "note": "Re-review after the builder side changed challenge_tags only; full sandbox rerun clean (red x3 broken, gold green x3, visible and hidden green). Tags now semantic_similarity, decoy_function; both hold.",
+  "correction_history": "attempt 1 REJECT: graph_misleads false; dropped"
+ },
+ {
+  "case_id": "tfa4-048",
+  "attempt": 2,
+  "status": "ACCEPT",
+  "bias_label": "structural",
+  "bias_justification": "GET /health reaches worker_alive in 2 hops",
+  "note": "Re-review after the builder side changed challenge_tags only; full sandbox rerun clean (red x3 broken, gold green x3, visible and hidden green). Tags now semantic_similarity, misleading_semantic; both hold.",
+  "correction_history": "attempt 1 REJECT: graph_misleads false; dropped"
+ },
+ {
+  "case_id": "tfa4-054",
+  "attempt": 2,
+  "status": "ACCEPT",
+  "bias_label": "semantic",
+  "bias_justification": "'lists the whole message text as the recipient' describes swapped arguments",
+  "note": "Re-review after the builder side changed challenge_tags only; full sandbox rerun clean (red x3 broken, gold green x3, visible and hidden green). Tags now vocabulary_mismatch, indirect_dependency; both hold.",
+  "correction_history": "attempt 1 REJECT: decoy_function false; dropped"
+ },
+ {
+  "case_id": "tfa4-067",
+  "attempt": 2,
+  "status": "ACCEPT",
+  "bias_label": "combination",
+  "bias_justification": "the 422 log plus 'rounded to ten cents'",
+  "note": "Re-review after the builder side changed challenge_tags only; full sandbox rerun clean (red x3 broken, gold green x3, visible and hidden green). Tags now the five that held at attempt 1; each partial fix still leaves the reproducer red.",
+  "correction_history": "attempt 1 REJECT: decoy_function false; dropped"
+ },
+ {
+  "case_id": "tfa4-086",
+  "attempt": 2,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "the log 'failed after -1 retries' shows the bad value",
+  "note": "Re-review after the builder side changed challenge_tags only; full sandbox rerun clean (red x3 broken, gold green x3, visible and hidden green). Tags now generic_error, misleading_semantic; both hold.",
+  "correction_history": "attempt 1 REJECT: shared_utility false; dropped"
+ },
+ {
+  "case_id": "tfa4-094",
+  "attempt": 2,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "'calls' and 'usage endpoint' point at the api_calls meter",
+  "note": "Re-review after the builder side changed challenge_tags only; full sandbox rerun clean (red x3 broken, gold green x3, visible and hidden green). Tags now identifier_overlap, misleading_semantic (the usage endpoint accepts every report while nothing is billed); both hold. semantic_similarity is none: the gold is a rate-file key with no code text to embed (same at attempt 1).",
+  "correction_history": "attempt 1 REJECT: config_precedence false; replaced by misleading_semantic"
+ },
+ {
+  "case_id": "tfa4-118",
+  "attempt": 2,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "log names the psycopg connection refusal",
+  "note": "Re-review of the runtime control after the tag change (decoy_function -> misleading_semantic). Builder verify passes with lab_db stopped (live_runtime ok). generic_error and misleading_semantic (the quote page invites blaming quote code) hold.",
+  "correction_history": "attempt 1 REJECT: decoy_function false; replaced by misleading_semantic",
+  "steps": {
+   "reproduction": "PASS: builder verify: symptom x3 on the unchanged tree with lab_db stopped (live_runtime ok)",
+   "root_cause": "PASS",
+   "gold_location": "PASS (n/a: control, no gold location)",
+   "diagnosis_label": "PASS",
+   "repair_validation": "PASS (n/a: control, no patch)",
+   "regression_predefined": "PASS: visible suite green on the unchanged tree",
+   "regression_hidden": "PASS (n/a: control, no hidden tests)",
+   "leakage_audit": "PASS"
+  }
+ }
+]
