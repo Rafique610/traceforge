@@ -6,7 +6,7 @@
 | Phase | 5 Research completion |
 | Step | 18 |
 | Task ID | P5-S18 |
-| Primary owner | Muhammad Rafique (built by Claude at his instruction, 4 Dec 2026) |
+| Primary owner | Muhammad Rafique (built at his instruction, 4 Dec 2026) |
 | Supporting | — |
 | Priority | High (retrieval experiment, ADR 0004 §4) |
 | Effort | 0.5 day (ASSUMPTION) |

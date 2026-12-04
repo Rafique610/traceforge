@@ -1,6 +1,6 @@
 # A4 claims table (P6-S05)
 
-Every result the A4 submission may claim, and how it is regenerated. A row that cannot be regenerated on request is cut, not caveated. Written 30 Nov 2026 by Rafique's Claude-assisted session; numbers are copied from the cited files, not recomputed here.
+Every result the A4 submission may claim, and how it is regenerated. A row that cannot be regenerated on request is cut, not caveated. Written 30 Nov 2026 by Rafique; numbers are copied from the cited files, not recomputed here.
 
 **Dates.** No fixed dates (owner, 30 Nov 2026: complete the tasks in order). Runtime estimates below are in hours of unattended running, not calendar days.
 

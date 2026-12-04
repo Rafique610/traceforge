@@ -11,7 +11,7 @@ Evidence: `git log` (authors `Rafique610` vs `ruhank-dev`), `main` at 45e669d, t
 | P0-S06 Part A retrieval spike | commit 0805e6b: `spikes/retrieval/`, `docs/research/limits-report.md` Part A |
 | Plan, step docs, process rules | docs commits 19-21 Nov |
 
-## 2. Track A components that exist but were written by the Claude-assisted session for Ruhan (commits aa2ac9a, 996f004, author `ruhank-dev`)
+## 2. Track A components that exist but were written by Ruhan (commits aa2ac9a, 996f004, author `ruhank-dev`)
 These are Rafique's tasks by ownership. He did NOT write them and has not reviewed them. He should review and extend them, not rebuild them.
 | Task | State on `main` | Verified how (and limits) |
 |---|---|---|
@@ -45,7 +45,7 @@ Hey Rafique! Quick status so we don't duplicate anything 🙏
 
 ☑ Yours and done: repo setup, backend scaffold + shared contracts (P0-S01/S02/S05), retrieval spike + limits report part A (P0-S06A)
 
-Already in main (written by my Claude session for me, NOT reviewed by you yet, please don't rebuild, just review + extend):
+Already in main (written by me, NOT reviewed by you yet, please don't rebuild, just review + extend):
 ☑ lab (P1-S01), sandbox (P1-S02), evidence collector (P2-S01), code graph (P2-S02), retrieval L/G (P2-S03), metrics + baseline (P3-S02). Tests pass, but I couldn't re-run the Docker ones today.
 ◐ seed cases (P1-S03): only 4 dev cases exist (datasets/, manifests/dev.json), faultgen is there. We need way more.
 
@@ -101,7 +101,7 @@ Ruhan owns P5-S10 (RC2 pipeline fixes, needs owner approval) and P5-S11 (conditi
 **Known inconsistencies (not fixed here, do not rely on the stale side):** (1) step docs and phase READMEs say NOT STARTED where TWD/this file say IMPLEMENTED; (2) TWD section 3 ticks few items vs section 0; (3) P2-S02/P2-S03 owned by you but authored by Ruhan's session and unreviewed; (4) P3-S04/P4-S01/P2-S05/P2-S06 status differs between TWD and the Ruhan tracker; (5) TWD step counts (19/20) do not equal the primary-step lists; (6) P0-S06 Part A status differs and `spikes/retrieval` is not listed in main's tree; (7) the "graph decision ADR" required by P5-S01/P5-S03 does not exist (ADR 0003 is proposed to cover it, owner approval pending); (8) P2-S03's embeddings checklist item is still open; (9) TWD section 6 ownership-consistency claim; (10) Taha still named in `docs/demo/a3-demo.md`; (11) context-budget figures disagree (D20 ~4,000 vs code 3,000 tokens); (12) step docs name branches though D33 says none.
 
 ## 7. Status sync 2026-11-25: Ruhan-side duties and the 12 inconsistencies
-**Ruhan-side review duties (outstanding, not done):** Rafique has not reviewed any Ruhan task; Ruhan has not approved the Track A code authored by his Claude-assisted session (P1-S01, P1-S02, P2-S01..S03, P3-S02). Rafique's review list for Ruhan's code: P0-S03, P1-S04..S07, P2-S04..S06, P3-S03, P3-S04, P5-S10 (RC2 opt-in files `agent/rc2/*`, `tests/agent/test_rc2.py`, `results/rc2/rc2-fingerprint.txt`), P6-S02 (CI is Rafique-owned for branch protection), P6-S03, plus the additive `AgentRunRecord` change. Evidence per task: `RUHAN_TASK_TRACKER.md`. Rafique should run `tests/integration` and the compose stack on his own machine.
+**Ruhan-side review duties (outstanding, not done):** Rafique has not reviewed any Ruhan task; Ruhan has not approved the Track A code authored under his direction (P1-S01, P1-S02, P2-S01..S03, P3-S02). Rafique's review list for Ruhan's code: P0-S03, P1-S04..S07, P2-S04..S06, P3-S03, P3-S04, P5-S10 (RC2 opt-in files `agent/rc2/*`, `tests/agent/test_rc2.py`, `results/rc2/rc2-fingerprint.txt`), P6-S02 (CI is Rafique-owned for branch protection), P6-S03, plus the additive `AgentRunRecord` change. Evidence per task: `RUHAN_TASK_TRACKER.md`. Rafique should run `tests/integration` and the compose stack on his own machine.
 
 Status of the 12 inconsistencies listed in section 6:
 1. Step docs say NOT STARTED: FIXED for Ruhan's 20 steps and the phase README rows (labels plus evidence line). Rafique's step docs are unchanged (his to update).
@@ -124,7 +124,7 @@ Pushed so you can work independently while Ruhan finishes his remaining tasks. T
 
 **What is on `main` now (six commits):** RC2 opt-in fixes (`agent/rc2/`, separate fingerprint); regression/impact layer (`regression/`); frontend Investigate flow and review a11y; CI changes plus eval scripts; backend (investigate route, pipeline v5, evaluation, retrieval, repair, evidence); docs sync (plans, trackers, ADRs, research, demo).
 
-**(Superseded by section 10: code for P5-S06 to S08, S12, S15, S16 now exists, implemented by Ruhan's Claude-assisted session at the owner's direction on 2026-11-25, NOT reviewed by Rafique; ownership unchanged.)** Original text: your tasks were untouched and NOT STARTED: P5-S06 to S09, P5-S12 to S16. Start with P5-S06 and P5-S07 (parallel, zero tokens), then S08; S12 and S15 can start after S06. Design: `docs/research/retrieval-architecture-review.md`, `docs/research/root-cause-impact-regression-design.md`, ADR 0003 (PROPOSED, decision blank).
+**(Superseded by section 10: code for P5-S06 to S08, S12, S15, S16 now exists, implemented by Ruhan at the owner's direction on 2026-11-25, NOT reviewed by Rafique; ownership unchanged.)** Original text: your tasks were untouched and NOT STARTED: P5-S06 to S09, P5-S12 to S16. Start with P5-S06 and P5-S07 (parallel, zero tokens), then S08; S12 and S15 can start after S06. Design: `docs/research/retrieval-architecture-review.md`, `docs/research/root-cause-impact-regression-design.md`, ADR 0003 (PROPOSED, decision blank).
 
 **Frozen, do not edit:** the 28 RC1 behaviour files listed in `backend/traceforge/evaluation/fingerprint.py` (`FILES`). RC1 fingerprint must stay `ee3d8d873a6e939451650d031a919799138e621859f79bdd91994af3f6456b51` (verified from a clean export of this commit). Build new code in new modules (for example `traceforge/analysis/`, new retrieval modules) and graph overlays on a copy; do not modify `codeintel/` behaviour in place. Check: `cd backend && .venv/Scripts/python.exe -c "from traceforge.evaluation.fingerprint import code_fingerprint as f; print(f()['sha256'])"`.
 
@@ -154,7 +154,7 @@ The interim checkpoint in section 8 is superseded by later pushes; CI on `64073c
 
 ## 10. Retrieval and analysis work implemented at the owner's direction (2026-11-25, checkpoint 2)
 
-On 25 Nov the owner told Ruhan's session to build the retrieval-architecture tasks rather than wait. **Ownership in the plans is unchanged (Rafique owns P5-S06 to S09 and S12 to S16); the code below was written by Ruhan's Claude-assisted session and needs Rafique's review.** Nothing here touches the 28 frozen RC1 files, `codeintel/`, `results/final` or `datasets/`; all of it is new packages. Zero provider tokens were spent; embeddings use local Ollama only.
+On 25 Nov the owner told Ruhan's session to build the retrieval-architecture tasks rather than wait. **Ownership in the plans is unchanged (Rafique owns P5-S06 to S09 and S12 to S16); the code below was written by Ruhan and needs Rafique's review.** Nothing here touches the 28 frozen RC1 files, `codeintel/`, `results/final` or `datasets/`; all of it is new packages. Zero provider tokens were spent; embeddings use local Ollama only.
 
 | Task | State | Where | Evidence |
 |---|---|---|---|

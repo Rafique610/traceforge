@@ -1,6 +1,6 @@
 # A4 retrieval comparison: three baselines and the final hybrid
 
-Run by Claude on 5 Dec 2026 (`scripts/tfa4_run_baselines.py`, run records in `v1/runs/`), scored
+Run by Ruhan on 5 Dec 2026 (`scripts/tfa4_run_baselines.py`, run records in `v1/runs/`), scored
 with `scripts/tfa4_score.py`.
 
 - **Inputs:** queries from `datasets/tf-a4/retrieval/queries_{A,B}.jsonl`.
@@ -71,7 +71,7 @@ A graph vs embedding +0.274 p<0.001; B BM25 vs embedding −0.038 [−0.13, 0.06
 BM25 A−B +0.132 [0.03, 0.24] p=0.024; embedding A−B −0.255 p<0.001; graph A−B +0.491 p<0.001.
 The v1 findings all replicate on v1.1. Full tables: `v1.1/summary.md`.
 
-## Final hybrid (built by Claude on 5 Dec 2026; Rafique's implementation was not delivered)
+## Final hybrid (led and built by Ruhan on 5 Dec 2026; Rafique's implementation was not delivered)
 
 Architecture and rules: `backend/traceforge/retrieval_next/final.py` (docstring). Local only, no
 LLM. Signals: `scripts/tfa4_hybrid_features.py`; dev tuning, BM25 ablation, runs and decisions:

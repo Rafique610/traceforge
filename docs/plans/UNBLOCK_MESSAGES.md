@@ -3,7 +3,7 @@
 ## 1. What only Ruhan can do
 | # | Action | Unblocks |
 |---|---|---|
-| R1 | Check whether Mistral's free Experiment plan serves `devstral-small-latest` (console.mistral.ai → API keys / models). If yes, create a key and add it to `.env` with the PowerShell prompt (never in chat) as `TRACEFORGE_MISTRAL_API_KEY`; then tell Claude so the free allowlist can include `mistral` and the Devstral vs Qwen probe can run. If no, decide how to proceed (Devstral stays the intended model; nothing is substituted automatically). | D21, ADR 0001, all model comparison |
+| R1 | Check whether Mistral's free Experiment plan serves `devstral-small-latest` (console.mistral.ai → API keys / models). If yes, create a key and add it to `.env` with the PowerShell prompt (never in chat) as `TRACEFORGE_MISTRAL_API_KEY`; then report it so the free allowlist can include `mistral` and the Devstral vs Qwen probe can run. If no, decide how to proceed (Devstral stays the intended model; nothing is substituted automatically). | D21, ADR 0001, all model comparison |
 | R2 | Provide the proposal PDF (kept outside the repo; a revised one dated 23 Nov now exists) and, if wanted, ask the supervisor to confirm the revised version in writing (the 18 Nov email already gives conditional permission to proceed). | P0-S04, P4-S03 |
 | R3 | Approve (or send back) the steps now in NEEDS REVIEW: P0-S03, P1-S04, P3-S03 (and the others once evidence is accepted). AGENTS.md: only Ruhan approves. | checklist closure |
 | R4 | Decide commit strategy when ready (nothing is committed). | delivery |

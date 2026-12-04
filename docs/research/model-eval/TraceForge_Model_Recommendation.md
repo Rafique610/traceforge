@@ -22,6 +22,6 @@
 1. Open https://synap402.com/free.html and read its free-tier rules and terms (https://synap402.com/terms.html). The terms prohibit circumventing quotas, so use one account only.
 2. Sign in with your own Google account and create a free key (it starts `sk-pool-`).
 3. Add it to `.env` yourself as `TRACEFORGE_SYNAP_API_KEY=...` using the PowerShell prompt method. Never paste the key in chat.
-4. Tell Claude. A small gateway change is then needed (a free-only "synap" profile with base URL `https://synap402.com/v1`). I will ask for your approval before editing the gateway.
+4. A small gateway change is then needed (a free-only "synap" profile with base URL `https://synap402.com/v1`). I will ask for your approval before editing the gateway.
 
 Cautions: only synthetic or public fixtures go through it, and the pilot is tiny (see limits).

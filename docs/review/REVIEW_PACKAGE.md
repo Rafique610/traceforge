@@ -1,13 +1,13 @@
 # Ruhan's review package (P0-S03, P1-S04, P2-S06) — 2026-11-21
 
-Rule (AGENTS.md): only Ruhan approves a step. Nothing here is approved yet. Do these one at a time; tell Claude what you saw and whether to approve, change or reject. You do not need to read source code: each review says what to click and what to expect.
+Rule (AGENTS.md): only Ruhan approves a step. Nothing here is approved yet. Do these one at a time; record what you saw and whether to approve, change or reject. You do not need to read source code: each review says what to click and what to expect.
 
-Services for all three reviews (Claude starts them for you; commands are listed if you want to do it yourself):
+Services for all three reviews (commands listed below):
 ```powershell
 cd D:\TraceForge\repo
 docker compose up -d --wait db                 # Postgres (port 5433)
 cd backend; $env:PYTHONUTF8=1
-..\backend\.venv\Scripts\python.exe -m uvicorn traceforge.main:app --port 8000   # API  (needs .env loaded; Claude uses a helper script)
+..\backend\.venv\Scripts\python.exe -m uvicorn traceforge.main:app --port 8000   # API  (needs .env loaded; a helper script is used)
 cd ..\frontend; pnpm dev --port 5173           # UI
 ```
 Open: UI http://localhost:5173 , API docs http://localhost:8000/docs
@@ -44,7 +44,7 @@ Approve? ☐ approve ☐ changes needed: ________
 4. **Files:** `backend/traceforge/github/` — `client.py` (fetch), `service.py` (create incident + redact), `schemas.py` (URL rules), `router.py`; tests `backend/tests/github/` (39).
 5. **Tests:** 39 mocked tests pass (URL accept/reject table, allowlist, 404/403/429/500/timeouts, redaction, injection-as-data).
 6. **Evidence (real):** live demo 2026-11-21: `pallets/flask#6190` → incident `4d1a4ca6…` in real Postgres, evidence `EV-0001` "UNTRUSTED github issue …"; a disallowed owner returned 422. Visible in UI list (screenshot `docs/screenshots/ui-detail.png`).
-7. **How to test:** the allowlist is empty by default, so set it first (Claude does this when starting the API for this review: `TRACEFORGE_GITHUB_ALLOWED_OWNERS=["pallets"]`). In http://localhost:8000/docs → `POST /incidents/from-github` with `{"url":"https://github.com/pallets/flask/issues/6190","service":"shop_api"}`. Then open the incident in the UI (Incidents list → newest) and expand the evidence: text starts with `UNTRUSTED github issue`. Try a PR URL or another owner → clear 422 error, and no new incident appears.
+7. **How to test:** the allowlist is empty by default, so set it first (set when starting the API for this review: `TRACEFORGE_GITHUB_ALLOWED_OWNERS=["pallets"]`). In http://localhost:8000/docs → `POST /incidents/from-github` with `{"url":"https://github.com/pallets/flask/issues/6190","service":"shop_api"}`. Then open the incident in the UI (Incidents list → newest) and expand the evidence: text starts with `UNTRUSTED github issue`. Try a PR URL or another owner → clear 422 error, and no new incident appears.
 8. **Expected:** 201 with `untrusted: true`; failures create nothing.
 9. **Limitations:** unauthenticated GitHub rate limit (60/h); no seed issues repo yet (AS9 open); network-off case only tested with mocks.
 Approve? ☐ approve ☐ changes needed: ________

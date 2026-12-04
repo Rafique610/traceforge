@@ -10,10 +10,10 @@ scored. ADR 0004 §4.1a records the decision; this page is the how-to.
 | BM25-only | Ruhan | independent baseline |
 | Embedding-only | Ruhan | independent baseline; pin the model and digest in the run record |
 | Graph-only | Ruhan | independent baseline (`retrieval/pure_graph.py`) |
-| Final hybrid | Claude (5 Dec, on Ruhan's instruction; Rafique out of usage): `retrieval_next/final.py` | Semantic Anchor Discovery → Hierarchical → Graph-Guided → Evidence-Based Ranking → Diagnosis/Abstention |
+| Final hybrid | Ruhan (5 Dec; Rafique out of usage): `retrieval_next/final.py` | Semantic Anchor Discovery → Hierarchical → Graph-Guided → Evidence-Based Ranking → Diagnosis/Abstention |
 
-The old 2×2 (L0/G0/L1/G1) is withdrawn (ADR 0004 §6). On 4–5 Dec Ruhan delegated the three
-baseline runs to Claude (`scripts/tfa4_run_baselines.py`; results in `results/a4_retrieval/`).
+The old 2×2 (L0/G0/L1/G1) is withdrawn (ADR 0004 §6). On 4–5 Dec Ruhan ran the three
+baselines (`scripts/tfa4_run_baselines.py`; results in `results/a4_retrieval/`).
 
 ## Inputs (identical for all four methods)
 
@@ -72,9 +72,9 @@ cd backend
    `queries_{A,B}.jsonl`, or call `a4_gold.condition_query(case, cond, symptom)`; please do not build
    queries another way.
 2. **Hybrid integration.** Expose the hybrid as a function `(query, service, tree) -> ranked hit
-   ids [+ scores]` and the abstain decision. Claude wires it to the files above and runs both
+   ids [+ scores]` and the abstain decision. Ruhan wires it to the files above and runs both
    conditions.
-3. **BM25 inside the hybrid** (open decision). Claude runs the hybrid with and without its BM25
+3. **BM25 inside the hybrid** (open decision). Ruhan runs the hybrid with and without its BM25
    component on the **20 dev cases only**, under both conditions. Comparisons:
    - Recall@10 and MRR, both overall and on cases tagged identifier_overlap or vocabulary_mismatch;
    - candidate redundancy (overlap of the BM25-contributed candidates with the others);

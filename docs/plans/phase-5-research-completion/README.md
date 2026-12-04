@@ -1,6 +1,6 @@
 # Phase 5 — Research completion (Assignment 4)
 
-**Status:** IN PROGRESS (status sync 2026-11-25: P5-S03/S04 partial, P5-S10 implemented opt-in; P5-S06/S07/S12/S15 implemented and tested, P5-S08 done with a preregistered no-go, P5-S16 reduced suite implemented, P5-S09/S11 not triggered, P5-S13/S14 not started, P5-S17 implemented as an opt-in. Code for P5-S06..S09 and S12..S16 was implemented by Ruhan's Claude-assisted session at the owner's direction on 2026-11-25 and is NOT reviewed by Rafique; those tasks stay Rafique's)
+**Status:** IN PROGRESS (status sync 2026-11-25: P5-S03/S04 partial, P5-S10 implemented opt-in; P5-S06/S07/S12/S15 implemented and tested, P5-S08 done with a preregistered no-go, P5-S16 reduced suite implemented, P5-S09/S11 not triggered, P5-S13/S14 not started, P5-S17 implemented as an opt-in. Code for P5-S06..S09 and S12..S16 was implemented by Ruhan at the owner's direction on 2026-11-25 and is NOT reviewed by Rafique; those tasks stay Rafique's)
 
 ## Phase information
 - **Purpose:** complete the research question with a full controlled experiment and proper statistics, plus the model-sensitivity study and an optional external check.

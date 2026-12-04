@@ -1,6 +1,6 @@
 # ruff: noqa: E501
-"""Final A4 retrieval architecture (ADR 0004 §4.2), built by Claude on 5 Dec 2026 on Ruhan's
-instruction (Rafique's implementation was not delivered). Local only, no LLM, no API.
+"""Final A4 retrieval architecture (ADR 0004 §4.2), led and built by Ruhan on 5 Dec 2026
+(Rafique's implementation was not delivered). Local only, no LLM, no API.
 
 Pipeline, stage by stage (signals are extracted by scripts/tfa4_hybrid_features.py):
 

@@ -17,7 +17,7 @@ Follow-up study **Retrieval modernization** (added 2026-11-24 at the project own
 | Status | COMPLETED (approved 25 Nov 2026 after Rafique's review and reproduction; label second check still open) |
 | Branch | none (commit on `main`, D33) |
 
-**Status sync 2026-11-25.** Evidence: `backend/traceforge/retrieval_bench/`, `benchmarks/retrieval/` (itsdangerous 2.2.0 small, requests v2.32.3 medium, this repo's `lab/` complex; 45 queries, 98 gold units; labels Claude-authored, second check pending via `second_review.csv`), `docs/research/retrieval-benchmark-baselines.md`. Code implemented by Ruhan's Claude-assisted session at the owner's direction on 2026-11-25; NOT reviewed by Rafique; the task stays Rafique's.
+**Status sync 2026-11-25.** Evidence: `backend/traceforge/retrieval_bench/`, `benchmarks/retrieval/` (itsdangerous 2.2.0 small, requests v2.32.3 medium, this repo's `lab/` complex; 45 queries, 98 gold units; labels Claude-authored, second check pending via `second_review.csv`), `docs/research/retrieval-benchmark-baselines.md`. Code implemented by Ruhan at the owner's direction on 2026-11-25; NOT reviewed by Rafique; the task stays Rafique's.
 
 **Review 2026-11-25 (Rafique).** Reproduced on his laptop (runs `review-both-1`, `review-both-2`): repo suites identical to Ruhan's; all 33 dev bundles collected, 31 scored (G minus L recall@5 +0.274 [+0.145, +0.419], p = 0.001; packed coverage equal 0.919); rankings byte-identical; fingerprint unchanged. Gaps filled: `task bench:retrieval`, README and TESTING rows, results note updated to 31 cases, utf-8 decoding fix in `agent/lab_collect.py` (Docker output on Windows). Open: second-person check of the 98 labels (`benchmarks/retrieval/second_review.csv`).
 

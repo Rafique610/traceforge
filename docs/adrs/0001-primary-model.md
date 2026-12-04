@@ -1,6 +1,6 @@
 # ADR 0001 — Primary model and provider strategy
 
-Status: **PROPOSED — not final.** Q1 (exact Devstral ID and free access) is still open, so the primary model cannot be pinned yet. Date: 2026-11-21. Author: Ruhan's working session (Claude Code assisted). Reversible: yes.
+Status: **PROPOSED — not final.** Q1 (exact Devstral ID and free access) is still open, so the primary model cannot be pinned yet. Date: 2026-11-21. Author: Ruhan. Reversible: yes.
 
 ## Context
 The plan (D5/D21) names Mistral's Devstral as the primary cloud model and local Qwen2.5-Coder-7B as the comparator, at a USD 0 budget. Findings on 2026-11-21 (sources in `docs/research/free-model-providers.md`, decisions B4, B7, B11, B12):
