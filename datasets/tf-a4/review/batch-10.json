@@ -1,0 +1,83 @@
+[
+ {
+  "case_id": "tfa4-088",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "semantic",
+  "bias_justification": "'file still contains the 0.20 tax line' points at the rate card, which looks right",
+  "note": "Config: the tax_rate line moves out of its section, so the default applies. config_precedence, misleading_semantic (the value is present, just not read) and ambiguous_evidence hold. Graph distance is none because codeintel does not link the rate file to its readers; graph tags judged from the code. Decoys for rate-file faults are the other plans' near-duplicate keys, which are correct."
+ },
+ {
+  "case_id": "tfa4-089",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "the ValidationError plus 'nothing in the code changed' point at configuration",
+  "note": "Config: net_days 14 -> '14 days'. generic_error and config_precedence hold. Pair c-service-wide-500 is checked again when its partner is reviewed. Graph distance is none because codeintel does not link the rate file to its readers; graph tags judged from the code. Decoys for rate-file faults are the other plans' near-duplicate keys, which are correct."
+ },
+ {
+  "case_id": "tfa4-090",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "semantic",
+  "bias_justification": "'every late invoice failed ... relay healthy and received nothing' describes zero attempts",
+  "note": "Config: reminder_attempts 3 -> 0. state_boundary_async, graph_misleads (the failure report points at the relay) and indirect_dependency hold. Graph distance is none because codeintel does not link the rate file to its readers; graph tags judged from the code. Decoys for rate-file faults are the other plans' near-duplicate keys, which are correct."
+ },
+ {
+  "case_id": "tfa4-091",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "semantic",
+  "bias_justification": "'three weeks overdue still get no reminder' describes a long grace",
+  "note": "Config: default grace_days 3 -> 30 (the staging desk has no deployment file). state_boundary_async and semantic_similarity hold. Graph distance is none because codeintel does not link the rate file to its readers; graph tags judged from the code. Decoys for rate-file faults are the other plans' near-duplicate keys, which are correct."
+ },
+ {
+  "case_id": "tfa4-092",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "semantic",
+  "bias_justification": "'charged inside the free allowance' describes a non-zero first tier",
+  "note": "Config: starter free tier unit 0 -> 0.002. decoy_function and indirect_dependency (draft -> priced_lines -> scheme -> tiers) hold. Graph distance is none because codeintel does not link the rate file to its readers; graph tags judged from the code. Decoys for rate-file faults are the other plans' near-duplicate keys, which are correct."
+ },
+ {
+  "case_id": "tfa4-093",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "semantic",
+  "bias_justification": "'as if the allowance had vanished' describes volume instead of graduated pricing",
+  "note": "Config: starter calls scheme graduated -> volume. dynamic_relationship (scheme registry), decoy_function and semantic_similarity hold. Graph distance is none because codeintel does not link the rate file to its readers; graph tags judged from the code. Decoys for rate-file faults are the other plans' near-duplicate keys, which are correct."
+ },
+ {
+  "case_id": "tfa4-094",
+  "attempt": 1,
+  "status": "REJECT",
+  "bias_label": "lexical",
+  "bias_justification": "'calls' and 'usage endpoint' point at the api_calls meter",
+  "note": "Config: the starter meter name api_calls -> api_call, so reported calls never match. Reproduces, gold fix clean; identifier_overlap holds. config_precedence does not: no second config source is involved, the shipped file simply has a typo. Graph distance is none because codeintel does not link the rate file to its readers; graph tags judged from the code. Decoys for rate-file faults are the other plans' near-duplicate keys, which are correct.",
+  "rejection_reason": "Challenge tag false: config_precedence needs the fault to depend on which configuration source wins (ADR 0004 \u00a73.3); here the shipped rate file has a misspelt meter key and no other source is involved. Only identifier_overlap remains, so \u00a73.2 also fails. Fix: replace the tag (e.g. misleading_semantic: the usage endpoint accepts every report)."
+ },
+ {
+  "case_id": "tfa4-095",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "semantic",
+  "bias_justification": "'pay nothing for extra calls, however many' describes the overlapping tier bound",
+  "note": "Config: starter paid tier up_to 10000 -> 1000. decoy_function, misleading_semantic and indirect_dependency hold. Graph distance is none because codeintel does not link the rate file to its readers; graph tags judged from the code. Decoys for rate-file faults are the other plans' near-duplicate keys, which are correct."
+ },
+ {
+  "case_id": "tfa4-096",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "semantic",
+  "bias_justification": "'billed far more past ten thousand ... rate card says cheaper' describes the bulk tier value",
+  "note": "Config: starter bulk unit 0.001 -> 0.01. graph_leads_to_cause (by judgement) and decoy_function hold. Graph distance is none because codeintel does not link the rate file to its readers; graph tags judged from the code. Decoys for rate-file faults are the other plans' near-duplicate keys, which are correct."
+ },
+ {
+  "case_id": "tfa4-097",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "'monthly fee' names base_fee's meaning and 'Team' the plan key",
+  "note": "Config: team base_fee 49.00 -> 4.90. graph_leads_to_cause (by judgement) and identifier_overlap hold. Graph distance is none because codeintel does not link the rate file to its readers; graph tags judged from the code. Decoys for rate-file faults are the other plans' near-duplicate keys, which are correct."
+ }
+]

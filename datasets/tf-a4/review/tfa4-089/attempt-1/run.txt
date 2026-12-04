@@ -1,0 +1,8 @@
+{"case_id": "tfa4-089", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.33, "graph_distance": null, "semantic_similarity": null}
+broken_reproducer [(0, 1, None, ['test_a_starter_signup_is_accepted']), (0, 1, None, ['test_a_starter_signup_is_accepted']), (0, 1, None, ['test_a_starter_signup_is_accepted'])]
+broken_hidden [(0, 1, None, ['test_an_issued_invoice_is_due_in_two_weeks'])]
+broken_visible [(13, 19, None, ['test_a_long_relay_outage_leaves_the_invoice_waiting', 'test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped', 'test_a_resent_event_is_counted_only_once', 'test_a_short_relay_outage_is_retried', 'test_leftover_credit_stays_for_the_following_month', 'test_login_details_are_required_and_not_printed'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_visible [(32, 0, None, [])]
+review exit=0

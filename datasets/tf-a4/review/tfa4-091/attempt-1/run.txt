@@ -1,0 +1,8 @@
+{"case_id": "tfa4-091", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.33, "graph_distance": null, "semantic_similarity": null}
+broken_reproducer [(0, 1, None, ['test_a_three_week_late_invoice_is_reminded']), (0, 1, None, ['test_a_three_week_late_invoice_is_reminded']), (0, 1, None, ['test_a_three_week_late_invoice_is_reminded'])]
+broken_hidden [(0, 1, None, ['test_the_reminder_starts_the_day_after_the_waiting_period'])]
+broken_visible [(29, 3, None, ['test_a_long_relay_outage_leaves_the_invoice_waiting', 'test_a_short_relay_outage_is_retried', 'test_one_message_per_invoice_per_day'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_visible [(32, 0, None, [])]
+review exit=0
