@@ -1,0 +1,8 @@
+{"case_id": "tfa4-074", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.0, "graph_distance": null, "semantic_similarity": 0.389}
+broken_reproducer [(0, 1, None, ['test_a_welcome_code_quote_is_answered']), (0, 1, None, ['test_a_welcome_code_quote_is_answered']), (0, 1, None, ['test_a_welcome_code_quote_is_answered'])]
+broken_hidden [(0, 2, None, ['test_an_unknown_code_is_still_not_found', 'test_the_bulk_code_applies'])]
+broken_visible [(33, 2, None, ['test_quote_endpoint_and_unknown_coupon', 'test_quote_with_coupon_and_free_shipping'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(35, 0, None, [])]
+review exit=0

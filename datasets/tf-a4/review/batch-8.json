@@ -1,0 +1,82 @@
+[
+ {
+  "case_id": "tfa4-068",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "the reproducer reads the shipping field (gold token)",
+  "note": "Config: shipping_fee 4.99 -> 9.49. identifier_overlap holds (shipping in the reproducer); decoy_function holds (free_shipping_over is a near-duplicate setting, correct). Graph distance is none because codeintel does not link Settings fields to their readers; graph tags judged from the code."
+ },
+ {
+  "case_id": "tfa4-069",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "the reproducer reads the shipping field; the incident words are 'delivery charged'",
+  "note": "Config: shipping_fee -> 0.00. identifier_overlap holds through the reproducer; ambiguous_evidence holds (fee or threshold could cause free delivery); pair c-small-orders-ship-free with tfa4-070 holds (same symptom, different key). Graph distance is none because codeintel does not link Settings fields to their readers; graph tags judged from the code."
+ },
+ {
+  "case_id": "tfa4-070",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "semantic",
+  "bias_justification": "'every order ships free' describes the threshold by meaning",
+  "note": "Config: free_shipping_over 50.00 -> 0.00. decoy_function holds (shipping_fee is a near-duplicate setting, correct); ambiguous_evidence and the pair with tfa4-069 hold. Graph distance is none because codeintel does not link Settings fields to their readers; graph tags judged from the code."
+ },
+ {
+  "case_id": "tfa4-071",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "the reproducer uses low and stock, the gold's tokens",
+  "note": "Config: low_stock_level 3 -> 30. identifier_overlap holds through the reproducer; decoy_function holds (the low_stock functions are near-duplicate names and correct). Only hidden tests catch it. Graph distance is none because codeintel does not link Settings fields to their readers; graph tags judged from the code."
+ },
+ {
+  "case_id": "tfa4-072",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "semantic",
+  "bias_justification": "'take half off ... no promotion may exceed 30 percent' describes the cap; lexical 0.0",
+  "note": "Config: max_discount_pct 30 -> 50. decoy_function holds (discount_pct and apply_discount share the name, correct); semantic_similarity holds. Graph distance is none because codeintel does not link Settings fields to their readers; graph tags judged from the code."
+ },
+ {
+  "case_id": "tfa4-073",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "semantic",
+  "bias_justification": "'stopped adding sales tax ... 17 percent' describes the rate",
+  "note": "Config: tax_rate 0.17 -> 0. decoy_function holds (tax_amount is a near-duplicate name, correct); graph_leads_to_cause holds by judgement (quote reads settings.tax_rate directly). Graph distance is none because codeintel does not link Settings fields to their readers; graph tags judged from the code."
+ },
+ {
+  "case_id": "tfa4-074",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "the ValueError shows the bad date value of coupons_valid_until",
+  "note": "Config: coupons_valid_until in day-first form. generic_error holds; decoy_function holds (the valid_until function and coupon_codes setting are near-duplicates, correct); indirect_dependency holds (quote -> valid_until -> setting). Graph distance is none because codeintel does not link Settings fields to their readers; graph tags judged from the code."
+ },
+ {
+  "case_id": "tfa4-075",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "the log names the host 'redis' (gold value and token)",
+  "note": "Config: redis_host default localhost -> redis. config_precedence holds (no env set, so the code default applies); ambiguous_evidence (DNS, compose or default) and indirect_dependency hold. Graph distance is none because codeintel does not link Settings fields to their readers; graph tags judged from the code."
+ },
+ {
+  "case_id": "tfa4-076",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "the log shows port 6739 and the incident says broker port",
+  "note": "Config: redis_port 6379 -> 6739. config_precedence, test_link_toward (visible test_defaults fails) and combined_clues hold. Graph distance is none because codeintel does not link Settings fields to their readers; graph tags judged from the code."
+ },
+ {
+  "case_id": "tfa4-077",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "'queue' in the incident plus the worker's queue name in the log",
+  "note": "Config: order_queue orders:confirm -> order:confirm. config_precedence, identifier_overlap and test_link_toward (visible test_defaults fails) hold. Graph distance is none because codeintel does not link Settings fields to their readers; graph tags judged from the code."
+ }
+]

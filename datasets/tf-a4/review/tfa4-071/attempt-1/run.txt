@@ -1,0 +1,8 @@
+{"case_id": "tfa4-071", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.0, "graph_distance": null, "semantic_similarity": 0.1}
+broken_reproducer [(0, 1, None, ['test_a_dozen_units_is_not_reported_for_reorder']), (0, 1, None, ['test_a_dozen_units_is_not_reported_for_reorder']), (0, 1, None, ['test_a_dozen_units_is_not_reported_for_reorder'])]
+broken_hidden [(0, 2, None, ['test_four_units_are_enough_stock', 'test_only_the_nearly_empty_shelf_is_reported'])]
+broken_visible [(35, 0, None, [])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(35, 0, None, [])]
+review exit=0
