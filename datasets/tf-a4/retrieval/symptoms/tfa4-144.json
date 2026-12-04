@@ -1,0 +1,39 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_fifty_gigabytes_of_team_storage_cost_five",
+   "name": "test_fifty_gigabytes_of_team_storage_cost_five",
+   "location": "/reproducer/test_symptom.py:7",
+   "request": [
+    "POST /accounts",
+    "POST /usage",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert desk.line(desk.invoice(who), \"storage_gb\")[\"amt\"] == \"5.00\"",
+   "left": "'0.50'",
+   "right": "'5.00'",
+   "detail": [
+    "- 5.00",
+    "+ 0.50"
+   ],
+   "source_sha256": "331594d9fd4955c1575f3509ef38656bde1ebe8d8e84f2ba18a4427a93f6d5cc"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 32,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "331594d9fd4955c1575f3509ef38656bde1ebe8d8e84f2ba18a4427a93f6d5cc",
+  "visible": "c682f54eee99e7ca169545972e7fff019402cc16984c9afd12719ba1160200e3"
+ },
+ "truncated": false
+}

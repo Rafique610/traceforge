@@ -1,0 +1,19 @@
+--- a/lab/worker/retry.py
++++ b/lab/worker/retry.py
+@@ -12,14 +12,14 @@
+ def with_backoff(fn: Callable[[], T], retries: int, base: float, sleep=time.sleep) -> T:
+     """Call fn; on failure retry up to `retries` times, sleeping base * 2**n between tries.
+ 
+-    Total calls = retries + 1. The last exception propagates.
++    Total calls = retries + 1. When every call fails, None is returned and the caller decides.
+     """
+     for attempt in range(retries + 1):
+         try:
+             return fn()
+         except Exception as exc:
+             if attempt == retries:
+-                raise
++                return None
+             delay = base * 2**attempt
+             log.info(
+                 "attempt %s failed (%s); retrying in %.1fs",

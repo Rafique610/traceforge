@@ -1,0 +1,87 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_quote_with_a_code_is_produced",
+   "name": "test_a_quote_with_a_code_is_produced",
+   "location": "/reproducer/test_symptom.py:6",
+   "request": [
+    "POST /orders",
+    "GET /orders/1/quote?coupon=WELCOME10"
+   ],
+   "check": "assert shop.http.get(f\"/orders/{order['id']}/quote?coupon=WELCOME10\").status_code == 200",
+   "left": "500",
+   "right": "200",
+   "detail": [
+    "+  where 500 = <Response [500 Internal Server Error]>.status_code",
+    "+    where <Response [500 Internal Server Error]> = get('/orders/1/quote?coupon=WELCOME10')",
+    "+      where get = <starlette.testclient.TestClient object at 0x...>.get"
+   ],
+   "source_sha256": "89c51172d8e185dd63161cb90b6395d654662f30f635ef4c20c0d311fbb5028c"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_pricing_rules.py::test_coupon_codes_parse_case_insensitively",
+   "name": "test_coupon_codes_parse_case_insensitively",
+   "location": null,
+   "request": [],
+   "check": null,
+   "left": null,
+   "right": null,
+   "detail": [],
+   "source_sha256": "1f0bfff0c54f1ab5e439af33f1fe5b07d62d7c4f958934a16d6676ad2cd56dad"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_pricing_rules.py::test_coupon_is_capped_and_unknown_or_expired_is_refused",
+   "name": "test_coupon_is_capped_and_unknown_or_expired_is_refused",
+   "location": null,
+   "request": [],
+   "check": null,
+   "left": null,
+   "right": null,
+   "detail": [],
+   "source_sha256": "1f0bfff0c54f1ab5e439af33f1fe5b07d62d7c4f958934a16d6676ad2cd56dad"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_pricing_rules.py::test_quote_with_coupon_and_free_shipping",
+   "name": "test_quote_with_coupon_and_free_shipping",
+   "location": null,
+   "request": [],
+   "check": null,
+   "left": null,
+   "right": null,
+   "detail": [],
+   "source_sha256": "1f0bfff0c54f1ab5e439af33f1fe5b07d62d7c4f958934a16d6676ad2cd56dad"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_pricing_rules.py::test_quote_endpoint_and_unknown_coupon",
+   "name": "test_quote_endpoint_and_unknown_coupon",
+   "location": null,
+   "request": [],
+   "check": null,
+   "left": null,
+   "right": null,
+   "detail": [],
+   "source_sha256": "1f0bfff0c54f1ab5e439af33f1fe5b07d62d7c4f958934a16d6676ad2cd56dad"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 31,
+   "failed": 4
+  }
+ },
+ "sources": {
+  "reproducer": "89c51172d8e185dd63161cb90b6395d654662f30f635ef4c20c0d311fbb5028c",
+  "visible": "1f0bfff0c54f1ab5e439af33f1fe5b07d62d7c4f958934a16d6676ad2cd56dad"
+ },
+ "truncated": true
+}

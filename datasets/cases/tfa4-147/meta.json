@@ -1,0 +1,6 @@
+{
+  "runtime": {
+    "fault": "redis_stopped"
+  },
+  "notes": "nothing injected in the repository"
+}

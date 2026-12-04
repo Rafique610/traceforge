@@ -1,0 +1,152 @@
+{"case_id": "tfa4-001", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/shop_api/app/orders.py::order_average_price"], "dev_overlap": false}
+{"case_id": "tfa4-002", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/shop_api/app/queue.py::OrderQueue.enqueue_confirmation"], "dev_overlap": false}
+{"case_id": "tfa4-003", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/shop_api/app/coupons.py::discount_pct"], "dev_overlap": false}
+{"case_id": "tfa4-004", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/shop_api/app/orders.py::order_headline"], "dev_overlap": false}
+{"case_id": "tfa4-005", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/worker/queue.py::pop_job"], "dev_overlap": false}
+{"case_id": "tfa4-006", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/worker/retry.py::with_backoff"], "dev_overlap": false}
+{"case_id": "tfa4-007", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/billing/schemes/graduated.py::price"], "dev_overlap": false}
+{"case_id": "tfa4-008", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/billing/usage/intake.py::record_once"], "dev_overlap": false}
+{"case_id": "tfa4-009", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/billing/periods.py::as_utc"], "dev_overlap": false}
+{"case_id": "tfa4-010", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/billing/dunning/due.py::is_late"], "dev_overlap": false}
+{"case_id": "tfa4-011", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/billing/invoicing/credits.py::spend"], "dev_overlap": false}
+{"case_id": "tfa4-012", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/billing/money.py::to_cents"], "dev_overlap": false}
+{"case_id": "tfa4-013", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/billing/invoicing/lifecycle.py::_set_due"], "dev_overlap": false}
+{"case_id": "tfa4-014", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/billing/dunning/due.py::to_chase"], "dev_overlap": false}
+{"case_id": "tfa4-015", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/billing/usage/rollup.py::per_meter"], "dev_overlap": false}
+{"case_id": "tfa4-016", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/billing/invoicing/assemble.py::build_draft"], "dev_overlap": true}
+{"case_id": "tfa4-017", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/worker/queue.py::consume_once"], "dev_overlap": false}
+{"case_id": "tfa4-018", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/worker/queue.py::parse_job"], "dev_overlap": false}
+{"case_id": "tfa4-019", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/shop_api/app/coupons.py::parse_codes"], "dev_overlap": false}
+{"case_id": "tfa4-020", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/shop_api/app/health.py::check_worker"], "dev_overlap": false}
+{"case_id": "tfa4-021", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/billing/dunning/outbox.py::_deliver"], "dev_overlap": true}
+{"case_id": "tfa4-022", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/billing/dunning/outbox.py::flush"], "dev_overlap": false}
+{"case_id": "tfa4-023", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/billing/invoicing/lifecycle.py::advance"], "dev_overlap": false}
+{"case_id": "tfa4-024", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/billing/invoicing/credits.py::give_back"], "dev_overlap": true}
+{"case_id": "tfa4-025", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/shop_api/app/coupons.py::apply_discount"], "dev_overlap": false}
+{"case_id": "tfa4-026", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/shop_api/app/coupons.py::discount_pct"], "dev_overlap": false}
+{"case_id": "tfa4-027", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/worker/handlers.py::confirm_order"], "dev_overlap": true}
+{"case_id": "tfa4-028", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/worker/queue.py::connect_with_retry"], "dev_overlap": false}
+{"case_id": "tfa4-029", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/billing/routes/accounts.py::open_account"], "dev_overlap": false}
+{"case_id": "tfa4-030", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/billing/periods.py::falls_in"], "dev_overlap": false}
+{"case_id": "tfa4-031", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/shop_api/app/orders.py::unit_count"], "dev_overlap": false}
+{"case_id": "tfa4-032", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/shop_api/app/coupons.py::valid_until"], "dev_overlap": false}
+{"case_id": "tfa4-033", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/shop_api/app/health.py::check_redis"], "dev_overlap": false}
+{"case_id": "tfa4-034", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/shop_api/app/inventory.py::OutOfStock"], "dev_overlap": false}
+{"case_id": "tfa4-035", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/shop_api/app/schemas.py::OrderItemIn"], "dev_overlap": false}
+{"case_id": "tfa4-036", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/shop_api/app/routes/orders.py::get_order_quote"], "dev_overlap": false}
+{"case_id": "tfa4-037", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/worker/emails.py::deliver"], "dev_overlap": false}
+{"case_id": "tfa4-038", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/worker/handlers.py::confirm_order"], "dev_overlap": true}
+{"case_id": "tfa4-039", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/worker/queue.py::make_client"], "dev_overlap": false}
+{"case_id": "tfa4-040", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/worker/settings.py::WorkerSettings.database_url"], "dev_overlap": false}
+{"case_id": "tfa4-041", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/billing/invoicing/lines.py::priced_lines"], "dev_overlap": false}
+{"case_id": "tfa4-042", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/billing/schemes/volume.py::price"], "dev_overlap": false}
+{"case_id": "tfa4-043", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/billing/dunning/due.py::to_chase"], "dev_overlap": false}
+{"case_id": "tfa4-044", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/billing/routes/accounts.py::take_usage"], "dev_overlap": false}
+{"case_id": "tfa4-045", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/shop_api/app/catalog.py::list_products"], "dev_overlap": false}
+{"case_id": "tfa4-046", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/shop_api/app/shipping.py::shipping_fee"], "dev_overlap": true}
+{"case_id": "tfa4-047", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/shop_api/app/routes/orders.py::get_order"], "dev_overlap": false}
+{"case_id": "tfa4-050", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/worker/queue.py::consume_once"], "dev_overlap": false}
+{"case_id": "tfa4-051", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/billing/invoicing/levy.py::tax_on"], "dev_overlap": false}
+{"case_id": "tfa4-055", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/billing/routes/accounts.py::find_account"], "dev_overlap": false}
+{"case_id": "tfa4-056", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:TAX_RATE", "sym:lab/shop_api/app/pricing.py::money", "sym:lab/shop_api/app/settings.py::Settings.tax_rate"], "dev_overlap": true}
+{"case_id": "tfa4-057", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:MAX_DISCOUNT_PCT", "sym:lab/shop_api/app/coupons.py::apply_discount", "sym:lab/shop_api/app/settings.py::Settings.max_discount_pct"], "dev_overlap": false}
+{"case_id": "tfa4-058", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:CONNECT_ATTEMPTS", "sym:lab/worker/queue.py::connect_with_retry", "sym:lab/worker/settings.py::WorkerSettings.connect_attempts"], "dev_overlap": false}
+{"case_id": "tfa4-059", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["cfg:REDIS_PORT", "sym:lab/worker/queue.py::make_client", "sym:lab/worker/settings.py::WorkerSettings.redis_port"], "dev_overlap": false}
+{"case_id": "tfa4-060", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_TAX_RATE", "sym:lab/billing/invoicing/credits.py::spend"], "dev_overlap": false}
+{"case_id": "tfa4-061", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_PLANS", "sym:lab/billing/schemes/flat.py::price"], "dev_overlap": false}
+{"case_id": "tfa4-062", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_PLANS", "sym:lab/billing/invoicing/lines.py::priced_lines"], "dev_overlap": false}
+{"case_id": "tfa4-063", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_PLANS", "sym:lab/billing/schemes/volume.py::reached"], "dev_overlap": true}
+{"case_id": "tfa4-064", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_REMINDER_ATTEMPTS", "sym:lab/billing/dunning/outbox.py::_deliver"], "dev_overlap": true}
+{"case_id": "tfa4-065", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_PLANS", "sym:lab/billing/usage/rollup.py::per_meter"], "dev_overlap": false}
+{"case_id": "tfa4-068", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:SHIPPING_FEE", "sym:lab/shop_api/app/settings.py::Settings.shipping_fee"], "dev_overlap": false}
+{"case_id": "tfa4-069", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:SHIPPING_FEE", "sym:lab/shop_api/app/settings.py::Settings.shipping_fee"], "dev_overlap": false}
+{"case_id": "tfa4-070", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:FREE_SHIPPING_OVER", "sym:lab/shop_api/app/settings.py::Settings.free_shipping_over"], "dev_overlap": true}
+{"case_id": "tfa4-071", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:LOW_STOCK_LEVEL", "sym:lab/shop_api/app/settings.py::Settings.low_stock_level"], "dev_overlap": false}
+{"case_id": "tfa4-072", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:MAX_DISCOUNT_PCT", "sym:lab/shop_api/app/settings.py::Settings.max_discount_pct"], "dev_overlap": false}
+{"case_id": "tfa4-073", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:TAX_RATE", "sym:lab/shop_api/app/settings.py::Settings.tax_rate"], "dev_overlap": false}
+{"case_id": "tfa4-074", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:COUPONS_VALID_UNTIL", "sym:lab/shop_api/app/settings.py::Settings.coupons_valid_until"], "dev_overlap": true}
+{"case_id": "tfa4-075", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:REDIS_HOST", "sym:lab/shop_api/app/settings.py::Settings.redis_host"], "dev_overlap": false}
+{"case_id": "tfa4-076", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:REDIS_PORT", "sym:lab/shop_api/app/settings.py::Settings.redis_port"], "dev_overlap": false}
+{"case_id": "tfa4-077", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:ORDER_QUEUE", "sym:lab/shop_api/app/settings.py::Settings.order_queue"], "dev_overlap": false}
+{"case_id": "tfa4-078", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["sym:lab/shop_api/app/settings.py::Settings.model_config"], "dev_overlap": false}
+{"case_id": "tfa4-079", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:REDIS_HOST", "sym:lab/worker/settings.py::WorkerSettings.redis_host"], "dev_overlap": false}
+{"case_id": "tfa4-080", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:ORDER_QUEUE", "sym:lab/worker/settings.py::WorkerSettings.order_queue"], "dev_overlap": true}
+{"case_id": "tfa4-083", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:DB_POOL_SIZE", "sym:lab/worker/settings.py::WorkerSettings.db_pool_size"], "dev_overlap": false}
+{"case_id": "tfa4-084", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:DB_NAME", "sym:lab/worker/settings.py::WorkerSettings.db_name"], "dev_overlap": false}
+{"case_id": "tfa4-085", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["sym:lab/worker/settings.py::WorkerSettings.model_config"], "dev_overlap": false}
+{"case_id": "tfa4-086", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:MAX_RETRIES", "sym:lab/worker/settings.py::WorkerSettings.max_retries"], "dev_overlap": true}
+{"case_id": "tfa4-087", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_TAX_RATE"], "dev_overlap": false}
+{"case_id": "tfa4-088", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_TAX_RATE"], "dev_overlap": false}
+{"case_id": "tfa4-089", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_NET_DAYS"], "dev_overlap": false}
+{"case_id": "tfa4-090", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_REMINDER_ATTEMPTS"], "dev_overlap": false}
+{"case_id": "tfa4-091", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_GRACE_DAYS"], "dev_overlap": false}
+{"case_id": "tfa4-092", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_PLANS"], "dev_overlap": false}
+{"case_id": "tfa4-093", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_PLANS"], "dev_overlap": false}
+{"case_id": "tfa4-094", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_PLANS"], "dev_overlap": false}
+{"case_id": "tfa4-095", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_PLANS"], "dev_overlap": false}
+{"case_id": "tfa4-096", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_PLANS"], "dev_overlap": false}
+{"case_id": "tfa4-097", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_PLANS"], "dev_overlap": false}
+{"case_id": "tfa4-098", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_PLANS"], "dev_overlap": false}
+{"case_id": "tfa4-100", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_PLANS"], "dev_overlap": false}
+{"case_id": "tfa4-101", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_PLANS"], "dev_overlap": false}
+{"case_id": "tfa4-102", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_PLANS"], "dev_overlap": false}
+{"case_id": "tfa4-103", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_PLANS"], "dev_overlap": false}
+{"case_id": "tfa4-104", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_PLANS"], "dev_overlap": false}
+{"case_id": "tfa4-105", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_PLANS"], "dev_overlap": false}
+{"case_id": "tfa4-106", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_TAX_RATE"], "dev_overlap": false}
+{"case_id": "tfa4-107", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_NET_DAYS"], "dev_overlap": false}
+{"case_id": "tfa4-108", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_CURRENCY"], "dev_overlap": false}
+{"case_id": "tfa4-109", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_GRACE_DAYS"], "dev_overlap": false}
+{"case_id": "tfa4-112", "split": "test", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["sym:lab/billing/settings.py::BillingSettings.config_file"], "dev_overlap": false}
+{"case_id": "tfa4-133", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/worker/retry.py::with_backoff"], "dev_overlap": false}
+{"case_id": "tfa4-134", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/shop_api/app/pricing.py::money"], "dev_overlap": false}
+{"case_id": "tfa4-135", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/shop_api/app/coupons.py::discount_pct"], "dev_overlap": false}
+{"case_id": "tfa4-137", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/shop_api/app/routes/orders.py::get_order_total", "sym:lab/shop_api/app/schemas.py::OrderTotalOut"], "dev_overlap": false}
+{"case_id": "tfa4-138", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/worker/handlers.py::confirm_order"], "dev_overlap": false}
+{"case_id": "tfa4-139", "split": "test", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/worker/queue.py::parse_job", "sym:lab/worker/queue.py::pop_job"], "dev_overlap": false}
+{"case_id": "tfa4-141", "split": "test", "cause_class": "configuration", "category": "missing_evidence", "gold": ["cfg:BILLING_CURRENCY"], "dev_overlap": false}
+{"case_id": "tfa4-142", "split": "test", "cause_class": "configuration", "category": "missing_evidence", "gold": ["cfg:BILLING_NET_DAYS"], "dev_overlap": false}
+{"case_id": "tfa4-143", "split": "test", "cause_class": "configuration", "category": "missing_evidence", "gold": ["cfg:BILLING_PLANS"], "dev_overlap": false}
+{"case_id": "tfa4-144", "split": "test", "cause_class": "configuration", "category": "access_boundary", "gold": ["cfg:BILLING_PLANS"], "dev_overlap": false}
+{"case_id": "tfa4-145", "split": "test", "cause_class": "configuration", "category": "access_boundary", "gold": ["cfg:BILLING_CURRENCY"], "dev_overlap": false}
+{"case_id": "tfa4-146", "split": "test", "cause_class": "configuration", "category": "access_boundary", "gold": ["cfg:BILLING_GRACE_DAYS"], "dev_overlap": false}
+{"case_id": "tfa4-147", "split": "test", "cause_class": "runtime_dependency", "category": "control:runtime_dependency", "gold": [], "dev_overlap": false}
+{"case_id": "tfa4-148", "split": "test", "cause_class": "runtime_dependency", "category": "control:runtime_dependency", "gold": [], "dev_overlap": false}
+{"case_id": "tfa4-149", "split": "test", "cause_class": "runtime_dependency", "category": "control:runtime_dependency", "gold": [], "dev_overlap": false}
+{"case_id": "tfa4-150", "split": "test", "cause_class": "runtime_dependency", "category": "control:runtime_dependency", "gold": [], "dev_overlap": false}
+{"case_id": "tfa4-151", "split": "test", "cause_class": "runtime_dependency", "category": "control:runtime_dependency", "gold": [], "dev_overlap": false}
+{"case_id": "tfa4-152", "split": "test", "cause_class": "runtime_dependency", "category": "control:runtime_dependency", "gold": [], "dev_overlap": false}
+{"case_id": "tfa4-153", "split": "test", "cause_class": "runtime_dependency", "category": "control:runtime_dependency", "gold": [], "dev_overlap": false}
+{"case_id": "tfa4-154", "split": "test", "cause_class": "runtime_dependency", "category": "control:runtime_dependency", "gold": [], "dev_overlap": false}
+{"case_id": "tfa4-155", "split": "test", "cause_class": "runtime_dependency", "category": "control:runtime_dependency", "gold": [], "dev_overlap": false}
+{"case_id": "tfa4-156", "split": "test", "cause_class": "runtime_dependency", "category": "control:runtime_dependency", "gold": [], "dev_overlap": false}
+{"case_id": "tfa4-157", "split": "test", "cause_class": "insufficient_evidence", "category": "control:insufficient_evidence", "gold": [], "dev_overlap": false}
+{"case_id": "tfa4-158", "split": "test", "cause_class": "insufficient_evidence", "category": "control:insufficient_evidence", "gold": [], "dev_overlap": false}
+{"case_id": "tfa4-159", "split": "test", "cause_class": "insufficient_evidence", "category": "control:insufficient_evidence", "gold": [], "dev_overlap": false}
+{"case_id": "tfa4-160", "split": "test", "cause_class": "insufficient_evidence", "category": "control:insufficient_evidence", "gold": [], "dev_overlap": false}
+{"case_id": "tfa4-161", "split": "test", "cause_class": "insufficient_evidence", "category": "control:insufficient_evidence", "gold": [], "dev_overlap": false}
+{"case_id": "tfa4-162", "split": "test", "cause_class": "insufficient_evidence", "category": "control:insufficient_evidence", "gold": [], "dev_overlap": false}
+{"case_id": "tfa4-163", "split": "test", "cause_class": "insufficient_evidence", "category": "control:insufficient_evidence", "gold": [], "dev_overlap": false}
+{"case_id": "tfa4-164", "split": "test", "cause_class": "insufficient_evidence", "category": "control:insufficient_evidence", "gold": [], "dev_overlap": false}
+{"case_id": "tfa4-165", "split": "test", "cause_class": "insufficient_evidence", "category": "control:insufficient_evidence", "gold": [], "dev_overlap": false}
+{"case_id": "tfa4-166", "split": "test", "cause_class": "insufficient_evidence", "category": "control:insufficient_evidence", "gold": [], "dev_overlap": false}
+{"case_id": "tfa4-dev-01", "split": "dev", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/shop_api/app/pricing.py::money"], "dev_overlap": false}
+{"case_id": "tfa4-dev-02", "split": "dev", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/shop_api/app/inventory.py::can_fulfil"], "dev_overlap": false}
+{"case_id": "tfa4-dev-03", "split": "dev", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/worker/handlers.py::confirm_order"], "dev_overlap": false}
+{"case_id": "tfa4-dev-04", "split": "dev", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/worker/settings.py::WorkerSettings.dead_queue"], "dev_overlap": false}
+{"case_id": "tfa4-dev-05", "split": "dev", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/billing/periods.py::month_of"], "dev_overlap": false}
+{"case_id": "tfa4-dev-06", "split": "dev", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/billing/schemes/volume.py::reached"], "dev_overlap": false}
+{"case_id": "tfa4-dev-07", "split": "dev", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/billing/invoicing/credits.py::give_back"], "dev_overlap": false}
+{"case_id": "tfa4-dev-08", "split": "dev", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["sym:lab/billing/dunning/outbox.py::_deliver"], "dev_overlap": false}
+{"case_id": "tfa4-dev-09", "split": "dev", "cause_class": "application_code", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_NET_DAYS", "sym:lab/billing/invoicing/assemble.py::build_draft"], "dev_overlap": false}
+{"case_id": "tfa4-dev-10", "split": "dev", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:FREE_SHIPPING_OVER", "sym:lab/shop_api/app/settings.py::Settings.free_shipping_over", "sym:lab/shop_api/app/shipping.py::shipping_fee"], "dev_overlap": false}
+{"case_id": "tfa4-dev-11", "split": "dev", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["sym:lab/billing/settings.py::BillingSettings.settings_customise_sources"], "dev_overlap": false}
+{"case_id": "tfa4-dev-12", "split": "dev", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_GRACE_DAYS"], "dev_overlap": false}
+{"case_id": "tfa4-dev-13", "split": "dev", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:COUPONS_VALID_UNTIL", "sym:lab/shop_api/app/settings.py::Settings.coupons_valid_until"], "dev_overlap": false}
+{"case_id": "tfa4-dev-14", "split": "dev", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:ORDER_QUEUE", "sym:lab/worker/settings.py::WorkerSettings.order_queue"], "dev_overlap": false}
+{"case_id": "tfa4-dev-15", "split": "dev", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:BILLING_PLANS"], "dev_overlap": false}
+{"case_id": "tfa4-dev-16", "split": "dev", "cause_class": "configuration", "category": "ordinary_retrieval", "gold": ["cfg:MAX_RETRIES", "sym:lab/worker/settings.py::WorkerSettings.max_retries"], "dev_overlap": false}
+{"case_id": "tfa4-dev-17", "split": "dev", "cause_class": "runtime_dependency", "category": "control:runtime_dependency", "gold": [], "dev_overlap": false}
+{"case_id": "tfa4-dev-18", "split": "dev", "cause_class": "runtime_dependency", "category": "control:runtime_dependency", "gold": [], "dev_overlap": false}
+{"case_id": "tfa4-dev-19", "split": "dev", "cause_class": "insufficient_evidence", "category": "control:insufficient_evidence", "gold": [], "dev_overlap": false}
+{"case_id": "tfa4-dev-20", "split": "dev", "cause_class": "insufficient_evidence", "category": "control:insufficient_evidence", "gold": [], "dev_overlap": false}

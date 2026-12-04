@@ -1,0 +1,9 @@
+--- a/lab/shop_api/app/schemas.py
++++ b/lab/shop_api/app/schemas.py
+@@ -51,5 +51,5 @@
+     order_id: int
+     total: Decimal
+     item_count: int
+-    average_unit_price: Decimal
++    avg_unit_price: Decimal
+     headline: str | None

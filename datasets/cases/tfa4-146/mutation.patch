@@ -1,0 +1,11 @@
+--- a/lab/billing/defaults.toml
++++ b/lab/billing/defaults.toml
+@@ -2,7 +2,7 @@
+ currency = "EUR"
+ tax_rate = "0.20"
+ net_days = 14
+-grace_days = 3
++grace_days = 30
+ reminder_attempts = 3
+ reminder_backoff_s = 0.5
+ 

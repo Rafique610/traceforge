@@ -1,0 +1,1576 @@
+[
+ {
+  "case_id": "tfa4-005",
+  "before": [
+   "ambiguous_evidence",
+   "vocabulary_mismatch"
+  ],
+  "after": [
+   "ambiguous_evidence",
+   "vocabulary_mismatch",
+   "semantic_similarity"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.428,
+   "failing_visible": [
+    "tests/test_queue.py::test_consume_one_job",
+    "tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+    "tests/test_queue.py::test_malformed_payload_is_dead_lettered"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-006",
+  "before": [
+   "shared_utility",
+   "graph_leads_to_cause"
+  ],
+  "after": [
+   "shared_utility",
+   "graph_leads_to_cause",
+   "semantic_similarity",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.43,
+   "failing_visible": [
+    "tests/test_queue.py::test_backoff_delays_double"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-007",
+  "before": [
+   "dynamic_relationship",
+   "indirect_dependency"
+  ],
+  "after": [
+   "dynamic_relationship",
+   "indirect_dependency",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.272,
+   "failing_visible": [
+    "tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate[10-10.00]",
+    "tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate[11-10.50]",
+    "tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate[20-15.00]",
+    "tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate[25-15.50]",
+    "tests/test_invoices.py::test_totals_apply_credit_before_tax"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-008",
+  "before": [
+   "test_link_toward",
+   "ambiguous_evidence"
+  ],
+  "after": [
+   "test_link_toward",
+   "ambiguous_evidence",
+   "semantic_similarity",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.405,
+   "failing_visible": [
+    "tests/test_invoices.py::test_two_accounts_may_reuse_an_event_identifier"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-009",
+  "before": [
+   "shared_utility",
+   "indirect_dependency",
+   "vocabulary_mismatch"
+  ],
+  "after": [
+   "shared_utility",
+   "indirect_dependency",
+   "vocabulary_mismatch",
+   "semantic_similarity"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.441,
+   "failing_visible": [
+    "tests/test_invoices.py::test_month_edges_are_half_open_in_universal_time"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-010",
+  "before": [
+   "test_link_toward",
+   "indirect_dependency",
+   "semantic_similarity"
+  ],
+  "after": [
+   "test_link_toward",
+   "indirect_dependency",
+   "semantic_similarity",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.45,
+   "failing_visible": [
+    "tests/test_reminders.py::test_nothing_goes_out_on_the_last_day_of_grace"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-011",
+  "before": [
+   "misleading_comment",
+   "combined_clues",
+   "indirect_dependency"
+  ],
+  "after": [
+   "misleading_comment",
+   "combined_clues",
+   "indirect_dependency",
+   "semantic_similarity",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.478,
+   "failing_visible": [
+    "tests/test_invoices.py::test_leftover_credit_stays_for_the_following_month"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-012",
+  "before": [
+   "shared_utility",
+   "test_link_toward",
+   "indirect_dependency"
+  ],
+  "after": [
+   "shared_utility",
+   "test_link_toward",
+   "indirect_dependency",
+   "semantic_similarity",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.411,
+   "failing_visible": [
+    "tests/test_amounts.py::test_half_a_cent_rounds_upward"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-013",
+  "before": [
+   "similar_symptom_pair",
+   "graph_misleads",
+   "ambiguous_evidence"
+  ],
+  "after": [
+   "similar_symptom_pair",
+   "graph_misleads",
+   "ambiguous_evidence",
+   "semantic_similarity",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.487,
+   "failing_visible": [
+    "tests/test_invoices.py::test_state_changes_follow_the_documented_order",
+    "tests/test_reminders.py::test_one_message_per_invoice_per_day",
+    "tests/test_reminders.py::test_a_short_relay_outage_is_retried",
+    "tests/test_reminders.py::test_a_long_relay_outage_leaves_the_invoice_waiting"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-014",
+  "before": [
+   "similar_symptom_pair",
+   "test_link_toward",
+   "graph_leads_to_cause"
+  ],
+  "after": [
+   "similar_symptom_pair",
+   "test_link_toward",
+   "graph_leads_to_cause",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.395,
+   "failing_visible": [
+    "tests/test_reminders.py::test_one_message_per_invoice_per_day",
+    "tests/test_reminders.py::test_a_short_relay_outage_is_retried",
+    "tests/test_reminders.py::test_a_long_relay_outage_leaves_the_invoice_waiting"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-015",
+  "before": [
+   "ambiguous_evidence",
+   "vocabulary_mismatch"
+  ],
+  "after": [
+   "ambiguous_evidence",
+   "vocabulary_mismatch",
+   "semantic_similarity"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.433,
+   "failing_visible": [
+    "tests/test_invoices.py::test_month_edges_are_half_open_in_universal_time"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-017",
+  "before": [
+   "misleading_semantic",
+   "vocabulary_mismatch"
+  ],
+  "after": [
+   "misleading_semantic",
+   "vocabulary_mismatch",
+   "semantic_similarity"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.523,
+   "failing_visible": [
+    "tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-018",
+  "before": [
+   "generic_error",
+   "combined_clues",
+   "indirect_dependency"
+  ],
+  "after": [
+   "generic_error",
+   "combined_clues",
+   "indirect_dependency",
+   "semantic_similarity",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.504,
+   "failing_visible": []
+  }
+ },
+ {
+  "case_id": "tfa4-019",
+  "before": [
+   "similar_symptom_pair",
+   "combined_clues"
+  ],
+  "after": [
+   "similar_symptom_pair",
+   "combined_clues",
+   "identifier_overlap"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [
+    "codes"
+   ],
+   "rare": [
+    "codes"
+   ],
+   "cosine_B": 0.372,
+   "failing_visible": [
+    "tests/test_pricing_rules.py::test_coupon_codes_parse_case_insensitively"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-020",
+  "before": [
+   "misleading_semantic",
+   "ambiguous_evidence"
+  ],
+  "after": [
+   "misleading_semantic",
+   "ambiguous_evidence",
+   "identifier_overlap"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [
+    "worker"
+   ],
+   "rare": [
+    "worker"
+   ],
+   "cosine_B": 0.507,
+   "failing_visible": []
+  }
+ },
+ {
+  "case_id": "tfa4-021",
+  "before": [
+   "generic_error",
+   "state_boundary_async",
+   "indirect_dependency",
+   "similar_symptom_pair"
+  ],
+  "after": [
+   "generic_error",
+   "state_boundary_async",
+   "indirect_dependency",
+   "similar_symptom_pair",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.328,
+   "failing_visible": [
+    "tests/test_reminders.py::test_a_short_relay_outage_is_retried",
+    "tests/test_reminders.py::test_a_long_relay_outage_leaves_the_invoice_waiting"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-022",
+  "before": [
+   "state_boundary_async",
+   "misleading_comment",
+   "combined_clues"
+  ],
+  "after": [
+   "state_boundary_async",
+   "misleading_comment",
+   "combined_clues",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.216,
+   "failing_visible": []
+  }
+ },
+ {
+  "case_id": "tfa4-023",
+  "before": [
+   "similar_symptom_pair",
+   "dynamic_relationship",
+   "test_link_away",
+   "combined_clues"
+  ],
+  "after": [
+   "similar_symptom_pair",
+   "dynamic_relationship",
+   "test_link_away",
+   "combined_clues",
+   "semantic_similarity",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.413,
+   "failing_visible": [
+    "tests/test_invoices.py::test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+    "tests/test_invoices.py::test_state_changes_follow_the_documented_order",
+    "tests/test_reminders.py::test_one_message_per_invoice_per_day",
+    "tests/test_reminders.py::test_a_short_relay_outage_is_retried",
+    "tests/test_reminders.py::test_a_long_relay_outage_leaves_the_invoice_waiting"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-024",
+  "before": [
+   "similar_symptom_pair",
+   "combined_clues"
+  ],
+  "after": [
+   "similar_symptom_pair",
+   "combined_clues",
+   "identifier_overlap"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [
+    "back"
+   ],
+   "rare": [
+    "back"
+   ],
+   "cosine_B": 0.49,
+   "failing_visible": []
+  }
+ },
+ {
+  "case_id": "tfa4-025",
+  "before": [
+   "indirect_dependency",
+   "decoy_function"
+  ],
+  "after": [
+   "indirect_dependency",
+   "decoy_function",
+   "semantic_similarity",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.406,
+   "failing_visible": []
+  }
+ },
+ {
+  "case_id": "tfa4-026",
+  "before": [
+   "state_boundary_async",
+   "semantic_similarity"
+  ],
+  "after": [
+   "state_boundary_async",
+   "semantic_similarity",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.454,
+   "failing_visible": []
+  }
+ },
+ {
+  "case_id": "tfa4-027",
+  "before": [
+   "misleading_comment",
+   "state_boundary_async"
+  ],
+  "after": [
+   "misleading_comment",
+   "state_boundary_async",
+   "identifier_overlap"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [
+    "confirm",
+    "order"
+   ],
+   "rare": [
+    "confirm"
+   ],
+   "cosine_B": 0.51,
+   "failing_visible": []
+  }
+ },
+ {
+  "case_id": "tfa4-028",
+  "before": [
+   "generic_error",
+   "state_boundary_async",
+   "test_link_toward"
+  ],
+  "after": [
+   "generic_error",
+   "state_boundary_async",
+   "test_link_toward",
+   "semantic_similarity",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.596,
+   "failing_visible": [
+    "tests/test_queue.py::test_connect_gives_up_loudly"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-030",
+  "before": [
+   "state_boundary_async",
+   "test_link_toward",
+   "indirect_dependency",
+   "similar_symptom_pair"
+  ],
+  "after": [
+   "state_boundary_async",
+   "test_link_toward",
+   "indirect_dependency",
+   "similar_symptom_pair",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.391,
+   "failing_visible": [
+    "tests/test_invoices.py::test_month_edges_are_half_open_in_universal_time"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-032",
+  "before": [
+   "generic_error",
+   "ambiguous_evidence",
+   "indirect_dependency"
+  ],
+  "after": [
+   "generic_error",
+   "ambiguous_evidence",
+   "indirect_dependency",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.176,
+   "failing_visible": [
+    "tests/test_pricing_rules.py::test_quote_with_coupon_and_free_shipping",
+    "tests/test_pricing_rules.py::test_quote_endpoint_and_unknown_coupon"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-033",
+  "before": [
+   "misleading_semantic",
+   "semantic_similarity",
+   "test_link_toward"
+  ],
+  "after": [
+   "misleading_semantic",
+   "semantic_similarity",
+   "test_link_toward",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.357,
+   "failing_visible": [
+    "tests/test_api.py::test_health_reports_redis_down"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-036",
+  "before": [
+   "misleading_semantic",
+   "decoy_function",
+   "identifier_overlap"
+  ],
+  "after": [
+   "misleading_semantic",
+   "decoy_function",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.227,
+   "failing_visible": []
+  }
+ },
+ {
+  "case_id": "tfa4-038",
+  "before": [
+   "state_boundary_async",
+   "ambiguous_evidence",
+   "similar_symptom_pair",
+   "test_link_toward"
+  ],
+  "after": [
+   "state_boundary_async",
+   "ambiguous_evidence",
+   "similar_symptom_pair",
+   "test_link_toward",
+   "identifier_overlap"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [
+    "confirm"
+   ],
+   "rare": [
+    "confirm"
+   ],
+   "cosine_B": 0.436,
+   "failing_visible": [
+    "tests/test_queue.py::test_unknown_order_is_dead_lettered"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-039",
+  "before": [
+   "generic_error",
+   "state_boundary_async",
+   "combined_clues",
+   "indirect_dependency"
+  ],
+  "after": [
+   "generic_error",
+   "state_boundary_async",
+   "combined_clues",
+   "indirect_dependency",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.366,
+   "failing_visible": []
+  }
+ },
+ {
+  "case_id": "tfa4-042",
+  "before": [
+   "dynamic_relationship",
+   "decoy_function",
+   "indirect_dependency",
+   "similar_symptom_pair"
+  ],
+  "after": [
+   "dynamic_relationship",
+   "decoy_function",
+   "indirect_dependency",
+   "similar_symptom_pair",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.285,
+   "failing_visible": [
+    "tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit[11-5.50]",
+    "tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit[20-10.00]",
+    "tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit[25-2.50]"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-043",
+  "before": [
+   "state_boundary_async",
+   "semantic_similarity"
+  ],
+  "after": [
+   "state_boundary_async",
+   "semantic_similarity",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.448,
+   "failing_visible": [
+    "tests/test_reminders.py::test_one_message_per_invoice_per_day"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-046",
+  "before": [
+   "semantic_similarity",
+   "graph_leads_to_cause",
+   "test_link_toward"
+  ],
+  "after": [
+   "semantic_similarity",
+   "graph_leads_to_cause",
+   "test_link_toward",
+   "identifier_overlap"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [
+    "fee"
+   ],
+   "rare": [
+    "fee"
+   ],
+   "cosine_B": 0.391,
+   "failing_visible": [
+    "tests/test_pricing_rules.py::test_discount_shipping_and_tax_amounts",
+    "tests/test_pricing_rules.py::test_quote_chains_the_rules_with_default_settings",
+    "tests/test_pricing_rules.py::test_quote_with_coupon_and_free_shipping",
+    "tests/test_pricing_rules.py::test_quote_endpoint_and_unknown_coupon"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-050",
+  "before": [
+   "similar_symptom_pair",
+   "ambiguous_evidence",
+   "decoy_function"
+  ],
+  "after": [
+   "similar_symptom_pair",
+   "ambiguous_evidence",
+   "decoy_function",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.338,
+   "failing_visible": [
+    "tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+    "tests/test_queue.py::test_unknown_order_is_dead_lettered"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-055",
+  "before": [
+   "similar_symptom_pair",
+   "generic_error",
+   "graph_misleads"
+  ],
+  "after": [
+   "similar_symptom_pair",
+   "generic_error",
+   "graph_misleads",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.221,
+   "failing_visible": [
+    "tests/test_invoices.py::test_unknown_things_and_bad_months_get_clear_codes"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-057",
+  "before": [
+   "multiple_faults",
+   "hidden_multi_file",
+   "config_precedence",
+   "combined_clues",
+   "ambiguous_evidence"
+  ],
+  "after": [
+   "multiple_faults",
+   "hidden_multi_file",
+   "config_precedence",
+   "combined_clues",
+   "ambiguous_evidence",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.367,
+   "failing_visible": [
+    "tests/test_pricing_rules.py::test_quote_with_coupon_and_free_shipping"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-061",
+  "before": [
+   "multiple_faults",
+   "hidden_multi_file",
+   "config_precedence",
+   "dynamic_relationship",
+   "combined_clues"
+  ],
+  "after": [
+   "multiple_faults",
+   "hidden_multi_file",
+   "config_precedence",
+   "dynamic_relationship",
+   "combined_clues",
+   "identifier_overlap"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [
+    "billing",
+    "team"
+   ],
+   "rare": [
+    "team"
+   ],
+   "cosine_B": 0.362,
+   "failing_visible": [
+    "tests/test_amounts.py::test_half_a_cent_rounds_upward",
+    "tests/test_amounts.py::test_a_fee_line_comes_first_and_idle_meters_are_listed"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-062",
+  "before": [
+   "multiple_faults",
+   "hidden_multi_file",
+   "config_precedence",
+   "ambiguous_evidence",
+   "indirect_dependency"
+  ],
+  "after": [
+   "multiple_faults",
+   "hidden_multi_file",
+   "config_precedence",
+   "ambiguous_evidence",
+   "indirect_dependency",
+   "identifier_overlap"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [
+    "starter"
+   ],
+   "rare": [
+    "starter"
+   ],
+   "cosine_B": 0.285,
+   "failing_visible": [
+    "tests/test_amounts.py::test_a_fee_line_comes_first_and_idle_meters_are_listed",
+    "tests/test_invoices.py::test_totals_apply_credit_before_tax",
+    "tests/test_invoices.py::test_leftover_credit_stays_for_the_following_month",
+    "tests/test_invoices.py::test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-063",
+  "before": [
+   "multiple_faults",
+   "hidden_multi_file",
+   "config_precedence",
+   "dynamic_relationship",
+   "similar_symptom_pair",
+   "indirect_dependency"
+  ],
+  "after": [
+   "multiple_faults",
+   "hidden_multi_file",
+   "config_precedence",
+   "dynamic_relationship",
+   "similar_symptom_pair",
+   "indirect_dependency",
+   "identifier_overlap"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [
+    "metered"
+   ],
+   "rare": [
+    "metered"
+   ],
+   "cosine_B": 0.295,
+   "failing_visible": [
+    "tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit[10-10.00]",
+    "tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit[11-5.50]",
+    "tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit[20-10.00]"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-064",
+  "before": [
+   "multiple_faults",
+   "hidden_multi_file",
+   "config_precedence",
+   "state_boundary_async",
+   "similar_symptom_pair",
+   "ambiguous_evidence"
+  ],
+  "after": [
+   "multiple_faults",
+   "hidden_multi_file",
+   "config_precedence",
+   "state_boundary_async",
+   "similar_symptom_pair",
+   "ambiguous_evidence",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.373,
+   "failing_visible": [
+    "tests/test_reminders.py::test_a_short_relay_outage_is_retried"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-065",
+  "before": [
+   "multiple_faults",
+   "hidden_multi_file",
+   "config_precedence",
+   "similar_symptom_pair",
+   "combined_clues"
+  ],
+  "after": [
+   "multiple_faults",
+   "hidden_multi_file",
+   "config_precedence",
+   "similar_symptom_pair",
+   "combined_clues",
+   "identifier_overlap"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [
+    "metered"
+   ],
+   "rare": [
+    "metered"
+   ],
+   "cosine_B": 0.195,
+   "failing_visible": [
+    "tests/test_invoices.py::test_month_edges_are_half_open_in_universal_time"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-068",
+  "before": [
+   "identifier_overlap",
+   "decoy_function"
+  ],
+  "after": [
+   "decoy_function",
+   "semantic_similarity",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.426,
+   "failing_visible": [
+    "tests/test_pricing_rules.py::test_quote_chains_the_rules_with_default_settings",
+    "tests/test_pricing_rules.py::test_quote_with_coupon_and_free_shipping",
+    "tests/test_pricing_rules.py::test_quote_endpoint_and_unknown_coupon"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-069",
+  "before": [
+   "similar_symptom_pair",
+   "identifier_overlap",
+   "ambiguous_evidence"
+  ],
+  "after": [
+   "similar_symptom_pair",
+   "ambiguous_evidence",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.274,
+   "failing_visible": [
+    "tests/test_pricing_rules.py::test_quote_chains_the_rules_with_default_settings",
+    "tests/test_pricing_rules.py::test_quote_with_coupon_and_free_shipping",
+    "tests/test_pricing_rules.py::test_quote_endpoint_and_unknown_coupon"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-070",
+  "before": [
+   "similar_symptom_pair",
+   "decoy_function",
+   "ambiguous_evidence"
+  ],
+  "after": [
+   "similar_symptom_pair",
+   "decoy_function",
+   "ambiguous_evidence",
+   "identifier_overlap"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [
+    "free"
+   ],
+   "rare": [
+    "free"
+   ],
+   "cosine_B": 0.348,
+   "failing_visible": [
+    "tests/test_pricing_rules.py::test_quote_chains_the_rules_with_default_settings",
+    "tests/test_pricing_rules.py::test_quote_with_coupon_and_free_shipping",
+    "tests/test_pricing_rules.py::test_quote_endpoint_and_unknown_coupon"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-071",
+  "before": [
+   "identifier_overlap",
+   "decoy_function"
+  ],
+  "after": [
+   "decoy_function",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.157,
+   "failing_visible": []
+  }
+ },
+ {
+  "case_id": "tfa4-072",
+  "before": [
+   "decoy_function",
+   "semantic_similarity"
+  ],
+  "after": [
+   "decoy_function",
+   "semantic_similarity",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.33,
+   "failing_visible": []
+  }
+ },
+ {
+  "case_id": "tfa4-074",
+  "before": [
+   "generic_error",
+   "decoy_function",
+   "indirect_dependency"
+  ],
+  "after": [
+   "generic_error",
+   "decoy_function",
+   "indirect_dependency",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.27,
+   "failing_visible": [
+    "tests/test_pricing_rules.py::test_quote_with_coupon_and_free_shipping",
+    "tests/test_pricing_rules.py::test_quote_endpoint_and_unknown_coupon"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-075",
+  "before": [
+   "config_precedence",
+   "ambiguous_evidence",
+   "indirect_dependency"
+  ],
+  "after": [
+   "config_precedence",
+   "ambiguous_evidence",
+   "indirect_dependency",
+   "identifier_overlap"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [
+    "redis"
+   ],
+   "rare": [
+    "redis"
+   ],
+   "cosine_B": 0.509,
+   "failing_visible": []
+  }
+ },
+ {
+  "case_id": "tfa4-076",
+  "before": [
+   "config_precedence",
+   "test_link_toward",
+   "combined_clues"
+  ],
+  "after": [
+   "config_precedence",
+   "test_link_toward",
+   "combined_clues",
+   "identifier_overlap"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [
+    "port",
+    "redis"
+   ],
+   "rare": [
+    "port",
+    "redis"
+   ],
+   "cosine_B": 0.685,
+   "failing_visible": [
+    "tests/test_settings.py::test_defaults"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-079",
+  "before": [
+   "config_precedence",
+   "ambiguous_evidence"
+  ],
+  "after": [
+   "config_precedence",
+   "ambiguous_evidence",
+   "identifier_overlap"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [
+    "host",
+    "redis",
+    "worker"
+   ],
+   "rare": [
+    "host"
+   ],
+   "cosine_B": 0.549,
+   "failing_visible": []
+  }
+ },
+ {
+  "case_id": "tfa4-080",
+  "before": [
+   "config_precedence",
+   "test_link_toward",
+   "graph_misleads"
+  ],
+  "after": [
+   "config_precedence",
+   "test_link_toward",
+   "graph_misleads",
+   "identifier_overlap"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [
+    "order",
+    "queue",
+    "worker"
+   ],
+   "rare": [
+    "queue"
+   ],
+   "cosine_B": 0.443,
+   "failing_visible": [
+    "tests/test_settings.py::test_defaults_match_the_api_contract"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-086",
+  "before": [
+   "generic_error",
+   "misleading_semantic"
+  ],
+  "after": [
+   "generic_error",
+   "misleading_semantic",
+   "identifier_overlap"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [
+    "retries",
+    "worker"
+   ],
+   "rare": [
+    "retries"
+   ],
+   "cosine_B": 0.325,
+   "failing_visible": [
+    "tests/test_queue.py::test_consume_one_job",
+    "tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+    "tests/test_settings.py::test_defaults_match_the_api_contract"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-088",
+  "before": [
+   "config_precedence",
+   "misleading_semantic",
+   "ambiguous_evidence"
+  ],
+  "after": [
+   "config_precedence",
+   "misleading_semantic",
+   "ambiguous_evidence",
+   "identifier_overlap"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [
+    "rate",
+    "tax"
+   ],
+   "rare": [
+    "rate"
+   ],
+   "cosine_B": 0.492,
+   "failing_visible": [
+    "tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+    "tests/test_invoices.py::test_totals_apply_credit_before_tax"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-091",
+  "before": [
+   "state_boundary_async",
+   "semantic_similarity"
+  ],
+  "after": [
+   "state_boundary_async",
+   "semantic_similarity",
+   "test_link_away",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.243,
+   "failing_visible": [
+    "tests/test_reminders.py::test_one_message_per_invoice_per_day",
+    "tests/test_reminders.py::test_a_short_relay_outage_is_retried",
+    "tests/test_reminders.py::test_a_long_relay_outage_leaves_the_invoice_waiting"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-092",
+  "before": [
+   "decoy_function",
+   "indirect_dependency"
+  ],
+  "after": [
+   "decoy_function",
+   "indirect_dependency",
+   "identifier_overlap",
+   "test_link_away"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [
+    "starter"
+   ],
+   "rare": [
+    "starter"
+   ],
+   "cosine_B": 0.213,
+   "failing_visible": [
+    "tests/test_invoices.py::test_totals_apply_credit_before_tax"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-093",
+  "before": [
+   "dynamic_relationship",
+   "decoy_function",
+   "semantic_similarity"
+  ],
+  "after": [
+   "dynamic_relationship",
+   "decoy_function",
+   "semantic_similarity",
+   "identifier_overlap",
+   "test_link_away"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [
+    "starter"
+   ],
+   "rare": [
+    "starter"
+   ],
+   "cosine_B": 0.242,
+   "failing_visible": [
+    "tests/test_invoices.py::test_totals_apply_credit_before_tax"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-094",
+  "before": [
+   "identifier_overlap",
+   "misleading_semantic"
+  ],
+  "after": [
+   "identifier_overlap",
+   "misleading_semantic",
+   "test_link_away"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [
+    "starter"
+   ],
+   "rare": [
+    "starter"
+   ],
+   "cosine_B": 0.284,
+   "failing_visible": [
+    "tests/test_invoices.py::test_a_resent_event_is_counted_only_once",
+    "tests/test_invoices.py::test_month_edges_are_half_open_in_universal_time",
+    "tests/test_invoices.py::test_totals_apply_credit_before_tax"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-095",
+  "before": [
+   "decoy_function",
+   "misleading_semantic",
+   "indirect_dependency"
+  ],
+  "after": [
+   "decoy_function",
+   "misleading_semantic",
+   "indirect_dependency",
+   "identifier_overlap",
+   "test_link_away"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [
+    "starter"
+   ],
+   "rare": [
+    "starter"
+   ],
+   "cosine_B": 0.233,
+   "failing_visible": [
+    "tests/test_invoices.py::test_totals_apply_credit_before_tax"
+   ]
+  }
+ },
+ {
+  "case_id": "tfa4-096",
+  "before": [
+   "graph_leads_to_cause",
+   "decoy_function"
+  ],
+  "after": [
+   "graph_leads_to_cause",
+   "decoy_function",
+   "identifier_overlap"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [
+    "starter"
+   ],
+   "rare": [
+    "starter"
+   ],
+   "cosine_B": 0.224,
+   "failing_visible": []
+  }
+ },
+ {
+  "case_id": "tfa4-098",
+  "before": [
+   "dynamic_relationship",
+   "generic_error",
+   "graph_misleads"
+  ],
+  "after": [
+   "dynamic_relationship",
+   "generic_error",
+   "graph_misleads",
+   "identifier_overlap"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [
+    "team"
+   ],
+   "rare": [
+    "team"
+   ],
+   "cosine_B": 0.273,
+   "failing_visible": []
+  }
+ },
+ {
+  "case_id": "tfa4-100",
+  "before": [
+   "semantic_similarity",
+   "decoy_function"
+  ],
+  "after": [
+   "semantic_similarity",
+   "decoy_function",
+   "identifier_overlap"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [
+    "team"
+   ],
+   "rare": [
+    "team"
+   ],
+   "cosine_B": 0.099,
+   "failing_visible": []
+  }
+ },
+ {
+  "case_id": "tfa4-101",
+  "before": [
+   "graph_leads_to_cause",
+   "dynamic_relationship"
+  ],
+  "after": [
+   "graph_leads_to_cause",
+   "dynamic_relationship",
+   "identifier_overlap"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [
+    "metered"
+   ],
+   "rare": [
+    "metered"
+   ],
+   "cosine_B": 0.276,
+   "failing_visible": []
+  }
+ },
+ {
+  "case_id": "tfa4-102",
+  "before": [
+   "dynamic_relationship",
+   "semantic_similarity"
+  ],
+  "after": [
+   "dynamic_relationship",
+   "semantic_similarity",
+   "identifier_overlap"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [
+    "metered"
+   ],
+   "rare": [
+    "metered"
+   ],
+   "cosine_B": 0.178,
+   "failing_visible": []
+  }
+ },
+ {
+  "case_id": "tfa4-105",
+  "before": [
+   "graph_leads_to_cause",
+   "ambiguous_evidence"
+  ],
+  "after": [
+   "graph_leads_to_cause",
+   "ambiguous_evidence",
+   "identifier_overlap"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [
+    "metered"
+   ],
+   "rare": [
+    "metered"
+   ],
+   "cosine_B": 0.115,
+   "failing_visible": []
+  }
+ },
+ {
+  "case_id": "tfa4-107",
+  "before": [
+   "config_precedence",
+   "state_boundary_async"
+  ],
+  "after": [
+   "config_precedence",
+   "state_boundary_async",
+   "vocabulary_mismatch"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.26,
+   "failing_visible": []
+  }
+ },
+ {
+  "case_id": "tfa4-108",
+  "before": [
+   "config_precedence",
+   "vocabulary_mismatch"
+  ],
+  "after": [
+   "config_precedence",
+   "vocabulary_mismatch",
+   "semantic_similarity"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [],
+   "rare": [],
+   "cosine_B": 0.474,
+   "failing_visible": []
+  }
+ },
+ {
+  "case_id": "tfa4-112",
+  "before": [
+   "similar_symptom_pair",
+   "config_precedence",
+   "misleading_semantic"
+  ],
+  "after": [
+   "similar_symptom_pair",
+   "config_precedence",
+   "misleading_semantic",
+   "identifier_overlap"
+  ],
+  "evidence": {
+   "shared_gold_tokens": [
+    "file"
+   ],
+   "rare": [
+    "file"
+   ],
+   "cosine_B": 0.347,
+   "failing_visible": [
+    "tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+    "tests/test_invoices.py::test_a_resent_event_is_counted_only_once",
+    "tests/test_invoices.py::test_two_accounts_may_reuse_an_event_identifier",
+    "tests/test_invoices.py::test_month_edges_are_half_open_in_universal_time",
+    "tests/test_invoices.py::test_totals_apply_credit_before_tax",
+    "tests/test_invoices.py::test_leftover_credit_stays_for_the_following_month"
+   ]
+  }
+ }
+]

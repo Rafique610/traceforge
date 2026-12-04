@@ -1,0 +1,6 @@
+{
+  "runtime": {
+    "fault": "redis_oom"
+  },
+  "notes": "nothing injected in the repository"
+}

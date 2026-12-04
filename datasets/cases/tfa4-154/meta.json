@@ -1,0 +1,6 @@
+{
+  "runtime": {
+    "fault": "db_no_connections"
+  },
+  "notes": "nothing injected in the repository"
+}

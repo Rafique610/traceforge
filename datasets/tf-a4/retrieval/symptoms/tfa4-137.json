@@ -1,0 +1,63 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_the_summary_of_an_order_opens",
+   "name": "test_the_summary_of_an_order_opens",
+   "location": "/reproducer/test_symptom.py:6",
+   "request": [
+    "POST /orders",
+    "GET /orders/1/total"
+   ],
+   "check": "assert shop.http.get(f\"/orders/{order['id']}/total\").status_code == 200",
+   "left": "500",
+   "right": "200",
+   "detail": [
+    "+  where 500 = <Response [500 Internal Server Error]>.status_code",
+    "+    where <Response [500 Internal Server Error]> = get('/orders/1/total')",
+    "+      where get = <starlette.testclient.TestClient object at 0x...>.get"
+   ],
+   "source_sha256": "9109471c47fc323d476203c6c5e4da845833baee050b19a71f85cce9441e4eb5"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_api.py::test_order_total_endpoint",
+   "name": "test_order_total_endpoint",
+   "location": null,
+   "request": [],
+   "check": null,
+   "left": null,
+   "right": null,
+   "detail": [],
+   "source_sha256": "57ebd0465817b2dffbe97f6b34a0aecce8d1cfe2b6b08ba767151f12ceda9af8"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_api.py::test_order_without_lines_totals_zero",
+   "name": "test_order_without_lines_totals_zero",
+   "location": null,
+   "request": [],
+   "check": null,
+   "left": null,
+   "right": null,
+   "detail": [],
+   "source_sha256": "57ebd0465817b2dffbe97f6b34a0aecce8d1cfe2b6b08ba767151f12ceda9af8"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 33,
+   "failed": 2
+  }
+ },
+ "sources": {
+  "reproducer": "9109471c47fc323d476203c6c5e4da845833baee050b19a71f85cce9441e4eb5",
+  "visible": "57ebd0465817b2dffbe97f6b34a0aecce8d1cfe2b6b08ba767151f12ceda9af8"
+ },
+ "truncated": true
+}

@@ -1,0 +1,80 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_an_existing_order_is_confirmed",
+   "name": "test_an_existing_order_is_confirmed",
+   "location": "/reproducer/test_symptom.py:7",
+   "request": [],
+   "check": "rig.run()",
+   "left": null,
+   "right": null,
+   "detail": [
+    "TypeError: tuple indices must be integers or slices, not str",
+    "AttributeError: 'tuple' object has no attribute 'get'"
+   ],
+   "source_sha256": "ccf2699c277b25cac94fa961b56fe03ff66d50d97845df80c2e882d4dcad0cf1"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_queue.py::test_consume_one_job",
+   "name": "test_consume_one_job",
+   "location": "tests/test_queue.py:13",
+   "request": [],
+   "check": "taken = queue.consume_once(",
+   "left": null,
+   "right": null,
+   "detail": [
+    "TypeError: tuple indices must be integers or slices, not str",
+    "AttributeError: 'tuple' object has no attribute 'get'"
+   ],
+   "source_sha256": "8e8ffccee77b8c5448bdd0ca07ea0073ba3519301b195a80da4d7fb68624cfb1"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+   "name": "test_failing_job_retries_three_times_then_dead_letters",
+   "location": "tests/test_queue.py:42",
+   "request": [],
+   "check": "queue.consume_once(redis_fake, settings, boom)",
+   "left": null,
+   "right": null,
+   "detail": [
+    "RuntimeError: db down",
+    "AttributeError: 'tuple' object has no attribute 'get'"
+   ],
+   "source_sha256": "8e8ffccee77b8c5448bdd0ca07ea0073ba3519301b195a80da4d7fb68624cfb1"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_queue.py::test_unknown_order_is_dead_lettered",
+   "name": "test_unknown_order_is_dead_lettered",
+   "location": "tests/test_queue.py:50",
+   "request": [],
+   "check": "queue.consume_once(",
+   "left": null,
+   "right": null,
+   "detail": [
+    "TypeError: tuple indices must be integers or slices, not str",
+    "AttributeError: 'tuple' object has no attribute 'get'"
+   ],
+   "source_sha256": "8e8ffccee77b8c5448bdd0ca07ea0073ba3519301b195a80da4d7fb68624cfb1"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 11,
+   "failed": 3
+  }
+ },
+ "sources": {
+  "reproducer": "ccf2699c277b25cac94fa961b56fe03ff66d50d97845df80c2e882d4dcad0cf1",
+  "visible": "8e8ffccee77b8c5448bdd0ca07ea0073ba3519301b195a80da4d7fb68624cfb1"
+ },
+ "truncated": false
+}

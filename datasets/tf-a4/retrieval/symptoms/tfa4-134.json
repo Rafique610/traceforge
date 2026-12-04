@@ -1,0 +1,53 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_tax_on_ten_oh_five_rounds_up",
+   "name": "test_tax_on_ten_oh_five_rounds_up",
+   "location": "/reproducer/test_symptom.py:6",
+   "request": [
+    "POST /orders",
+    "GET /orders/1/quote"
+   ],
+   "check": "assert shop.http.get(f\"/orders/{order['id']}/quote\").json()[\"tax\"] == \"1.71\"",
+   "left": "'1.70'",
+   "right": "'1.71'",
+   "detail": [
+    "- 1.71",
+    "?    ^"
+   ],
+   "source_sha256": "2832e443680738f0cf9b5785265f01a297132ebbd170a1e8141034072809af5b"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_orders.py::test_total_rounds_half_up_to_two_places",
+   "name": "test_total_rounds_half_up_to_two_places",
+   "location": "tests/test_orders.py:21",
+   "request": [],
+   "check": "assert order_total([item(\"0.335\", 1)]) == Decimal(\"0.34\")",
+   "left": "Decimal('0.33')",
+   "right": "Decimal('0.34')",
+   "detail": [
+    "+  where Decimal('0.33') = order_total([<app.models.OrderItem object at 0x...>])",
+    "+  and   Decimal('0.34') = Decimal('0.34')"
+   ],
+   "source_sha256": "8be15d0a4749d5b7d140d93d9ad0208f70b493447d2361865e9b7728aff7018f"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 34,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "2832e443680738f0cf9b5785265f01a297132ebbd170a1e8141034072809af5b",
+  "visible": "8be15d0a4749d5b7d140d93d9ad0208f70b493447d2361865e9b7728aff7018f"
+ },
+ "truncated": false
+}

@@ -1,0 +1,6 @@
+{
+  "runtime": {
+    "fault": "redis_readonly"
+  },
+  "notes": "nothing injected in the repository"
+}

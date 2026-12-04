@@ -1,0 +1,21 @@
+{
+  "frozen_at": "2026-12-04T19:30:16+00:00",
+  "manifest": "tf-a4-v1.1.json",
+  "manifest_sha256": "87b44426cfa6cf7e1a7652c7168fbab005cf29075a6021796f69c1707afbfad7",
+  "cases": 132,
+  "by_class": {
+    "application_code": 60,
+    "configuration": 52,
+    "runtime_dependency": 10,
+    "insufficient_evidence": 10
+  },
+  "by_evidence_access": {
+    "full": 126,
+    "withheld": 3,
+    "restricted": 3
+  },
+  "derived_from": "tf-a4-v1.json (frozen, unchanged)",
+  "changes": "datasets/tf-a4/v1.1/README.md",
+  "freeze_approval": "owner instruction 4 Dec 2026: 'create and validate a new version, then re-freeze it properly'",
+  "rejected_additions": []
+}

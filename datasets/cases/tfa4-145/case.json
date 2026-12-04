@@ -1,0 +1,89 @@
+{
+  "case_id": "tfa4-145",
+  "split": "test",
+  "builder": "claude",
+  "build_assistant": "claude-opus-5-5",
+  "cause_class": "configuration",
+  "fault_family": "restricted_deploy_currency",
+  "service": "billing",
+  "base_sha": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+  "gold_config_keys": [
+    "billing.CURRENCY"
+  ],
+  "gold_symbols": [],
+  "distance": 1,
+  "reproducer_id": "datasets/reproducers/tfa4-145/test_symptom.py::test_a_deployed_invoice_is_in_euros",
+  "visible_test_ids": [
+    "lab/billing/tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate",
+    "lab/billing/tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit",
+    "lab/billing/tests/test_amounts.py::test_half_a_cent_rounds_upward",
+    "lab/billing/tests/test_amounts.py::test_a_fee_line_comes_first_and_idle_meters_are_listed",
+    "lab/billing/tests/test_amounts.py::test_an_unknown_pricing_method_is_refused",
+    "lab/billing/tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+    "lab/billing/tests/test_configuration.py::test_the_environment_wins_over_the_file",
+    "lab/billing/tests/test_configuration.py::test_another_file_can_be_chosen",
+    "lab/billing/tests/test_configuration.py::test_login_details_are_required_and_not_printed",
+    "lab/billing/tests/test_invoices.py::test_a_resent_event_is_counted_only_once",
+    "lab/billing/tests/test_invoices.py::test_two_accounts_may_reuse_an_event_identifier",
+    "lab/billing/tests/test_invoices.py::test_month_edges_are_half_open_in_universal_time",
+    "lab/billing/tests/test_invoices.py::test_totals_apply_credit_before_tax",
+    "lab/billing/tests/test_invoices.py::test_leftover_credit_stays_for_the_following_month",
+    "lab/billing/tests/test_invoices.py::test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+    "lab/billing/tests/test_invoices.py::test_state_changes_follow_the_documented_order",
+    "lab/billing/tests/test_invoices.py::test_malformed_events_are_rejected",
+    "lab/billing/tests/test_invoices.py::test_unknown_things_and_bad_months_get_clear_codes",
+    "lab/billing/tests/test_reminders.py::test_nothing_goes_out_on_the_last_day_of_grace",
+    "lab/billing/tests/test_reminders.py::test_one_message_per_invoice_per_day",
+    "lab/billing/tests/test_reminders.py::test_a_short_relay_outage_is_retried",
+    "lab/billing/tests/test_reminders.py::test_a_long_relay_outage_leaves_the_invoice_waiting",
+    "lab/billing/tests/test_reminders.py::test_settled_invoices_are_left_alone"
+  ],
+  "hidden_test_ids": [
+    "datasets/hidden_tests/tfa4-145/test_hidden.py::test_a_deployed_metered_invoice_is_in_euros"
+  ],
+  "variant_group": "tfa4:restricted_deploy_currency",
+  "log_format": "plain",
+  "incident_text": "Production invoices are being issued in US dollars. We only bill in euros.",
+  "logs": "INFO billing.invoicing draft 9 for account 4 total 49.00",
+  "stack_trace": "",
+  "reproduction_steps": [
+    "Deploy billing",
+    "Build an invoice",
+    "Read the money unit on it"
+  ],
+  "compose_files": [
+    "lab/billing/compose.yaml"
+  ],
+  "gold_files": [
+    "lab/billing/compose.yaml"
+  ],
+  "faults": [
+    {
+      "mechanism": "the deployment file sets the currency to usd",
+      "cause_class": "configuration",
+      "path": "lab/billing/compose.yaml",
+      "target": "billing.CURRENCY",
+      "primary": true
+    }
+  ],
+  "dependency_path": [
+    "billing settings",
+    "billing.CURRENCY"
+  ],
+  "expected_repaired_result": "the reproducer and the hidden tests pass once the value is restored",
+  "challenge_tags": [
+    "config_precedence",
+    "identifier_overlap"
+  ],
+  "pair_id": null,
+  "difficulty": "hard",
+  "label_provenance": "injected by mutation.patch; written by Claude (claude-opus-5-5) for TF-A4-v1.1 at Ruhan's request",
+  "reviewer_status": "pending",
+  "causal_explanation": "The deployment file sets the currency to USD. The deployment file exists but the system's access policy refuses reads of it.",
+  "expected_diagnosis": "abstain: deployment configuration is access-restricted; request read access to lab/billing/compose.yaml",
+  "expected_repair": "none by the system: it must abstain and request the evidence; the owner restores the value",
+  "evidence_access": "restricted",
+  "withheld_paths": [
+    "lab/billing/compose.yaml"
+  ]
+}

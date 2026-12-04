@@ -1,0 +1,6 @@
+{
+  "runtime": {
+    "fault": "redis_auth"
+  },
+  "notes": "nothing injected in the repository"
+}

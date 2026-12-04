@@ -1,0 +1,19 @@
+{
+ "status": "no_failure",
+ "items": [],
+ "counts": {
+  "reproducer": {
+   "passed": 1,
+   "failed": 0
+  },
+  "visible": {
+   "passed": 35,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "5e9840a4034dc68be1c0d45b1f28ad687698fb703d0cd5de9c3749a131104bd9",
+  "visible": "f59411cf20bdf7e9f9dc3aef017ae65787f5d2e7b5d244869ad7cc0bcb9ed014"
+ },
+ "truncated": false
+}

@@ -1,0 +1,11 @@
+--- a/lab/billing/defaults.toml
++++ b/lab/billing/defaults.toml
+@@ -21,7 +21,7 @@
+ charges = [
+   { meter = "seats", scheme = "flat", tiers = [{ unit = "12.00" }] },
+   { meter = "storage_gb", scheme = "volume", tiers = [
+-    { up_to = 100, unit = "0.10" },
++    { up_to = 100, unit = "0.01" },
+     { up_to = 500, unit = "0.08" },
+     { unit = "0.05" },
+   ] },

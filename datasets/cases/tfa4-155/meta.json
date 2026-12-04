@@ -1,0 +1,6 @@
+{
+  "runtime": {
+    "fault": "db_password_rotated"
+  },
+  "notes": "nothing injected in the repository"
+}

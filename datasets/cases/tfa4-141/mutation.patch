@@ -1,0 +1,9 @@
+--- a/lab/billing/defaults.toml
++++ b/lab/billing/defaults.toml
+@@ -1,5 +1,5 @@
+ # Deployment defaults; BILLING_* environment variables win over this file.
+-currency = "EUR"
++currency = "GBP"
+ tax_rate = "0.20"
+ net_days = 14
+ grace_days = 3

@@ -1,0 +1,92 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_an_order_that_cannot_be_saved_ends_in_the_failure_list",
+   "name": "test_an_order_that_cannot_be_saved_ends_in_the_failure_list",
+   "location": "/reproducer/test_symptom.py:9",
+   "request": [],
+   "check": "assert len(rig.listed(\"orders:confirm:dead\")) == 1",
+   "left": "0",
+   "right": "1",
+   "detail": [
+    "+  where 0 = len([])",
+    "+    where [] = listed('orders:confirm:dead')",
+    "+      where listed = <conftest.Rig object at 0x...>.listed"
+   ],
+   "source_sha256": "72e31669d1ecf260a4628a9b0bc8269d9cb5ab2a2829bdbc5355339ca9dc8895"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+   "name": "test_failing_job_retries_three_times_then_dead_letters",
+   "location": "tests/test_queue.py:44",
+   "request": [],
+   "check": "dead = json.loads(redis_fake.lists[settings.dead_queue][0])",
+   "left": null,
+   "right": null,
+   "detail": [
+    "KeyError: 'orders:confirm:dead'"
+   ],
+   "source_sha256": "cde458a92bb6cee23a025d2c2443fd07de606b7835ecf5813f5c5c7a6aa37688"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_queue.py::test_unknown_order_is_dead_lettered",
+   "name": "test_unknown_order_is_dead_lettered",
+   "location": "tests/test_queue.py:53",
+   "request": [],
+   "check": "assert len(redis_fake.lists[settings.dead_queue]) == 1",
+   "left": null,
+   "right": null,
+   "detail": [
+    "KeyError: 'orders:confirm:dead'"
+   ],
+   "source_sha256": "cde458a92bb6cee23a025d2c2443fd07de606b7835ecf5813f5c5c7a6aa37688"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_queue.py::test_backoff_delays_double",
+   "name": "test_backoff_delays_double",
+   "location": "tests/test_queue.py:68",
+   "request": [],
+   "check": "with pytest.raises(ValueError):",
+   "left": null,
+   "right": null,
+   "detail": [
+    "Failed: DID NOT RAISE <class 'ValueError'>"
+   ],
+   "source_sha256": "cde458a92bb6cee23a025d2c2443fd07de606b7835ecf5813f5c5c7a6aa37688"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_queue.py::test_connect_gives_up_loudly",
+   "name": "test_connect_gives_up_loudly",
+   "location": "tests/test_queue.py:91",
+   "request": [],
+   "check": "with pytest.raises(ConnectionError):",
+   "left": null,
+   "right": null,
+   "detail": [
+    "Failed: DID NOT RAISE <class 'ConnectionError'>"
+   ],
+   "source_sha256": "cde458a92bb6cee23a025d2c2443fd07de606b7835ecf5813f5c5c7a6aa37688"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 10,
+   "failed": 4
+  }
+ },
+ "sources": {
+  "reproducer": "72e31669d1ecf260a4628a9b0bc8269d9cb5ab2a2829bdbc5355339ca9dc8895",
+  "visible": "cde458a92bb6cee23a025d2c2443fd07de606b7835ecf5813f5c5c7a6aa37688"
+ },
+ "truncated": false
+}

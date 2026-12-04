@@ -1,0 +1,10 @@
+--- a/lab/worker/handlers.py
++++ b/lab/worker/handlers.py
+@@ -27,6 +27,6 @@
+         order.confirmed_at = datetime.now(UTC).replace(tzinfo=None)
+         session.commit()
+         emails.deliver(
+-            order.customer_email, emails.render_confirmation(order.id, job["total"])
++            order.customer_email, emails.render_confirmation(job["total"], order.id)
+         )
+     log.info("confirmed order %s", job["order_id"])

@@ -1,0 +1,90 @@
+{
+  "case_id": "tfa4-139",
+  "split": "test",
+  "builder": "claude",
+  "build_assistant": "claude-opus-5-5",
+  "cause_class": "application_code",
+  "fault_family": "parsed_job_shape_drift",
+  "service": "worker",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_config_keys": [],
+  "gold_symbols": [
+    {
+      "path": "lab/worker/queue.py",
+      "qualname": "parse_job",
+      "start_line": 56,
+      "end_line": 63
+    },
+    {
+      "path": "lab/worker/queue.py",
+      "qualname": "pop_job",
+      "start_line": 66,
+      "end_line": 77
+    }
+  ],
+  "distance": 2,
+  "reproducer_id": "datasets/reproducers/tfa4-139/test_symptom.py::test_an_existing_order_is_confirmed",
+  "visible_test_ids": [
+    "lab/worker/tests/test_emails.py::test_render_confirmation",
+    "lab/worker/tests/test_queue.py::test_consume_one_job",
+    "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+    "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+    "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+    "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+    "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+    "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+    "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+    "lab/worker/tests/test_settings.py::test_env_overrides",
+    "lab/worker/tests/test_settings.py::test_credentials_required",
+    "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+  ],
+  "hidden_test_ids": [
+    "datasets/hidden_tests/tfa4-139/test_hidden.py::test_the_parser_hands_back_the_job"
+  ],
+  "variant_group": "tfa4:parsed_job_shape_drift",
+  "log_format": "plain",
+  "incident_text": "Since this morning's deploy the order worker keeps crashing and being restarted, and no order has been confirmed.",
+  "logs": "INFO worker.retry attempt 1 failed (TypeError); retrying in 1.0s\nINFO worker.retry attempt 2 failed (TypeError); retrying in 2.0s\nINFO worker.retry attempt 3 failed (TypeError); retrying in 4.0s\nAttributeError: 'tuple' object has no attribute 'get'",
+  "stack_trace": "",
+  "reproduction_steps": [
+    "Queue a confirmation for an existing order",
+    "Let the worker drain the queue",
+    "Read the order's status and the failure list"
+  ],
+  "compose_files": [
+    "lab/compose.yaml"
+  ],
+  "gold_files": [
+    "lab/worker/queue.py"
+  ],
+  "faults": [
+    {
+      "mechanism": "payload parser now also returns the raw text, but the job loop still treats its result as the job",
+      "cause_class": "application_code",
+      "path": "lab/worker/queue.py",
+      "target": "parse_job",
+      "primary": true
+    }
+  ],
+  "dependency_path": [
+    "worker.main",
+    "consume_once",
+    "pop_job",
+    "parse_job"
+  ],
+  "expected_repaired_result": "the reproducer and the hidden tests pass",
+  "challenge_tags": [
+    "indirect_dependency",
+    "generic_error",
+    "graph_misleads"
+  ],
+  "pair_id": null,
+  "difficulty": "hard",
+  "label_provenance": "injected by mutation.patch; written by Claude (claude-opus-5-5) for TF-A4-v1.1 at Ruhan's request",
+  "reviewer_status": "pending",
+  "causal_explanation": "The payload parser returns a (job, raw) pair while the pop step, the handler and the failure path still expect the job itself: every handler call fails on indexing, and the failure path then crashes the loop.",
+  "expected_diagnosis": "application_code: parser result shape no longer matches what the job loop expects",
+  "expected_repair": "return the job alone from the parser"
+}

@@ -1,0 +1,6 @@
+{
+  "runtime": {
+    "fault": "db_stopped"
+  },
+  "notes": "nothing injected in the repository"
+}

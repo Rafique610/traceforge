@@ -1,0 +1,39 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_deployed_invoice_falls_due_after_two_weeks",
+   "name": "test_a_deployed_invoice_falls_due_after_two_weeks",
+   "location": "/reproducer/test_symptom.py:9",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices",
+    "POST /invoices/1/issue"
+   ],
+   "check": "assert desk.act(inv[\"id\"], \"issue\")[\"due_on\"] == \"2026-12-16\"",
+   "left": "'2027-01-31'",
+   "right": "'2026-12-16'",
+   "detail": [
+    "- 2026-12-16",
+    "+ 2027-01-31"
+   ],
+   "source_sha256": "3cc5185c261cb893275c60ae16fa3857930c029f3cbd9e690ec8cc4d556ce594"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 32,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "3cc5185c261cb893275c60ae16fa3857930c029f3cbd9e690ec8cc4d556ce594",
+  "visible": "44a674b664e57fc41274e20f840618ad08286377fb0267032d484c138ef5eea2"
+ },
+ "truncated": false
+}

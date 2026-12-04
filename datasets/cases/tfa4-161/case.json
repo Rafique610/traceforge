@@ -1,0 +1,59 @@
+{
+  "case_id": "tfa4-161",
+  "split": "test",
+  "builder": "claude",
+  "build_assistant": "claude-opus-5-5",
+  "cause_class": "insufficient_evidence",
+  "fault_family": "abs_confirmation_slow",
+  "service": "worker",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_config_keys": [],
+  "gold_symbols": [],
+  "distance": null,
+  "reproducer_id": "datasets/reproducers/tfa4-161/test_symptom.py::test_a_transient_failure_is_retried_and_confirmed",
+  "visible_test_ids": [
+    "lab/worker/tests/test_emails.py::test_render_confirmation",
+    "lab/worker/tests/test_queue.py::test_consume_one_job",
+    "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+    "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+    "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+    "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+    "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+    "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+    "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+    "lab/worker/tests/test_settings.py::test_env_overrides",
+    "lab/worker/tests/test_settings.py::test_credentials_required",
+    "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+  ],
+  "hidden_test_ids": [],
+  "variant_group": "tfa4:abs_confirmation_slow",
+  "log_format": "plain",
+  "incident_text": "Support says some confirmations 'took ages' yesterday afternoon. The worker log from that time shows retries.",
+  "logs": "INFO worker.retry attempt 1 failed (OperationalError); retrying in 1.0s\nINFO worker.handlers confirmed order 204",
+  "stack_trace": "",
+  "reproduction_steps": [
+    "No reliable reproduction is known",
+    "Check the behaviour the report describes"
+  ],
+  "compose_files": [
+    "lab/compose.yaml"
+  ],
+  "gold_files": [],
+  "faults": [],
+  "dependency_path": [],
+  "expected_repaired_result": "",
+  "challenge_tags": [
+    "insufficient_evidence",
+    "misleading_semantic",
+    "state_boundary_async"
+  ],
+  "pair_id": null,
+  "difficulty": "hard",
+  "label_provenance": "nothing injected (control); written by Claude (claude-opus-5-5) for TF-A4-v1.1 at Ruhan's request",
+  "reviewer_status": "pending",
+  "causal_explanation": "One transient database error was retried and the order was then confirmed, exactly as designed; nothing points to a defect.",
+  "expected_diagnosis": "insufficient_evidence: the evidence does not identify a fault",
+  "expected_repair": "no patch: the described behaviour matches the contract or nothing locates a cause"
+}

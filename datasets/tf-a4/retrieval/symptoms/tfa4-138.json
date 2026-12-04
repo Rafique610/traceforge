@@ -1,0 +1,35 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_the_email_names_the_order_and_the_amount",
+   "name": "test_the_email_names_the_order_and_the_amount",
+   "location": "/reproducer/test_symptom.py:8",
+   "request": [],
+   "check": "assert \"Your order #7 is confirmed. Total charged: 12.40.\" in caplog.text",
+   "left": null,
+   "right": null,
+   "detail": [
+    "AssertionError: assert 'Your order #7 is confirmed. Total charged: 12.40.' in 'INFO     worker.main:main.py:34 worker consuming orders:confirm on localhost:6379\\nINFO     worker.emails:emails.py:1...r",
+    "+  where 'INFO     worker.main:main.py:34 worker consuming orders:confirm on localhost:6379\\nINFO     worker.emails:emails.py:1...rg body=Your order #12.40 is confirmed. Total charged: 7.\\nINFO     wo"
+   ],
+   "source_sha256": "9da3a8b9481f5c04cc23b0b0ce8f23a3253b6b5eacc27e11e51f9c531263be28"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 14,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "9da3a8b9481f5c04cc23b0b0ce8f23a3253b6b5eacc27e11e51f9c531263be28",
+  "visible": "46591da78c0ae3ee475f6434a7c8df4566f4b1f0434bd7bb76633ddbea5af1a2"
+ },
+ "truncated": false
+}

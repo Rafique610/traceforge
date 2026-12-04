@@ -1,0 +1,84 @@
+{
+  "case_id": "tfa4-138",
+  "split": "test",
+  "builder": "claude",
+  "build_assistant": "claude-opus-5-5",
+  "cause_class": "application_code",
+  "fault_family": "email_signature_drift",
+  "service": "worker",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_config_keys": [],
+  "gold_symbols": [
+    {
+      "path": "lab/worker/handlers.py",
+      "qualname": "confirm_order",
+      "start_line": 18,
+      "end_line": 32
+    }
+  ],
+  "distance": 1,
+  "reproducer_id": "datasets/reproducers/tfa4-138/test_symptom.py::test_the_email_names_the_order_and_the_amount",
+  "visible_test_ids": [
+    "lab/worker/tests/test_emails.py::test_render_confirmation",
+    "lab/worker/tests/test_queue.py::test_consume_one_job",
+    "lab/worker/tests/test_queue.py::test_empty_queue_returns_false",
+    "lab/worker/tests/test_queue.py::test_confirm_is_idempotent",
+    "lab/worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+    "lab/worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+    "lab/worker/tests/test_queue.py::test_backoff_delays_double",
+    "lab/worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+    "lab/worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+    "lab/worker/tests/test_queue.py::test_connect_gives_up_loudly",
+    "lab/worker/tests/test_settings.py::test_env_overrides",
+    "lab/worker/tests/test_settings.py::test_credentials_required",
+    "lab/worker/tests/test_settings.py::test_defaults_match_the_api_contract"
+  ],
+  "hidden_test_ids": [
+    "datasets/hidden_tests/tfa4-138/test_hidden.py::test_a_second_order_reads_number_then_amount"
+  ],
+  "variant_group": "tfa4:email_signature_drift",
+  "log_format": "plain",
+  "incident_text": "Customers are confused by their confirmation emails: the order number looks like a price and the amount charged looks like an order number.",
+  "logs": "email to=buyer@example.org body=Your order #12.40 is confirmed. Total charged: 7.",
+  "stack_trace": "",
+  "reproduction_steps": [
+    "Queue a confirmation for order 7 of 12.40",
+    "Let the worker drain the queue",
+    "Read the email body"
+  ],
+  "compose_files": [
+    "lab/compose.yaml"
+  ],
+  "gold_files": [
+    "lab/worker/handlers.py"
+  ],
+  "faults": [
+    {
+      "mechanism": "handler passes the amount and the order number to the email text in swapped places",
+      "cause_class": "application_code",
+      "path": "lab/worker/handlers.py",
+      "target": "confirm_order",
+      "primary": true
+    }
+  ],
+  "dependency_path": [
+    "worker.main",
+    "consume_once",
+    "confirm_order",
+    "render_confirmation"
+  ],
+  "expected_repaired_result": "the reproducer and the hidden tests pass",
+  "challenge_tags": [
+    "misleading_semantic",
+    "vocabulary_mismatch",
+    "decoy_function"
+  ],
+  "pair_id": null,
+  "difficulty": "medium",
+  "label_provenance": "injected by mutation.patch; written by Claude (claude-opus-5-5) for TF-A4-v1.1 at Ruhan's request",
+  "reviewer_status": "pending",
+  "causal_explanation": "The handler passes the amount where the email text expects the order number and the other way round, so the two values trade places.",
+  "expected_diagnosis": "application_code: handler and email helper disagree on parameter order",
+  "expected_repair": "make the call and the signature agree"
+}

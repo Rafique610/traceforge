@@ -1,0 +1,73 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_an_invoice_without_deployment_settings_is_in_euros",
+   "name": "test_an_invoice_without_deployment_settings_is_in_euros",
+   "location": "/reproducer/test_symptom.py:5",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert \"EUR\" in desk.invoice(desk.account()).values()",
+   "left": null,
+   "right": null,
+   "detail": [
+    "AssertionError: assert 'EUR' in dict_values([1, 1, '2026-11', 'draft', 'GBP', '5.00', '0.00', '1.00', '6.00', None, [{'label': 'base fee', 'qty': 1, 'amt': '5.00'}, {'label': 'api_calls', 'qty': 0, 'a",
+    "+  where dict_values([1, 1, '2026-11', 'draft', 'GBP', '5.00', '0.00', '1.00', '6.00', None, [{'label': 'base fee', 'qty': 1, 'amt': '5.00'}, {'label': 'api_calls', 'qty': 0, 'amt': '0.00'}]]) = <buil",
+    "+    where <built-in method values of dict object at 0x...> = {'account_id': 1, 'credit': '0.00', 'currency': 'GBP', 'due_on': None, ...}.values"
+   ],
+   "source_sha256": "b6c77116f5d86d333b47ebb51898feadfd5bbee71a437177f7498ae2fe2e3bcb"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+   "name": "test_the_shipped_file_supplies_rates_and_plans",
+   "location": "tests/test_configuration.py:20",
+   "request": [],
+   "check": "assert (cfg.currency, cfg.tax_rate, cfg.net_days) == (\"EUR\", Decimal(\"0.20\"), 14)",
+   "left": "('GBP', Decimal('0.20'), 14)",
+   "right": "('EUR', Decimal('0.20'), 14)",
+   "detail": [
+    "At index 0 diff: 'GBP' != 'EUR'",
+    "Use -v to get more diff"
+   ],
+   "source_sha256": "e4dfcb551b7c5e95fc8fcb2b1e995793c801082ab32b9b2fe3adf0d717a5e8f4"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_invoices.py::test_totals_apply_credit_before_tax",
+   "name": "test_totals_apply_credit_before_tax",
+   "location": "tests/test_invoices.py:43",
+   "request": [
+    "POST /accounts",
+    "POST /usage",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert inv[\"currency\"] == \"EUR\" and inv[\"status\"] == \"draft\"",
+   "left": "('GBP'",
+   "right": "'EUR'",
+   "detail": [
+    "- EUR",
+    "+ GBP)"
+   ],
+   "source_sha256": "e4dfcb551b7c5e95fc8fcb2b1e995793c801082ab32b9b2fe3adf0d717a5e8f4"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 30,
+   "failed": 2
+  }
+ },
+ "sources": {
+  "reproducer": "b6c77116f5d86d333b47ebb51898feadfd5bbee71a437177f7498ae2fe2e3bcb",
+  "visible": "e4dfcb551b7c5e95fc8fcb2b1e995793c801082ab32b9b2fe3adf0d717a5e8f4"
+ },
+ "truncated": false
+}
