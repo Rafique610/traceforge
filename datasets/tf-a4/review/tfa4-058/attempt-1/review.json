@@ -1,0 +1,175 @@
+{
+  "case_id": "tfa4-058",
+  "manifest_sha256": "fb7fcf794a2fad860fbcf486295e5261b226d9653d0b72355b2e2448a9a18d42",
+  "base_sha_recorded": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "base_sha_now": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_tree_equals_clean": true,
+  "gold_tree_diffs": [],
+  "broken_reproducer": [
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_the_worker_waits_out_a_slow_broker_start"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_the_worker_waits_out_a_slow_broker_start"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_the_worker_waits_out_a_slow_broker_start"
+      ]
+    }
+  ],
+  "broken_hidden": [
+    {
+      "passed": 0,
+      "failed": 2,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_an_explicit_single_retry_is_respected",
+        "test_six_refusals_are_still_within_the_default_wait"
+      ]
+    }
+  ],
+  "broken_visible": [
+    {
+      "passed": 14,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_reproducer": [
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_hidden": [
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_visible": [
+    {
+      "passed": 14,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "partial_fixes": [
+    {
+      "left_faulty": "--- a/lab/worker/settings.py",
+      "hunk": "--- a/lab/worker/settings.py\n+++ b/lab/worker/settings.py\n@@ -19,7 +19,7 @@\n     db_pool_size: int = 2\n     max_retries: int = 3\n     backoff_base_s: float = 1.0\n-    connect_attempts: int = 10\n+    connect_attempts: int = 2\n \n     model_config = SettingsConfigDict(extra=\"ignore\")\n \n",
+      "reproducer": {
+        "passed": 0,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_the_worker_waits_out_a_slow_broker_start"
+        ]
+      },
+      "hidden": {
+        "passed": 1,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_six_refusals_are_still_within_the_default_wait"
+        ]
+      },
+      "still_red": true
+    },
+    {
+      "left_faulty": "--- a/lab/worker/queue.py",
+      "hunk": "--- a/lab/worker/queue.py\n+++ b/lab/worker/queue.py\n@@ -46,7 +46,7 @@\n \n     with_backoff(\n         ping,\n-        retries=settings.connect_attempts,\n+        retries=settings.max_retries,\n         base=settings.backoff_base_s,\n         sleep=sleep,\n     )\n",
+      "reproducer": {
+        "passed": 0,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_the_worker_waits_out_a_slow_broker_start"
+        ]
+      },
+      "hidden": {
+        "passed": 0,
+        "failed": 2,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_an_explicit_single_retry_is_respected",
+          "test_six_refusals_are_still_within_the_default_wait"
+        ]
+      },
+      "still_red": true
+    }
+  ],
+  "sandbox_ok": true,
+  "lexical_overlap": 0.17,
+  "graph_distance": 1,
+  "graph_anchors": [
+    "func:main.py::main",
+    "func:queue.py::connect_with_retry.ping",
+    "func:tests/conftest.py::FakeRedis.lpush",
+    "func:tests/conftest.py::FakeRedis.ping"
+  ],
+  "graph_gold_nodes": [
+    "func:queue.py::connect_with_retry"
+  ],
+  "semantic_similarity": 0.609
+}

@@ -1,0 +1,175 @@
+{
+  "case_id": "tfa4-059",
+  "manifest_sha256": "5b0e248db83ee22149cf0ae14adbf2bb0e8e34b21102ec648be10e35f2fac3eb",
+  "base_sha_recorded": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "base_sha_now": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_tree_equals_clean": true,
+  "gold_tree_diffs": [],
+  "broken_reproducer": [
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_the_worker_dials_the_broker_it_was_given"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_the_worker_dials_the_broker_it_was_given"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_the_worker_dials_the_broker_it_was_given"
+      ]
+    }
+  ],
+  "broken_hidden": [
+    {
+      "passed": 0,
+      "failed": 2,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_the_broker_host_is_not_the_database_host",
+        "test_the_standard_broker_port_is_announced"
+      ]
+    }
+  ],
+  "broken_visible": [
+    {
+      "passed": 13,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_env_overrides"
+      ]
+    }
+  ],
+  "gold_reproducer": [
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_hidden": [
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_visible": [
+    {
+      "passed": 14,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "partial_fixes": [
+    {
+      "left_faulty": "--- a/lab/worker/settings.py",
+      "hunk": "--- a/lab/worker/settings.py\n+++ b/lab/worker/settings.py\n@@ -9,7 +9,7 @@\n \n class WorkerSettings(BaseSettings):\n     redis_host: str = \"localhost\"\n-    redis_port: int = 6379\n+    redis_port: int = 6380\n     order_queue: str = \"orders:confirm\"\n     db_host: str = \"localhost\"\n     db_port: int = 5432\n",
+      "reproducer": {
+        "passed": 0,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_the_worker_dials_the_broker_it_was_given"
+        ]
+      },
+      "hidden": {
+        "passed": 1,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_the_standard_broker_port_is_announced"
+        ]
+      },
+      "still_red": true
+    },
+    {
+      "left_faulty": "--- a/lab/worker/queue.py",
+      "hunk": "--- a/lab/worker/queue.py\n+++ b/lab/worker/queue.py\n@@ -20,7 +20,7 @@\n     import redis  # lazy: unit tests inject a fake client\n \n     return redis.Redis(\n-        host=settings.redis_host,\n+        host=settings.db_host,\n         port=settings.redis_port,\n         socket_connect_timeout=2,\n         socket_timeout=BRPOP_TIMEOUT_S + 5,\n",
+      "reproducer": {
+        "passed": 0,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_the_worker_dials_the_broker_it_was_given"
+        ]
+      },
+      "hidden": {
+        "passed": 1,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_the_broker_host_is_not_the_database_host"
+        ]
+      },
+      "still_red": true
+    }
+  ],
+  "sandbox_ok": true,
+  "lexical_overlap": 0.33,
+  "graph_distance": 2,
+  "graph_anchors": [
+    "func:main.py::main",
+    "func:settings.py::get_settings",
+    "func:tests/conftest.py::FakeRedis.lpush"
+  ],
+  "graph_gold_nodes": [
+    "func:queue.py::make_client"
+  ],
+  "semantic_similarity": 0.296
+}

@@ -1,0 +1,177 @@
+{
+  "case_id": "tfa4-056",
+  "manifest_sha256": "2ab641d32a5ad54b5c7205f1df08890eded424b0d482d1466da9849c7bdb0ebe",
+  "base_sha_recorded": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "base_sha_now": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_tree_equals_clean": true,
+  "gold_tree_diffs": [],
+  "broken_reproducer": [
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_tax_on_a_ten_euro_item_is_seventeen_percent"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_tax_on_a_ten_euro_item_is_seventeen_percent"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_tax_on_a_ten_euro_item_is_seventeen_percent"
+      ]
+    }
+  ],
+  "broken_hidden": [
+    {
+      "passed": 0,
+      "failed": 2,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_discounted_amount_rounds_half_up",
+        "test_a_round_hundred_carries_the_documented_tax"
+      ]
+    }
+  ],
+  "broken_visible": [
+    {
+      "passed": 32,
+      "failed": 3,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_quote_chains_the_rules_with_default_settings",
+        "test_quote_endpoint_and_unknown_coupon",
+        "test_quote_with_coupon_and_free_shipping"
+      ]
+    }
+  ],
+  "gold_reproducer": [
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_hidden": [
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_visible": [
+    {
+      "passed": 35,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "partial_fixes": [
+    {
+      "left_faulty": "--- a/lab/shop_api/app/settings.py",
+      "hunk": "--- a/lab/shop_api/app/settings.py\n+++ b/lab/shop_api/app/settings.py\n@@ -21,7 +21,7 @@\n     redis_port: int = 6379\n     order_queue: str = \"orders:confirm\"\n     # pricing rules (see app/quote.py)\n-    tax_rate: Decimal = Decimal(\"0.17\")\n+    tax_rate: Decimal = Decimal(\"0.71\")\n     shipping_fee: Decimal = Decimal(\"4.99\")\n     free_shipping_over: Decimal = Decimal(\"50.00\")\n     max_discount_pct: i",
+      "reproducer": {
+        "passed": 0,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_tax_on_a_ten_euro_item_is_seventeen_percent"
+        ]
+      },
+      "hidden": {
+        "passed": 1,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_a_round_hundred_carries_the_documented_tax"
+        ]
+      },
+      "still_red": true
+    },
+    {
+      "left_faulty": "--- a/lab/shop_api/app/pricing.py",
+      "hunk": "--- a/lab/shop_api/app/pricing.py\n+++ b/lab/shop_api/app/pricing.py\n@@ -1,6 +1,6 @@\n \"\"\"Money arithmetic helpers. Pure functions, no DB.\"\"\"\n \n-from decimal import ROUND_HALF_UP, Decimal\n+from decimal import ROUND_CEILING, Decimal\n \n CENT = Decimal(\"0.01\")\n ZERO = Decimal(\"0.00\")\n@@ -8,7 +8,7 @@\n \n def money(value: Decimal) -> Decimal:\n     \"\"\"Round to 2 dp, half up.\"\"\"\n-    return value.quantize(C",
+      "reproducer": {
+        "passed": 0,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_tax_on_a_ten_euro_item_is_seventeen_percent"
+        ]
+      },
+      "hidden": {
+        "passed": 1,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_a_discounted_amount_rounds_half_up"
+        ]
+      },
+      "still_red": true
+    }
+  ],
+  "sandbox_ok": true,
+  "lexical_overlap": 0.17,
+  "graph_distance": 1,
+  "graph_anchors": [
+    "func:app/quote.py::quote",
+    "func:app/routes/orders.py::create_order",
+    "func:app/routes/orders.py::get_order_quote"
+  ],
+  "graph_gold_nodes": [
+    "func:app/pricing.py::money"
+  ],
+  "semantic_similarity": 0.508
+}

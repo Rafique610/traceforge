@@ -1,0 +1,10 @@
+{"case_id": "tfa4-064", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.0, "graph_distance": 2, "semantic_similarity": 0.277}
+broken_reproducer [(0, 1, None, ['test_a_reminder_outlives_one_relay_failure_as_deployed']), (0, 1, None, ['test_a_reminder_outlives_one_relay_failure_as_deployed']), (0, 1, None, ['test_a_reminder_outlives_one_relay_failure_as_deployed'])]
+broken_hidden [(0, 2, None, ['test_a_single_try_still_sends_when_the_relay_is_fine', 'test_two_relay_failures_are_absorbed_as_deployed'])]
+broken_visible [(31, 1, None, ['test_a_short_relay_outage_is_retried'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(32, 0, None, [])]
+partial --- a/lab/billing/compose.yaml still_red
+partial --- a/lab/billing/dunning/outbox.py still_red
+review exit=0

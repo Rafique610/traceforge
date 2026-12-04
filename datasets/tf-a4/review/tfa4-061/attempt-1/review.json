@@ -1,0 +1,179 @@
+{
+  "case_id": "tfa4-061",
+  "manifest_sha256": "2c12ded14894071307212dbb6a3885cf29f0247f5a4597a719168b50594be434",
+  "base_sha_recorded": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+  "base_sha_now": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+  "gold_tree_equals_clean": true,
+  "gold_tree_diffs": [],
+  "broken_reproducer": [
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_five_team_seats_cost_five_times_the_seat_rate"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_five_team_seats_cost_five_times_the_seat_rate"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_five_team_seats_cost_five_times_the_seat_rate"
+      ]
+    }
+  ],
+  "broken_hidden": [
+    {
+      "passed": 0,
+      "failed": 2,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_custom_same_rate_charge_counts_every_unit",
+        "test_a_single_team_seat_costs_twelve"
+      ]
+    }
+  ],
+  "broken_visible": [
+    {
+      "passed": 30,
+      "failed": 2,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_fee_line_comes_first_and_idle_meters_are_listed",
+        "test_half_a_cent_rounds_upward"
+      ]
+    }
+  ],
+  "gold_reproducer": [
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_hidden": [
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_visible": [
+    {
+      "passed": 32,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "partial_fixes": [
+    {
+      "left_faulty": "--- a/lab/billing/defaults.toml",
+      "hunk": "--- a/lab/billing/defaults.toml\n+++ b/lab/billing/defaults.toml\n@@ -19,7 +19,7 @@\n [plans.team]\n base_fee = \"49.00\"\n charges = [\n-  { meter = \"seats\", scheme = \"flat\", tiers = [{ unit = \"12.00\" }] },\n+  { meter = \"seats\", scheme = \"flat\", tiers = [{ unit = \"1.20\" }] },\n   { meter = \"storage_gb\", scheme = \"volume\", tiers = [\n     { up_to = 100, unit = \"0.10\" },\n     { up_to = 500, unit = \"0.08\" },\n",
+      "reproducer": {
+        "passed": 0,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_five_team_seats_cost_five_times_the_seat_rate"
+        ]
+      },
+      "hidden": {
+        "passed": 1,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_a_single_team_seat_costs_twelve"
+        ]
+      },
+      "still_red": true
+    },
+    {
+      "left_faulty": "--- a/lab/billing/schemes/flat.py",
+      "hunk": "--- a/lab/billing/schemes/flat.py\n+++ b/lab/billing/schemes/flat.py\n@@ -8,4 +8,4 @@\n \n @scheme(\"flat\")\n def price(qty: int, tiers: list[Tier]) -> Decimal:\n-    return qty * tiers[0].unit\n+    return tiers[0].unit\n",
+      "reproducer": {
+        "passed": 0,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_five_team_seats_cost_five_times_the_seat_rate"
+        ]
+      },
+      "hidden": {
+        "passed": 1,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_a_custom_same_rate_charge_counts_every_unit"
+        ]
+      },
+      "still_red": true
+    }
+  ],
+  "sandbox_ok": true,
+  "lexical_overlap": 0.5,
+  "graph_distance": null,
+  "graph_anchors": [
+    "func:routes/accounts.py::open_account",
+    "func:routes/accounts.py::take_usage",
+    "func:routes/invoices.py::draft_invoice",
+    "func:routes/invoices.py::run_dunning",
+    "func:tests/conftest.py::account",
+    "func:tests/conftest.py::use"
+  ],
+  "graph_gold_nodes": [
+    "func:schemes/flat.py::price"
+  ],
+  "semantic_similarity": 0.217
+}

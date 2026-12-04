@@ -1,0 +1,10 @@
+{"case_id": "tfa4-062", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.2, "graph_distance": 2, "semantic_similarity": 0.192}
+broken_reproducer [(0, 1, None, ['test_a_quiet_starter_month_still_owes_the_monthly_fee']), (0, 1, None, ['test_a_quiet_starter_month_still_owes_the_monthly_fee']), (0, 1, None, ['test_a_quiet_starter_month_still_owes_the_monthly_fee'])]
+broken_hidden [(0, 2, None, ['test_a_busy_starter_month_lists_the_advertised_fee', 'test_an_idle_team_month_owes_the_team_fee'])]
+broken_visible [(28, 4, None, ['test_a_fee_line_comes_first_and_idle_meters_are_listed', 'test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped', 'test_leftover_credit_stays_for_the_following_month', 'test_totals_apply_credit_before_tax'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(32, 0, None, [])]
+partial --- a/lab/billing/defaults.toml still_red
+partial --- a/lab/billing/invoicing/lines.py still_red
+review exit=0

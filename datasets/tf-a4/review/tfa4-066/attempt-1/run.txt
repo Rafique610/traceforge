@@ -1,0 +1,10 @@
+{"case_id": "tfa4-066", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.2, "graph_distance": 2, "semantic_similarity": 0.334}
+broken_reproducer [(0, 1, None, ['test_no_reminder_one_day_after_the_payment_date']), (0, 1, None, ['test_no_reminder_one_day_after_the_payment_date']), (0, 1, None, ['test_no_reminder_one_day_after_the_payment_date'])]
+broken_hidden [(1, 1, None, ['test_the_shipped_waiting_period_holds_to_its_last_day'])]
+broken_visible [(31, 1, None, ['test_nothing_goes_out_on_the_last_day_of_grace'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(32, 0, None, [])]
+partial --- a/lab/billing/defaults.toml still_red
+partial --- a/lab/billing/dunning/due.py still_red
+review exit=0

@@ -1,0 +1,181 @@
+{
+  "case_id": "tfa4-067",
+  "manifest_sha256": "692b0a93e92a557a6027339ab7549fde946301867f7cbf723da0d60828b30577",
+  "base_sha_recorded": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+  "base_sha_now": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+  "gold_tree_equals_clean": true,
+  "gold_tree_diffs": [],
+  "broken_reproducer": [
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_deployed_starter_invoice_is_exact_to_the_cent"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_deployed_starter_invoice_is_exact_to_the_cent"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_deployed_starter_invoice_is_exact_to_the_cent"
+      ]
+    }
+  ],
+  "broken_hidden": [
+    {
+      "passed": 0,
+      "failed": 2,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_call_line_keeps_its_cents",
+        "test_the_deployed_service_knows_the_team_plan"
+      ]
+    }
+  ],
+  "broken_visible": [
+    {
+      "passed": 28,
+      "failed": 4,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+        "test_half_a_cent_rounds_upward",
+        "test_leftover_credit_stays_for_the_following_month",
+        "test_totals_apply_credit_before_tax"
+      ]
+    }
+  ],
+  "gold_reproducer": [
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_hidden": [
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_visible": [
+    {
+      "passed": 32,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "partial_fixes": [
+    {
+      "left_faulty": "--- a/lab/billing/compose.yaml",
+      "hunk": "--- a/lab/billing/compose.yaml\n+++ b/lab/billing/compose.yaml\n@@ -43,6 +43,7 @@\n       BILLING_DB_USER: ${BILLING_DB_USER:?set BILLING_DB_USER in lab/billing/.env}\n       BILLING_DB_PASSWORD: ${BILLING_DB_PASSWORD:?set BILLING_DB_PASSWORD in lab/billing/.env}\n       BILLING_CURRENCY: EUR\n+      BILLING_CONFIG_FILE: /etc/billing/rates.toml\n       BILLING_GRACE_DAYS: \"5\"\n     depends_on:\n       bill",
+      "reproducer": {
+        "passed": 0,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_a_deployed_starter_invoice_is_exact_to_the_cent"
+        ]
+      },
+      "hidden": {
+        "passed": 1,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_the_deployed_service_knows_the_team_plan"
+        ]
+      },
+      "still_red": true
+    },
+    {
+      "left_faulty": "--- a/lab/billing/money.py",
+      "hunk": "--- a/lab/billing/money.py\n+++ b/lab/billing/money.py\n@@ -7,7 +7,7 @@\n \n \n def to_cents(amt: Decimal) -> Decimal:\n-    return amt.quantize(CENT, rounding=ROUND_HALF_UP)\n+    return amt.quantize(Decimal(\"0.1\"), rounding=ROUND_HALF_UP)\n \n \n def add_up(amts) -> Decimal:\n",
+      "reproducer": {
+        "passed": 0,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_a_deployed_starter_invoice_is_exact_to_the_cent"
+        ]
+      },
+      "hidden": {
+        "passed": 1,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_a_call_line_keeps_its_cents"
+        ]
+      },
+      "still_red": true
+    }
+  ],
+  "sandbox_ok": true,
+  "lexical_overlap": 0.4,
+  "graph_distance": 2,
+  "graph_anchors": [
+    "func:routes/accounts.py::open_account",
+    "func:routes/accounts.py::take_usage",
+    "func:routes/invoices.py::draft_invoice",
+    "func:routes/invoices.py::run_dunning",
+    "func:tests/conftest.py::account",
+    "func:tests/conftest.py::use"
+  ],
+  "graph_gold_nodes": [
+    "func:money.py::to_cents"
+  ],
+  "semantic_similarity": 0.148
+}

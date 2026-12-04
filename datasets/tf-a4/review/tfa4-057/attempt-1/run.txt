@@ -1,0 +1,10 @@
+{"case_id": "tfa4-057", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.0, "graph_distance": 1, "semantic_similarity": 0.342}
+broken_reproducer [(0, 1, None, ['test_the_bulk_code_takes_a_fifth_off']), (0, 1, None, ['test_the_bulk_code_takes_a_fifth_off']), (0, 1, None, ['test_the_bulk_code_takes_a_fifth_off'])]
+broken_hidden [(0, 2, None, ['test_a_welcome_discount_keeps_its_cents', 'test_fifty_with_the_bulk_code_becomes_forty'])]
+broken_visible [(34, 1, None, ['test_quote_with_coupon_and_free_shipping'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(35, 0, None, [])]
+partial --- a/lab/shop_api/app/settings.py still_red
+partial --- a/lab/shop_api/app/coupons.py still_red
+review exit=0

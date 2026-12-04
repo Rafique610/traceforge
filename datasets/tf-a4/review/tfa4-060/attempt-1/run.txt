@@ -1,0 +1,10 @@
+{"case_id": "tfa4-060", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.5, "graph_distance": 2, "semantic_similarity": 0.251}
+broken_reproducer [(0, 1, None, ['test_a_team_seat_with_some_prepaid_balance']), (0, 1, None, ['test_a_team_seat_with_some_prepaid_balance']), (0, 1, None, ['test_a_team_seat_with_some_prepaid_balance'])]
+broken_hidden [(0, 2, None, ['test_a_small_prepaid_balance_is_still_used', 'test_starter_usage_is_taxed_at_a_fifth'])]
+broken_visible [(28, 4, None, ['test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped', 'test_leftover_credit_stays_for_the_following_month', 'test_the_shipped_file_supplies_rates_and_plans', 'test_totals_apply_credit_before_tax'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(32, 0, None, [])]
+partial --- a/lab/billing/defaults.toml still_red
+partial --- a/lab/billing/invoicing/credits.py still_red
+review exit=0

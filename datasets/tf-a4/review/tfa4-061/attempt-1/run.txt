@@ -1,0 +1,10 @@
+{"case_id": "tfa4-061", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.5, "graph_distance": null, "semantic_similarity": 0.217}
+broken_reproducer [(0, 1, None, ['test_five_team_seats_cost_five_times_the_seat_rate']), (0, 1, None, ['test_five_team_seats_cost_five_times_the_seat_rate']), (0, 1, None, ['test_five_team_seats_cost_five_times_the_seat_rate'])]
+broken_hidden [(0, 2, None, ['test_a_custom_same_rate_charge_counts_every_unit', 'test_a_single_team_seat_costs_twelve'])]
+broken_visible [(30, 2, None, ['test_a_fee_line_comes_first_and_idle_meters_are_listed', 'test_half_a_cent_rounds_upward'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(32, 0, None, [])]
+partial --- a/lab/billing/defaults.toml still_red
+partial --- a/lab/billing/schemes/flat.py still_red
+review exit=0

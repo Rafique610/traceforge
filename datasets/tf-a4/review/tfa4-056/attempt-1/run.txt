@@ -1,0 +1,10 @@
+{"case_id": "tfa4-056", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.17, "graph_distance": 1, "semantic_similarity": 0.508}
+broken_reproducer [(0, 1, None, ['test_tax_on_a_ten_euro_item_is_seventeen_percent']), (0, 1, None, ['test_tax_on_a_ten_euro_item_is_seventeen_percent']), (0, 1, None, ['test_tax_on_a_ten_euro_item_is_seventeen_percent'])]
+broken_hidden [(0, 2, None, ['test_a_discounted_amount_rounds_half_up', 'test_a_round_hundred_carries_the_documented_tax'])]
+broken_visible [(32, 3, None, ['test_quote_chains_the_rules_with_default_settings', 'test_quote_endpoint_and_unknown_coupon', 'test_quote_with_coupon_and_free_shipping'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(35, 0, None, [])]
+partial --- a/lab/shop_api/app/settings.py still_red
+partial --- a/lab/shop_api/app/pricing.py still_red
+review exit=0

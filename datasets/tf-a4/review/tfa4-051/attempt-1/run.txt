@@ -1,0 +1,8 @@
+{"case_id": "tfa4-051", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 1.0, "graph_distance": 2, "semantic_similarity": 0.325}
+broken_reproducer [(0, 1, None, ['test_a_quiet_starter_month_carries_a_fifth_in_tax']), (0, 1, None, ['test_a_quiet_starter_month_carries_a_fifth_in_tax']), (0, 1, None, ['test_a_quiet_starter_month_carries_a_fifth_in_tax'])]
+broken_hidden [(0, 2, None, ['test_tax_follows_the_credit_into_the_total', 'test_two_seats_on_the_team_plan_are_taxed_once'])]
+broken_visible [(31, 1, None, ['test_totals_apply_credit_before_tax'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(32, 0, None, [])]
+review exit=0

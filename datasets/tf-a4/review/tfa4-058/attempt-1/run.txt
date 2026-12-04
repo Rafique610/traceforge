@@ -1,0 +1,10 @@
+{"case_id": "tfa4-058", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.17, "graph_distance": 1, "semantic_similarity": 0.609}
+broken_reproducer [(0, 1, None, ['test_the_worker_waits_out_a_slow_broker_start']), (0, 1, None, ['test_the_worker_waits_out_a_slow_broker_start']), (0, 1, None, ['test_the_worker_waits_out_a_slow_broker_start'])]
+broken_hidden [(0, 2, None, ['test_an_explicit_single_retry_is_respected', 'test_six_refusals_are_still_within_the_default_wait'])]
+broken_visible [(14, 0, None, [])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(14, 0, None, [])]
+partial --- a/lab/worker/settings.py still_red
+partial --- a/lab/worker/queue.py still_red
+review exit=0

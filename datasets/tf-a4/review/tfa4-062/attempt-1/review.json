@@ -1,0 +1,180 @@
+{
+  "case_id": "tfa4-062",
+  "manifest_sha256": "446dc3644b08f5b55fc571c01ed623142f185de9ba215acb3203443986a89b89",
+  "base_sha_recorded": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+  "base_sha_now": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+  "gold_tree_equals_clean": true,
+  "gold_tree_diffs": [],
+  "broken_reproducer": [
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_quiet_starter_month_still_owes_the_monthly_fee"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_quiet_starter_month_still_owes_the_monthly_fee"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_quiet_starter_month_still_owes_the_monthly_fee"
+      ]
+    }
+  ],
+  "broken_hidden": [
+    {
+      "passed": 0,
+      "failed": 2,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_busy_starter_month_lists_the_advertised_fee",
+        "test_an_idle_team_month_owes_the_team_fee"
+      ]
+    }
+  ],
+  "broken_visible": [
+    {
+      "passed": 28,
+      "failed": 4,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_fee_line_comes_first_and_idle_meters_are_listed",
+        "test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+        "test_leftover_credit_stays_for_the_following_month",
+        "test_totals_apply_credit_before_tax"
+      ]
+    }
+  ],
+  "gold_reproducer": [
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_hidden": [
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_visible": [
+    {
+      "passed": 32,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "partial_fixes": [
+    {
+      "left_faulty": "--- a/lab/billing/defaults.toml",
+      "hunk": "--- a/lab/billing/defaults.toml\n+++ b/lab/billing/defaults.toml\n@@ -7,7 +7,7 @@\n reminder_backoff_s = 0.5\n \n [plans.starter]\n-base_fee = \"5.00\"\n+base_fee = \"15.00\"\n charges = [\n   { meter = \"api_calls\", scheme = \"graduated\", tiers = [\n     { up_to = 1000, unit = \"0\" },\n",
+      "reproducer": {
+        "passed": 0,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_a_quiet_starter_month_still_owes_the_monthly_fee"
+        ]
+      },
+      "hidden": {
+        "passed": 1,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_a_busy_starter_month_lists_the_advertised_fee"
+        ]
+      },
+      "still_red": true
+    },
+    {
+      "left_faulty": "--- a/lab/billing/invoicing/lines.py",
+      "hunk": "--- a/lab/billing/invoicing/lines.py\n+++ b/lab/billing/invoicing/lines.py\n@@ -10,7 +10,7 @@\n \n def priced_lines(plan: Plan, used: Mapping[str, int]) -> list[Line]:\n     out = []\n-    if plan.base_fee > 0:\n+    if plan.base_fee > 0 and any(used.values()):\n         out.append(Line(label=\"base fee\", qty=1, amt=to_cents(plan.base_fee)))\n     for ch in plan.charges:\n         qty = used.get(ch.meter, 0)",
+      "reproducer": {
+        "passed": 0,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_a_quiet_starter_month_still_owes_the_monthly_fee"
+        ]
+      },
+      "hidden": {
+        "passed": 1,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_an_idle_team_month_owes_the_team_fee"
+        ]
+      },
+      "still_red": true
+    }
+  ],
+  "sandbox_ok": true,
+  "lexical_overlap": 0.2,
+  "graph_distance": 2,
+  "graph_anchors": [
+    "func:routes/accounts.py::open_account",
+    "func:routes/accounts.py::take_usage",
+    "func:routes/invoices.py::draft_invoice",
+    "func:routes/invoices.py::run_dunning",
+    "func:tests/conftest.py::account"
+  ],
+  "graph_gold_nodes": [
+    "func:invoicing/lines.py::priced_lines"
+  ],
+  "semantic_similarity": 0.192
+}

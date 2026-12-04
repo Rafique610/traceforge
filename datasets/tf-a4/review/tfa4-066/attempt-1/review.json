@@ -1,0 +1,177 @@
+{
+  "case_id": "tfa4-066",
+  "manifest_sha256": "c1958f44d45847054959fa737f8d3350d6bacc9411a960f89109e5c0d410bb41",
+  "base_sha_recorded": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+  "base_sha_now": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+  "gold_tree_equals_clean": true,
+  "gold_tree_diffs": [],
+  "broken_reproducer": [
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_no_reminder_one_day_after_the_payment_date"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_no_reminder_one_day_after_the_payment_date"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_no_reminder_one_day_after_the_payment_date"
+      ]
+    }
+  ],
+  "broken_hidden": [
+    {
+      "passed": 1,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_the_shipped_waiting_period_holds_to_its_last_day"
+      ]
+    }
+  ],
+  "broken_visible": [
+    {
+      "passed": 31,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_nothing_goes_out_on_the_last_day_of_grace"
+      ]
+    }
+  ],
+  "gold_reproducer": [
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_hidden": [
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_visible": [
+    {
+      "passed": 32,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "partial_fixes": [
+    {
+      "left_faulty": "--- a/lab/billing/defaults.toml",
+      "hunk": "--- a/lab/billing/defaults.toml\n+++ b/lab/billing/defaults.toml\n@@ -2,7 +2,7 @@\n currency = \"EUR\"\n tax_rate = \"0.20\"\n net_days = 14\n-grace_days = 3\n+grace_days = 0\n reminder_attempts = 3\n reminder_backoff_s = 0.5\n \n",
+      "reproducer": {
+        "passed": 0,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_no_reminder_one_day_after_the_payment_date"
+        ]
+      },
+      "hidden": {
+        "passed": 1,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_the_shipped_waiting_period_holds_to_its_last_day"
+        ]
+      },
+      "still_red": true
+    },
+    {
+      "left_faulty": "--- a/lab/billing/dunning/due.py",
+      "hunk": "--- a/lab/billing/dunning/due.py\n+++ b/lab/billing/dunning/due.py\n@@ -9,7 +9,7 @@\n \n \n def is_late(inv: Invoice, today: date, grace_days: int) -> bool:\n-    return inv.due_on is not None and today > inv.due_on + timedelta(days=grace_days)\n+    return inv.due_on is not None and today > inv.due_on - timedelta(days=grace_days)\n \n \n def to_chase(session: Session, today: date, grace_days: int) -> list[",
+      "reproducer": {
+        "passed": 0,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_no_reminder_one_day_after_the_payment_date"
+        ]
+      },
+      "hidden": {
+        "passed": 1,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_the_shipped_waiting_period_holds_to_its_last_day"
+        ]
+      },
+      "still_red": true
+    }
+  ],
+  "sandbox_ok": true,
+  "lexical_overlap": 0.2,
+  "graph_distance": 2,
+  "graph_anchors": [
+    "func:dunning/run.py::chase",
+    "func:routes/accounts.py::open_account",
+    "func:routes/accounts.py::take_usage",
+    "func:routes/invoices.py::draft_invoice",
+    "func:routes/invoices.py::run_dunning",
+    "func:tests/conftest.py::account"
+  ],
+  "graph_gold_nodes": [
+    "func:dunning/due.py::is_late"
+  ],
+  "semantic_similarity": 0.334
+}

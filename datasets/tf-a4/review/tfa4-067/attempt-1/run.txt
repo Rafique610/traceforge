@@ -1,0 +1,10 @@
+{"case_id": "tfa4-067", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.4, "graph_distance": 2, "semantic_similarity": 0.148}
+broken_reproducer [(0, 1, None, ['test_a_deployed_starter_invoice_is_exact_to_the_cent']), (0, 1, None, ['test_a_deployed_starter_invoice_is_exact_to_the_cent']), (0, 1, None, ['test_a_deployed_starter_invoice_is_exact_to_the_cent'])]
+broken_hidden [(0, 2, None, ['test_a_call_line_keeps_its_cents', 'test_the_deployed_service_knows_the_team_plan'])]
+broken_visible [(28, 4, None, ['test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped', 'test_half_a_cent_rounds_upward', 'test_leftover_credit_stays_for_the_following_month', 'test_totals_apply_credit_before_tax'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(32, 0, None, [])]
+partial --- a/lab/billing/compose.yaml still_red
+partial --- a/lab/billing/money.py still_red
+review exit=0

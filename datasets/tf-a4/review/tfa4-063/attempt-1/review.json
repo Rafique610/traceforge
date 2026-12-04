@@ -1,0 +1,178 @@
+{
+  "case_id": "tfa4-063",
+  "manifest_sha256": "c7b32b672223182d388077a4bedebeafb4e61f9b0a79b8b67a4fba6fb7139d25",
+  "base_sha_recorded": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+  "base_sha_now": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+  "gold_tree_equals_clean": true,
+  "gold_tree_diffs": [],
+  "broken_reproducer": [
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_thousand_metered_calls_use_the_entry_rate"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_thousand_metered_calls_use_the_entry_rate"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_thousand_metered_calls_use_the_entry_rate"
+      ]
+    }
+  ],
+  "broken_hidden": [
+    {
+      "passed": 0,
+      "failed": 2,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_heavy_metered_use_gets_the_advertised_bulk_rate",
+        "test_light_team_storage_pays_the_first_band_rate"
+      ]
+    }
+  ],
+  "broken_visible": [
+    {
+      "passed": 29,
+      "failed": 3,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_the_tier_the_total_lands_in_covers_every_unit[10-10.00]",
+        "test_the_tier_the_total_lands_in_covers_every_unit[11-5.50]",
+        "test_the_tier_the_total_lands_in_covers_every_unit[20-10.00]"
+      ]
+    }
+  ],
+  "gold_reproducer": [
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_hidden": [
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_visible": [
+    {
+      "passed": 32,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "partial_fixes": [
+    {
+      "left_faulty": "--- a/lab/billing/defaults.toml",
+      "hunk": "--- a/lab/billing/defaults.toml\n+++ b/lab/billing/defaults.toml\n@@ -32,7 +32,7 @@\n charges = [\n   { meter = \"api_calls\", scheme = \"volume\", tiers = [\n     { up_to = 5000, unit = \"0.003\" },\n-    { unit = \"0.0025\" },\n+    { unit = \"0.025\" },\n   ] },\n   { meter = \"egress_gb\", scheme = \"graduated\", tiers = [\n     { up_to = 50, unit = \"0.09\" },\n",
+      "reproducer": {
+        "passed": 1,
+        "failed": 0,
+        "timeout": false,
+        "error": null,
+        "not_passed": []
+      },
+      "hidden": {
+        "passed": 1,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_heavy_metered_use_gets_the_advertised_bulk_rate"
+        ]
+      },
+      "still_red": true
+    },
+    {
+      "left_faulty": "--- a/lab/billing/schemes/volume.py",
+      "hunk": "--- a/lab/billing/schemes/volume.py\n+++ b/lab/billing/schemes/volume.py\n@@ -7,7 +7,7 @@\n \n \n def reached(qty: int, tiers: list[Tier]) -> Tier:\n-    return next(t for t in tiers if t.up_to is None or qty <= t.up_to)\n+    return next(t for t in reversed(tiers) if t.up_to is None or qty <= t.up_to)\n \n \n @scheme(\"volume\")\n",
+      "reproducer": {
+        "passed": 0,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_a_thousand_metered_calls_use_the_entry_rate"
+        ]
+      },
+      "hidden": {
+        "passed": 1,
+        "failed": 1,
+        "timeout": false,
+        "error": null,
+        "not_passed": [
+          "test_light_team_storage_pays_the_first_band_rate"
+        ]
+      },
+      "still_red": true
+    }
+  ],
+  "sandbox_ok": true,
+  "lexical_overlap": 0.25,
+  "graph_distance": null,
+  "graph_anchors": [
+    "func:routes/accounts.py::open_account",
+    "func:routes/accounts.py::take_usage",
+    "func:routes/invoices.py::draft_invoice",
+    "func:routes/invoices.py::run_dunning",
+    "func:tests/conftest.py::account",
+    "func:tests/conftest.py::use"
+  ],
+  "graph_gold_nodes": [
+    "func:schemes/volume.py::reached"
+  ],
+  "semantic_similarity": 0.016
+}

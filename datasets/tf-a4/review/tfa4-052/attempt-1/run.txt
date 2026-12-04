@@ -1,0 +1,8 @@
+{"case_id": "tfa4-052", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.5, "graph_distance": null, "semantic_similarity": 0.212}
+broken_reproducer [(0, 1, None, ['test_a_signup_with_a_debt_as_prepaid_balance_is_refused']), (0, 1, None, ['test_a_signup_with_a_debt_as_prepaid_balance_is_refused']), (0, 1, None, ['test_a_signup_with_a_debt_as_prepaid_balance_is_refused'])]
+broken_hidden [(0, 2, None, ['test_a_refused_signup_leaves_no_account_behind', 'test_one_cent_below_zero_is_refused'])]
+broken_visible [(32, 0, None, [])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(32, 0, None, [])]
+review exit=0

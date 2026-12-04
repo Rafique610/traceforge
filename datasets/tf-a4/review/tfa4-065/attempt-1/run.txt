@@ -1,0 +1,10 @@
+{"case_id": "tfa4-065", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.2, "graph_distance": 2, "semantic_similarity": 0.164}
+broken_reproducer [(0, 1, None, ['test_november_transfer_is_billed_on_its_own']), (0, 1, None, ['test_november_transfer_is_billed_on_its_own']), (0, 1, None, ['test_november_transfer_is_billed_on_its_own'])]
+broken_hidden [(0, 2, None, ['test_october_calls_stay_out_of_november', 'test_transfer_past_the_first_band_is_cheaper'])]
+broken_visible [(31, 1, None, ['test_month_edges_are_half_open_in_universal_time'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(32, 0, None, [])]
+partial --- a/lab/billing/defaults.toml still_red
+partial --- a/lab/billing/usage/rollup.py still_red
+review exit=0

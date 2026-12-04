@@ -1,0 +1,10 @@
+{"case_id": "tfa4-059", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.33, "graph_distance": 2, "semantic_similarity": 0.296}
+broken_reproducer [(0, 1, None, ['test_the_worker_dials_the_broker_it_was_given']), (0, 1, None, ['test_the_worker_dials_the_broker_it_was_given']), (0, 1, None, ['test_the_worker_dials_the_broker_it_was_given'])]
+broken_hidden [(0, 2, None, ['test_the_broker_host_is_not_the_database_host', 'test_the_standard_broker_port_is_announced'])]
+broken_visible [(13, 1, None, ['test_env_overrides'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(14, 0, None, [])]
+partial --- a/lab/worker/settings.py still_red
+partial --- a/lab/worker/queue.py still_red
+review exit=0

@@ -1,0 +1,8 @@
+{"case_id": "tfa4-055", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.0, "graph_distance": 1, "semantic_similarity": 0.201}
+broken_reproducer [(0, 1, None, ['test_usage_for_an_unknown_customer_is_refused']), (0, 1, None, ['test_usage_for_an_unknown_customer_is_refused']), (0, 1, None, ['test_usage_for_an_unknown_customer_is_refused'])]
+broken_hidden [(0, 2, None, ['test_an_invoice_for_an_unknown_customer_is_not_found', 'test_storage_for_an_unknown_customer_is_not_kept'])]
+broken_visible [(31, 1, None, ['test_unknown_things_and_bad_months_get_clear_codes'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(32, 0, None, [])]
+review exit=0
