@@ -151,6 +151,17 @@ Shared (PR approved by both): `backend/traceforge/contracts/`, `main.py`, `confi
 - [ ] [P6-S13](phase-6-productization-paper/step-13-a3-feedback-ai-card-and-declaration.md) A3 feedback response, AI card, AI tool declaration
 - [ ] [P6-S15](phase-6-productization-paper/step-15-demo-and-viva-readiness.md) Demo and viva readiness (shared)
 - [ ] Review every Track A PR within one working day.
+- [x] Final hybrid retrieval architecture (A4, ADR 0004 §4.2): led development and completed it (5 Dec 2026). Covered:
+  - Semantic Anchor Discovery.
+  - Graph-Guided Retrieval and hierarchical filtering.
+  - Evidence-based ranking and abstention logic.
+  - Evaluated whether to include BM25 and decided to exclude it on the development-set results.
+  - Implemented and tested the final architecture.
+  - Ran the four-way comparison against BM25, embedding and graph-only retrieval under both evidence conditions.
+  - Statistical analysis: Recall@10, MRR, R@1 and abstention evaluation.
+  - Documented the results, limitations and final architecture.
+
+  Code: `backend/traceforge/retrieval_next/final.py`. Results: `results/a4_retrieval/ANALYSIS.md`.
 
 ## 4. Workload balance
 Effort is in **person-days**, a planning estimate from task size, not a measurement. Revisit after Phase 1 using real durations.
