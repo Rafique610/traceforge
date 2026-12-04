@@ -15,6 +15,9 @@ reproducer source, reviewer notes. `condition_query` is the single entry point.
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 from traceforge.contracts.tfa4_case import TfA4Case
 from traceforge.retrieval.corpus import Corpus
 
@@ -28,6 +31,32 @@ SYMBOL_ALIASES = {
 
 
 CONDITIONS = ("A", "B")
+ACCESS_FILE = ".traceforge/access.json"  # what a restricted snapshot exposes about refused paths
+
+
+def category(case: TfA4Case) -> str:
+    """Scoring category: never mix evidence-boundary cases into ordinary Recall@K."""
+    if case.cause_class not in ("configuration", "application_code"):
+        return f"control:{case.cause_class}"
+    return {"full": "ordinary_retrieval", "withheld": "missing_evidence",
+            "restricted": "access_boundary"}[case.evidence_access]  # fmt: skip
+
+
+def apply_evidence_access(case: TfA4Case, tree: Path) -> list[str]:
+    """Make a materialized faulty tree what the system under test may see. Withheld paths are
+    deleted. Restricted paths are deleted too and listed in ACCESS_FILE with an access-denied
+    reason, so a correct system can name them and ask for access. Returns the paths removed."""
+    if case.evidence_access == "full":
+        return []
+    for rel in case.withheld_paths:
+        (tree / rel).unlink(missing_ok=True)
+    if case.evidence_access == "restricted":
+        f = tree / ACCESS_FILE
+        f.parent.mkdir(parents=True, exist_ok=True)
+        reason = "read access denied by policy; request access from the owner"
+        denied = sorted(case.withheld_paths)
+        f.write_text(json.dumps({"denied": denied, "reason": reason}, indent=2))
+    return list(case.withheld_paths)
 
 
 def incident_query(case: TfA4Case) -> str:

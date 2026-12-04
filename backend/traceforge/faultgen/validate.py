@@ -244,14 +244,20 @@ def validate_case(
 
 def _runtime_live(case: LoadedCase, rep: CaseReport, lab: Path, live: bool) -> None:
     stop = case.meta.get("runtime", {}).get("stop")
-    if not stop:
+    fault = case.meta.get("runtime", {}).get("fault")  # TF-A4-v1.1 runtime controls
+    if not (stop or fault):
         return
     if not live:
         rep.checks["live_runtime"] = "skipped (--no-live)"
         return
-    from traceforge.faultgen.live import live_runtime_check
+    if fault:
+        from traceforge.faultgen.live_faults import live_fault_check
 
-    issues = live_runtime_check(list(stop), lab)
+        issues = live_fault_check(fault, lab)
+    else:
+        from traceforge.faultgen.live import live_runtime_check
+
+        issues = live_runtime_check(list(stop), lab)
     rep.checks["live_runtime"] = "ok" if not issues else "; ".join(issues)
     rep.problems += [f"live runtime: {i}" for i in issues]
 

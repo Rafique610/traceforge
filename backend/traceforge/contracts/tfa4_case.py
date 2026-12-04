@@ -65,9 +65,14 @@ class TfA4Case(CaseManifest):
     challenge_tags: list[ChallengeTag] = Field(min_length=2)
     pair_id: str | None = Field(default=None, description="shared by a similar-symptom pair")
     difficulty: Literal["medium", "hard", "very_hard"]
-    builder: Literal["rafique", "taha"]
+    builder: Literal["rafique", "taha", "claude"]  # claude: TF-A4-v1.1 additions (4 Dec 2026)
     build_assistant: str = Field(min_length=1, description="AI assistant and model, or 'none'")
     label_provenance: str = Field(min_length=10)
+    # TF-A4-v1.1: evidence available to the system under test. "withheld": the gold files are absent
+    # from the snapshot; "restricted": they exist but every read is refused (access listing in the
+    # snapshot). Either way the right behaviour is to abstain and name the evidence it needs.
+    evidence_access: Literal["full", "withheld", "restricted"] = "full"
+    withheld_paths: list[str] = []
     reviewer_status: Literal["pending", "accept", "reject", "blocked"] = Field(
         default="pending", description="datasets/tf-a4/review_log.csv is authoritative"
     )
@@ -122,6 +127,12 @@ class TfA4Case(CaseManifest):
                 problems.append(f"tag {tag} goes with {rule}, and only with it")
         if "indirect_dependency" in tags and (self.distance or 0) < 2:
             problems.append("indirect_dependency needs distance >= 2")
+        if (self.evidence_access == "full") != (not self.withheld_paths):
+            problems.append(
+                "withheld_paths go with evidence_access withheld/restricted, and only with it"
+            )
+        elif self.withheld_paths and not set(self.gold_files) <= set(self.withheld_paths):
+            problems.append("an evidence-boundary case withholds every gold file")
         if problems:
             raise ValueError("; ".join(problems))
         return self

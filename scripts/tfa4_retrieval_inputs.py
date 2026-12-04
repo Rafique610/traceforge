@@ -7,6 +7,7 @@ Run from backend/: .venv/Scripts/python.exe ../scripts/tfa4_retrieval_inputs.py
 """
 
 import json
+import sys
 import tempfile
 from pathlib import Path
 
@@ -15,11 +16,13 @@ from traceforge.contracts.tfa4_case import TfA4Case
 from traceforge.faultgen import lab_tree
 from traceforge.faultgen.generate import materialize
 from traceforge.retrieval.corpus import build_corpus
-from traceforge.retrieval_bench.a4_gold import CONDITIONS, condition_query, resolve_gold
+from traceforge.retrieval_bench.a4_gold import CONDITIONS, category, condition_query, resolve_gold
 
 ROOT = lab_tree.repo_root()
 DS = ROOT / "datasets"
-OUT = DS / "tf-a4" / "retrieval"
+SYM = DS / "tf-a4" / "retrieval" / "symptoms"
+VERSION = sys.argv[1] if len(sys.argv) > 1 else "v1"
+OUT = DS / "tf-a4" / "retrieval" / ("" if VERSION == "v1" else VERSION)
 # final cases whose gold symbol is also a dev case's gold symbol (audit 4 Dec 2026): reported
 # with and without, as a pre-registered sensitivity analysis
 DEV_OVERLAP = {"tfa4-016", "tfa4-021", "tfa4-024", "tfa4-027", "tfa4-038", "tfa4-046", "tfa4-056",
@@ -29,7 +32,7 @@ DEV_OVERLAP = {"tfa4-016", "tfa4-021", "tfa4-024", "tfa4-027", "tfa4-038", "tfa4
 def main() -> None:
     tree = materialize("", Path(tempfile.mkdtemp()) / "t", ROOT / "lab", "billing")
     corpus = build_corpus(build_graph(tree, base_sha="inputs", cache_dir=None))
-    manifest = json.loads((DS / "manifests" / "tf-a4-v1.json").read_text("utf-8"))
+    manifest = json.loads((DS / "manifests" / f"tf-a4-{VERSION}.json").read_text("utf-8"))
     ids = [m["case_id"] for m in manifest] + sorted(
         p.name for p in (DS / "cases").glob("tfa4-dev-*")
     )
@@ -38,7 +41,7 @@ def main() -> None:
     with open(OUT / "gold.jsonl", "w", encoding="utf-8", newline="\n") as g:
         for cid in ids:
             c = TfA4Case.model_validate_json((DS / "cases" / cid / "case.json").read_bytes())
-            sf = OUT / "symptoms" / f"{cid}.json"
+            sf = SYM / f"{cid}.json"
             sym = json.loads(sf.read_text("utf-8")) if sf.is_file() else None
             if sym is None or sym.get("status", "").startswith("blocked"):
                 raise SystemExit(f"{cid}: no usable test-output capture; run tfa4_collect_symptoms.py")
@@ -51,7 +54,7 @@ def main() -> None:
                 raise SystemExit(f"{cid}: unresolved gold {missing}")
             g.write(json.dumps({
                 "case_id": cid, "split": c.split, "cause_class": c.cause_class,
-                "category": "ordinary_retrieval" if fault else f"control:{c.cause_class}",
+                "category": category(c),
                 "gold": sorted(gold), "dev_overlap": cid in DEV_OVERLAP,
             }) + "\n")  # fmt: skip
     for f in qf.values():

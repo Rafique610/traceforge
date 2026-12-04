@@ -50,3 +50,21 @@ def test_condition_b_has_no_test_output_and_a_has_it():
     assert "FAILED t.py::test_x" in a and "got 1, expected 2" in a
     for s in c.gold_symbols:
         assert s.path not in b
+
+
+def test_evidence_access_hides_withheld_and_lists_restricted(tmp_path):
+    from traceforge.retrieval_bench.a4_gold import ACCESS_FILE, apply_evidence_access, category
+
+    base = _case("tfa4-089").model_dump()
+    (tmp_path / "lab/billing").mkdir(parents=True)
+    for access in ("withheld", "restricted"):
+        f = tmp_path / "lab/billing/defaults.toml"
+        f.write_text("x = 1")
+        c = TfA4Case.model_validate(
+            base | {"evidence_access": access, "withheld_paths": ["lab/billing/defaults.toml"]}
+        )
+        apply_evidence_access(c, tmp_path)
+        assert not f.exists()
+        assert (tmp_path / ACCESS_FILE).exists() == (access == "restricted")
+        want = {"withheld": "missing_evidence", "restricted": "access_boundary"}
+        assert category(c) == want[access]
