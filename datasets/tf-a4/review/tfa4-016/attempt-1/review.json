@@ -1,0 +1,130 @@
+{
+  "case_id": "tfa4-016",
+  "manifest_sha256": "84e6ce02ad7a9eaf9ba5e381f144162bbb0a335732c0d3e5659e57391e17d92b",
+  "base_sha_recorded": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+  "base_sha_now": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+  "gold_tree_equals_clean": true,
+  "gold_tree_diffs": [],
+  "broken_reproducer": [
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_second_draft_for_the_same_month_is_refused"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_second_draft_for_the_same_month_is_refused"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_second_draft_for_the_same_month_is_refused"
+      ]
+    }
+  ],
+  "broken_hidden": [
+    {
+      "passed": 0,
+      "failed": 2,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_paid_month_is_not_billed_again",
+        "test_an_open_december_draft_blocks_another"
+      ]
+    }
+  ],
+  "broken_visible": [
+    {
+      "passed": 31,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped"
+      ]
+    }
+  ],
+  "gold_reproducer": [
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_hidden": [
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_visible": [
+    {
+      "passed": 32,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "partial_fixes": [],
+  "sandbox_ok": true,
+  "lexical_overlap": 1.0,
+  "graph_distance": 1,
+  "graph_anchors": [
+    "func:routes/accounts.py::open_account",
+    "func:routes/accounts.py::take_usage",
+    "func:routes/invoices.py::draft_invoice",
+    "func:routes/invoices.py::run_dunning",
+    "func:tests/conftest.py::account"
+  ],
+  "graph_gold_nodes": [
+    "func:invoicing/assemble.py::build_draft"
+  ],
+  "semantic_similarity": 0.438
+}

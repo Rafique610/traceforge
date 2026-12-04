@@ -1,0 +1,8 @@
+{"case_id": "tfa4-018", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.5, "graph_distance": 3, "semantic_similarity": 0.453}
+broken_reproducer [(0, 1, None, ['test_one_bad_payload_does_not_stop_the_queue']), (0, 1, None, ['test_one_bad_payload_does_not_stop_the_queue']), (0, 1, None, ['test_one_bad_payload_does_not_stop_the_queue'])]
+broken_hidden [(0, 2, None, ['test_a_list_payload_is_parked_and_work_goes_on', 'test_an_object_as_order_number_is_parked'])]
+broken_visible [(14, 0, None, [])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(14, 0, None, [])]
+review exit=0
