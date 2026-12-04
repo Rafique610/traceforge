@@ -1,0 +1,62 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_brief_relay_hiccup_is_retried",
+   "name": "test_a_brief_relay_hiccup_is_retried",
+   "location": "/reproducer/test_symptom.py:9",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices",
+    "POST /invoices/1/issue"
+   ],
+   "check": "assert reply.status_code == 200 and reply.json()[\"sent\"] == 1",
+   "left": "(500",
+   "right": "200)",
+   "detail": [
+    "+  where 500 = <Response [500 Internal Server Error]>.status_code"
+   ],
+   "source_sha256": "b14899fadbff019c8b37432eecf7c6ea1acc643891d35dc9c0a0a90e1d50cdf1"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_reminders.py::test_a_short_relay_outage_is_retried",
+   "name": "test_a_short_relay_outage_is_retried",
+   "location": null,
+   "request": [],
+   "check": null,
+   "left": null,
+   "right": null,
+   "detail": [],
+   "source_sha256": "c8f20ac9acfd7e80e85f8122f3f8e9027c4c53947eddea07d38d49a96768818c"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_reminders.py::test_a_long_relay_outage_leaves_the_invoice_waiting",
+   "name": "test_a_long_relay_outage_leaves_the_invoice_waiting",
+   "location": null,
+   "request": [],
+   "check": null,
+   "left": null,
+   "right": null,
+   "detail": [],
+   "source_sha256": "c8f20ac9acfd7e80e85f8122f3f8e9027c4c53947eddea07d38d49a96768818c"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 30,
+   "failed": 2
+  }
+ },
+ "sources": {
+  "reproducer": "b14899fadbff019c8b37432eecf7c6ea1acc643891d35dc9c0a0a90e1d50cdf1",
+  "visible": "c8f20ac9acfd7e80e85f8122f3f8e9027c4c53947eddea07d38d49a96768818c"
+ },
+ "truncated": true
+}

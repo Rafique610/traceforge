@@ -1,0 +1,55 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_second_draft_for_the_same_month_is_refused",
+   "name": "test_a_second_draft_for_the_same_month_is_refused",
+   "location": "/reproducer/test_symptom.py:7",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert again.status_code == 409",
+   "left": "201",
+   "right": "409",
+   "detail": [
+    "+  where 201 = <Response [201 Created]>.status_code"
+   ],
+   "source_sha256": "78b5399d6430a6ee600ee7a566264ee6847a455726e03c2bb722037e40a8c14d"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_invoices.py::test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+   "name": "test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+   "location": "tests/test_invoices.py:55",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert _bill(client, acct).status_code == 409",
+   "left": "201",
+   "right": "409",
+   "detail": [
+    "+  where 201 = <Response [201 Created]>.status_code",
+    "+    where <Response [201 Created]> = _bill(<starlette.testclient.TestClient object at 0x...>, 1)"
+   ],
+   "source_sha256": "cf3563d488b7faa9784a27835ff4847301a104fef0ddebfd00a2a94bba08cd79"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 31,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "78b5399d6430a6ee600ee7a566264ee6847a455726e03c2bb722037e40a8c14d",
+  "visible": "cf3563d488b7faa9784a27835ff4847301a104fef0ddebfd00a2a94bba08cd79"
+ },
+ "truncated": false
+}

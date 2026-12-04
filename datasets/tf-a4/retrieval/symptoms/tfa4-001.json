@@ -1,0 +1,56 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_per_piece_figure_matches_the_shelf_figure",
+   "name": "test_per_piece_figure_matches_the_shelf_figure",
+   "location": "/reproducer/test_symptom.py:6",
+   "request": [
+    "POST /orders",
+    "GET /orders/1/total"
+   ],
+   "check": "assert body[\"average_unit_price\"] == \"2.50\"",
+   "left": "'10.00'",
+   "right": "'2.50'",
+   "detail": [
+    "- 2.50",
+    "+ 10.00"
+   ],
+   "source_sha256": "791fa411ad086b1fe953abf2dbc358fff8191a6a08ed0507a3c1aaf197b2dfaa"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_api.py::test_order_total_endpoint",
+   "name": "test_order_total_endpoint",
+   "location": "tests/test_api.py:80",
+   "request": [
+    "POST /orders",
+    "GET /orders/1/total"
+   ],
+   "check": "assert t[\"average_unit_price\"] == \"11.00\" and t[\"headline\"] == \"Mug\"",
+   "left": "('16.50'",
+   "right": "'11.00'",
+   "detail": [
+    "- 11.00",
+    "+ 16.50)"
+   ],
+   "source_sha256": "fff853bd9a99bd54801b33491f953eca92181376096d73bcaa54b4b7cb8915b3"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 34,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "791fa411ad086b1fe953abf2dbc358fff8191a6a08ed0507a3c1aaf197b2dfaa",
+  "visible": "fff853bd9a99bd54801b33491f953eca92181376096d73bcaa54b4b7cb8915b3"
+ },
+ "truncated": false
+}

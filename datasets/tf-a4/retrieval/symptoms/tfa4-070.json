@@ -1,0 +1,85 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_three_euro_item_is_not_delivered_free",
+   "name": "test_a_three_euro_item_is_not_delivered_free",
+   "location": "/reproducer/test_symptom.py:9",
+   "request": [
+    "POST /orders",
+    "GET /orders/1/quote"
+   ],
+   "check": "assert _quote(shop, \"3.00\").json()[\"shipping\"] == \"4.99\"",
+   "left": "'0.00'",
+   "right": "'4.99'",
+   "detail": [
+    "- 4.99",
+    "+ 0.00"
+   ],
+   "source_sha256": "a2e4476645edeac56e94409bc972fee10be7b477498d55d36c9263cd77cadec4"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_pricing_rules.py::test_quote_chains_the_rules_with_default_settings",
+   "name": "test_quote_chains_the_rules_with_default_settings",
+   "location": "tests/test_pricing_rules.py:78",
+   "request": [],
+   "check": "assert q == {",
+   "left": "{'discount_pc...('0.00'), ...}",
+   "right": "{'discount_pc...('4.99'), ...}",
+   "detail": [
+    "Omitting 4 identical items, use -vv to show",
+    "Differing items:"
+   ],
+   "source_sha256": "4f91836da472cb737d7d77b84fa42f9a9abd8af0a4786775e15f92bfc82465ac"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_pricing_rules.py::test_quote_with_coupon_and_free_shipping",
+   "name": "test_quote_with_coupon_and_free_shipping",
+   "location": "tests/test_pricing_rules.py:86",
+   "request": [],
+   "check": "assert (q[\"discount_pct\"], q[\"goods\"], q[\"shipping\"]) == (20, D(\"48.00\"), D(\"4.99\"))",
+   "left": "(20, Decimal(...cimal('0.00'))",
+   "right": "(20, Decimal(...cimal('4.99'))",
+   "detail": [
+    "At index 2 diff: Decimal('0.00') != Decimal('4.99')",
+    "Use -v to get more diff"
+   ],
+   "source_sha256": "4f91836da472cb737d7d77b84fa42f9a9abd8af0a4786775e15f92bfc82465ac"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_pricing_rules.py::test_quote_endpoint_and_unknown_coupon",
+   "name": "test_quote_endpoint_and_unknown_coupon",
+   "location": "tests/test_pricing_rules.py:105",
+   "request": [
+    "GET /orders/1/quote"
+   ],
+   "check": "assert body[\"grand_total\"] == \"54.13\" and body[\"shipping\"] == \"4.99\"",
+   "left": "('49.14'",
+   "right": "'54.13'",
+   "detail": [
+    "- 54.13",
+    "+ 49.14)"
+   ],
+   "source_sha256": "4f91836da472cb737d7d77b84fa42f9a9abd8af0a4786775e15f92bfc82465ac"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 32,
+   "failed": 3
+  }
+ },
+ "sources": {
+  "reproducer": "a2e4476645edeac56e94409bc972fee10be7b477498d55d36c9263cd77cadec4",
+  "visible": "4f91836da472cb737d7d77b84fa42f9a9abd8af0a4786775e15f92bfc82465ac"
+ },
+ "truncated": false
+}

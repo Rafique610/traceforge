@@ -1,0 +1,56 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_health_reports_a_broker_that_refuses_connections",
+   "name": "test_health_reports_a_broker_that_refuses_connections",
+   "location": "/reproducer/test_symptom.py:6",
+   "request": [
+    "GET /health"
+   ],
+   "check": "assert body[\"redis\"].startswith(\"down\")",
+   "left": null,
+   "right": null,
+   "detail": [
+    "AssertionError: assert False",
+    "+  where False = <built-in method startswith of str object at 0x...>('down')",
+    "+    where <built-in method startswith of str object at 0x...> = 'ok'.startswith"
+   ],
+   "source_sha256": "5d02dbc71bfbc17e1aa959df0fbf60190716855668f2ef42d2e2b6b6482aa18e"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_api.py::test_health_reports_redis_down",
+   "name": "test_health_reports_redis_down",
+   "location": "tests/test_api.py:96",
+   "request": [
+    "GET /health"
+   ],
+   "check": "assert client.get(\"/health\").status_code == 200",
+   "left": "503",
+   "right": "200",
+   "detail": [
+    "+  where 503 = <Response [503 Service Unavailable]>.status_code",
+    "+    where <Response [503 Service Unavailable]> = get('/health')",
+    "+      where get = <starlette.testclient.TestClient object at 0x...>.get"
+   ],
+   "source_sha256": "5d0af73b14a58cc044c50de5de31f6035d1280236249561855d8555313cb06db"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 34,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "5d02dbc71bfbc17e1aa959df0fbf60190716855668f2ef42d2e2b6b6482aa18e",
+  "visible": "5d0af73b14a58cc044c50de5de31f6035d1280236249561855d8555313cb06db"
+ },
+ "truncated": false
+}

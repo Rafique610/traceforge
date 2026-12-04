@@ -1,0 +1,48 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_hopeless_job_is_retried_the_configured_number_of_times",
+   "name": "test_a_hopeless_job_is_retried_the_configured_number_of_times",
+   "location": "/reproducer/test_symptom.py:7",
+   "request": [],
+   "check": "assert len(retried) == 3",
+   "left": "10",
+   "right": "3",
+   "detail": [
+    "+  where 10 = len([<LogRecord: worker.retry, 20, /work/lab/worker/retry.py, 24, \"attempt %s failed (%s); retrying in %.1fs\">, <LogRecord....1fs\">, <LogRecord: worker.retry, 20, /work/lab/worker/retry."
+   ],
+   "source_sha256": "3d5dc94cba586024b1fe5f55915c356abfd641d60589da4c4a5ed7c00fc445ce"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+   "name": "test_failing_job_retries_three_times_then_dead_letters",
+   "location": "tests/test_queue.py:43",
+   "request": [],
+   "check": "assert len(calls) == 4  # first try + 3 retries",
+   "left": "11",
+   "right": "4",
+   "detail": [
+    "+  where 11 = len([1, 1, 1, 1, 1, 1, ...])"
+   ],
+   "source_sha256": "b809098e229adbac93c4c5c37f9a150e9958455806fbbf8319abbbac64f01db8"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 13,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "3d5dc94cba586024b1fe5f55915c356abfd641d60589da4c4a5ed7c00fc445ce",
+  "visible": "b809098e229adbac93c4c5c37f9a150e9958455806fbbf8319abbbac64f01db8"
+ },
+ "truncated": false
+}

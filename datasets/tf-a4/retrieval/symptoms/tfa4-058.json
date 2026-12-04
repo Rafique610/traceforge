@@ -1,0 +1,34 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_the_worker_waits_out_a_slow_broker_start",
+   "name": "test_the_worker_waits_out_a_slow_broker_start",
+   "location": "/reproducer/test_symptom.py:15",
+   "request": [],
+   "check": "rig.run()",
+   "left": null,
+   "right": null,
+   "detail": [
+    "ConnectionError: broker still starting"
+   ],
+   "source_sha256": "3cb6932d1166b506d3e49fc568172c814a7000a146ced4ab5bac928acc5d4080"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 14,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "3cb6932d1166b506d3e49fc568172c814a7000a146ced4ab5bac928acc5d4080",
+  "visible": "56faa9e4d32d858d955fa92e1c3cea93b626ba717efa0fa23d13ee3d7edef5f1"
+ },
+ "truncated": false
+}

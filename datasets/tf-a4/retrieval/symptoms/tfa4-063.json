@@ -1,0 +1,84 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_thousand_metered_calls_use_the_entry_rate",
+   "name": "test_a_thousand_metered_calls_use_the_entry_rate",
+   "location": "/reproducer/test_symptom.py:6",
+   "request": [
+    "POST /accounts",
+    "POST /usage",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert desk.line(desk.invoice(who), \"api_calls\")[\"amt\"] == \"3.00\"",
+   "left": "'25.00'",
+   "right": "'3.00'",
+   "detail": [
+    "- 3.00",
+    "+ 25.00"
+   ],
+   "source_sha256": "ead52279e67ea3b7ab0e9cbaa30f865506cd4e7577c2c3799e0365d9bb56833a"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit[10-10.00]",
+   "name": "test_the_tier_the_total_lands_in_covers_every_unit",
+   "location": "tests/test_amounts.py:30",
+   "request": [],
+   "check": "assert _amount(\"volume\", qty) == Decimal(expected)",
+   "left": "Decimal('2.00')",
+   "right": "Decimal('10.00')",
+   "detail": [
+    "+  where Decimal('2.00') = _amount('volume', 20)",
+    "+  and   Decimal('10.00') = Decimal('10.00')"
+   ],
+   "source_sha256": "5ae2a967e7aaed34433c471543e687c3c90c6a8a9317906e76393e8752fa616f"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit[11-5.50]",
+   "name": "test_the_tier_the_total_lands_in_covers_every_unit",
+   "location": "tests/test_amounts.py:30",
+   "request": [],
+   "check": "assert _amount(\"volume\", qty) == Decimal(expected)",
+   "left": "Decimal('2.00')",
+   "right": "Decimal('10.00')",
+   "detail": [
+    "+  where Decimal('2.00') = _amount('volume', 20)",
+    "+  and   Decimal('10.00') = Decimal('10.00')"
+   ],
+   "source_sha256": "5ae2a967e7aaed34433c471543e687c3c90c6a8a9317906e76393e8752fa616f"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit[20-10.00]",
+   "name": "test_the_tier_the_total_lands_in_covers_every_unit",
+   "location": "tests/test_amounts.py:30",
+   "request": [],
+   "check": "assert _amount(\"volume\", qty) == Decimal(expected)",
+   "left": "Decimal('2.00')",
+   "right": "Decimal('10.00')",
+   "detail": [
+    "+  where Decimal('2.00') = _amount('volume', 20)",
+    "+  and   Decimal('10.00') = Decimal('10.00')"
+   ],
+   "source_sha256": "5ae2a967e7aaed34433c471543e687c3c90c6a8a9317906e76393e8752fa616f"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 29,
+   "failed": 3
+  }
+ },
+ "sources": {
+  "reproducer": "ead52279e67ea3b7ab0e9cbaa30f865506cd4e7577c2c3799e0365d9bb56833a",
+  "visible": "5ae2a967e7aaed34433c471543e687c3c90c6a8a9317906e76393e8752fa616f"
+ },
+ "truncated": false
+}

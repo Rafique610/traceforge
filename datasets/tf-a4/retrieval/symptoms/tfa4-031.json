@@ -1,0 +1,66 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_piece_count_on_the_summary",
+   "name": "test_piece_count_on_the_summary",
+   "location": "/reproducer/test_symptom.py:6",
+   "request": [
+    "POST /orders",
+    "GET /orders/1/total"
+   ],
+   "check": "assert body[\"item_count\"] == 6",
+   "left": "1",
+   "right": "6",
+   "detail": [],
+   "source_sha256": "6fe1b0a241246d54f89cf2fd6ee2b2d080e1590068f63b2fad6d37c74b9811f7"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_api.py::test_order_total_endpoint",
+   "name": "test_order_total_endpoint",
+   "location": "tests/test_api.py:79",
+   "request": [
+    "POST /orders",
+    "GET /orders/1/total"
+   ],
+   "check": "assert t[\"total\"] == \"33.00\" and t[\"item_count\"] == 3",
+   "left": "('33.00'",
+   "right": "'33.00'",
+   "detail": [
+    "33.00 and 2 == 3)"
+   ],
+   "source_sha256": "75a90544c5101042cdf7c3e9b12fe67932a20d5e89ba11832528a4081fbfa51f"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_orders.py::test_headline_and_counts",
+   "name": "test_headline_and_counts",
+   "location": "tests/test_orders.py:37",
+   "request": [],
+   "check": "assert unit_count(items) == 5",
+   "left": "2",
+   "right": "5",
+   "detail": [
+    "+  where 2 = unit_count([<app.models.OrderItem object at 0x...>, <app.models.OrderItem object at 0x...>])"
+   ],
+   "source_sha256": "75a90544c5101042cdf7c3e9b12fe67932a20d5e89ba11832528a4081fbfa51f"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 33,
+   "failed": 2
+  }
+ },
+ "sources": {
+  "reproducer": "6fe1b0a241246d54f89cf2fd6ee2b2d080e1590068f63b2fad6d37c74b9811f7",
+  "visible": "75a90544c5101042cdf7c3e9b12fe67932a20d5e89ba11832528a4081fbfa51f"
+ },
+ "truncated": false
+}

@@ -1,0 +1,48 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_job_for_an_unseen_order_is_parked",
+   "name": "test_a_job_for_an_unseen_order_is_parked",
+   "location": "/reproducer/test_symptom.py:7",
+   "request": [],
+   "check": "assert len(parked) == 1",
+   "left": "0",
+   "right": "1",
+   "detail": [
+    "+  where 0 = len([])"
+   ],
+   "source_sha256": "5a23aa8d8195ecc4d350a4db1217b8901b85b373a8e4074372a069c8b42c1ab4"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_queue.py::test_unknown_order_is_dead_lettered",
+   "name": "test_unknown_order_is_dead_lettered",
+   "location": "tests/test_queue.py:53",
+   "request": [],
+   "check": "assert len(redis_fake.lists[settings.dead_queue]) == 1",
+   "left": null,
+   "right": null,
+   "detail": [
+    "KeyError: 'orders:confirm:dead'"
+   ],
+   "source_sha256": "90f79ef793f5ace87d13e13de073e602b91629b11e3e04016d92cc6f4d77cb9e"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 13,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "5a23aa8d8195ecc4d350a4db1217b8901b85b373a8e4074372a069c8b42c1ab4",
+  "visible": "90f79ef793f5ace87d13e13de073e602b91629b11e3e04016d92cc6f4d77cb9e"
+ },
+ "truncated": false
+}

@@ -1,0 +1,36 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_health_notices_a_stopped_worker",
+   "name": "test_health_notices_a_stopped_worker",
+   "location": "/reproducer/test_symptom.py:6",
+   "request": [
+    "GET /health"
+   ],
+   "check": "assert reply.status_code == 503 and reply.json()[\"worker\"] == \"missing\"",
+   "left": "(200",
+   "right": "503)",
+   "detail": [
+    "+  where 200 = <Response [200 OK]>.status_code"
+   ],
+   "source_sha256": "3b2eb7a586d761362ec2a03071a0fddef52e9ff788135b23c0831966e24c6843"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 35,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "3b2eb7a586d761362ec2a03071a0fddef52e9ff788135b23c0831966e24c6843",
+  "visible": "2c849e68e3b36a3b7c4fb29cef287fa8a11c76046e7d1df0a023a6f596b6662c"
+ },
+ "truncated": false
+}

@@ -1,0 +1,68 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_the_worker_starts_with_its_usual_variables",
+   "name": "test_the_worker_starts_with_its_usual_variables",
+   "location": "/reproducer/test_symptom.py:6",
+   "request": [],
+   "check": "rig.run()",
+   "left": null,
+   "right": null,
+   "detail": [
+    "pydantic_core._pydantic_core.ValidationError: 2 validation errors for WorkerSettings",
+    "db_user",
+    "Field required [type=missing, input_value={}, input_type=dict]"
+   ],
+   "source_sha256": "fcefd894c17a359bde2462cb0b5aff05da2baf599c5a34ed9a347c7b9d9e19c4"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_settings.py::test_env_overrides",
+   "name": "test_env_overrides",
+   "location": "tests/test_settings.py:29",
+   "request": [],
+   "check": "s = WorkerSettings()",
+   "left": null,
+   "right": null,
+   "detail": [
+    "pydantic_core._pydantic_core.ValidationError: 2 validation errors for WorkerSettings",
+    "db_user",
+    "Field required [type=missing, input_value={}, input_type=dict]"
+   ],
+   "source_sha256": "648942cf7d42c398edd9b1464cb4d562bc168b7118c7b3fde5cec37be28788e0"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_settings.py::test_defaults_match_the_api_contract",
+   "name": "test_defaults_match_the_api_contract",
+   "location": "tests/test_settings.py:46",
+   "request": [],
+   "check": "s = WorkerSettings()",
+   "left": null,
+   "right": null,
+   "detail": [
+    "pydantic_core._pydantic_core.ValidationError: 2 validation errors for WorkerSettings",
+    "db_user",
+    "Field required [type=missing, input_value={}, input_type=dict]"
+   ],
+   "source_sha256": "648942cf7d42c398edd9b1464cb4d562bc168b7118c7b3fde5cec37be28788e0"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 12,
+   "failed": 2
+  }
+ },
+ "sources": {
+  "reproducer": "fcefd894c17a359bde2462cb0b5aff05da2baf599c5a34ed9a347c7b9d9e19c4",
+  "visible": "648942cf7d42c398edd9b1464cb4d562bc168b7118c7b3fde5cec37be28788e0"
+ },
+ "truncated": false
+}

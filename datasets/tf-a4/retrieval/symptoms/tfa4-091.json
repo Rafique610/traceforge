@@ -1,0 +1,86 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_three_week_late_invoice_is_reminded",
+   "name": "test_a_three_week_late_invoice_is_reminded",
+   "location": "/reproducer/test_symptom.py:6",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices",
+    "POST /invoices/1/issue"
+   ],
+   "check": "assert desk.chase()[\"sent\"] == 1",
+   "left": "0",
+   "right": "1",
+   "detail": [],
+   "source_sha256": "9f085597b863fc173637afb541b8253f77ae6a5762119eb551857a9acc86bf10"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_reminders.py::test_one_message_per_invoice_per_day",
+   "name": "test_one_message_per_invoice_per_day",
+   "location": null,
+   "request": [],
+   "check": null,
+   "left": null,
+   "right": null,
+   "detail": [],
+   "source_sha256": "3330a1fdfb6dccd27bba4505445e6c1d05fe1065926b362bff1329ff0d5b3b08"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_reminders.py::test_a_short_relay_outage_is_retried",
+   "name": "test_a_short_relay_outage_is_retried",
+   "location": "tests/test_reminders.py:38",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices",
+    "POST /invoices/1/issue"
+   ],
+   "check": "assert _pass(client) == {\"sent\": 1, \"failed\": 0}",
+   "left": "{'failed': 0, 'sent': 0}",
+   "right": "{'failed': 0, 'sent': 1}",
+   "detail": [
+    "Omitting 1 identical items, use -vv to show",
+    "Differing items:"
+   ],
+   "source_sha256": "3330a1fdfb6dccd27bba4505445e6c1d05fe1065926b362bff1329ff0d5b3b08"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_reminders.py::test_a_long_relay_outage_leaves_the_invoice_waiting",
+   "name": "test_a_long_relay_outage_leaves_the_invoice_waiting",
+   "location": "tests/test_reminders.py:43",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices",
+    "POST /invoices/1/issue"
+   ],
+   "check": "assert _pass(client) == {\"sent\": 0, \"failed\": 1}",
+   "left": "{'failed': 0, 'sent': 0}",
+   "right": "{'failed': 1, 'sent': 0}",
+   "detail": [
+    "Omitting 1 identical items, use -vv to show",
+    "Differing items:"
+   ],
+   "source_sha256": "3330a1fdfb6dccd27bba4505445e6c1d05fe1065926b362bff1329ff0d5b3b08"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 29,
+   "failed": 3
+  }
+ },
+ "sources": {
+  "reproducer": "9f085597b863fc173637afb541b8253f77ae6a5762119eb551857a9acc86bf10",
+  "visible": "3330a1fdfb6dccd27bba4505445e6c1d05fe1065926b362bff1329ff0d5b3b08"
+ },
+ "truncated": true
+}

@@ -1,0 +1,58 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_cancelling_restores_the_original_balance",
+   "name": "test_cancelling_restores_the_original_balance",
+   "location": "/reproducer/test_symptom.py:6",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices",
+    "POST /invoices/1/cancel"
+   ],
+   "check": "assert desk.invoice(who)[\"credit\"] == \"3.00\"",
+   "left": "'5.00'",
+   "right": "'3.00'",
+   "detail": [
+    "- 3.00",
+    "? ^"
+   ],
+   "source_sha256": "b79f2635106cf3ede758166df0ca4c0f4c15d5e6b0786f328777d00ee6594dec"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_invoices.py::test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+   "name": "test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+   "location": "tests/test_invoices.py:57",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices",
+    "POST /invoices/1/cancel"
+   ],
+   "check": "assert _bill(client, acct).json()[\"credit\"] == \"2.00\"",
+   "left": "'5.00'",
+   "right": "'2.00'",
+   "detail": [
+    "- 2.00",
+    "? ^"
+   ],
+   "source_sha256": "72865659189893992b1a2f5fcf0ccf4e1e50c567552e8158372d9c27c9703e18"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 31,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "b79f2635106cf3ede758166df0ca4c0f4c15d5e6b0786f328777d00ee6594dec",
+  "visible": "72865659189893992b1a2f5fcf0ccf4e1e50c567552e8158372d9c27c9703e18"
+ },
+ "truncated": false
+}

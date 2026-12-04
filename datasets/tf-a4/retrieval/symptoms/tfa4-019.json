@@ -1,0 +1,52 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_newly_listed_code_is_accepted",
+   "name": "test_a_newly_listed_code_is_accepted",
+   "location": "/reproducer/test_symptom.py:11",
+   "request": [
+    "POST /orders",
+    "GET /orders/1/quote?coupon=SPRING15"
+   ],
+   "check": "assert reply.status_code == 200",
+   "left": "404",
+   "right": "200",
+   "detail": [
+    "+  where 404 = <Response [404 Not Found]>.status_code"
+   ],
+   "source_sha256": "18c7b0c3edbfaa244c394ff230d6611849172480f29857cebcc972e6a251f129"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_pricing_rules.py::test_coupon_codes_parse_case_insensitively",
+   "name": "test_coupon_codes_parse_case_insensitively",
+   "location": "tests/test_pricing_rules.py:56",
+   "request": [],
+   "check": "assert codes == {\"WELCOME10\": 10, \"BULK20\": 20}",
+   "left": "{' WELCOME10'... 'BULK20': 20}",
+   "right": "{'BULK20': 20...ELCOME10': 10}",
+   "detail": [
+    "Omitting 1 identical items, use -vv to show",
+    "Left contains 1 more item:"
+   ],
+   "source_sha256": "3cfeb2c9840a68efde13c62e67d2258b7d94927bf6778cde84afaee64e6f48fa"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 34,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "18c7b0c3edbfaa244c394ff230d6611849172480f29857cebcc972e6a251f129",
+  "visible": "3cfeb2c9840a68efde13c62e67d2258b7d94927bf6778cde84afaee64e6f48fa"
+ },
+ "truncated": false
+}

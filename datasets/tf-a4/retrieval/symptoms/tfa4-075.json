@@ -1,0 +1,37 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_local_shop_dials_the_local_broker",
+   "name": "test_a_local_shop_dials_the_local_broker",
+   "location": "/reproducer/test_symptom.py:22",
+   "request": [
+    "POST /orders"
+   ],
+   "check": "assert _dialled(shop, monkeypatch, \"2.00\")[\"host\"] == \"localhost\"",
+   "left": "'redis'",
+   "right": "'localhost'",
+   "detail": [
+    "- localhost",
+    "+ redis"
+   ],
+   "source_sha256": "acf3d66d120b2951d700cd0f96e9e8889208ab113cfbf39ca8f9ff57ff405e5e"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 35,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "acf3d66d120b2951d700cd0f96e9e8889208ab113cfbf39ca8f9ff57ff405e5e",
+  "visible": "9e55324d4faaf75ed8ee82198a18952bc23d58adea93ff53d4ca26749972c7ab"
+ },
+ "truncated": false
+}

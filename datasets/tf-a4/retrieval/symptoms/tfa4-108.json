@@ -1,0 +1,39 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_deployed_invoice_is_in_upper_case_euros",
+   "name": "test_a_deployed_invoice_is_in_upper_case_euros",
+   "location": "/reproducer/test_symptom.py:8",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert \"EUR\" in desk.invoice(desk.account()).values()",
+   "left": null,
+   "right": null,
+   "detail": [
+    "AssertionError: assert 'EUR' in dict_values([1, 1, '2026-11', 'draft', 'eur', '5.00', '0.00', '1.00', '6.00', None, [{'label': 'base fee', 'qty': 1, 'amt': '5.00'}, {'label': 'api_calls', 'qty': 0, 'a",
+    "+  where dict_values([1, 1, '2026-11', 'draft', 'eur', '5.00', '0.00', '1.00', '6.00', None, [{'label': 'base fee', 'qty': 1, 'amt': '5.00'}, {'label': 'api_calls', 'qty': 0, 'amt': '0.00'}]]) = <buil",
+    "+    where <built-in method values of dict object at 0x...> = {'account_id': 1, 'credit': '0.00', 'currency': 'eur', 'due_on': None, ...}.values"
+   ],
+   "source_sha256": "e75e1bf611639d73febe340e0bb3df6d75460581cd0ad1aeae0935c4dd327b29"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 32,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "e75e1bf611639d73febe340e0bb3df6d75460581cd0ad1aeae0935c4dd327b29",
+  "visible": "f7b7be9815b7da75e39b46462ba33c495dd641c7f887b59888f01b5a491c7a83"
+ },
+ "truncated": false
+}

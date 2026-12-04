@@ -1,0 +1,50 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_queued_order_gets_confirmed",
+   "name": "test_a_queued_order_gets_confirmed",
+   "location": "/reproducer/test_symptom.py:7",
+   "request": [],
+   "check": "assert rig.status(12) == \"confirmed\"",
+   "left": "'pending'",
+   "right": "'confirmed'",
+   "detail": [
+    "- confirmed",
+    "+ pending"
+   ],
+   "source_sha256": "78fcb5d1b45b1910551a87ad5a32f9d9d2690e478b22f759675bdbc70af74767"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_settings.py::test_defaults_match_the_api_contract",
+   "name": "test_defaults_match_the_api_contract",
+   "location": "tests/test_settings.py:47",
+   "request": [],
+   "check": "assert s.order_queue == \"orders:confirm\" and s.max_retries == 3",
+   "left": "('orders:confirmation'",
+   "right": "'orders:confirm'",
+   "detail": [
+    "- orders:confirm",
+    "+ orders:confirmation"
+   ],
+   "source_sha256": "5e164cde91d92fded0225c2179798b5c4fadec11c018cf1929b6b5919ff76e16"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 13,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "78fcb5d1b45b1910551a87ad5a32f9d9d2690e478b22f759675bdbc70af74767",
+  "visible": "5e164cde91d92fded0225c2179798b5c4fadec11c018cf1929b6b5919ff76e16"
+ },
+ "truncated": false
+}

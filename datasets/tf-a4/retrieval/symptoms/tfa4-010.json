@@ -1,0 +1,55 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_no_reminder_on_the_final_day_of_grace",
+   "name": "test_no_reminder_on_the_final_day_of_grace",
+   "location": "/reproducer/test_symptom.py:7",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices",
+    "POST /invoices/1/issue"
+   ],
+   "check": "assert desk.chase()[\"sent\"] == 0",
+   "left": "1",
+   "right": "0",
+   "detail": [],
+   "source_sha256": "7aae216008233447061f5d9eb1d55b621ae6a7d292c014874ef8817ca3b2094d"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_reminders.py::test_nothing_goes_out_on_the_last_day_of_grace",
+   "name": "test_nothing_goes_out_on_the_last_day_of_grace",
+   "location": "tests/test_reminders.py:24",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices",
+    "POST /invoices/1/issue"
+   ],
+   "check": "assert _pass(client) == {\"sent\": 0, \"failed\": 0}",
+   "left": "{'failed': 0, 'sent': 1}",
+   "right": "{'failed': 0, 'sent': 0}",
+   "detail": [
+    "Omitting 1 identical items, use -vv to show",
+    "Differing items:"
+   ],
+   "source_sha256": "73e04b85d3d56bfba3b4bde7baff6102615204ba91cbd9ccb95a5fada1fd0f10"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 31,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "7aae216008233447061f5d9eb1d55b621ae6a7d292c014874ef8817ca3b2094d",
+  "visible": "73e04b85d3d56bfba3b4bde7baff6102615204ba91cbd9ccb95a5fada1fd0f10"
+ },
+ "truncated": false
+}

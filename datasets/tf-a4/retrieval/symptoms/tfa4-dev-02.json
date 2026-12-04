@@ -1,0 +1,38 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_the_last_units_can_be_bought",
+   "name": "test_the_last_units_can_be_bought",
+   "location": "/reproducer/test_symptom.py:5",
+   "request": [
+    "POST /orders"
+   ],
+   "check": "assert shop.order(item, 4).status_code == 201",
+   "left": "409",
+   "right": "201",
+   "detail": [
+    "+  where 409 = <Response [409 Conflict]>.status_code",
+    "+    where <Response [409 Conflict]> = order(1, 4)",
+    "+      where order = <conftest.Shop object at 0x...>.order"
+   ],
+   "source_sha256": "a8192fbde49493065f7fe421129f7c5091e3345ab579c483fba77bceca7dfeee"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 35,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "a8192fbde49493065f7fe421129f7c5091e3345ab579c483fba77bceca7dfeee",
+  "visible": "2508522e251609569a5e0d8c283b1daa7dd5dbe58bfbcf05b53afb31f6291a8b"
+ },
+ "truncated": false
+}

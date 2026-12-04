@@ -1,0 +1,34 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_one_bad_payload_does_not_stop_the_queue",
+   "name": "test_one_bad_payload_does_not_stop_the_queue",
+   "location": "/reproducer/test_symptom.py:7",
+   "request": [],
+   "check": "rig.run()",
+   "left": null,
+   "right": null,
+   "detail": [
+    "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'"
+   ],
+   "source_sha256": "3afd7bf952680dfa4c3c3d72ddd4691e989d8fa2bfa1ce46801d0ae8263ba6d4"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 14,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "3afd7bf952680dfa4c3c3d72ddd4691e989d8fa2bfa1ce46801d0ae8263ba6d4",
+  "visible": "24266ec07f761f1111589a983f04f38e9b0a93d64665272e7f6e33ffc6625cfc"
+ },
+ "truncated": false
+}

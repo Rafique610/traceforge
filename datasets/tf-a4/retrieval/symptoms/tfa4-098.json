@@ -1,0 +1,39 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_team_invoice_can_be_built",
+   "name": "test_a_team_invoice_can_be_built",
+   "location": "/reproducer/test_symptom.py:5",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert desk.http.post(f\"/accounts/{who}/invoices\", json={\"period\": \"2026-11\"}).status_code == 201",
+   "left": "500",
+   "right": "201",
+   "detail": [
+    "+  where 500 = <Response [500 Internal Server Error]>.status_code",
+    "+    where <Response [500 Internal Server Error]> = post('/accounts/1/invoices', json={'period': '2026-11'})",
+    "+      where post = <starlette.testclient.TestClient object at 0x...>.post"
+   ],
+   "source_sha256": "e5d10bea519eeda41e10d906b3ddf1a424db62c6f6536817ca4cdd03d2f91637"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 32,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "e5d10bea519eeda41e10d906b3ddf1a424db62c6f6536817ca4cdd03d2f91637",
+  "visible": "f0a477b01e7d3cbb4905d1682d65d8663ad7c288e18fb2888389cbcaa101a2f2"
+ },
+ "truncated": false
+}

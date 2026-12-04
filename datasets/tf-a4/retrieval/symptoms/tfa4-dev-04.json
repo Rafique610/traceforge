@@ -1,0 +1,50 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_an_unreadable_job_reaches_the_monitored_list",
+   "name": "test_an_unreadable_job_reaches_the_monitored_list",
+   "location": "/reproducer/test_symptom.py:6",
+   "request": [],
+   "check": "assert rig.listed(\"orders:confirm:dead\") == [\"not json\"]",
+   "left": "[]",
+   "right": "['not json']",
+   "detail": [
+    "Right contains one more item: 'not json'",
+    "Use -v to get more diff"
+   ],
+   "source_sha256": "9fb319d8e735b0a64c0510a7da7ca94ac1aed80b40237966911f77258537bd67"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_settings.py::test_env_overrides",
+   "name": "test_env_overrides",
+   "location": "tests/test_settings.py:30",
+   "request": [],
+   "check": "assert (s.redis_host, s.redis_port, s.order_queue, s.dead_queue) == (",
+   "left": "('lab_redis',...9', 'q9.dead')",
+   "right": "('lab_redis',...9', 'q9:dead')",
+   "detail": [
+    "At index 3 diff: 'q9.dead' != 'q9:dead'",
+    "Use -v to get more diff"
+   ],
+   "source_sha256": "00e91e17b17758c259695a943c0264b6d939e513ea152e19258e52052f7ed337"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 13,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "9fb319d8e735b0a64c0510a7da7ca94ac1aed80b40237966911f77258537bd67",
+  "visible": "00e91e17b17758c259695a943c0264b6d939e513ea152e19258e52052f7ed337"
+ },
+ "truncated": false
+}

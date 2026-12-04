@@ -1,0 +1,64 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_one_blip_does_not_lose_the_order",
+   "name": "test_one_blip_does_not_lose_the_order",
+   "location": "/reproducer/test_symptom.py:7",
+   "request": [],
+   "check": "assert rig.status(8) == \"confirmed\"",
+   "left": "'pending'",
+   "right": "'confirmed'",
+   "detail": [
+    "- confirmed",
+    "+ pending"
+   ],
+   "source_sha256": "c0280735b25be16728fc43eda772de072af0d22fbaf7ee64bd514fb63386bf06"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+   "name": "test_failing_job_retries_three_times_then_dead_letters",
+   "location": "tests/test_queue.py:43",
+   "request": [],
+   "check": "assert len(calls) == 4  # first try + 3 retries",
+   "left": "1",
+   "right": "4",
+   "detail": [
+    "+  where 1 = len([1])"
+   ],
+   "source_sha256": "830548f2bfaa1b0fa2d425bbc89b6567fc485777de35c6c6aa61bfc5c1c1be2a"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_settings.py::test_defaults_match_the_api_contract",
+   "name": "test_defaults_match_the_api_contract",
+   "location": "tests/test_settings.py:47",
+   "request": [],
+   "check": "assert s.order_queue == \"orders:confirm\" and s.max_retries == 3",
+   "left": "('orders:confirm'",
+   "right": "'orders:confirm'",
+   "detail": [
+    "orders:confirm and 0 == 3)",
+    "+  where 0 = WorkerSettings(redis_host='localhost', redis_port=6379, order_queue='orders:confirm', db_host='localhost', db_port=543..._user='u', db_[REDACTED] db_pool_size=2, max_retries=0, backoff_ba"
+   ],
+   "source_sha256": "830548f2bfaa1b0fa2d425bbc89b6567fc485777de35c6c6aa61bfc5c1c1be2a"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 12,
+   "failed": 2
+  }
+ },
+ "sources": {
+  "reproducer": "c0280735b25be16728fc43eda772de072af0d22fbaf7ee64bd514fb63386bf06",
+  "visible": "830548f2bfaa1b0fa2d425bbc89b6567fc485777de35c6c6aa61bfc5c1c1be2a"
+ },
+ "truncated": false
+}

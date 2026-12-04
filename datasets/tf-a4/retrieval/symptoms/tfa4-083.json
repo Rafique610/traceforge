@@ -1,0 +1,32 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_the_worker_keeps_a_small_connection_pool",
+   "name": "test_the_worker_keeps_a_small_connection_pool",
+   "location": "/reproducer/test_symptom.py:19",
+   "request": [],
+   "check": "assert _engine_args(rig, monkeypatch)[\"pool_size\"] == 2",
+   "left": "200",
+   "right": "2",
+   "detail": [],
+   "source_sha256": "d08207683dbefbd020e26fc47764f3d66de467b412ec7709bc93a0573da55e98"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 14,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "d08207683dbefbd020e26fc47764f3d66de467b412ec7709bc93a0573da55e98",
+  "visible": "f71ffad7eb4d2a3b6abcab75d8127e89d893a72aa4645eefb23c72bd687d6cfe"
+ },
+ "truncated": false
+}

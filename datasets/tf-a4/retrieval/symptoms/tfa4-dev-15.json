@@ -1,0 +1,58 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_usage_inside_the_allowance_costs_only_the_fee",
+   "name": "test_usage_inside_the_allowance_costs_only_the_fee",
+   "location": "/reproducer/test_symptom.py:6",
+   "request": [
+    "POST /accounts",
+    "POST /usage",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert desk.invoice(who)[\"total\"] == \"6.00\"",
+   "left": "'7.92'",
+   "right": "'6.00'",
+   "detail": [
+    "- 6.00",
+    "+ 7.92"
+   ],
+   "source_sha256": "f24d9b1ee926a258d75ea6a7afd62b3544da5a9f05b21ccdd90e34c1c8c4eade"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_invoices.py::test_totals_apply_credit_before_tax",
+   "name": "test_totals_apply_credit_before_tax",
+   "location": "tests/test_invoices.py:37",
+   "request": [
+    "POST /accounts",
+    "POST /usage",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert (inv[\"subtotal\"], inv[\"credit\"], inv[\"tax\"], inv[\"total\"]) == (",
+   "left": "('10.80', '4....1.36', '8.16')",
+   "right": "('9.00', '4.0...1.00', '6.00')",
+   "detail": [
+    "At index 0 diff: '10.80' != '9.00'",
+    "Use -v to get more diff"
+   ],
+   "source_sha256": "f4146b990ba1cba49cad6124e86c0625d999d82a5f0800ef5f43497d16a15aba"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 31,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "f24d9b1ee926a258d75ea6a7afd62b3544da5a9f05b21ccdd90e34c1c8c4eade",
+  "visible": "f4146b990ba1cba49cad6124e86c0625d999d82a5f0800ef5f43497d16a15aba"
+ },
+ "truncated": false
+}

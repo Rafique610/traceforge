@@ -1,0 +1,56 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_credit_larger_than_the_bill_leaves_a_zero_total",
+   "name": "test_credit_larger_than_the_bill_leaves_a_zero_total",
+   "location": "/reproducer/test_symptom.py:5",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert desk.invoice(who)[\"total\"] == \"0.00\"",
+   "left": "'-30.00'",
+   "right": "'0.00'",
+   "detail": [
+    "- 0.00",
+    "+ -30.00"
+   ],
+   "source_sha256": "e220f9a4073c38baa591957ae75903710cb96796c2b889b29674741e64ed6baa"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_invoices.py::test_leftover_credit_stays_for_the_following_month",
+   "name": "test_leftover_credit_stays_for_the_following_month",
+   "location": "tests/test_invoices.py:48",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert _bill(client, acct, \"2026-10\").json()[\"credit\"] == \"5.00\"",
+   "left": "'8.00'",
+   "right": "'5.00'",
+   "detail": [
+    "- 5.00",
+    "? ^"
+   ],
+   "source_sha256": "fb419ddf270f4795ee75b0696f5eb998e35f65927ab52812f3997ef668c3ef7f"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 31,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "e220f9a4073c38baa591957ae75903710cb96796c2b889b29674741e64ed6baa",
+  "visible": "fb419ddf270f4795ee75b0696f5eb998e35f65927ab52812f3997ef668c3ef7f"
+ },
+ "truncated": false
+}

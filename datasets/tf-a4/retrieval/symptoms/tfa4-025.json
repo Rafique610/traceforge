@@ -1,0 +1,38 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_reduced_amount_has_two_decimals",
+   "name": "test_a_reduced_amount_has_two_decimals",
+   "location": "/reproducer/test_symptom.py:6",
+   "request": [
+    "POST /orders",
+    "GET /orders/1/quote?coupon=WELCOME10"
+   ],
+   "check": "assert body[\"goods\"] == \"2.84\"",
+   "left": "'2.835'",
+   "right": "'2.84'",
+   "detail": [
+    "- 2.84",
+    "+ 2.835"
+   ],
+   "source_sha256": "b0947c405afbbf1d668c36acda1c8922e8962894ecaae5850ddac6880d5269c3"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 35,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "b0947c405afbbf1d668c36acda1c8922e8962894ecaae5850ddac6880d5269c3",
+  "visible": "be4f9876165ca4c75525aaeb975ca59d17ac6904350d01ec916b91b2b54db37a"
+ },
+ "truncated": false
+}

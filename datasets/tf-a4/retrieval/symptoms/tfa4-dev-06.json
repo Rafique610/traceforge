@@ -1,0 +1,69 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_quantity_on_the_boundary_keeps_the_lower_band_rate",
+   "name": "test_a_quantity_on_the_boundary_keeps_the_lower_band_rate",
+   "location": "/reproducer/test_symptom.py:6",
+   "request": [
+    "POST /accounts",
+    "POST /usage",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert desk.line(desk.invoice(who), \"storage_gb\")[\"amt\"] == \"10.00\"",
+   "left": "'8.00'",
+   "right": "'10.00'",
+   "detail": [
+    "- 10.00",
+    "+ 8.00"
+   ],
+   "source_sha256": "420229ea7f155916bf4e73de679d65677ae9afee8011742dad75ec5aa5bddc86"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit[10-10.00]",
+   "name": "test_the_tier_the_total_lands_in_covers_every_unit",
+   "location": "tests/test_amounts.py:30",
+   "request": [],
+   "check": "assert _amount(\"volume\", qty) == Decimal(expected)",
+   "left": "Decimal('2.00')",
+   "right": "Decimal('10.00')",
+   "detail": [
+    "+  where Decimal('2.00') = _amount('volume', 20)",
+    "+  and   Decimal('10.00') = Decimal('10.00')"
+   ],
+   "source_sha256": "d4bef23d477e1feccc45d2da7372ebbed1307bbf3052ec646ce89351838e278c"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit[20-10.00]",
+   "name": "test_the_tier_the_total_lands_in_covers_every_unit",
+   "location": "tests/test_amounts.py:30",
+   "request": [],
+   "check": "assert _amount(\"volume\", qty) == Decimal(expected)",
+   "left": "Decimal('2.00')",
+   "right": "Decimal('10.00')",
+   "detail": [
+    "+  where Decimal('2.00') = _amount('volume', 20)",
+    "+  and   Decimal('10.00') = Decimal('10.00')"
+   ],
+   "source_sha256": "d4bef23d477e1feccc45d2da7372ebbed1307bbf3052ec646ce89351838e278c"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 30,
+   "failed": 2
+  }
+ },
+ "sources": {
+  "reproducer": "420229ea7f155916bf4e73de679d65677ae9afee8011742dad75ec5aa5bddc86",
+  "visible": "d4bef23d477e1feccc45d2da7372ebbed1307bbf3052ec646ce89351838e278c"
+ },
+ "truncated": false
+}

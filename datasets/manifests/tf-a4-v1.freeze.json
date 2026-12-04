@@ -11,6 +11,6 @@
     "insufficient_evidence": 10
   },
   "acceptance_report": "datasets/tf-a4/acceptance_report.md",
-  "freeze_approval": "pending (Ruhan)",
+  "freeze_approval": "approved by Ruhan on 4 Dec 2026 (owner instruction in chat), with the scorer-side corrections in datasets/tf-a4/corrections_2026-12-04.md; case records unchanged",
   "reviewer_status_source": "latest attempt in datasets/tf-a4/review_log.csv (case.json keeps 'pending' so review snapshot checksums still match)"
 }

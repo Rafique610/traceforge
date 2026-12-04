@@ -1,0 +1,37 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_the_catalogue_lists_products_in_the_order_they_were_added",
+   "name": "test_the_catalogue_lists_products_in_the_order_they_were_added",
+   "location": "/reproducer/test_symptom.py:5",
+   "request": [
+    "GET /products"
+   ],
+   "check": "assert [p[\"id\"] for p in shop.http.get(\"/products\").json()] == ids",
+   "left": "[2, 3, 1]",
+   "right": "[1, 2, 3]",
+   "detail": [
+    "At index 0 diff: 2 != 1",
+    "Use -v to get more diff"
+   ],
+   "source_sha256": "43a7127161bc5dd7a9cc25450cbd64761f8259dd577f059854351d495e911d6b"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 35,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "43a7127161bc5dd7a9cc25450cbd64761f8259dd577f059854351d495e911d6b",
+  "visible": "2340829e40195d4d20bda8bc4bb36035261a799bbec0358f87b9eef0485994dd"
+ },
+ "truncated": false
+}

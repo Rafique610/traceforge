@@ -1,0 +1,108 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_reported_calls_appear_on_the_invoice",
+   "name": "test_reported_calls_appear_on_the_invoice",
+   "location": "/reproducer/test_symptom.py:6",
+   "request": [
+    "POST /accounts",
+    "POST /usage",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert desk.line(desk.invoice(who), \"api_calls\")[\"qty\"] == 2400",
+   "left": "0",
+   "right": "2400",
+   "detail": [],
+   "source_sha256": "ad8dec4da5a3f47586e937bba4af3cb3b4679b29bd41342c521301001dc222e4"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate[10-10.00]",
+   "name": "test_stepped_tiers_charge_each_slice_at_its_own_rate",
+   "location": null,
+   "request": [],
+   "check": null,
+   "left": null,
+   "right": null,
+   "detail": [],
+   "source_sha256": "01933c3b3fd1b59ffb9c45ad68d6e0dc12de56bb800ada522f44fe225ef443d7"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate[11-10.50]",
+   "name": "test_stepped_tiers_charge_each_slice_at_its_own_rate",
+   "location": null,
+   "request": [],
+   "check": null,
+   "left": null,
+   "right": null,
+   "detail": [],
+   "source_sha256": "01933c3b3fd1b59ffb9c45ad68d6e0dc12de56bb800ada522f44fe225ef443d7"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate[20-15.00]",
+   "name": "test_stepped_tiers_charge_each_slice_at_its_own_rate",
+   "location": null,
+   "request": [],
+   "check": null,
+   "left": null,
+   "right": null,
+   "detail": [],
+   "source_sha256": "01933c3b3fd1b59ffb9c45ad68d6e0dc12de56bb800ada522f44fe225ef443d7"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate[25-15.50]",
+   "name": "test_stepped_tiers_charge_each_slice_at_its_own_rate",
+   "location": null,
+   "request": [],
+   "check": null,
+   "left": null,
+   "right": null,
+   "detail": [],
+   "source_sha256": "01933c3b3fd1b59ffb9c45ad68d6e0dc12de56bb800ada522f44fe225ef443d7"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit[10-10.00]",
+   "name": "test_the_tier_the_total_lands_in_covers_every_unit",
+   "location": null,
+   "request": [],
+   "check": null,
+   "left": null,
+   "right": null,
+   "detail": [],
+   "source_sha256": "01933c3b3fd1b59ffb9c45ad68d6e0dc12de56bb800ada522f44fe225ef443d7"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit[11-5.50]",
+   "name": "test_the_tier_the_total_lands_in_covers_every_unit",
+   "location": null,
+   "request": [],
+   "check": null,
+   "left": null,
+   "right": null,
+   "detail": [],
+   "source_sha256": "01933c3b3fd1b59ffb9c45ad68d6e0dc12de56bb800ada522f44fe225ef443d7"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 20,
+   "failed": 12
+  }
+ },
+ "sources": {
+  "reproducer": "ad8dec4da5a3f47586e937bba4af3cb3b4679b29bd41342c521301001dc222e4",
+  "visible": "01933c3b3fd1b59ffb9c45ad68d6e0dc12de56bb800ada522f44fe225ef443d7"
+ },
+ "truncated": true
+}

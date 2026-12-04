@@ -1,0 +1,38 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_an_idle_team_month_owes_the_listed_fee",
+   "name": "test_an_idle_team_month_owes_the_listed_fee",
+   "location": "/reproducer/test_symptom.py:4",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert desk.invoice(desk.account(\"team\"))[\"subtotal\"] == \"49.00\"",
+   "left": "'4.90'",
+   "right": "'49.00'",
+   "detail": [
+    "- 49.00",
+    "+ 4.90"
+   ],
+   "source_sha256": "b1f901232de3d32a68ea08858a99847b831a1ec047f9509e913ce3171a8d6bee"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 32,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "b1f901232de3d32a68ea08858a99847b831a1ec047f9509e913ce3171a8d6bee",
+  "visible": "bd1985307efab7ea77fb950d49781b21116bd2be23ad03b9e261f8ff48338244"
+ },
+ "truncated": false
+}

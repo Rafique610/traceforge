@@ -1,0 +1,55 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_november_transfer_is_billed_on_its_own",
+   "name": "test_november_transfer_is_billed_on_its_own",
+   "location": "/reproducer/test_symptom.py:7",
+   "request": [
+    "POST /accounts",
+    "POST /usage",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert desk.line(desk.invoice(who), \"egress_gb\")[\"amt\"] == \"6.60\"",
+   "left": "'9.90'",
+   "right": "'6.60'",
+   "detail": [
+    "- 6.60",
+    "+ 9.90"
+   ],
+   "source_sha256": "5afb33569da43c8bdd9b9e410725863dd508ab9f061dbb7f1aacb80a9a6fde0d"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_invoices.py::test_month_edges_are_half_open_in_universal_time",
+   "name": "test_month_edges_are_half_open_in_universal_time",
+   "location": "tests/test_invoices.py:30",
+   "request": [
+    "POST /accounts",
+    "POST /usage",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert _bill(client, acct).json()[\"lines\"][1][\"qty\"] == 11",
+   "left": "31",
+   "right": "11",
+   "detail": [],
+   "source_sha256": "47e7dba17afa955e2b392bab7fd4654121a866bbe3109cf837154fdeb1504cda"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 31,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "5afb33569da43c8bdd9b9e410725863dd508ab9f061dbb7f1aacb80a9a6fde0d",
+  "visible": "47e7dba17afa955e2b392bab7fd4654121a866bbe3109cf837154fdeb1504cda"
+ },
+ "truncated": false
+}

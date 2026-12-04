@@ -1,0 +1,35 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_the_worker_opens_the_configured_database",
+   "name": "test_the_worker_opens_the_configured_database",
+   "location": "/reproducer/test_symptom.py:12",
+   "request": [],
+   "check": "assert seen[0].database == \"orders_live\"",
+   "left": "'probe'",
+   "right": "'orders_live'",
+   "detail": [
+    "- orders_live",
+    "+ probe"
+   ],
+   "source_sha256": "5034d29e521b7cdb32e1a9faf8e7a5156dc83cc49747fd6c7378d46258002639"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 14,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "5034d29e521b7cdb32e1a9faf8e7a5156dc83cc49747fd6c7378d46258002639",
+  "visible": "1fd5d831ed9aca13f3f699b952168d8b9c0f51dd27ee79e0f9c09753de37ac3f"
+ },
+ "truncated": false
+}

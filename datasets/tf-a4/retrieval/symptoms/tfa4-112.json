@@ -1,0 +1,110 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_fresh_install_accepts_a_starter_signup",
+   "name": "test_a_fresh_install_accepts_a_starter_signup",
+   "location": "/reproducer/test_symptom.py:4",
+   "request": [
+    "POST /accounts"
+   ],
+   "check": "assert desk.http.post(\"/accounts\", json={\"name\": \"Acme\", \"plan\": \"starter\"}).status_code == 201",
+   "left": "422",
+   "right": "201",
+   "detail": [
+    "+  where 422 = <Response [422 Unprocessable Entity]>.status_code",
+    "+    where <Response [422 Unprocessable Entity]> = post('/accounts', json={'name': 'Acme', 'plan': 'starter'})",
+    "+      where post = <starlette.testclient.TestClient object at 0x...>.post"
+   ],
+   "source_sha256": "c5656002bfecfccf0f9af7e991a5ec6f2a3a39fe5505272fff7f1b262deaa07a"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+   "name": "test_the_shipped_file_supplies_rates_and_plans",
+   "location": null,
+   "request": [],
+   "check": null,
+   "left": null,
+   "right": null,
+   "detail": [],
+   "source_sha256": "9445096d70a4a83d92d632d20c7948b27c2d07e5d2309da56f2b31a28079c8e3"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_invoices.py::test_a_resent_event_is_counted_only_once",
+   "name": "test_a_resent_event_is_counted_only_once",
+   "location": null,
+   "request": [],
+   "check": null,
+   "left": null,
+   "right": null,
+   "detail": [],
+   "source_sha256": "9445096d70a4a83d92d632d20c7948b27c2d07e5d2309da56f2b31a28079c8e3"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_invoices.py::test_two_accounts_may_reuse_an_event_identifier",
+   "name": "test_two_accounts_may_reuse_an_event_identifier",
+   "location": null,
+   "request": [],
+   "check": null,
+   "left": null,
+   "right": null,
+   "detail": [],
+   "source_sha256": "9445096d70a4a83d92d632d20c7948b27c2d07e5d2309da56f2b31a28079c8e3"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_invoices.py::test_month_edges_are_half_open_in_universal_time",
+   "name": "test_month_edges_are_half_open_in_universal_time",
+   "location": null,
+   "request": [],
+   "check": null,
+   "left": null,
+   "right": null,
+   "detail": [],
+   "source_sha256": "9445096d70a4a83d92d632d20c7948b27c2d07e5d2309da56f2b31a28079c8e3"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_invoices.py::test_totals_apply_credit_before_tax",
+   "name": "test_totals_apply_credit_before_tax",
+   "location": null,
+   "request": [],
+   "check": null,
+   "left": null,
+   "right": null,
+   "detail": [],
+   "source_sha256": "9445096d70a4a83d92d632d20c7948b27c2d07e5d2309da56f2b31a28079c8e3"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_invoices.py::test_leftover_credit_stays_for_the_following_month",
+   "name": "test_leftover_credit_stays_for_the_following_month",
+   "location": null,
+   "request": [],
+   "check": null,
+   "left": null,
+   "right": null,
+   "detail": [],
+   "source_sha256": "9445096d70a4a83d92d632d20c7948b27c2d07e5d2309da56f2b31a28079c8e3"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 15,
+   "failed": 17
+  }
+ },
+ "sources": {
+  "reproducer": "c5656002bfecfccf0f9af7e991a5ec6f2a3a39fe5505272fff7f1b262deaa07a",
+  "visible": "9445096d70a4a83d92d632d20c7948b27c2d07e5d2309da56f2b31a28079c8e3"
+ },
+ "truncated": true
+}

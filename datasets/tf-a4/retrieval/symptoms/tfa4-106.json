@@ -1,0 +1,38 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_deployed_tax_on_a_quiet_starter_month",
+   "name": "test_deployed_tax_on_a_quiet_starter_month",
+   "location": "/reproducer/test_symptom.py:8",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert desk.invoice(desk.account())[\"tax\"] == \"1.00\"",
+   "left": "'0.10'",
+   "right": "'1.00'",
+   "detail": [
+    "- 1.00",
+    "+ 0.10"
+   ],
+   "source_sha256": "62ac1649907c37ea97de0da813d23db6534cbd0760118b41bfb19bed603fe3af"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 32,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "62ac1649907c37ea97de0da813d23db6534cbd0760118b41bfb19bed603fe3af",
+  "visible": "bc2527263f3b7fc0f8c032aa5347d955d59d06f3f78128dd1f26acbe1c81dee2"
+ },
+ "truncated": false
+}

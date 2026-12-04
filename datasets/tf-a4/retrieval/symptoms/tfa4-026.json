@@ -1,0 +1,37 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_promotion_still_works_on_its_last_day",
+   "name": "test_a_promotion_still_works_on_its_last_day",
+   "location": "/reproducer/test_symptom.py:13",
+   "request": [
+    "POST /orders",
+    "GET /orders/1/quote?coupon=BULK20"
+   ],
+   "check": "assert reply.status_code == 200",
+   "left": "410",
+   "right": "200",
+   "detail": [
+    "+  where 410 = <Response [410 Gone]>.status_code"
+   ],
+   "source_sha256": "0ed1ef49e5cf9b1d78f787c15cc1304bcd6cd6f09df7c9f84e43bbd97c7b6c0d"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 35,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "0ed1ef49e5cf9b1d78f787c15cc1304bcd6cd6f09df7c9f84e43bbd97c7b6c0d",
+  "visible": "2c849e68e3b36a3b7c4fb29cef287fa8a11c76046e7d1df0a023a6f596b6662c"
+ },
+ "truncated": false
+}

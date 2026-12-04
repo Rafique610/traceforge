@@ -1,0 +1,37 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_an_ended_promotion_says_it_has_ended",
+   "name": "test_an_ended_promotion_says_it_has_ended",
+   "location": "/reproducer/test_symptom.py:11",
+   "request": [
+    "POST /orders",
+    "GET /orders/1/quote?coupon=WELCOME10"
+   ],
+   "check": "assert reply.status_code == 410",
+   "left": "404",
+   "right": "410",
+   "detail": [
+    "+  where 404 = <Response [404 Not Found]>.status_code"
+   ],
+   "source_sha256": "ec3553da804a1ba1aa2dc7e253bc418da9da7df206fb0c8883c7a8c5ca6ad100"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 35,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "ec3553da804a1ba1aa2dc7e253bc418da9da7df206fb0c8883c7a8c5ca6ad100",
+  "visible": "990812cd212b9b85b8f3589c6f4b72101ffc2400adb3a0853c8fde3c6825ab15"
+ },
+ "truncated": false
+}

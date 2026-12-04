@@ -1,0 +1,71 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_quiet_starter_month_carries_tax",
+   "name": "test_a_quiet_starter_month_carries_tax",
+   "location": "/reproducer/test_symptom.py:4",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert desk.invoice(desk.account())[\"tax\"] != \"0.00\"",
+   "left": null,
+   "right": null,
+   "detail": [
+    "AssertionError: assert '0.00' != '0.00'"
+   ],
+   "source_sha256": "0cf50f189adfc895b30e7bafff05c26ac22d29b5e5f3c1d7292f43d850cf4503"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+   "name": "test_the_shipped_file_supplies_rates_and_plans",
+   "location": "tests/test_configuration.py:20",
+   "request": [],
+   "check": "assert (cfg.currency, cfg.tax_rate, cfg.net_days) == (\"EUR\", Decimal(\"0.20\"), 14)",
+   "left": "('EUR', Decimal('0'), 14)",
+   "right": "('EUR', Decimal('0.20'), 14)",
+   "detail": [
+    "At index 1 diff: Decimal('0') != Decimal('0.20')",
+    "Use -v to get more diff"
+   ],
+   "source_sha256": "b1281a1b98a44d60cda2ba8b7a8d9ab4623939192a17b5984961625d51b1f441"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_invoices.py::test_totals_apply_credit_before_tax",
+   "name": "test_totals_apply_credit_before_tax",
+   "location": "tests/test_invoices.py:37",
+   "request": [
+    "POST /accounts",
+    "POST /usage",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert (inv[\"subtotal\"], inv[\"credit\"], inv[\"tax\"], inv[\"total\"]) == (",
+   "left": "('9.00', '4.0...0.00', '5.00')",
+   "right": "('9.00', '4.0...1.00', '6.00')",
+   "detail": [
+    "At index 2 diff: '0.00' != '1.00'",
+    "Use -v to get more diff"
+   ],
+   "source_sha256": "b1281a1b98a44d60cda2ba8b7a8d9ab4623939192a17b5984961625d51b1f441"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 30,
+   "failed": 2
+  }
+ },
+ "sources": {
+  "reproducer": "0cf50f189adfc895b30e7bafff05c26ac22d29b5e5f3c1d7292f43d850cf4503",
+  "visible": "b1281a1b98a44d60cda2ba8b7a8d9ab4623939192a17b5984961625d51b1f441"
+ },
+ "truncated": false
+}

@@ -1,0 +1,70 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_current_code_is_accepted",
+   "name": "test_a_current_code_is_accepted",
+   "location": "/reproducer/test_symptom.py:7",
+   "request": [
+    "POST /orders",
+    "GET /orders/1/quote?coupon=WELCOME10"
+   ],
+   "check": "assert r.status_code == 200 and r.json()[\"discount_pct\"] == 10",
+   "left": "(410",
+   "right": "200)",
+   "detail": [
+    "+  where 410 = <Response [410 Gone]>.status_code"
+   ],
+   "source_sha256": "71e947d456b0e118c318c57e1014da06cf24ab5b4e019b37f7c1fd5328f89b34"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_pricing_rules.py::test_quote_with_coupon_and_free_shipping",
+   "name": "test_quote_with_coupon_and_free_shipping",
+   "location": "tests/test_pricing_rules.py:85",
+   "request": [],
+   "check": "q = quote([line(\"30.00\", 2)], \"bulk20\", today=date(2026, 6, 1), settings=rules())",
+   "left": null,
+   "right": null,
+   "detail": [
+    "app.coupons.ExpiredCoupon: bulk20"
+   ],
+   "source_sha256": "d1b2d509114b0bb2e7a0f964bb10e3aee6e4dc09f872df2085db6b8c40c98064"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_pricing_rules.py::test_quote_endpoint_and_unknown_coupon",
+   "name": "test_quote_endpoint_and_unknown_coupon",
+   "location": "tests/test_pricing_rules.py:106",
+   "request": [
+    "GET /orders/1/quote",
+    "GET /orders/1/quote?coupon=NOPE"
+   ],
+   "check": "assert client.get(f\"/orders/{order.id}/quote?coupon=NOPE\").status_code == 404",
+   "left": "410",
+   "right": "404",
+   "detail": [
+    "+  where 410 = <Response [410 Gone]>.status_code",
+    "+    where <Response [410 Gone]> = get('/orders/1/quote?coupon=NOPE')",
+    "+      where get = <starlette.testclient.TestClient object at 0x...>.get"
+   ],
+   "source_sha256": "d1b2d509114b0bb2e7a0f964bb10e3aee6e4dc09f872df2085db6b8c40c98064"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 33,
+   "failed": 2
+  }
+ },
+ "sources": {
+  "reproducer": "71e947d456b0e118c318c57e1014da06cf24ab5b4e019b37f7c1fd5328f89b34",
+  "visible": "d1b2d509114b0bb2e7a0f964bb10e3aee6e4dc09f872df2085db6b8c40c98064"
+ },
+ "truncated": false
+}

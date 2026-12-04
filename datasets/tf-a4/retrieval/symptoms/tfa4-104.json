@@ -1,0 +1,53 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_team_signup_is_accepted",
+   "name": "test_a_team_signup_is_accepted",
+   "location": "/reproducer/test_symptom.py:4",
+   "request": [
+    "POST /accounts"
+   ],
+   "check": "assert desk.http.post(\"/accounts\", json={\"name\": \"Acme\", \"plan\": \"team\"}).status_code == 201",
+   "left": "422",
+   "right": "201",
+   "detail": [
+    "+  where 422 = <Response [422 Unprocessable Entity]>.status_code",
+    "+    where <Response [422 Unprocessable Entity]> = post('/accounts', json={'name': 'Acme', 'plan': 'team'})",
+    "+      where post = <starlette.testclient.TestClient object at 0x...>.post"
+   ],
+   "source_sha256": "e35bc1c50c7a260fcdcc3d0550d1b81717ebd15a11ced1809de4d23ce10bf11a"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+   "name": "test_the_shipped_file_supplies_rates_and_plans",
+   "location": "tests/test_configuration.py:21",
+   "request": [],
+   "check": "assert set(cfg.plans) == {\"starter\", \"team\", \"metered\"}",
+   "left": "{'metered', '...ter', 'teams'}",
+   "right": "{'metered', 'starter', 'team'}",
+   "detail": [
+    "Extra items in the left set:",
+    "'teams'"
+   ],
+   "source_sha256": "e015d50c022cc9337e714dbf523d07e48363faaacdc4046d16a35e21d70e38ac"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 31,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "e35bc1c50c7a260fcdcc3d0550d1b81717ebd15a11ced1809de4d23ce10bf11a",
+  "visible": "e015d50c022cc9337e714dbf523d07e48363faaacdc4046d16a35e21d70e38ac"
+ },
+ "truncated": false
+}

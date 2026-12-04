@@ -1,0 +1,39 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_metered_month_costs_only_its_usage",
+   "name": "test_a_metered_month_costs_only_its_usage",
+   "location": "/reproducer/test_symptom.py:6",
+   "request": [
+    "POST /accounts",
+    "POST /usage",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert desk.invoice(who)[\"subtotal\"] == \"3.00\"",
+   "left": "'13.00'",
+   "right": "'3.00'",
+   "detail": [
+    "- 3.00",
+    "+ 13.00"
+   ],
+   "source_sha256": "7ff6a1c626ae782606f9f72545172d54e5236b68f4a4d54a7c8fd2ad3c8e7300"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 32,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "7ff6a1c626ae782606f9f72545172d54e5236b68f4a4d54a7c8fd2ad3c8e7300",
+  "visible": "69309ac05aa89d26a7cfbbd05b317335de608c57b212569412fbab39df20b4c1"
+ },
+ "truncated": false
+}

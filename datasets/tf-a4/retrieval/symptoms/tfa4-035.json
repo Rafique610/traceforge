@@ -1,0 +1,55 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_bulk_line_of_forty_pieces_is_accepted",
+   "name": "test_a_bulk_line_of_forty_pieces_is_accepted",
+   "location": "/reproducer/test_symptom.py:4",
+   "request": [
+    "POST /orders"
+   ],
+   "check": "assert shop.order(shop.product(\"0.45\"), 40).status_code == 201",
+   "left": "422",
+   "right": "201",
+   "detail": [
+    "+  where 422 = <Response [422 Unprocessable Entity]>.status_code",
+    "+    where <Response [422 Unprocessable Entity]> = order(1, 40)",
+    "+      where order = <conftest.Shop object at 0x...>.order"
+   ],
+   "source_sha256": "24948c1e501d70488c6618f467d53bdc0dec3d56eef081a875343192e51c9924"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_api.py::test_validation_failure_is_logged_and_keeps_422_body",
+   "name": "test_validation_failure_is_logged_and_keeps_422_body",
+   "location": "tests/test_api.py:132",
+   "request": [
+    "POST /orders"
+   ],
+   "check": "assert msgs == [expected]",
+   "left": "['validation ... equal to 10']",
+   "right": "['validation ...equal to 100']",
+   "detail": [
+    "At index 0 diff: 'validation error on POST /orders: items.0.quantity: Input should be less than or equal to 10' != 'validation error on POST /orders: items.0.quantity: Input should be less than or equ",
+    "Use -v to get more diff"
+   ],
+   "source_sha256": "ba98fa18e074889e9c3b6ac465a94101a30f43a3b6301cf0d540ef1cfe3532c5"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 34,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "24948c1e501d70488c6618f467d53bdc0dec3d56eef081a875343192e51c9924",
+  "visible": "ba98fa18e074889e9c3b6ac465a94101a30f43a3b6301cf0d540ef1cfe3532c5"
+ },
+ "truncated": false
+}

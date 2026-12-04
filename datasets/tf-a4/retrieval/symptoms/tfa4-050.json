@@ -1,0 +1,62 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_job_that_keeps_failing_is_kept_for_inspection",
+   "name": "test_a_job_that_keeps_failing_is_kept_for_inspection",
+   "location": "/reproducer/test_symptom.py:7",
+   "request": [],
+   "check": "assert len(parked) == 1",
+   "left": "0",
+   "right": "1",
+   "detail": [
+    "+  where 0 = len([])"
+   ],
+   "source_sha256": "87a6ac4026b89de6b214d2ea55c6965c4017ca90daaeca301a30add2ea300007"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+   "name": "test_failing_job_retries_three_times_then_dead_letters",
+   "location": "tests/test_queue.py:44",
+   "request": [],
+   "check": "dead = json.loads(redis_fake.lists[settings.dead_queue][0])",
+   "left": null,
+   "right": null,
+   "detail": [
+    "KeyError: 'orders:confirm:dead'"
+   ],
+   "source_sha256": "e415165db7f01d2bb7880ee31bdfd8ca8636ad964568bbb8903bbbad2aaa4679"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_queue.py::test_unknown_order_is_dead_lettered",
+   "name": "test_unknown_order_is_dead_lettered",
+   "location": "tests/test_queue.py:53",
+   "request": [],
+   "check": "assert len(redis_fake.lists[settings.dead_queue]) == 1",
+   "left": null,
+   "right": null,
+   "detail": [
+    "KeyError: 'orders:confirm:dead'"
+   ],
+   "source_sha256": "e415165db7f01d2bb7880ee31bdfd8ca8636ad964568bbb8903bbbad2aaa4679"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 12,
+   "failed": 2
+  }
+ },
+ "sources": {
+  "reproducer": "87a6ac4026b89de6b214d2ea55c6965c4017ca90daaeca301a30add2ea300007",
+  "visible": "e415165db7f01d2bb7880ee31bdfd8ca8636ad964568bbb8903bbbad2aaa4679"
+ },
+ "truncated": false
+}

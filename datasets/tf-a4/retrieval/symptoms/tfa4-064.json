@@ -1,0 +1,55 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_reminder_outlives_one_relay_failure_as_deployed",
+   "name": "test_a_reminder_outlives_one_relay_failure_as_deployed",
+   "location": "/reproducer/test_symptom.py:11",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices",
+    "POST /invoices/1/issue"
+   ],
+   "check": "assert desk.chase()[\"sent\"] == 1",
+   "left": "0",
+   "right": "1",
+   "detail": [],
+   "source_sha256": "5e0a047dd59989bc612244c434e2d60ec3a8e2e50e9f67f2213f9439b6da5d22"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_reminders.py::test_a_short_relay_outage_is_retried",
+   "name": "test_a_short_relay_outage_is_retried",
+   "location": "tests/test_reminders.py:38",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices",
+    "POST /invoices/1/issue"
+   ],
+   "check": "assert _pass(client) == {\"sent\": 1, \"failed\": 0}",
+   "left": "{'failed': 1, 'sent': 0}",
+   "right": "{'failed': 0, 'sent': 1}",
+   "detail": [
+    "Differing items:",
+    "{'sent': 0} != {'sent': 1}"
+   ],
+   "source_sha256": "ee86941e26ad1317a356a00c4426b38ae266b3efc87783084ab696adf1946de0"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 31,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "5e0a047dd59989bc612244c434e2d60ec3a8e2e50e9f67f2213f9439b6da5d22",
+  "visible": "ee86941e26ad1317a356a00c4426b38ae266b3efc87783084ab696adf1946de0"
+ },
+ "truncated": false
+}

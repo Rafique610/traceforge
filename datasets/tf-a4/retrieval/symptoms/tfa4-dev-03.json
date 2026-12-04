@@ -1,0 +1,35 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_retried_save_does_not_repeat_the_message",
+   "name": "test_a_retried_save_does_not_repeat_the_message",
+   "location": "/reproducer/test_symptom.py:8",
+   "request": [],
+   "check": "assert rig.status(41) == \"confirmed\" and len(sent) == 1",
+   "left": "('confirmed'",
+   "right": "'confirmed'",
+   "detail": [
+    "confirmed and 2 == 1)",
+    "+  where 2 = len([<LogRecord: worker.emails, 20, /work/lab/worker/emails.py, 13, \"email to=%s body=%s\">, <LogRecord: worker.emails, 20, /work/lab/worker/emails.py, 13, \"email to=%s body=%s\">])"
+   ],
+   "source_sha256": "9d8eaa6e5ea4ed625441c3c807c50f67c914be465e0fc18436bb26e4ad0eda6a"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 14,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "9d8eaa6e5ea4ed625441c3c807c50f67c914be465e0fc18436bb26e4ad0eda6a",
+  "visible": "3d488dfc013c5e849b19707f75f574fabf0629e08ed9a592c595ce480865371a"
+ },
+ "truncated": false
+}

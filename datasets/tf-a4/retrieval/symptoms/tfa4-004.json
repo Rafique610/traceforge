@@ -1,0 +1,70 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_summary_title_is_the_first_product_ordered",
+   "name": "test_summary_title_is_the_first_product_ordered",
+   "location": "/reproducer/test_symptom.py:16",
+   "request": [
+    "POST /orders",
+    "GET /orders/1/total"
+   ],
+   "check": "assert shop.http.get(f\"/orders/{order['id']}/total\").json()[\"headline\"] == \"Grinder\"",
+   "left": "'Scale'",
+   "right": "'Grinder'",
+   "detail": [
+    "- Grinder",
+    "+ Scale"
+   ],
+   "source_sha256": "28ea440e9fa2762d0aeaa3125afe3bed77aa103556a02436f52ee6e9e607ca08"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_api.py::test_order_total_endpoint",
+   "name": "test_order_total_endpoint",
+   "location": "tests/test_api.py:80",
+   "request": [
+    "POST /orders",
+    "GET /orders/1/total"
+   ],
+   "check": "assert t[\"average_unit_price\"] == \"11.00\" and t[\"headline\"] == \"Mug\"",
+   "left": "('11.00'",
+   "right": "'11.00'",
+   "detail": [
+    "11.00 and 'Beans' == 'Mug'"
+   ],
+   "source_sha256": "b63be3ff4372e118f430c6fa3f79a4bf23704e9b40db906e2ec7f2bc91bf51d3"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_orders.py::test_headline_and_counts",
+   "name": "test_headline_and_counts",
+   "location": "tests/test_orders.py:35",
+   "request": [],
+   "check": "assert order_headline(items) == \"Mug\"",
+   "left": "'Beans'",
+   "right": "'Mug'",
+   "detail": [
+    "- Mug",
+    "+ Beans"
+   ],
+   "source_sha256": "b63be3ff4372e118f430c6fa3f79a4bf23704e9b40db906e2ec7f2bc91bf51d3"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 33,
+   "failed": 2
+  }
+ },
+ "sources": {
+  "reproducer": "28ea440e9fa2762d0aeaa3125afe3bed77aa103556a02436f52ee6e9e607ca08",
+  "visible": "b63be3ff4372e118f430c6fa3f79a4bf23704e9b40db906e2ec7f2bc91bf51d3"
+ },
+ "truncated": false
+}

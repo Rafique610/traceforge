@@ -1,0 +1,38 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_the_deployed_service_accepts_a_signup",
+   "name": "test_the_deployed_service_accepts_a_signup",
+   "location": "/reproducer/test_symptom.py:8",
+   "request": [
+    "POST /accounts"
+   ],
+   "check": "assert desk.http.post(\"/accounts\", json={\"name\": \"Acme\", \"plan\": \"starter\"}).status_code == 201",
+   "left": "500",
+   "right": "201",
+   "detail": [
+    "+  where 500 = <Response [500 Internal Server Error]>.status_code",
+    "+    where <Response [500 Internal Server Error]> = post('/accounts', json={'name': 'Acme', 'plan': 'starter'})",
+    "+      where post = <starlette.testclient.TestClient object at 0x...>.post"
+   ],
+   "source_sha256": "e1f9703a32324b2a7390fb3dee2825b7b7a5e39add573161343e8c1a273849ab"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 32,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "e1f9703a32324b2a7390fb3dee2825b7b7a5e39add573161343e8c1a273849ab",
+  "visible": "fb8e3d2acbcbf300631a29f323e39bba023c1a2f0aedd932840f182655e6fbba"
+ },
+ "truncated": false
+}

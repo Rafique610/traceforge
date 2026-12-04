@@ -1,0 +1,50 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_pauses_double_from_the_configured_base",
+   "name": "test_pauses_double_from_the_configured_base",
+   "location": "/reproducer/test_symptom.py:16",
+   "request": [],
+   "check": "assert waits == [0.5, 1.0, 2.0]",
+   "left": "[0.0, 1.0, 2.0]",
+   "right": "[0.5, 1.0, 2.0]",
+   "detail": [
+    "At index 0 diff: 0.0 != 0.5",
+    "Use -v to get more diff"
+   ],
+   "source_sha256": "b3785f7cb7073b2c7c8397eb0e18f0a6c89256a84e0be92bfe5173c9051f0279"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_queue.py::test_backoff_delays_double",
+   "name": "test_backoff_delays_double",
+   "location": "tests/test_queue.py:70",
+   "request": [],
+   "check": "assert sleeps == [1.0, 2.0, 4.0]",
+   "left": "[0.0, 2.0, 4.0]",
+   "right": "[1.0, 2.0, 4.0]",
+   "detail": [
+    "At index 0 diff: 0.0 != 1.0",
+    "Use -v to get more diff"
+   ],
+   "source_sha256": "c0c6fdbb821363dcc29aa84f2d770bc6ed8d98b037d329833cfed1df8714da6a"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 13,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "b3785f7cb7073b2c7c8397eb0e18f0a6c89256a84e0be92bfe5173c9051f0279",
+  "visible": "c0c6fdbb821363dcc29aa84f2d770bc6ed8d98b037d329833cfed1df8714da6a"
+ },
+ "truncated": false
+}

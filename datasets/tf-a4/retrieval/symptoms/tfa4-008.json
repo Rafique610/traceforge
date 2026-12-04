@@ -1,0 +1,55 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_each_customer_is_billed_for_its_own_calls",
+   "name": "test_each_customer_is_billed_for_its_own_calls",
+   "location": "/reproducer/test_symptom.py:7",
+   "request": [
+    "POST /accounts",
+    "POST /usage",
+    "POST /accounts/2/invoices"
+   ],
+   "check": "assert desk.line(desk.invoice(second), \"api_calls\")[\"qty\"] == 1200",
+   "left": "0",
+   "right": "1200",
+   "detail": [],
+   "source_sha256": "992d5143e737df714d6cc1541bcf1b512201f0da9c92100ebc7dbd75d4e54a5b"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_invoices.py::test_two_accounts_may_reuse_an_event_identifier",
+   "name": "test_two_accounts_may_reuse_an_event_identifier",
+   "location": "tests/test_invoices.py:20",
+   "request": [
+    "POST /accounts",
+    "POST /usage"
+   ],
+   "check": "assert use(account(), 1, event_id=\"same\").status_code == 201",
+   "left": "200",
+   "right": "201",
+   "detail": [
+    "+  where 200 = <Response [200 OK]>.status_code",
+    "+    where <Response [200 OK]> = <function use.<locals>.send at 0x...>(2, 1, event_id='same')",
+    "+      where 2 = <function account.<locals>.make at 0x...>()"
+   ],
+   "source_sha256": "19a19813780d228e4eb96ccb99372db4c1fbef808e831e498a0129f6785052bc"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 31,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "992d5143e737df714d6cc1541bcf1b512201f0da9c92100ebc7dbd75d4e54a5b",
+  "visible": "19a19813780d228e4eb96ccb99372db4c1fbef808e831e498a0129f6785052bc"
+ },
+ "truncated": false
+}

@@ -1,0 +1,101 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_small_order_pays_for_delivery",
+   "name": "test_a_small_order_pays_for_delivery",
+   "location": "/reproducer/test_symptom.py:5",
+   "request": [
+    "POST /orders",
+    "GET /orders/1/quote"
+   ],
+   "check": "assert shop.http.get(f\"/orders/{order['id']}/quote\").json()[\"shipping\"] == \"4.99\"",
+   "left": "'0.00'",
+   "right": "'4.99'",
+   "detail": [
+    "- 4.99",
+    "+ 0.00"
+   ],
+   "source_sha256": "71eb096dde11cba17ffba8b319f924fbe59ef0dd69a63b33a738568eb074c7ff"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_pricing_rules.py::test_discount_shipping_and_tax_amounts",
+   "name": "test_discount_shipping_and_tax_amounts",
+   "location": "tests/test_pricing_rules.py:71",
+   "request": [],
+   "check": "assert shipping.shipping_fee(D(\"49.99\"), D(\"4.99\"), D(\"50.00\")) == D(\"4.99\")",
+   "left": "Decimal('0.00')",
+   "right": "Decimal('4.99')",
+   "detail": [
+    "+  where Decimal('0.00') = <function shipping_fee at 0x...>(Decimal('49.99'), Decimal('4.99'), Decimal('50.00'))",
+    "+    where <function shipping_fee at 0x...> = shipping.shipping_fee",
+    "+    and   Decimal('49.99') = D('49.99')"
+   ],
+   "source_sha256": "1410974c11741cd034ebb544dc08021a85f1f483b0aa85b31577870707a1d659"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_pricing_rules.py::test_quote_chains_the_rules_with_default_settings",
+   "name": "test_quote_chains_the_rules_with_default_settings",
+   "location": "tests/test_pricing_rules.py:78",
+   "request": [],
+   "check": "assert q == {",
+   "left": "{'discount_pc...('0.00'), ...}",
+   "right": "{'discount_pc...('4.99'), ...}",
+   "detail": [
+    "Omitting 4 identical items, use -vv to show",
+    "Differing items:"
+   ],
+   "source_sha256": "1410974c11741cd034ebb544dc08021a85f1f483b0aa85b31577870707a1d659"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_pricing_rules.py::test_quote_with_coupon_and_free_shipping",
+   "name": "test_quote_with_coupon_and_free_shipping",
+   "location": "tests/test_pricing_rules.py:86",
+   "request": [],
+   "check": "assert (q[\"discount_pct\"], q[\"goods\"], q[\"shipping\"]) == (20, D(\"48.00\"), D(\"4.99\"))",
+   "left": "(20, Decimal(...cimal('0.00'))",
+   "right": "(20, Decimal(...cimal('4.99'))",
+   "detail": [
+    "At index 2 diff: Decimal('0.00') != Decimal('4.99')",
+    "Use -v to get more diff"
+   ],
+   "source_sha256": "1410974c11741cd034ebb544dc08021a85f1f483b0aa85b31577870707a1d659"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_pricing_rules.py::test_quote_endpoint_and_unknown_coupon",
+   "name": "test_quote_endpoint_and_unknown_coupon",
+   "location": "tests/test_pricing_rules.py:105",
+   "request": [
+    "GET /orders/1/quote"
+   ],
+   "check": "assert body[\"grand_total\"] == \"54.13\" and body[\"shipping\"] == \"4.99\"",
+   "left": "('49.14'",
+   "right": "'54.13'",
+   "detail": [
+    "- 54.13",
+    "+ 49.14)"
+   ],
+   "source_sha256": "1410974c11741cd034ebb544dc08021a85f1f483b0aa85b31577870707a1d659"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 31,
+   "failed": 4
+  }
+ },
+ "sources": {
+  "reproducer": "71eb096dde11cba17ffba8b319f924fbe59ef0dd69a63b33a738568eb074c7ff",
+  "visible": "1410974c11741cd034ebb544dc08021a85f1f483b0aa85b31577870707a1d659"
+ },
+ "truncated": false
+}

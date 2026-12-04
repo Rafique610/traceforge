@@ -1,0 +1,34 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_confirmed_order_sends_its_message",
+   "name": "test_a_confirmed_order_sends_its_message",
+   "location": "/reproducer/test_symptom.py:8",
+   "request": [],
+   "check": "assert [r for r in caplog.records if r.getMessage().startswith(\"email to=\")]",
+   "left": null,
+   "right": null,
+   "detail": [
+    "assert []"
+   ],
+   "source_sha256": "d7b5be6148b634f0d5d2f877c7f2deb08494227cacd2d8792afcc7bff3461aae"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 14,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "d7b5be6148b634f0d5d2f877c7f2deb08494227cacd2d8792afcc7bff3461aae",
+  "visible": "2aae2552603295b7b4181d5d4d7c405a551753d40c624c437db37ce94b676cb0"
+ },
+ "truncated": false
+}

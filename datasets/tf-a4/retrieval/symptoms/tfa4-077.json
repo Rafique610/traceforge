@@ -1,0 +1,52 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_the_confirmation_lands_where_the_worker_listens",
+   "name": "test_the_confirmation_lands_where_the_worker_listens",
+   "location": "/reproducer/test_symptom.py:7",
+   "request": [
+    "POST /orders"
+   ],
+   "check": "assert lists == [\"orders:confirm\"]",
+   "left": "['order:confirm']",
+   "right": "['orders:confirm']",
+   "detail": [
+    "At index 0 diff: 'order:confirm' != 'orders:confirm'",
+    "Use -v to get more diff"
+   ],
+   "source_sha256": "b8dd066f2cbee9cadd90808a7ced575dc1f6ad0b6499d1894fde98930e9aacf6"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_settings.py::test_defaults",
+   "name": "test_defaults",
+   "location": "tests/test_settings.py:48",
+   "request": [],
+   "check": "assert (s.db_port, s.db_pool_size, s.redis_port, s.order_queue) == (",
+   "left": "(5432, 5, 637...rder:confirm')",
+   "right": "(5432, 5, 637...ders:confirm')",
+   "detail": [
+    "At index 3 diff: 'order:confirm' != 'orders:confirm'",
+    "Use -v to get more diff"
+   ],
+   "source_sha256": "b3781a159efb75e8321dac09cf28552edc354ea14752f075f52064f5dad1c69a"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 34,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "b8dd066f2cbee9cadd90808a7ced575dc1f6ad0b6499d1894fde98930e9aacf6",
+  "visible": "b3781a159efb75e8321dac09cf28552edc354ea14752f075f52064f5dad1c69a"
+ },
+ "truncated": false
+}

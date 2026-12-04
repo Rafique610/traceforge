@@ -1,0 +1,39 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_fifteen_thousand_starter_calls",
+   "name": "test_fifteen_thousand_starter_calls",
+   "location": "/reproducer/test_symptom.py:6",
+   "request": [
+    "POST /accounts",
+    "POST /usage",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert desk.line(desk.invoice(who), \"api_calls\")[\"amt\"] == \"23.00\"",
+   "left": "'68.00'",
+   "right": "'23.00'",
+   "detail": [
+    "- 23.00",
+    "+ 68.00"
+   ],
+   "source_sha256": "8b95d7b355c2c7dbc72b2a06a1863c5babab114594446ff9155e7a26ef3adfd3"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 32,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "8b95d7b355c2c7dbc72b2a06a1863c5babab114594446ff9155e7a26ef3adfd3",
+  "visible": "5dc7cab0751da78c05a0ea13d88ef0d9cdf8824b59124fdbb355796134c11b9e"
+ },
+ "truncated": false
+}

@@ -1,0 +1,118 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_calls_past_the_free_allowance_cost_the_card_rate",
+   "name": "test_calls_past_the_free_allowance_cost_the_card_rate",
+   "location": "/reproducer/test_symptom.py:6",
+   "request": [
+    "POST /accounts",
+    "POST /usage",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert desk.line(desk.invoice(who), \"api_calls\")[\"amt\"] == \"1.00\"",
+   "left": "'4.50'",
+   "right": "'1.00'",
+   "detail": [
+    "- 1.00",
+    "+ 4.50"
+   ],
+   "source_sha256": "1958a66b41b51acb62a062e8ce9a6286d15e4534394cedd3501f7eb3c34f428d"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate[10-10.00]",
+   "name": "test_stepped_tiers_charge_each_slice_at_its_own_rate",
+   "location": "tests/test_amounts.py:23",
+   "request": [],
+   "check": "assert _amount(\"graduated\", qty) == Decimal(expected)",
+   "left": "Decimal('22.50')",
+   "right": "Decimal('15.50')",
+   "detail": [
+    "+  where Decimal('22.50') = _amount('graduated', 25)",
+    "+  and   Decimal('15.50') = Decimal('15.50')"
+   ],
+   "source_sha256": "3273918609f90bc6a97ba8fc24362a4155c5c11cd5f7dd5804d852ed43d2c343"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate[11-10.50]",
+   "name": "test_stepped_tiers_charge_each_slice_at_its_own_rate",
+   "location": "tests/test_amounts.py:23",
+   "request": [],
+   "check": "assert _amount(\"graduated\", qty) == Decimal(expected)",
+   "left": "Decimal('22.50')",
+   "right": "Decimal('15.50')",
+   "detail": [
+    "+  where Decimal('22.50') = _amount('graduated', 25)",
+    "+  and   Decimal('15.50') = Decimal('15.50')"
+   ],
+   "source_sha256": "3273918609f90bc6a97ba8fc24362a4155c5c11cd5f7dd5804d852ed43d2c343"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate[20-15.00]",
+   "name": "test_stepped_tiers_charge_each_slice_at_its_own_rate",
+   "location": "tests/test_amounts.py:23",
+   "request": [],
+   "check": "assert _amount(\"graduated\", qty) == Decimal(expected)",
+   "left": "Decimal('22.50')",
+   "right": "Decimal('15.50')",
+   "detail": [
+    "+  where Decimal('22.50') = _amount('graduated', 25)",
+    "+  and   Decimal('15.50') = Decimal('15.50')"
+   ],
+   "source_sha256": "3273918609f90bc6a97ba8fc24362a4155c5c11cd5f7dd5804d852ed43d2c343"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate[25-15.50]",
+   "name": "test_stepped_tiers_charge_each_slice_at_its_own_rate",
+   "location": "tests/test_amounts.py:23",
+   "request": [],
+   "check": "assert _amount(\"graduated\", qty) == Decimal(expected)",
+   "left": "Decimal('22.50')",
+   "right": "Decimal('15.50')",
+   "detail": [
+    "+  where Decimal('22.50') = _amount('graduated', 25)",
+    "+  and   Decimal('15.50') = Decimal('15.50')"
+   ],
+   "source_sha256": "3273918609f90bc6a97ba8fc24362a4155c5c11cd5f7dd5804d852ed43d2c343"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_invoices.py::test_totals_apply_credit_before_tax",
+   "name": "test_totals_apply_credit_before_tax",
+   "location": "tests/test_invoices.py:37",
+   "request": [
+    "POST /accounts",
+    "POST /usage",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert (inv[\"subtotal\"], inv[\"credit\"], inv[\"tax\"], inv[\"total\"]) == (",
+   "left": "('14.00', '4.....00', '12.00')",
+   "right": "('9.00', '4.0...1.00', '6.00')",
+   "detail": [
+    "At index 0 diff: '14.00' != '9.00'",
+    "Use -v to get more diff"
+   ],
+   "source_sha256": "3273918609f90bc6a97ba8fc24362a4155c5c11cd5f7dd5804d852ed43d2c343"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 27,
+   "failed": 5
+  }
+ },
+ "sources": {
+  "reproducer": "1958a66b41b51acb62a062e8ce9a6286d15e4534394cedd3501f7eb3c34f428d",
+  "visible": "3273918609f90bc6a97ba8fc24362a4155c5c11cd5f7dd5804d852ed43d2c343"
+ },
+ "truncated": false
+}

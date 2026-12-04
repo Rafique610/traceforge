@@ -1,0 +1,39 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_forty_gigabytes_of_transfer",
+   "name": "test_forty_gigabytes_of_transfer",
+   "location": "/reproducer/test_symptom.py:6",
+   "request": [
+    "POST /accounts",
+    "POST /usage",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert desk.line(desk.invoice(who), \"egress_gb\")[\"amt\"] == \"3.60\"",
+   "left": "'0.36'",
+   "right": "'3.60'",
+   "detail": [
+    "- 3.60",
+    "+ 0.36"
+   ],
+   "source_sha256": "fb603fcd54cac306f7cf10b6cef1148a453dd42cbd5d4d59f81a7e39164b11d2"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 32,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "fb603fcd54cac306f7cf10b6cef1148a453dd42cbd5d4d59f81a7e39164b11d2",
+  "visible": "0a474587f084d381c182e7ba8f393415ec9ea2cbcd520a1a5d28fa4240907891"
+ },
+ "truncated": false
+}

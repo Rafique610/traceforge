@@ -1,0 +1,61 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_promotion_code_gets_a_breakdown",
+   "name": "test_a_promotion_code_gets_a_breakdown",
+   "location": "/reproducer/test_symptom.py:6",
+   "request": [
+    "POST /orders",
+    "GET /orders/1/quote?coupon=WELCOME10"
+   ],
+   "check": "assert reply.status_code == 200",
+   "left": "500",
+   "right": "200",
+   "detail": [
+    "+  where 500 = <Response [500 Internal Server Error]>.status_code"
+   ],
+   "source_sha256": "8aa8fda8bc7be46e05959191d8e5e3eee58d18add4953ea8891d04df7d3dfb5b"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_pricing_rules.py::test_quote_with_coupon_and_free_shipping",
+   "name": "test_quote_with_coupon_and_free_shipping",
+   "location": null,
+   "request": [],
+   "check": null,
+   "left": null,
+   "right": null,
+   "detail": [],
+   "source_sha256": "6759db4c509896cb0e1a1374b3e6114e77815243509efe1b143046ae13c06c69"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_pricing_rules.py::test_quote_endpoint_and_unknown_coupon",
+   "name": "test_quote_endpoint_and_unknown_coupon",
+   "location": null,
+   "request": [],
+   "check": null,
+   "left": null,
+   "right": null,
+   "detail": [],
+   "source_sha256": "6759db4c509896cb0e1a1374b3e6114e77815243509efe1b143046ae13c06c69"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 33,
+   "failed": 2
+  }
+ },
+ "sources": {
+  "reproducer": "8aa8fda8bc7be46e05959191d8e5e3eee58d18add4953ea8891d04df7d3dfb5b",
+  "visible": "6759db4c509896cb0e1a1374b3e6114e77815243509efe1b143046ae13c06c69"
+ },
+ "truncated": true
+}

@@ -1,0 +1,48 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_an_unreachable_broker_stops_the_start_up",
+   "name": "test_an_unreachable_broker_stops_the_start_up",
+   "location": "/reproducer/test_symptom.py:11",
+   "request": [],
+   "check": "with pytest.raises(ConnectionError):",
+   "left": null,
+   "right": null,
+   "detail": [
+    "Failed: DID NOT RAISE <class 'ConnectionError'>"
+   ],
+   "source_sha256": "67474649a3bfacd84283360d59d0c0fa94de3d67c730a6913cb16203c7904d7f"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_queue.py::test_connect_gives_up_loudly",
+   "name": "test_connect_gives_up_loudly",
+   "location": "tests/test_queue.py:91",
+   "request": [],
+   "check": "with pytest.raises(ConnectionError):",
+   "left": null,
+   "right": null,
+   "detail": [
+    "Failed: DID NOT RAISE <class 'ConnectionError'>"
+   ],
+   "source_sha256": "6f56b3f5d1e123cbe136a610599ae3a36e78d60192e13965df3c4cdb8d1aa370"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 13,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "67474649a3bfacd84283360d59d0c0fa94de3d67c730a6913cb16203c7904d7f",
+  "visible": "6f56b3f5d1e123cbe136a610599ae3a36e78d60192e13965df3c4cdb8d1aa370"
+ },
+ "truncated": false
+}

@@ -1,0 +1,50 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_the_worker_dials_the_broker_it_was_given",
+   "name": "test_the_worker_dials_the_broker_it_was_given",
+   "location": "/reproducer/test_symptom.py:20",
+   "request": [],
+   "check": "assert (seen[\"host\"], seen[\"port\"]) == (\"cache.lab\", 6379)",
+   "left": "('localhost', 6380)",
+   "right": "('cache.lab', 6379)",
+   "detail": [
+    "At index 0 diff: 'localhost' != 'cache.lab'",
+    "Use -v to get more diff"
+   ],
+   "source_sha256": "dca9cfdef913c3e096bbbf3bbec37ed4c065187e5fd95b6386745779a48f6dcb"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_settings.py::test_env_overrides",
+   "name": "test_env_overrides",
+   "location": "tests/test_settings.py:30",
+   "request": [],
+   "check": "assert (s.redis_host, s.redis_port, s.order_queue, s.dead_queue) == (",
+   "left": "('lab_redis',...9', 'q9:dead')",
+   "right": "('lab_redis',...9', 'q9:dead')",
+   "detail": [
+    "At index 1 diff: 6380 != 6379",
+    "Use -v to get more diff"
+   ],
+   "source_sha256": "3469c25c4a9fe0ed60597563daf8b378f8d654b7524b64d23b60d427d270d375"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 13,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "dca9cfdef913c3e096bbbf3bbec37ed4c065187e5fd95b6386745779a48f6dcb",
+  "visible": "3469c25c4a9fe0ed60597563daf8b378f8d654b7524b64d23b60d427d270d375"
+ },
+ "truncated": false
+}

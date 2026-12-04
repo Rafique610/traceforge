@@ -1,0 +1,34 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_an_idle_queue_does_not_crash_the_worker",
+   "name": "test_an_idle_queue_does_not_crash_the_worker",
+   "location": "/reproducer/test_symptom.py:35",
+   "request": [],
+   "check": "worker.main.main()",
+   "left": null,
+   "right": null,
+   "detail": [
+    "TimeoutError: Timeout reading from socket"
+   ],
+   "source_sha256": "38d3aac44521606154097da2190d2206245c0f1485ce64e20ff613ffb23532f8"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 14,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "38d3aac44521606154097da2190d2206245c0f1485ce64e20ff613ffb23532f8",
+  "visible": "717290c28980fd8cf31d419b0aa4784fd89f1e87ebbbc9ad36615128ab4c4a05"
+ },
+ "truncated": false
+}

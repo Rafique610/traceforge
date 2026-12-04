@@ -1,0 +1,86 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_late_invoice_gets_its_reminder",
+   "name": "test_a_late_invoice_gets_its_reminder",
+   "location": "/reproducer/test_symptom.py:6",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices",
+    "POST /invoices/1/issue"
+   ],
+   "check": "assert desk.chase()[\"sent\"] == 1",
+   "left": "0",
+   "right": "1",
+   "detail": [],
+   "source_sha256": "00e1bcec05a69e0bd8de9ae3394276ac5714c562fb69bd2f89eac70e12800da5"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_reminders.py::test_one_message_per_invoice_per_day",
+   "name": "test_one_message_per_invoice_per_day",
+   "location": null,
+   "request": [],
+   "check": null,
+   "left": null,
+   "right": null,
+   "detail": [],
+   "source_sha256": "816cdeb9d2a1072415664844a061936b02aaa6bacc32cc530ec5b24656476627"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_reminders.py::test_a_short_relay_outage_is_retried",
+   "name": "test_a_short_relay_outage_is_retried",
+   "location": "tests/test_reminders.py:38",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices",
+    "POST /invoices/1/issue"
+   ],
+   "check": "assert _pass(client) == {\"sent\": 1, \"failed\": 0}",
+   "left": "{'failed': 1, 'sent': 0}",
+   "right": "{'failed': 0, 'sent': 1}",
+   "detail": [
+    "Differing items:",
+    "{'sent': 0} != {'sent': 1}"
+   ],
+   "source_sha256": "816cdeb9d2a1072415664844a061936b02aaa6bacc32cc530ec5b24656476627"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_reminders.py::test_a_long_relay_outage_leaves_the_invoice_waiting",
+   "name": "test_a_long_relay_outage_leaves_the_invoice_waiting",
+   "location": "tests/test_reminders.py:44",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices",
+    "POST /invoices/1/issue"
+   ],
+   "check": "assert _pass(client) == {\"sent\": 1, \"failed\": 0}",
+   "left": "{'failed': 1, 'sent': 0}",
+   "right": "{'failed': 0, 'sent': 1}",
+   "detail": [
+    "Differing items:",
+    "{'sent': 0} != {'sent': 1}"
+   ],
+   "source_sha256": "816cdeb9d2a1072415664844a061936b02aaa6bacc32cc530ec5b24656476627"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 29,
+   "failed": 3
+  }
+ },
+ "sources": {
+  "reproducer": "00e1bcec05a69e0bd8de9ae3394276ac5714c562fb69bd2f89eac70e12800da5",
+  "visible": "816cdeb9d2a1072415664844a061936b02aaa6bacc32cc530ec5b24656476627"
+ },
+ "truncated": true
+}

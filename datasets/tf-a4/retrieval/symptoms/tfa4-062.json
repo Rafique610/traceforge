@@ -1,0 +1,99 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_quiet_starter_month_still_owes_the_monthly_fee",
+   "name": "test_a_quiet_starter_month_still_owes_the_monthly_fee",
+   "location": "/reproducer/test_symptom.py:4",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert desk.invoice(desk.account())[\"total\"] == \"6.00\"",
+   "left": "'0.00'",
+   "right": "'6.00'",
+   "detail": [
+    "- 6.00",
+    "? ^"
+   ],
+   "source_sha256": "d7f89bac35b1409ab6725b217ce645f5ff27ca178c2201fe6915b19e0ec613e2"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_amounts.py::test_a_fee_line_comes_first_and_idle_meters_are_listed",
+   "name": "test_a_fee_line_comes_first_and_idle_meters_are_listed",
+   "location": null,
+   "request": [],
+   "check": null,
+   "left": null,
+   "right": null,
+   "detail": [],
+   "source_sha256": "68504230247147383209c2ca69c74375a8c37a4c4fa74a7017af3aeb62fd59e4"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_invoices.py::test_totals_apply_credit_before_tax",
+   "name": "test_totals_apply_credit_before_tax",
+   "location": null,
+   "request": [],
+   "check": null,
+   "left": null,
+   "right": null,
+   "detail": [],
+   "source_sha256": "68504230247147383209c2ca69c74375a8c37a4c4fa74a7017af3aeb62fd59e4"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_invoices.py::test_leftover_credit_stays_for_the_following_month",
+   "name": "test_leftover_credit_stays_for_the_following_month",
+   "location": "tests/test_invoices.py:48",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert _bill(client, acct, \"2026-10\").json()[\"credit\"] == \"5.00\"",
+   "left": "'0.00'",
+   "right": "'5.00'",
+   "detail": [
+    "- 5.00",
+    "? ^"
+   ],
+   "source_sha256": "68504230247147383209c2ca69c74375a8c37a4c4fa74a7017af3aeb62fd59e4"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_invoices.py::test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+   "name": "test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+   "location": "tests/test_invoices.py:57",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices",
+    "POST /invoices/1/cancel"
+   ],
+   "check": "assert _bill(client, acct).json()[\"credit\"] == \"2.00\"",
+   "left": "'0.00'",
+   "right": "'2.00'",
+   "detail": [
+    "- 2.00",
+    "? ^"
+   ],
+   "source_sha256": "68504230247147383209c2ca69c74375a8c37a4c4fa74a7017af3aeb62fd59e4"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 28,
+   "failed": 4
+  }
+ },
+ "sources": {
+  "reproducer": "d7f89bac35b1409ab6725b217ce645f5ff27ca178c2201fe6915b19e0ec613e2",
+  "visible": "68504230247147383209c2ca69c74375a8c37a4c4fa74a7017af3aeb62fd59e4"
+ },
+ "truncated": true
+}

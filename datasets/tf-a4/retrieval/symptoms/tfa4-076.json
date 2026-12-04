@@ -1,0 +1,49 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_the_shop_dials_the_standard_broker_port",
+   "name": "test_the_shop_dials_the_standard_broker_port",
+   "location": "/reproducer/test_symptom.py:22",
+   "request": [
+    "POST /orders"
+   ],
+   "check": "assert _dialled(shop, monkeypatch, \"2.00\")[\"port\"] == 6379",
+   "left": "6739",
+   "right": "6379",
+   "detail": [],
+   "source_sha256": "4012b22ebc711671fb82dddb03cb66f04e49861fb9a9ae698dfd7d0df6e9f3fe"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_settings.py::test_defaults",
+   "name": "test_defaults",
+   "location": "tests/test_settings.py:48",
+   "request": [],
+   "check": "assert (s.db_port, s.db_pool_size, s.redis_port, s.order_queue) == (",
+   "left": "(5432, 5, 673...ders:confirm')",
+   "right": "(5432, 5, 637...ders:confirm')",
+   "detail": [
+    "At index 2 diff: 6739 != 6379",
+    "Use -v to get more diff"
+   ],
+   "source_sha256": "ce715a3106a52779a291047d84711fed2e9273591ceb9f5ff822fae9cef0ed8c"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 34,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "4012b22ebc711671fb82dddb03cb66f04e49861fb9a9ae698dfd7d0df6e9f3fe",
+  "visible": "ce715a3106a52779a291047d84711fed2e9273591ceb9f5ff822fae9cef0ed8c"
+ },
+ "truncated": false
+}

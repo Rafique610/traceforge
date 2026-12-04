@@ -1,0 +1,52 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_an_ignored_reminder_is_repeated_the_next_day",
+   "name": "test_an_ignored_reminder_is_repeated_the_next_day",
+   "location": "/reproducer/test_symptom.py:9",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices",
+    "POST /invoices/1/issue"
+   ],
+   "check": "assert desk.chase()[\"sent\"] == 1",
+   "left": "0",
+   "right": "1",
+   "detail": [],
+   "source_sha256": "b131f2e61ce586b3a291d9a766d9edc677c181238fbd7c60c8ca58abc88e4df4"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_reminders.py::test_one_message_per_invoice_per_day",
+   "name": "test_one_message_per_invoice_per_day",
+   "location": "tests/test_reminders.py:32",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices",
+    "POST /invoices/1/issue"
+   ],
+   "check": "assert _pass(client)[\"sent\"] == 1",
+   "left": "0",
+   "right": "1",
+   "detail": [],
+   "source_sha256": "133b3464572958bfe4bb1845075e2d853541a46f115ec6fdd8fe2b0898bfce01"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 31,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "b131f2e61ce586b3a291d9a766d9edc677c181238fbd7c60c8ca58abc88e4df4",
+  "visible": "133b3464572958bfe4bb1845075e2d853541a46f115ec6fdd8fe2b0898bfce01"
+ },
+ "truncated": false
+}

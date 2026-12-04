@@ -1,0 +1,54 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_an_unknown_plan_is_refused_when_the_account_is_opened",
+   "name": "test_an_unknown_plan_is_refused_when_the_account_is_opened",
+   "location": "/reproducer/test_symptom.py:5",
+   "request": [
+    "POST /accounts"
+   ],
+   "check": "assert reply.status_code == 422",
+   "left": "201",
+   "right": "422",
+   "detail": [
+    "+  where 201 = <Response [201 Created]>.status_code"
+   ],
+   "source_sha256": "fddc94568111f9f00d6cad1d7149938260f45949118786dc40ed920de0ca2a65"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_invoices.py::test_unknown_things_and_bad_months_get_clear_codes",
+   "name": "test_unknown_things_and_bad_months_get_clear_codes",
+   "location": "tests/test_invoices.py:91",
+   "request": [
+    "POST /usage",
+    "GET /invoices/999",
+    "POST /accounts/999/invoices"
+   ],
+   "check": "assert r.status_code == 422",
+   "left": "201",
+   "right": "422",
+   "detail": [
+    "+  where 201 = <Response [201 Created]>.status_code"
+   ],
+   "source_sha256": "537b8f67ebd8a42c32713678e733214d17ee6f862a5ad5251bcd766800ad7a4d"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 31,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "fddc94568111f9f00d6cad1d7149938260f45949118786dc40ed920de0ca2a65",
+  "visible": "537b8f67ebd8a42c32713678e733214d17ee6f862a5ad5251bcd766800ad7a4d"
+ },
+ "truncated": false
+}

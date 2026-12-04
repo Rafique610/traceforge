@@ -1,0 +1,39 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_failed_reminder_is_the_one_sent_again",
+   "name": "test_a_failed_reminder_is_the_one_sent_again",
+   "location": "/reproducer/test_symptom.py:13",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices",
+    "POST /accounts/2/invoices"
+   ],
+   "check": "assert sorted(desk.mail) == sorted([first, second])",
+   "left": "[1, 1]",
+   "right": "[1, 2]",
+   "detail": [
+    "At index 1 diff: 1 != 2",
+    "Use -v to get more diff"
+   ],
+   "source_sha256": "48762a022d414b82e860347725951487ed3f540cdcbe736201b6dfe745e014f9"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 32,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "48762a022d414b82e860347725951487ed3f540cdcbe736201b6dfe745e014f9",
+  "visible": "eac0d2a98d11e055c7ca89c95c24a05a7273eec7c7de96bdb4e880f85ff498d8"
+ },
+ "truncated": false
+}

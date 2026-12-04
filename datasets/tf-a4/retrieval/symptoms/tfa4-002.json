@@ -1,0 +1,34 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_the_queued_amount_keeps_two_decimals",
+   "name": "test_the_queued_amount_keeps_two_decimals",
+   "location": "/reproducer/test_symptom.py:10",
+   "request": [
+    "POST /orders"
+   ],
+   "check": "assert json.loads(handed[-1])[\"total\"] == \"12.40\"",
+   "left": "12.4",
+   "right": "'12.40'",
+   "detail": [],
+   "source_sha256": "8b7d3e0d7e6157642f89e1e6827022c08e393c83e5032c87b16bc7f9954658a4"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 35,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "8b7d3e0d7e6157642f89e1e6827022c08e393c83e5032c87b16bc7f9954658a4",
+  "visible": "ebca74b906c9a807716a43295b00abf83d8026b3dbf08ce60d545a5a0791e58e"
+ },
+ "truncated": false
+}

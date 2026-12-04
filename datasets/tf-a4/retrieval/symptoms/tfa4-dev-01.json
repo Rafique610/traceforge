@@ -1,0 +1,38 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_tax_on_a_half_cent_amount_goes_up",
+   "name": "test_tax_on_a_half_cent_amount_goes_up",
+   "location": "/reproducer/test_symptom.py:6",
+   "request": [
+    "POST /orders",
+    "GET /orders/1/quote"
+   ],
+   "check": "assert body[\"tax\"] == \"0.43\"",
+   "left": "'0.42'",
+   "right": "'0.43'",
+   "detail": [
+    "- 0.43",
+    "?    ^"
+   ],
+   "source_sha256": "d051bc9f3e49fd273d4daa795260401dcdaaa3e51d44330ab9b4abafd184fbcf"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 35,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "d051bc9f3e49fd273d4daa795260401dcdaaa3e51d44330ab9b4abafd184fbcf",
+  "visible": "9ba4c2802a336601e715c1383e7cdef65584f6d85b618294fb4016729428dc9f"
+ },
+ "truncated": false
+}

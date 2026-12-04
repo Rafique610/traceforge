@@ -1,0 +1,58 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_three_thousand_starter_calls",
+   "name": "test_three_thousand_starter_calls",
+   "location": "/reproducer/test_symptom.py:6",
+   "request": [
+    "POST /accounts",
+    "POST /usage",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert desk.line(desk.invoice(who), \"api_calls\")[\"amt\"] == \"4.00\"",
+   "left": "'6.00'",
+   "right": "'4.00'",
+   "detail": [
+    "- 4.00",
+    "? ^"
+   ],
+   "source_sha256": "0a16e9f874eee6a3fc7c3bb862b4867ef4d8fd83bceba0d0cb063492e7bcd75a"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_invoices.py::test_totals_apply_credit_before_tax",
+   "name": "test_totals_apply_credit_before_tax",
+   "location": "tests/test_invoices.py:37",
+   "request": [
+    "POST /accounts",
+    "POST /usage",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert (inv[\"subtotal\"], inv[\"credit\"], inv[\"tax\"], inv[\"total\"]) == (",
+   "left": "('11.00', '4....1.40', '8.40')",
+   "right": "('9.00', '4.0...1.00', '6.00')",
+   "detail": [
+    "At index 0 diff: '11.00' != '9.00'",
+    "Use -v to get more diff"
+   ],
+   "source_sha256": "5e56775402e0b3921b5317d50253f0685d12ff59bca0cf4215b2dc1b1fc461b8"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 31,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "0a16e9f874eee6a3fc7c3bb862b4867ef4d8fd83bceba0d0cb063492e7bcd75a",
+  "visible": "5e56775402e0b3921b5317d50253f0685d12ff59bca0cf4215b2dc1b1fc461b8"
+ },
+ "truncated": false
+}

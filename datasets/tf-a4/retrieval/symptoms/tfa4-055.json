@@ -1,0 +1,55 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_usage_for_an_unknown_customer_is_refused",
+   "name": "test_usage_for_an_unknown_customer_is_refused",
+   "location": "/reproducer/test_symptom.py:4",
+   "request": [
+    "POST /usage"
+   ],
+   "check": "assert desk.use(4040, 7).status_code == 404",
+   "left": "201",
+   "right": "404",
+   "detail": [
+    "+  where 201 = <Response [201 Created]>.status_code",
+    "+    where <Response [201 Created]> = use(4040, 7)",
+    "+      where use = <conftest.Desk object at 0x...>.use"
+   ],
+   "source_sha256": "5929ce244b20fe1916a8e71190e70f80738b8c314e27005444c571bbe4d751f8"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_invoices.py::test_unknown_things_and_bad_months_get_clear_codes",
+   "name": "test_unknown_things_and_bad_months_get_clear_codes",
+   "location": "tests/test_invoices.py:86",
+   "request": [
+    "POST /usage"
+   ],
+   "check": "assert use(999, 1).status_code == 404",
+   "left": "201",
+   "right": "404",
+   "detail": [
+    "+  where 201 = <Response [201 Created]>.status_code",
+    "+    where <Response [201 Created]> = <function use.<locals>.send at 0x...>(999, 1)"
+   ],
+   "source_sha256": "8d7e48709f93f5ab005b1c549281ea692b77ff3218cd210e6d10066c17b1a64a"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 31,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "5929ce244b20fe1916a8e71190e70f80738b8c314e27005444c571bbe4d751f8",
+  "visible": "8d7e48709f93f5ab005b1c549281ea692b77ff3218cd210e6d10066c17b1a64a"
+ },
+ "truncated": false
+}

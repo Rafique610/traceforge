@@ -1,0 +1,35 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_the_staff_code_is_held_to_the_policy_limit",
+   "name": "test_the_staff_code_is_held_to_the_policy_limit",
+   "location": "/reproducer/test_symptom.py:9",
+   "request": [
+    "POST /orders",
+    "GET /orders/1/quote?coupon=STAFF50"
+   ],
+   "check": "assert _quote(shop, \"40.00\", coupon=\"STAFF50\").json()[\"discount_pct\"] == 30",
+   "left": "50",
+   "right": "30",
+   "detail": [],
+   "source_sha256": "dfc7cd67ba11df1ca427153601a012cb8159907c75adc29648b434cb51f4b44a"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 35,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "dfc7cd67ba11df1ca427153601a012cb8159907c75adc29648b434cb51f4b44a",
+  "visible": "f249ad36365fbb3e9ac83118c789e9dc2d9ebe37c361e5e833e97b023f24c114"
+ },
+ "truncated": false
+}

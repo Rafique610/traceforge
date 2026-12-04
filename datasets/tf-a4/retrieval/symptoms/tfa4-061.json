@@ -1,0 +1,69 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_five_team_seats_cost_five_times_the_seat_rate",
+   "name": "test_five_team_seats_cost_five_times_the_seat_rate",
+   "location": "/reproducer/test_symptom.py:6",
+   "request": [
+    "POST /accounts",
+    "POST /usage",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert desk.line(desk.invoice(who), \"seats\")[\"amt\"] == \"60.00\"",
+   "left": "'1.20'",
+   "right": "'60.00'",
+   "detail": [
+    "- 60.00",
+    "+ 1.20"
+   ],
+   "source_sha256": "604ac74cc7e470abd85a2b9c4af2eb35369cdb79e674c634e7d6e05d79d87c2f"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_amounts.py::test_half_a_cent_rounds_upward",
+   "name": "test_half_a_cent_rounds_upward",
+   "location": "tests/test_amounts.py:34",
+   "request": [],
+   "check": "assert _amount(\"flat\", 5, [{\"unit\": \"0.001\"}]) == Decimal(\"0.01\")",
+   "left": "Decimal('0.00')",
+   "right": "Decimal('0.01')",
+   "detail": [
+    "+  where Decimal('0.00') = _amount('flat', 5, [{'unit': '0.001'}])",
+    "+  and   Decimal('0.01') = Decimal('0.01')"
+   ],
+   "source_sha256": "06039845e1dcf064e4ef41a0f30de5a217949beb5bc9803ed911d0257c3252d5"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_amounts.py::test_a_fee_line_comes_first_and_idle_meters_are_listed",
+   "name": "test_a_fee_line_comes_first_and_idle_meters_are_listed",
+   "location": "tests/test_amounts.py:43",
+   "request": [],
+   "check": "assert [(r.label, r.qty, r.amt) for r in rows] == [",
+   "left": "[('base fee',...mal('12.00'))]",
+   "right": "[('base fee',...imal('0.00'))]",
+   "detail": [
+    "At index 1 diff: ('seats', 0, Decimal('12.00')) != ('seats', 0, Decimal('0.00'))",
+    "Use -v to get more diff"
+   ],
+   "source_sha256": "06039845e1dcf064e4ef41a0f30de5a217949beb5bc9803ed911d0257c3252d5"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 30,
+   "failed": 2
+  }
+ },
+ "sources": {
+  "reproducer": "604ac74cc7e470abd85a2b9c4af2eb35369cdb79e674c634e7d6e05d79d87c2f",
+  "visible": "06039845e1dcf064e4ef41a0f30de5a217949beb5bc9803ed911d0257c3252d5"
+ },
+ "truncated": false
+}

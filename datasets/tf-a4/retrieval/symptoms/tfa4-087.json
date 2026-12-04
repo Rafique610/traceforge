@@ -1,0 +1,72 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_quiet_starter_month_is_taxed_one_euro",
+   "name": "test_a_quiet_starter_month_is_taxed_one_euro",
+   "location": "/reproducer/test_symptom.py:4",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert desk.invoice(desk.account())[\"tax\"] == \"1.00\"",
+   "left": "'100.00'",
+   "right": "'1.00'",
+   "detail": [
+    "- 1.00",
+    "+ 100.00"
+   ],
+   "source_sha256": "73fb06c42b7183a773514e8edd0b5ef5e3ef1c5f013d1106426ffa2bdd419403"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+   "name": "test_the_shipped_file_supplies_rates_and_plans",
+   "location": "tests/test_configuration.py:20",
+   "request": [],
+   "check": "assert (cfg.currency, cfg.tax_rate, cfg.net_days) == (\"EUR\", Decimal(\"0.20\"), 14)",
+   "left": "('EUR', Decimal('20'), 14)",
+   "right": "('EUR', Decimal('0.20'), 14)",
+   "detail": [
+    "At index 1 diff: Decimal('20') != Decimal('0.20')",
+    "Use -v to get more diff"
+   ],
+   "source_sha256": "d636cb8b1740deb75dd926725c24a434457abd17275af7e58614ed0750f7f527"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_invoices.py::test_totals_apply_credit_before_tax",
+   "name": "test_totals_apply_credit_before_tax",
+   "location": "tests/test_invoices.py:37",
+   "request": [
+    "POST /accounts",
+    "POST /usage",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert (inv[\"subtotal\"], inv[\"credit\"], inv[\"tax\"], inv[\"total\"]) == (",
+   "left": "('9.00', '4.0...00', '105.00')",
+   "right": "('9.00', '4.0...1.00', '6.00')",
+   "detail": [
+    "At index 2 diff: '100.00' != '1.00'",
+    "Use -v to get more diff"
+   ],
+   "source_sha256": "d636cb8b1740deb75dd926725c24a434457abd17275af7e58614ed0750f7f527"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 30,
+   "failed": 2
+  }
+ },
+ "sources": {
+  "reproducer": "73fb06c42b7183a773514e8edd0b5ef5e3ef1c5f013d1106426ffa2bdd419403",
+  "visible": "d636cb8b1740deb75dd926725c24a434457abd17275af7e58614ed0750f7f527"
+ },
+ "truncated": false
+}

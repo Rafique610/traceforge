@@ -1,0 +1,58 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_dead_relay_is_reported_as_failure",
+   "name": "test_a_dead_relay_is_reported_as_failure",
+   "location": "/reproducer/test_symptom.py:8",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices",
+    "POST /invoices/1/issue"
+   ],
+   "check": "assert desk.chase() == {\"sent\": 0, \"failed\": 1}",
+   "left": "{'failed': 0, 'sent': 1}",
+   "right": "{'failed': 1, 'sent': 0}",
+   "detail": [
+    "Differing items:",
+    "{'sent': 1} != {'sent': 0}"
+   ],
+   "source_sha256": "76db969a39d17f0a1f20d552dee18934508b7bcc735189c616c90205bf1e6d56"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_reminders.py::test_a_long_relay_outage_leaves_the_invoice_waiting",
+   "name": "test_a_long_relay_outage_leaves_the_invoice_waiting",
+   "location": "tests/test_reminders.py:43",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices",
+    "POST /invoices/1/issue"
+   ],
+   "check": "assert _pass(client) == {\"sent\": 0, \"failed\": 1}",
+   "left": "{'failed': 0, 'sent': 1}",
+   "right": "{'failed': 1, 'sent': 0}",
+   "detail": [
+    "Differing items:",
+    "{'sent': 1} != {'sent': 0}"
+   ],
+   "source_sha256": "974fc2a0d563ce068d42b4cc0258a5ef8653fbc22890e4a888dba2fff8e35c7b"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 31,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "76db969a39d17f0a1f20d552dee18934508b7bcc735189c616c90205bf1e6d56",
+  "visible": "974fc2a0d563ce068d42b4cc0258a5ef8653fbc22890e4a888dba2fff8e35c7b"
+ },
+ "truncated": false
+}

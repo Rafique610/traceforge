@@ -1,0 +1,52 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_every_report_in_the_month_is_counted",
+   "name": "test_every_report_in_the_month_is_counted",
+   "location": "/reproducer/test_symptom.py:7",
+   "request": [
+    "POST /accounts",
+    "POST /usage",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert desk.line(desk.invoice(who), \"api_calls\")[\"qty\"] == 1800",
+   "left": "600",
+   "right": "1800",
+   "detail": [],
+   "source_sha256": "79b3cfee4bff83c4209b883f6bcb1ea26b644fa9c96a12931d29c29d6934d458"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_invoices.py::test_month_edges_are_half_open_in_universal_time",
+   "name": "test_month_edges_are_half_open_in_universal_time",
+   "location": "tests/test_invoices.py:30",
+   "request": [
+    "POST /accounts",
+    "POST /usage",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert _bill(client, acct).json()[\"lines\"][1][\"qty\"] == 11",
+   "left": "8",
+   "right": "11",
+   "detail": [],
+   "source_sha256": "ef846e50ebe13e9e7e40bb125ee8f7b0a1051d23aad53123cbdbd90880e3720a"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 31,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "79b3cfee4bff83c4209b883f6bcb1ea26b644fa9c96a12931d29c29d6934d458",
+  "visible": "ef846e50ebe13e9e7e40bb125ee8f7b0a1051d23aad53123cbdbd90880e3720a"
+ },
+ "truncated": false
+}

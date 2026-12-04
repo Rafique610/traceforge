@@ -1,0 +1,38 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_the_detail_total_matches_the_confirmation",
+   "name": "test_the_detail_total_matches_the_confirmation",
+   "location": "/reproducer/test_symptom.py:5",
+   "request": [
+    "POST /orders",
+    "GET /orders/1"
+   ],
+   "check": "assert shop.http.get(f\"/orders/{created['id']}\").json()[\"total\"] == created[\"total\"]",
+   "left": "'4.00'",
+   "right": "'12.00'",
+   "detail": [
+    "- 12.00",
+    "+ 4.00"
+   ],
+   "source_sha256": "5b99680a91b2189e2ae658444c83375e160a96696421356ff7d285e1eb71c0ce"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 35,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "5b99680a91b2189e2ae658444c83375e160a96696421356ff7d285e1eb71c0ce",
+  "visible": "f6c284fb9cb42e5d96decac276a16b0447971ef08218f84b370f89c9bf1d6c93"
+ },
+ "truncated": false
+}

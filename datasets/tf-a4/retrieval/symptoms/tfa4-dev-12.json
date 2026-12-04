@@ -1,0 +1,36 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_three_week_old_debt_is_chased_as_deployed",
+   "name": "test_a_three_week_old_debt_is_chased_as_deployed",
+   "location": "/reproducer/test_symptom.py:10",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices",
+    "POST /invoices/1/issue"
+   ],
+   "check": "assert desk.chase()[\"sent\"] == 1",
+   "left": "0",
+   "right": "1",
+   "detail": [],
+   "source_sha256": "36ffbe5504df5a14ac85c22d4c3761d1feb61cc8a043241d4015c1ff437e4e16"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 32,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "36ffbe5504df5a14ac85c22d4c3761d1feb61cc8a043241d4015c1ff437e4e16",
+  "visible": "15168c88ca1ab2f85a6c0d0b87be701f48b229bebe2ed577af4115187262ddb3"
+ },
+ "truncated": false
+}

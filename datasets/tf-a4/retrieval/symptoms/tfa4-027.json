@@ -1,0 +1,34 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_redelivered_job_sends_one_message",
+   "name": "test_a_redelivered_job_sends_one_message",
+   "location": "/reproducer/test_symptom.py:9",
+   "request": [],
+   "check": "assert len(sent) == 1",
+   "left": "2",
+   "right": "1",
+   "detail": [
+    "+  where 2 = len([<LogRecord: worker.emails, 20, /work/lab/worker/emails.py, 13, \"email to=%s body=%s\">, <LogRecord: worker.emails, 20, /work/lab/worker/emails.py, 13, \"email to=%s body=%s\">])"
+   ],
+   "source_sha256": "4b6b8e7563feda2349a3d719bd97a4151b02efd0cb4b17faa30583a1cb8f2cce"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 14,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "4b6b8e7563feda2349a3d719bd97a4151b02efd0cb4b17faa30583a1cb8f2cce",
+  "visible": "85d723a44961435b490527bf1dce44268fefbd0f0422d7b4d79d7372c9f59233"
+ },
+ "truncated": false
+}

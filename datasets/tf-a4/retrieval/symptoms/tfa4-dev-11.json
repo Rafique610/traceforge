@@ -1,0 +1,54 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_rate_set_for_the_deployment_is_used",
+   "name": "test_a_rate_set_for_the_deployment_is_used",
+   "location": "/reproducer/test_symptom.py:5",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert desk.invoice(desk.account())[\"tax\"] == \"0.50\"",
+   "left": "'1.00'",
+   "right": "'0.50'",
+   "detail": [
+    "- 0.50",
+    "+ 1.00"
+   ],
+   "source_sha256": "0e7eb2fdf0beb7259c7f6767b56e9e2b5f060ecb4cb3ddf93904550cf656f08d"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_configuration.py::test_the_environment_wins_over_the_file",
+   "name": "test_the_environment_wins_over_the_file",
+   "location": "tests/test_configuration.py:26",
+   "request": [],
+   "check": "assert BillingSettings().tax_rate == Decimal(\"0.07\")",
+   "left": "Decimal('0.20')",
+   "right": "Decimal('0.07')",
+   "detail": [
+    "+  where Decimal('0.20') = BillingSettings(config_file=PosixPath('/work/lab/billing/defaults.toml'), db_host='localhost', db_port=5432, db_name='...ress_gb', scheme='graduated', tiers=[Tier(up_to=50, ",
+    "+    where BillingSettings(config_file=PosixPath('/work/lab/billing/defaults.toml'), db_host='localhost', db_port=5432, db_name='...ress_gb', scheme='graduated', tiers=[Tier(up_to=50, unit=Decimal('0.",
+    "+  and   Decimal('0.07') = Decimal('0.07')"
+   ],
+   "source_sha256": "9882f444153c7e92d0ff3987b32af6df9d8174530b5766d0e6581e4c1b5cb84d"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 31,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "0e7eb2fdf0beb7259c7f6767b56e9e2b5f060ecb4cb3ddf93904550cf656f08d",
+  "visible": "9882f444153c7e92d0ff3987b32af6df9d8174530b5766d0e6581e4c1b5cb84d"
+ },
+ "truncated": false
+}

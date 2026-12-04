@@ -1,0 +1,35 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_the_worker_opens_the_shop_database",
+   "name": "test_the_worker_opens_the_shop_database",
+   "location": "/reproducer/test_symptom.py:19",
+   "request": [],
+   "check": "assert _engine_args(rig, monkeypatch)[\"url\"].database == \"shop\"",
+   "left": "'shop_db'",
+   "right": "'shop'",
+   "detail": [
+    "- shop",
+    "+ shop_db"
+   ],
+   "source_sha256": "75d18a6e07c867203f8220c38a63e1c502da9f71cd554126e12b937a27358f68"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 14,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "75d18a6e07c867203f8220c38a63e1c502da9f71cd554126e12b937a27358f68",
+  "visible": "8b3491dd504e9a7a72db284ffa5b27aca2f2c18468630ef12a83a6721b76b274"
+ },
+ "truncated": false
+}

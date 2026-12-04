@@ -1,0 +1,36 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_december_usage_is_billed",
+   "name": "test_december_usage_is_billed",
+   "location": "/reproducer/test_symptom.py:6",
+   "request": [
+    "POST /accounts",
+    "POST /usage",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert desk.line(desk.invoice(who, \"2026-12\"), \"api_calls\")[\"qty\"] == 4100",
+   "left": "0",
+   "right": "4100",
+   "detail": [],
+   "source_sha256": "010faeb2e15a84739a5b815dd5c5831174b1ff247361b9e679ea487e17e20e2d"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 32,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "010faeb2e15a84739a5b815dd5c5831174b1ff247361b9e679ea487e17e20e2d",
+  "visible": "69309ac05aa89d26a7cfbbd05b317335de608c57b212569412fbab39df20b4c1"
+ },
+ "truncated": false
+}

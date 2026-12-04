@@ -1,0 +1,65 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_code_in_small_letters_is_accepted",
+   "name": "test_a_code_in_small_letters_is_accepted",
+   "location": "/reproducer/test_symptom.py:6",
+   "request": [
+    "POST /orders",
+    "GET /orders/1/quote?coupon=welcome10"
+   ],
+   "check": "assert reply.status_code == 200",
+   "left": "404",
+   "right": "200",
+   "detail": [
+    "+  where 404 = <Response [404 Not Found]>.status_code"
+   ],
+   "source_sha256": "c560462b85b7c96dd3e2fd1eeb82bcd24798eb65afb79abbaa354ac91fdc5377"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_pricing_rules.py::test_coupon_codes_parse_case_insensitively",
+   "name": "test_coupon_codes_parse_case_insensitively",
+   "location": "tests/test_pricing_rules.py:57",
+   "request": [],
+   "check": "assert coupons.discount_pct(\"welcome10 \", codes, 30, FAR, date(2026, 1, 1)) == 10",
+   "left": null,
+   "right": null,
+   "detail": [
+    "app.coupons.UnknownCoupon: welcome10"
+   ],
+   "source_sha256": "df6464c4aa0de5cc0194847c8a1b5ff7cf24bd70cba3879bb52d2b45fbd71d16"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_pricing_rules.py::test_quote_with_coupon_and_free_shipping",
+   "name": "test_quote_with_coupon_and_free_shipping",
+   "location": "tests/test_pricing_rules.py:85",
+   "request": [],
+   "check": "q = quote([line(\"30.00\", 2)], \"bulk20\", today=date(2026, 6, 1), settings=rules())",
+   "left": null,
+   "right": null,
+   "detail": [
+    "app.coupons.UnknownCoupon: bulk20"
+   ],
+   "source_sha256": "df6464c4aa0de5cc0194847c8a1b5ff7cf24bd70cba3879bb52d2b45fbd71d16"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 33,
+   "failed": 2
+  }
+ },
+ "sources": {
+  "reproducer": "c560462b85b7c96dd3e2fd1eeb82bcd24798eb65afb79abbaa354ac91fdc5377",
+  "visible": "df6464c4aa0de5cc0194847c8a1b5ff7cf24bd70cba3879bb52d2b45fbd71d16"
+ },
+ "truncated": false
+}

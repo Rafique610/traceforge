@@ -1,0 +1,78 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_queued_confirmation_confirms_the_order",
+   "name": "test_a_queued_confirmation_confirms_the_order",
+   "location": "/reproducer/test_symptom.py:7",
+   "request": [],
+   "check": "assert rig.status(31) == \"confirmed\"",
+   "left": "'pending'",
+   "right": "'confirmed'",
+   "detail": [
+    "- confirmed",
+    "+ pending"
+   ],
+   "source_sha256": "4d3fecc41ea39b18c96e139fb8aa4c6ffe93861649d79dcfdd5728ffdebc60a3"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_queue.py::test_consume_one_job",
+   "name": "test_consume_one_job",
+   "location": "tests/test_queue.py:16",
+   "request": [],
+   "check": "assert taken",
+   "left": null,
+   "right": null,
+   "detail": [
+    "assert False"
+   ],
+   "source_sha256": "2e59911e66fed0999680ef8879b38ee2e13d24d3a9e242268d4646e88d15b080"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+   "name": "test_failing_job_retries_three_times_then_dead_letters",
+   "location": "tests/test_queue.py:43",
+   "request": [],
+   "check": "assert len(calls) == 4  # first try + 3 retries",
+   "left": "0",
+   "right": "4",
+   "detail": [
+    "+  where 0 = len([])"
+   ],
+   "source_sha256": "2e59911e66fed0999680ef8879b38ee2e13d24d3a9e242268d4646e88d15b080"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+   "name": "test_malformed_payload_is_dead_lettered",
+   "location": "tests/test_queue.py:59",
+   "request": [],
+   "check": "assert redis_fake.lists[settings.dead_queue] == [\"not json\"]",
+   "left": "['orders:confirm']",
+   "right": "['not json']",
+   "detail": [
+    "At index 0 diff: 'orders:confirm' != 'not json'",
+    "Use -v to get more diff"
+   ],
+   "source_sha256": "2e59911e66fed0999680ef8879b38ee2e13d24d3a9e242268d4646e88d15b080"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 11,
+   "failed": 3
+  }
+ },
+ "sources": {
+  "reproducer": "4d3fecc41ea39b18c96e139fb8aa4c6ffe93861649d79dcfdd5728ffdebc60a3",
+  "visible": "2e59911e66fed0999680ef8879b38ee2e13d24d3a9e242268d4646e88d15b080"
+ },
+ "truncated": false
+}

@@ -1,0 +1,35 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_local_worker_dials_the_local_broker",
+   "name": "test_a_local_worker_dials_the_local_broker",
+   "location": "/reproducer/test_symptom.py:20",
+   "request": [],
+   "check": "assert _dialled(rig, monkeypatch)[\"host\"] == \"localhost\"",
+   "left": "'broker'",
+   "right": "'localhost'",
+   "detail": [
+    "- localhost",
+    "+ broker"
+   ],
+   "source_sha256": "dd5564582487ed159ee94ff0e1eb855f27ecf56c8f3f3943b32fbec9cacd0e31"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 14,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "dd5564582487ed159ee94ff0e1eb855f27ecf56c8f3f3943b32fbec9cacd0e31",
+  "visible": "7c2357a1e8b1ec702aa1af3e8342af42984e04c9d41c6c9d597131239d1bc16c"
+ },
+ "truncated": false
+}

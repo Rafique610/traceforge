@@ -1,0 +1,54 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_part_cent_of_a_half_or_more_counts_as_a_cent",
+   "name": "test_a_part_cent_of_a_half_or_more_counts_as_a_cent",
+   "location": "/reproducer/test_symptom.py:6",
+   "request": [
+    "POST /accounts",
+    "POST /usage",
+    "POST /accounts/1/invoices"
+   ],
+   "check": "assert desk.line(desk.invoice(who), \"api_calls\")[\"amt\"] == \"3.71\"",
+   "left": "'3.70'",
+   "right": "'3.71'",
+   "detail": [
+    "- 3.71",
+    "?    ^"
+   ],
+   "source_sha256": "208f78db4afad3e79571158559b5d68d7457a182a8ad75dbf2959cbd92983180"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_amounts.py::test_half_a_cent_rounds_upward",
+   "name": "test_half_a_cent_rounds_upward",
+   "location": "tests/test_amounts.py:34",
+   "request": [],
+   "check": "assert _amount(\"flat\", 5, [{\"unit\": \"0.001\"}]) == Decimal(\"0.01\")",
+   "left": "Decimal('0.00')",
+   "right": "Decimal('0.01')",
+   "detail": [
+    "+  where Decimal('0.00') = _amount('flat', 5, [{'unit': '0.001'}])",
+    "+  and   Decimal('0.01') = Decimal('0.01')"
+   ],
+   "source_sha256": "51244407201f3778d36d6b97b6c6d3b86bf353e6a7eb02636b5230af1d2e9b92"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 31,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "208f78db4afad3e79571158559b5d68d7457a182a8ad75dbf2959cbd92983180",
+  "visible": "51244407201f3778d36d6b97b6c6d3b86bf353e6a7eb02636b5230af1d2e9b92"
+ },
+ "truncated": false
+}

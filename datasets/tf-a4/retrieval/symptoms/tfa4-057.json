@@ -1,0 +1,53 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_the_bulk_code_takes_a_fifth_off",
+   "name": "test_the_bulk_code_takes_a_fifth_off",
+   "location": "/reproducer/test_symptom.py:5",
+   "request": [
+    "POST /orders",
+    "GET /orders/1/quote?coupon=bulk20"
+   ],
+   "check": "assert shop.http.get(f\"/orders/{order['id']}/quote?coupon=bulk20\").json()[\"goods\"] == \"20.40\"",
+   "left": "'24.00'",
+   "right": "'20.40'",
+   "detail": [
+    "- 20.40",
+    "+ 24.00"
+   ],
+   "source_sha256": "41413c4764ad570b3b88974325445992dd5c90b2a23650031a8f49c86e7adc13"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_pricing_rules.py::test_quote_with_coupon_and_free_shipping",
+   "name": "test_quote_with_coupon_and_free_shipping",
+   "location": "tests/test_pricing_rules.py:86",
+   "request": [],
+   "check": "assert (q[\"discount_pct\"], q[\"goods\"], q[\"shipping\"]) == (20, D(\"48.00\"), D(\"4.99\"))",
+   "left": "(3, Decimal('...cimal('0.00'))",
+   "right": "(20, Decimal(...cimal('4.99'))",
+   "detail": [
+    "At index 0 diff: 3 != 20",
+    "Use -v to get more diff"
+   ],
+   "source_sha256": "2905e2e7f31723e0a2e6cd05d8bbc72c0e4bb01e12b0a83fed39e867e588825f"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 34,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "41413c4764ad570b3b88974325445992dd5c90b2a23650031a8f49c86e7adc13",
+  "visible": "2905e2e7f31723e0a2e6cd05d8bbc72c0e4bb01e12b0a83fed39e867e588825f"
+ },
+ "truncated": false
+}

@@ -1,0 +1,39 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_cancelling_keeps_the_rest_of_the_balance",
+   "name": "test_cancelling_keeps_the_rest_of_the_balance",
+   "location": "/reproducer/test_symptom.py:7",
+   "request": [
+    "POST /accounts",
+    "POST /accounts/1/invoices",
+    "POST /invoices/1/cancel"
+   ],
+   "check": "assert desk.invoice(who, \"2026-12\")[\"credit\"] == \"4.00\"",
+   "left": "'0.00'",
+   "right": "'4.00'",
+   "detail": [
+    "- 4.00",
+    "? ^"
+   ],
+   "source_sha256": "0aaa7740332f668dae76d20d984e5aeccf490a678c5642f423620ea5910e13dd"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 32,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "0aaa7740332f668dae76d20d984e5aeccf490a678c5642f423620ea5910e13dd",
+  "visible": "c450e523e8581bc4a33c06385181ddab12a30f0e558f62b95fa14fbdeb4de8dc"
+ },
+ "truncated": false
+}

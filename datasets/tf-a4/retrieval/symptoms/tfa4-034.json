@@ -1,0 +1,35 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_the_rejection_warning_states_the_request_and_the_shelf",
+   "name": "test_the_rejection_warning_states_the_request_and_the_shelf",
+   "location": "/reproducer/test_symptom.py:10",
+   "request": [],
+   "check": "assert \"wanted 9, 4 left\" in caplog.text",
+   "left": null,
+   "right": null,
+   "detail": [
+    "AssertionError: assert 'wanted 9, 4 left' in 'WARNING  app.orders:orders.py:35 order rejected: product 1: wanted 4, 9 left\\n'",
+    "+  where 'WARNING  app.orders:orders.py:35 order rejected: product 1: wanted 4, 9 left\\n' = <_pytest.logging.LogCaptureFixture object at 0x...>.text"
+   ],
+   "source_sha256": "4af0078a9814b324e1898efa4c64e4c51b94fb53ff0bcde71b247a23eaa46708"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 35,
+   "failed": 0
+  }
+ },
+ "sources": {
+  "reproducer": "4af0078a9814b324e1898efa4c64e4c51b94fb53ff0bcde71b247a23eaa46708",
+  "visible": "325a4ad5fe9991669fdb9716cc3b65abec93cb23b86475bcd66cc3761c104d12"
+ },
+ "truncated": false
+}

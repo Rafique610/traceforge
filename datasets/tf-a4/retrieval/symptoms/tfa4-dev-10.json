@@ -1,0 +1,54 @@
+{
+ "status": "ok",
+ "items": [
+  {
+   "suite": "reproducer",
+   "test_id": "test_symptom.py::test_a_basket_above_the_advertised_amount_ships_free",
+   "name": "test_a_basket_above_the_advertised_amount_ships_free",
+   "location": "/reproducer/test_symptom.py:5",
+   "request": [
+    "POST /orders",
+    "GET /orders/1/quote"
+   ],
+   "check": "assert shop.http.get(f\"/orders/{order['id']}/quote\").json()[\"shipping\"] == \"0.00\"",
+   "left": "'4.99'",
+   "right": "'0.00'",
+   "detail": [
+    "- 0.00",
+    "+ 4.99"
+   ],
+   "source_sha256": "0614f102430a66dcbc472005a6488388f4a8f7707ce14468d14cfd3236f9350a"
+  },
+  {
+   "suite": "visible",
+   "test_id": "tests/test_pricing_rules.py::test_discount_shipping_and_tax_amounts",
+   "name": "test_discount_shipping_and_tax_amounts",
+   "location": "tests/test_pricing_rules.py:72",
+   "request": [],
+   "check": "assert shipping.shipping_fee(D(\"50.00\"), D(\"4.99\"), D(\"50.00\")) == D(\"0.00\")",
+   "left": "Decimal('4.99')",
+   "right": "Decimal('0.00')",
+   "detail": [
+    "+  where Decimal('4.99') = <function shipping_fee at 0x...>(Decimal('50.00'), Decimal('4.99'), Decimal('50.00'))",
+    "+    where <function shipping_fee at 0x...> = shipping.shipping_fee",
+    "+    and   Decimal('50.00') = D('50.00')"
+   ],
+   "source_sha256": "85fa6a759ec8d33740388c0e99b67f643ae50a633e504d200010c4c3b419d10c"
+  }
+ ],
+ "counts": {
+  "reproducer": {
+   "passed": 0,
+   "failed": 1
+  },
+  "visible": {
+   "passed": 34,
+   "failed": 1
+  }
+ },
+ "sources": {
+  "reproducer": "0614f102430a66dcbc472005a6488388f4a8f7707ce14468d14cfd3236f9350a",
+  "visible": "85fa6a759ec8d33740388c0e99b67f643ae50a633e504d200010c4c3b419d10c"
+ },
+ "truncated": false
+}
