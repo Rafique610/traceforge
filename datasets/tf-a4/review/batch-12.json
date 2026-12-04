@@ -1,0 +1,42 @@
+[
+ {
+  "case_id": "tfa4-108",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "semantic",
+  "bias_justification": "'money unit reads eur' describes the currency value; lexical 0.0",
+  "note": "Config: compose BILLING_CURRENCY EUR -> eur, overriding the file. config_precedence (production vs test desk differ by source) and vocabulary_mismatch hold. Graph distance is none because codeintel does not link compose variables or the defaults file to their readers; graph tags judged from the code."
+ },
+ {
+  "case_id": "tfa4-109",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "the ValidationError plus 'test desk with the shipped file works' point at a deployment override",
+  "note": "Config: compose BILLING_GRACE_DAYS '5' -> '5d'. config_precedence and generic_error hold; pair c-service-wide-500 with tfa4-089 holds (same service-wide 500, different key and source). Graph distance is none because codeintel does not link compose variables or the defaults file to their readers; graph tags judged from the code."
+ },
+ {
+  "case_id": "tfa4-110",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "semantic",
+  "bias_justification": "'two days earlier ... file still says five days' describes an override that is not applied",
+  "note": "Config: compose variable renamed GRACE_DAYS (no BILLING_ prefix), so the default 3 applies. config_precedence, misleading_semantic and state_boundary_async hold. Graph distance is none because codeintel does not link compose variables or the defaults file to their readers; graph tags judged from the code."
+ },
+ {
+  "case_id": "tfa4-111",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "the ValidationError about the database login points at the settings model",
+  "note": "Config: billing env_prefix BILLING_ -> BILL_, so deployment variables are ignored. config_precedence, test_link_toward (visible test_another_file_can_be_chosen fails) and generic_error hold. Graph distance is none because codeintel does not link compose variables or the defaults file to their readers; graph tags judged from the code."
+ },
+ {
+  "case_id": "tfa4-112",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "combination",
+  "bias_justification": "'unknown plan' and 'no tax' together, with 'the file is present in the image', point at the defaults file lookup",
+  "note": "Config: DEFAULT_FILE defaults.toml -> default.toml, so the shipped rates are never loaded and code defaults win. config_precedence (same reading as tfa4-088), misleading_semantic hold; pair c-plan-unknown with tfa4-104 holds (same 422, different cause). Graph distance is none because codeintel does not link compose variables or the defaults file to their readers; graph tags judged from the code."
+ }
+]

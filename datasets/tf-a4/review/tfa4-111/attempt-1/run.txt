@@ -1,0 +1,8 @@
+{"case_id": "tfa4-111", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.5, "graph_distance": null, "semantic_similarity": 0.33}
+broken_reproducer [(0, 1, None, ['test_a_signup_works_with_the_usual_variables']), (0, 1, None, ['test_a_signup_works_with_the_usual_variables']), (0, 1, None, ['test_a_signup_works_with_the_usual_variables'])]
+broken_hidden [(0, 1, None, ['test_a_payment_term_from_the_environment_is_used'])]
+broken_visible [(28, 4, None, ['test_another_file_can_be_chosen', 'test_login_details_are_required_and_not_printed', 'test_the_environment_wins_over_the_file', 'test_the_shipped_file_supplies_rates_and_plans'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_visible [(32, 0, None, [])]
+review exit=0
