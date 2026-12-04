@@ -12,7 +12,8 @@ scored. ADR 0004 §4.1a records the decision; this page is the how-to.
 | Graph-only | Ruhan | independent baseline (`retrieval/pure_graph.py`) |
 | Final hybrid | Rafique builds it; Claude integrates and evaluates it | Semantic Anchor Discovery → Hierarchical → Graph-Guided → Evidence-Based Ranking → Diagnosis/Abstention |
 
-The old 2×2 (L0/G0/L1/G1) is withdrawn (ADR 0004 §6). Claude does not re-run the three baselines.
+The old 2×2 (L0/G0/L1/G1) is withdrawn (ADR 0004 §6). On 4–5 Dec Ruhan delegated the three
+baseline runs to Claude (`scripts/tfa4_run_baselines.py`; results in `results/a4_retrieval/`).
 
 ## Inputs (identical for all four methods)
 

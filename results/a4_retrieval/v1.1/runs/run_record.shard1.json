@@ -1,0 +1,15 @@
+{
+ "version": "v1.1",
+ "shard": "1/3",
+ "commit": "a6813c530771e76481a3256802b69833d463ded5",
+ "k": 10,
+ "machine": "DESKTOP-AVCNP2A",
+ "methods": {
+  "bm25": "rank_bm25.BM25Okapi, retrieval.lexical.tokenize, test chunks excluded",
+  "embedding": "RET-SEM (retrieval_next DenseRetriever, jina-embeddings-v2-base-code via Ollama)",
+  "graph": "RET-GRAPH (retrieval.pure_graph); anchors from the condition's evidence in structured form (same content as the query text)"
+ },
+ "started": "2026-12-05T01:31:41",
+ "cases": 51,
+ "finished": "2026-12-05T01:41:24"
+}
