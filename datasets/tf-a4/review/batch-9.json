@@ -1,0 +1,85 @@
+[
+ {
+  "case_id": "tfa4-078",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "combination",
+  "bias_justification": "'order queue unavailable' plus the pydantic ValidationError for Settings point at configuration",
+  "note": "Config: env_prefix SHOP_ added to the shop Settings, so deployment variables are ignored. config_precedence, graph_misleads (the broker answers pings, so the queue path looks healthy) and generic_error hold. Graph distance is none because codeintel does not link settings to their readers; graph tags judged from the code."
+ },
+ {
+  "case_id": "tfa4-079",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "the log names host 'broker' and the redis host",
+  "note": "Config: worker redis_host localhost -> broker. config_precedence and ambiguous_evidence (DNS, compose or default) hold. Graph distance is none because codeintel does not link settings to their readers; graph tags judged from the code."
+ },
+ {
+  "case_id": "tfa4-080",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "the log shows the queue name with a trailing space",
+  "note": "Config: worker order_queue gets a trailing space. config_precedence, test_link_toward (visible contract-defaults test fails) and graph_misleads (the log says the worker consumes, pointing away from the key) hold. Graph distance is none because codeintel does not link settings to their readers; graph tags judged from the code."
+ },
+ {
+  "case_id": "tfa4-081",
+  "attempt": 1,
+  "status": "REJECT",
+  "bias_label": "lexical",
+  "bias_justification": "log 'retry attempt 17 failed' names the retry mechanism",
+  "note": "Config: max_retries 3 -> 30; reproduces, gold fix clean, test_link_toward holds. shared_utility does not hold: max_retries is read by one caller only (consume_once); it flows into the shared with_backoff helper, but the faulty item itself is not shared. Graph distance is none because codeintel does not link settings to their readers; graph tags judged from the code.",
+  "rejection_reason": "Challenge tag false: shared_utility needs the fault to sit in something several callers use (ADR 0004 \u00a73.3). max_retries is read only by consume_once; with_backoff is shared but correct. Fix: replace the tag (only test_link_toward remains, so \u00a73.2 also fails)."
+ },
+ {
+  "case_id": "tfa4-082",
+  "attempt": 1,
+  "status": "REJECT",
+  "bias_label": "semantic",
+  "bias_justification": "'dies immediately instead of waiting' describes zero connect attempts",
+  "note": "Config: connect_attempts 10 -> 0; reproduces, gold fix clean, state_boundary_async holds. shared_utility does not hold: connect_attempts is read by one caller only (connect_with_retry); it flows into the shared with_backoff helper, but the faulty item itself is not shared. Graph distance is none because codeintel does not link settings to their readers; graph tags judged from the code.",
+  "rejection_reason": "Challenge tag false: shared_utility needs the fault to sit in something several callers use (ADR 0004 \u00a73.3). connect_attempts is read only by connect_with_retry; with_backoff is shared but correct. Fix: replace the tag (only state_boundary_async remains, so \u00a73.2 also fails)."
+ },
+ {
+  "case_id": "tfa4-083",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "'database ... clients' plus the FATAL log point at the pool size setting",
+  "note": "Config: worker db_pool_size 2 -> 200. identifier_overlap and graph_leads_to_cause (by judgement: make the engine from settings) hold. Graph distance is none because codeintel does not link settings to their readers; graph tags judged from the code."
+ },
+ {
+  "case_id": "tfa4-084",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "the log names database 'shop_db', the db_name value",
+  "note": "Config: worker db_name shop -> shop_db. decoy_function holds (db_user and db_host are near-duplicate settings, correct); indirect_dependency holds; pair c-wrong-database with tfa4-040 holds (same symptom, code cause). Graph distance is none because codeintel does not link settings to their readers; graph tags judged from the code."
+ },
+ {
+  "case_id": "tfa4-085",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "the ValidationError about missing fields points at the settings model",
+  "note": "Config: env_prefix WORKER_ added to the worker settings. config_precedence and test_link_toward (visible contract-defaults test fails) hold. Graph distance is none because codeintel does not link settings to their readers; graph tags judged from the code."
+ },
+ {
+  "case_id": "tfa4-086",
+  "attempt": 1,
+  "status": "REJECT",
+  "bias_label": "lexical",
+  "bias_justification": "the log 'failed after -1 retries' shows the bad value",
+  "note": "Config: max_retries -> -1; reproduces, gold fix clean. generic_error and misleading_semantic ('AssertionError: unreachable' suggests a code bug) hold. shared_utility does not hold: max_retries is read by one caller only (consume_once); it flows into the shared with_backoff helper, but the faulty item itself is not shared. Graph distance is none because codeintel does not link settings to their readers; graph tags judged from the code.",
+  "rejection_reason": "Challenge tag false: shared_utility needs the fault to sit in something several callers use (ADR 0004 \u00a73.3). max_retries is read only by consume_once; with_backoff is shared but correct. Fix: replace the tag (or drop it; two others remain)."
+ },
+ {
+  "case_id": "tfa4-087",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "'Tax' plus the 100x figure point at the tax rate",
+  "note": "Config: billing tax_rate 0.20 -> 20. identifier_overlap, decoy_function (tax_on is a near-duplicate name, correct) and graph_leads_to_cause (by judgement) hold. Graph distance is none because codeintel does not link settings to their readers; graph tags judged from the code."
+ }
+]

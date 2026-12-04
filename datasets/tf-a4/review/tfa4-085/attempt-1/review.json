@@ -1,0 +1,125 @@
+{
+  "case_id": "tfa4-085",
+  "manifest_sha256": "8d999a495f4231846b46dbcc20e3fa7c189fb85bb85cd418cac864c95c0ff050",
+  "base_sha_recorded": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "base_sha_now": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_tree_equals_clean": true,
+  "gold_tree_diffs": [],
+  "broken_reproducer": [
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_the_worker_starts_with_its_usual_variables"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_the_worker_starts_with_its_usual_variables"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_the_worker_starts_with_its_usual_variables"
+      ]
+    }
+  ],
+  "broken_hidden": [
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_list_name_from_the_environment_is_used"
+      ]
+    }
+  ],
+  "broken_visible": [
+    {
+      "passed": 12,
+      "failed": 2,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_defaults_match_the_api_contract",
+        "test_env_overrides"
+      ]
+    }
+  ],
+  "gold_reproducer": [
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_hidden": [
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_visible": [
+    {
+      "passed": 14,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "partial_fixes": [],
+  "sandbox_ok": true,
+  "lexical_overlap": 0.5,
+  "graph_distance": null,
+  "graph_anchors": [
+    "func:main.py::main",
+    "func:tests/conftest.py::FakeRedis.lpush"
+  ],
+  "graph_gold_nodes": [],
+  "semantic_similarity": 0.47
+}

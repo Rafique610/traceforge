@@ -1,0 +1,127 @@
+{
+  "case_id": "tfa4-086",
+  "manifest_sha256": "ccde5b1a20285d38813549102be6569197ca11e7f18b05bacda172dc3f3f4b1c",
+  "base_sha_recorded": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "base_sha_now": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_tree_equals_clean": true,
+  "gold_tree_diffs": [],
+  "broken_reproducer": [
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_healthy_order_gets_confirmed"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_healthy_order_gets_confirmed"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_healthy_order_gets_confirmed"
+      ]
+    }
+  ],
+  "broken_hidden": [
+    {
+      "passed": 0,
+      "failed": 2,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_healthy_job_is_not_parked",
+        "test_one_blip_is_retried"
+      ]
+    }
+  ],
+  "broken_visible": [
+    {
+      "passed": 11,
+      "failed": 3,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_consume_one_job",
+        "test_defaults_match_the_api_contract",
+        "test_failing_job_retries_three_times_then_dead_letters"
+      ]
+    }
+  ],
+  "gold_reproducer": [
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_hidden": [
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_visible": [
+    {
+      "passed": 14,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "partial_fixes": [],
+  "sandbox_ok": true,
+  "lexical_overlap": 0.5,
+  "graph_distance": null,
+  "graph_anchors": [
+    "func:main.py::main",
+    "func:tests/conftest.py::FakeRedis.lpush"
+  ],
+  "graph_gold_nodes": [],
+  "semantic_similarity": 0.141
+}

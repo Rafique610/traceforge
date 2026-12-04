@@ -1,0 +1,8 @@
+{"case_id": "tfa4-081", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.25, "graph_distance": null, "semantic_similarity": 0.162}
+broken_reproducer [(0, 1, None, ['test_a_job_failing_four_times_is_parked']), (0, 1, None, ['test_a_job_failing_four_times_is_parked']), (0, 1, None, ['test_a_job_failing_four_times_is_parked'])]
+broken_hidden [(0, 2, None, ['test_six_failures_leave_the_order_pending', 'test_the_give_up_message_names_three_retries'])]
+broken_visible [(12, 2, None, ['test_defaults_match_the_api_contract', 'test_failing_job_retries_three_times_then_dead_letters'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(14, 0, None, [])]
+review exit=0

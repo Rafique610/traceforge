@@ -1,0 +1,8 @@
+{"case_id": "tfa4-079", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.75, "graph_distance": null, "semantic_similarity": 0.632}
+broken_reproducer [(0, 1, None, ['test_a_local_worker_dials_the_local_broker']), (0, 1, None, ['test_a_local_worker_dials_the_local_broker']), (0, 1, None, ['test_a_local_worker_dials_the_local_broker'])]
+broken_hidden [(0, 1, None, ['test_the_default_broker_address_is_loopback'])]
+broken_visible [(14, 0, None, [])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_visible [(14, 0, None, [])]
+review exit=0

@@ -1,0 +1,8 @@
+{"case_id": "tfa4-078", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.33, "graph_distance": null, "semantic_similarity": 0.297}
+broken_reproducer [(0, 1, None, ['test_an_order_is_accepted_with_the_usual_variables']), (0, 1, None, ['test_an_order_is_accepted_with_the_usual_variables']), (0, 1, None, ['test_an_order_is_accepted_with_the_usual_variables'])]
+broken_hidden [(0, 2, None, ['test_a_quote_reads_the_usual_variables', 'test_the_reorder_report_answers'])]
+broken_visible [(30, 5, None, ['test_defaults', 'test_loads_from_env', 'test_low_stock_endpoint', 'test_password_is_not_in_repr', 'test_quote_endpoint_and_unknown_coupon'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(35, 0, None, [])]
+review exit=0

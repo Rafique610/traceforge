@@ -1,0 +1,8 @@
+{"case_id": "tfa4-085", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.5, "graph_distance": null, "semantic_similarity": 0.47}
+broken_reproducer [(0, 1, None, ['test_the_worker_starts_with_its_usual_variables']), (0, 1, None, ['test_the_worker_starts_with_its_usual_variables']), (0, 1, None, ['test_the_worker_starts_with_its_usual_variables'])]
+broken_hidden [(0, 1, None, ['test_a_list_name_from_the_environment_is_used'])]
+broken_visible [(12, 2, None, ['test_defaults_match_the_api_contract', 'test_env_overrides'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_visible [(14, 0, None, [])]
+review exit=0

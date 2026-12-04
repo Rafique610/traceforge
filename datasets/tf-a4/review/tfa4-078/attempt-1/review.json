@@ -1,0 +1,128 @@
+{
+  "case_id": "tfa4-078",
+  "manifest_sha256": "a3d731f328b75d06098ae41cde9ef33c99f31cea12aaa2f822573d7990427c64",
+  "base_sha_recorded": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "base_sha_now": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "gold_tree_equals_clean": true,
+  "gold_tree_diffs": [],
+  "broken_reproducer": [
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_an_order_is_accepted_with_the_usual_variables"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_an_order_is_accepted_with_the_usual_variables"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_an_order_is_accepted_with_the_usual_variables"
+      ]
+    }
+  ],
+  "broken_hidden": [
+    {
+      "passed": 0,
+      "failed": 2,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_quote_reads_the_usual_variables",
+        "test_the_reorder_report_answers"
+      ]
+    }
+  ],
+  "broken_visible": [
+    {
+      "passed": 30,
+      "failed": 5,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_defaults",
+        "test_loads_from_env",
+        "test_low_stock_endpoint",
+        "test_password_is_not_in_repr",
+        "test_quote_endpoint_and_unknown_coupon"
+      ]
+    }
+  ],
+  "gold_reproducer": [
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_hidden": [
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_visible": [
+    {
+      "passed": 35,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "partial_fixes": [],
+  "sandbox_ok": true,
+  "lexical_overlap": 0.33,
+  "graph_distance": null,
+  "graph_anchors": [
+    "func:app/routes/orders.py::create_order"
+  ],
+  "graph_gold_nodes": [],
+  "semantic_similarity": 0.297
+}
