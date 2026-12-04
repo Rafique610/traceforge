@@ -1,0 +1,83 @@
+[
+ {
+  "case_id": "tfa4-098",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "the trace names UnknownScheme: flatrate, pointing at the scheme key",
+  "note": "Config: team seats scheme flat -> flatrate. dynamic_relationship (registry lookup), generic_error and graph_misleads (the trace surfaces in the schemes package, the fault is in the rate file) hold. Graph distance is none because codeintel does not link the rate file or compose variables to their readers; graph tags judged from the code."
+ },
+ {
+  "case_id": "tfa4-099",
+  "attempt": 1,
+  "status": "REJECT",
+  "bias_label": "lexical",
+  "bias_justification": "'storage line ... label' points at the storage meter key",
+  "note": "Config: team meter storage_gb -> storage. Reproduces, gold fix clean; identifier_overlap holds. config_precedence does not: the shipped file has a wrong key and no other source is involved (same reading as tfa4-094). Graph distance is none because codeintel does not link the rate file or compose variables to their readers; graph tags judged from the code.",
+  "rejection_reason": "Challenge tag false: config_precedence needs the fault to depend on which configuration source wins (ADR 0004 \u00a73.3); the shipped rate file simply names the wrong meter. Only identifier_overlap remains, so \u00a73.2 also fails. Fix: replace the tag."
+ },
+ {
+  "case_id": "tfa4-100",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "semantic",
+  "bias_justification": "'mid-sized pay more per gigabyte than small' describes swapped tier rates",
+  "note": "Config: team storage tier rates swapped. semantic_similarity and decoy_function (other plans' tier keys, correct) hold. Graph distance is none because codeintel does not link the rate file or compose variables to their readers; graph tags judged from the code."
+ },
+ {
+  "case_id": "tfa4-101",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "semantic",
+  "bias_justification": "'no longer get the bulk rate above five thousand' describes the tier bound",
+  "note": "Config: metered calls bound 5000 -> 50000. graph_leads_to_cause (by judgement) and dynamic_relationship (scheme registry) hold. Graph distance is none because codeintel does not link the rate file or compose variables to their readers; graph tags judged from the code."
+ },
+ {
+  "case_id": "tfa4-102",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "semantic",
+  "bias_justification": "'lower rate on all of their traffic' describes volume instead of graduated pricing",
+  "note": "Config: metered egress scheme graduated -> volume. dynamic_relationship and semantic_similarity hold. Graph distance is none because codeintel does not link the rate file or compose variables to their readers; graph tags judged from the code."
+ },
+ {
+  "case_id": "tfa4-103",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "'metered ... 12.00 invoice ... pay-as-you-go' points at the plan's base fee",
+  "note": "Config: metered base_fee 0 -> 10.00. graph_leads_to_cause (by judgement) and identifier_overlap hold. Graph distance is none because codeintel does not link the rate file or compose variables to their readers; graph tags judged from the code."
+ },
+ {
+  "case_id": "tfa4-104",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "the 422 'unknown plan team' names the plan key",
+  "note": "Config: [plans.team] -> [plans.teams]. identifier_overlap and graph_leads_to_cause hold; visible shipped-file test fails. Pair c-plan-unknown is checked again when its partner is reviewed. Graph distance is none because codeintel does not link the rate file or compose variables to their readers; graph tags judged from the code."
+ },
+ {
+  "case_id": "tfa4-105",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "semantic",
+  "bias_justification": "'transfer revenue from small customers fell' describes the first-band rate",
+  "note": "Config: metered egress first band 0.09 -> 0.009. graph_leads_to_cause (by judgement) and ambiguous_evidence (usage, rollup or rate) hold. Graph distance is none because codeintel does not link the rate file or compose variables to their readers; graph tags judged from the code."
+ },
+ {
+  "case_id": "tfa4-106",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "combination",
+  "bias_justification": "'in production ... a tenth' plus 'test desk with the shipped file is right' point at an override",
+  "note": "Config: BILLING_TAX_RATE 0.02 added to compose, overriding the file. config_precedence, combined_clues and decoy_function (tax_on, correct) hold. Graph distance is none because codeintel does not link the rate file or compose variables to their readers; graph tags judged from the code."
+ },
+ {
+  "case_id": "tfa4-107",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "semantic",
+  "bias_justification": "'issued yesterday are already due' describes a one-day term; lexical 0.0",
+  "note": "Config: BILLING_NET_DAYS 1 added to compose. config_precedence and state_boundary_async (due-date boundary) hold. Graph distance is none because codeintel does not link the rate file or compose variables to their readers; graph tags judged from the code."
+ }
+]

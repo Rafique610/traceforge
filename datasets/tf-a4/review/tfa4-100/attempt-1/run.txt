@@ -1,0 +1,8 @@
+{"case_id": "tfa4-100", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.33, "graph_distance": null, "semantic_similarity": null}
+broken_reproducer [(0, 1, None, ['test_three_hundred_gigabytes_at_the_middle_rate']), (0, 1, None, ['test_three_hundred_gigabytes_at_the_middle_rate']), (0, 1, None, ['test_three_hundred_gigabytes_at_the_middle_rate'])]
+broken_hidden [(0, 2, None, ['test_eighty_gigabytes_at_the_entry_rate', 'test_sixty_gigabytes_at_the_entry_rate'])]
+broken_visible [(32, 0, None, [])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(32, 0, None, [])]
+review exit=0

@@ -1,0 +1,8 @@
+{"case_id": "tfa4-107", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.0, "graph_distance": null, "semantic_similarity": null}
+broken_reproducer [(0, 1, None, ['test_a_deployed_invoice_is_due_in_two_weeks']), (0, 1, None, ['test_a_deployed_invoice_is_due_in_two_weeks']), (0, 1, None, ['test_a_deployed_invoice_is_due_in_two_weeks'])]
+broken_hidden [(0, 1, None, ['test_no_deployed_reminder_after_ten_days'])]
+broken_visible [(32, 0, None, [])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_visible [(32, 0, None, [])]
+review exit=0

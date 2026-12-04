@@ -1,0 +1,20 @@
+# tfa4-103 attempt 1: ACCEPT
+
+Reviewer: Claude (claude-opus-5-5), 2026-12-04T10:54:25Z
+
+## Steps
+- reproduction: PASS
+- root_cause: PASS
+- gold_location: PASS
+- diagnosis_label: PASS
+- repair_validation: PASS
+- regression_predefined: PASS
+- regression_hidden: PASS
+- leakage_audit: PASS
+
+## Review note
+Config: metered base_fee 0 -> 10.00. graph_leads_to_cause (by judgement) and identifier_overlap hold. Graph distance is none because codeintel does not link the rate file or compose variables to their readers; graph tags judged from the code.
+
+## Bias audit
+lexical: 'metered ... 12.00 invoice ... pay-as-you-go' points at the plan's base fee
+lexical_overlap=0.33 graph_distance=None semantic_similarity=None
