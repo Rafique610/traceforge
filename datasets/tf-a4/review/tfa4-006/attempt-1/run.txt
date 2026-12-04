@@ -1,0 +1,8 @@
+{"case_id": "tfa4-006", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.5, "graph_distance": 3, "semantic_similarity": 0.41}
+broken_reproducer [(0, 1, None, ['test_pauses_double_from_the_configured_base']), (0, 1, None, ['test_pauses_double_from_the_configured_base']), (0, 1, None, ['test_pauses_double_from_the_configured_base'])]
+broken_hidden [(0, 2, None, ['test_broker_reconnect_pauses_double', 'test_job_retries_pause_from_the_first_try'])]
+broken_visible [(13, 1, None, ['test_backoff_delays_double'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(14, 0, None, [])]
+review exit=0

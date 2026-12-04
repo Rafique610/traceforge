@@ -1,0 +1,8 @@
+{"case_id": "tfa4-009", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.0, "graph_distance": 2, "semantic_similarity": 0.281}
+broken_reproducer [(0, 1, None, ['test_late_evening_usage_west_of_greenwich_counts_in_the_next_month']), (0, 1, None, ['test_late_evening_usage_west_of_greenwich_counts_in_the_next_month']), (0, 1, None, ['test_late_evening_usage_west_of_greenwich_counts_in_the_next_month'])]
+broken_hidden [(0, 2, None, ['test_early_morning_usage_east_counts_in_the_earlier_month', 'test_new_year_eve_usage_west_moves_to_january'])]
+broken_visible [(31, 1, None, ['test_month_edges_are_half_open_in_universal_time'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(32, 0, None, [])]
+review exit=0

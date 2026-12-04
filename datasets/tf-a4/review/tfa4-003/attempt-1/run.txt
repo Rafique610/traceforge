@@ -1,0 +1,8 @@
+{"case_id": "tfa4-003", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.0, "graph_distance": 2, "semantic_similarity": 0.406}
+broken_reproducer [(0, 1, None, ['test_a_code_in_small_letters_is_accepted']), (0, 1, None, ['test_a_code_in_small_letters_is_accepted']), (0, 1, None, ['test_a_code_in_small_letters_is_accepted'])]
+broken_hidden [(0, 2, None, ['test_mixed_case_code_gives_its_reduction', 'test_padded_small_letter_code_is_still_capped'])]
+broken_visible [(33, 2, None, ['test_coupon_codes_parse_case_insensitively', 'test_quote_with_coupon_and_free_shipping'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(35, 0, None, [])]
+review exit=0

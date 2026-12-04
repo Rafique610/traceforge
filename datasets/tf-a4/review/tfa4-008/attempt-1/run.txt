@@ -1,0 +1,8 @@
+{"case_id": "tfa4-008", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.0, "graph_distance": 1, "semantic_similarity": 0.318}
+broken_reproducer [(0, 1, None, ['test_each_customer_is_billed_for_its_own_calls']), (0, 1, None, ['test_each_customer_is_billed_for_its_own_calls']), (0, 1, None, ['test_each_customer_is_billed_for_its_own_calls'])]
+broken_hidden [(0, 2, None, ['test_a_true_repeat_is_ignored_while_another_customer_counts', 'test_the_second_customer_is_told_the_event_was_taken'])]
+broken_visible [(31, 1, None, ['test_two_accounts_may_reuse_an_event_identifier'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(32, 0, None, [])]
+review exit=0
