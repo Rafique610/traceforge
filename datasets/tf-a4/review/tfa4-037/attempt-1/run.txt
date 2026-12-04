@@ -1,0 +1,8 @@
+{"case_id": "tfa4-037", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.0, "graph_distance": 2, "semantic_similarity": 0.238}
+broken_reproducer [(0, 1, None, ['test_a_confirmed_order_sends_its_message']), (0, 1, None, ['test_a_confirmed_order_sends_its_message']), (0, 1, None, ['test_a_confirmed_order_sends_its_message'])]
+broken_hidden [(0, 2, None, ['test_deliveries_are_recorded_at_info', 'test_each_confirmation_is_delivered'])]
+broken_visible [(14, 0, None, [])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(14, 0, None, [])]
+review exit=0

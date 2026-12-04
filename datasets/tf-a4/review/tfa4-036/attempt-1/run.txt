@@ -1,0 +1,8 @@
+{"case_id": "tfa4-036", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.33, "graph_distance": 0, "semantic_similarity": 0.22}
+broken_reproducer [(0, 1, None, ['test_an_ended_promotion_says_it_has_ended']), (0, 1, None, ['test_an_ended_promotion_says_it_has_ended']), (0, 1, None, ['test_an_ended_promotion_says_it_has_ended'])]
+broken_hidden [(1, 1, None, ['test_an_ended_promotion_names_the_reason'])]
+broken_visible [(35, 0, None, [])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(35, 0, None, [])]
+review exit=0

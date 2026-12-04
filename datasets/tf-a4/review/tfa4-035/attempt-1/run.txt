@@ -1,0 +1,8 @@
+{"case_id": "tfa4-035", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.67, "graph_distance": null, "semantic_similarity": 0.358}
+broken_reproducer [(0, 1, None, ['test_a_bulk_line_of_forty_pieces_is_accepted']), (0, 1, None, ['test_a_bulk_line_of_forty_pieces_is_accepted']), (0, 1, None, ['test_a_bulk_line_of_forty_pieces_is_accepted'])]
+broken_hidden [(0, 2, None, ['test_eleven_pieces_are_accepted', 'test_the_documented_maximum_is_accepted'])]
+broken_visible [(34, 1, None, ['test_validation_failure_is_logged_and_keeps_422_body'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(35, 0, None, [])]
+review exit=0

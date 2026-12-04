@@ -1,0 +1,8 @@
+{"case_id": "tfa4-031", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.5, "graph_distance": 1, "semantic_similarity": 0.294}
+broken_reproducer [(0, 1, None, ['test_piece_count_on_the_summary']), (0, 1, None, ['test_piece_count_on_the_summary']), (0, 1, None, ['test_piece_count_on_the_summary'])]
+broken_hidden [(0, 2, None, ['test_the_average_uses_the_piece_count', 'test_two_lines_count_every_piece'])]
+broken_visible [(33, 2, None, ['test_headline_and_counts', 'test_order_total_endpoint'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(35, 0, None, [])]
+review exit=0

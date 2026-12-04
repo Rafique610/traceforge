@@ -1,0 +1,8 @@
+{"case_id": "tfa4-024", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.5, "graph_distance": 3, "semantic_similarity": 0.523}
+broken_reproducer [(0, 1, None, ['test_cancelling_keeps_the_rest_of_the_balance']), (0, 1, None, ['test_cancelling_keeps_the_rest_of_the_balance']), (0, 1, None, ['test_cancelling_keeps_the_rest_of_the_balance'])]
+broken_hidden [(0, 2, None, ['test_team_balance_survives_a_cancellation', 'test_two_cancellations_in_a_row_lose_nothing'])]
+broken_visible [(32, 0, None, [])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(32, 0, None, [])]
+review exit=0

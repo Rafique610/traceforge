@@ -1,0 +1,8 @@
+{"case_id": "tfa4-034", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.33, "graph_distance": null, "semantic_similarity": 0.197}
+broken_reproducer [(0, 1, None, ['test_the_rejection_warning_states_the_request_and_the_shelf']), (0, 1, None, ['test_the_rejection_warning_states_the_request_and_the_shelf']), (0, 1, None, ['test_the_rejection_warning_states_the_request_and_the_shelf'])]
+broken_hidden [(0, 2, None, ['test_a_single_unit_shortfall', 'test_the_message_reads_request_then_remaining'])]
+broken_visible [(35, 0, None, [])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(35, 0, None, [])]
+review exit=0
