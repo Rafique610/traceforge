@@ -1,0 +1,129 @@
+{
+  "case_id": "tfa4-029",
+  "manifest_sha256": "4ac3be756f196fa73a6b9461833522de2e104f5ee29caffdb7938847f07a789e",
+  "base_sha_recorded": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+  "base_sha_now": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+  "gold_tree_equals_clean": true,
+  "gold_tree_diffs": [],
+  "broken_reproducer": [
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_an_unknown_plan_is_refused_when_the_account_is_opened"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_an_unknown_plan_is_refused_when_the_account_is_opened"
+      ]
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_an_unknown_plan_is_refused_when_the_account_is_opened"
+      ]
+    }
+  ],
+  "broken_hidden": [
+    {
+      "passed": 0,
+      "failed": 2,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_a_blank_plan_is_refused",
+        "test_plan_names_are_exact"
+      ]
+    }
+  ],
+  "broken_visible": [
+    {
+      "passed": 31,
+      "failed": 1,
+      "timeout": false,
+      "error": null,
+      "not_passed": [
+        "test_unknown_things_and_bad_months_get_clear_codes"
+      ]
+    }
+  ],
+  "gold_reproducer": [
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_hidden": [
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "gold_visible": [
+    {
+      "passed": 32,
+      "failed": 0,
+      "timeout": false,
+      "error": null,
+      "not_passed": []
+    }
+  ],
+  "partial_fixes": [],
+  "sandbox_ok": true,
+  "lexical_overlap": 1.0,
+  "graph_distance": 0,
+  "graph_anchors": [
+    "func:routes/accounts.py::open_account",
+    "func:routes/accounts.py::take_usage",
+    "func:routes/invoices.py::draft_invoice",
+    "func:routes/invoices.py::run_dunning"
+  ],
+  "graph_gold_nodes": [
+    "func:routes/accounts.py::open_account"
+  ],
+  "semantic_similarity": 0.412
+}

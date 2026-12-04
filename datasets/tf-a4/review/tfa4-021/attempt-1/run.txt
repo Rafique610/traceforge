@@ -1,0 +1,8 @@
+{"case_id": "tfa4-021", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.0, "graph_distance": 3, "semantic_similarity": 0.415}
+broken_reproducer [(0, 1, None, ['test_a_brief_relay_hiccup_is_retried']), (0, 1, None, ['test_a_brief_relay_hiccup_is_retried']), (0, 1, None, ['test_a_brief_relay_hiccup_is_retried'])]
+broken_hidden [(0, 2, None, ['test_a_long_outage_is_reported_not_raised', 'test_two_invoices_survive_two_failed_sends'])]
+broken_visible [(30, 2, None, ['test_a_long_relay_outage_leaves_the_invoice_waiting', 'test_a_short_relay_outage_is_retried'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(32, 0, None, [])]
+review exit=0

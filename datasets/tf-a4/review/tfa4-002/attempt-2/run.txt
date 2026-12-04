@@ -1,0 +1,8 @@
+{"case_id": "tfa4-002", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.5, "graph_distance": 1, "semantic_similarity": 0.44}
+broken_reproducer [(0, 1, None, ['test_the_queued_amount_keeps_two_decimals']), (0, 1, None, ['test_the_queued_amount_keeps_two_decimals']), (0, 1, None, ['test_the_queued_amount_keeps_two_decimals'])]
+broken_hidden [(0, 2, None, ['test_the_queued_amount_is_the_order_total', 'test_whole_amounts_keep_their_cents'])]
+broken_visible [(35, 0, None, [])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(35, 0, None, [])]
+review exit=0

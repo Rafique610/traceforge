@@ -1,0 +1,8 @@
+{"case_id": "tfa4-028", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.33, "graph_distance": 1, "semantic_similarity": 0.722}
+broken_reproducer [(0, 1, None, ['test_an_unreachable_broker_stops_the_start_up']), (0, 1, None, ['test_an_unreachable_broker_stops_the_start_up']), (0, 1, None, ['test_an_unreachable_broker_stops_the_start_up'])]
+broken_hidden [(0, 2, None, ['test_gives_up_after_the_configured_attempts', 'test_start_up_waits_for_a_slow_broker'])]
+broken_visible [(13, 1, None, ['test_connect_gives_up_loudly'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(14, 0, None, [])]
+review exit=0

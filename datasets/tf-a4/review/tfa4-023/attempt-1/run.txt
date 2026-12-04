@@ -1,0 +1,8 @@
+{"case_id": "tfa4-023", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.0, "graph_distance": 5, "semantic_similarity": 0.356}
+broken_reproducer [(0, 1, None, ['test_cancelling_gives_the_credit_back']), (0, 1, None, ['test_cancelling_gives_the_credit_back']), (0, 1, None, ['test_cancelling_gives_the_credit_back'])]
+broken_hidden [(0, 2, None, ['test_cancelling_an_issued_invoice_returns_its_credit', 'test_issuing_sets_a_due_date'])]
+broken_visible [(27, 5, None, ['test_a_long_relay_outage_leaves_the_invoice_waiting', 'test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped', 'test_a_short_relay_outage_is_retried', 'test_one_message_per_invoice_per_day', 'test_state_changes_follow_the_documented_order'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(32, 0, None, [])]
+review exit=0

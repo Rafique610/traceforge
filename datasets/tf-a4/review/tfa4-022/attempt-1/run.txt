@@ -1,0 +1,8 @@
+{"case_id": "tfa4-022", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.0, "graph_distance": 1, "semantic_similarity": 0.271}
+broken_reproducer [(0, 1, None, ['test_a_failed_reminder_is_the_one_sent_again']), (0, 1, None, ['test_a_failed_reminder_is_the_one_sent_again']), (0, 1, None, ['test_a_failed_reminder_is_the_one_sent_again'])]
+broken_hidden [(0, 1, None, ['test_three_customers_each_get_exactly_one_reminder'])]
+broken_visible [(32, 0, None, [])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_visible [(32, 0, None, [])]
+review exit=0

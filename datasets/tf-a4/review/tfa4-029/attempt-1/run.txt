@@ -1,0 +1,8 @@
+{"case_id": "tfa4-029", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 1.0, "graph_distance": 0, "semantic_similarity": 0.412}
+broken_reproducer [(0, 1, None, ['test_an_unknown_plan_is_refused_when_the_account_is_opened']), (0, 1, None, ['test_an_unknown_plan_is_refused_when_the_account_is_opened']), (0, 1, None, ['test_an_unknown_plan_is_refused_when_the_account_is_opened'])]
+broken_hidden [(0, 2, None, ['test_a_blank_plan_is_refused', 'test_plan_names_are_exact'])]
+broken_visible [(31, 1, None, ['test_unknown_things_and_bad_months_get_clear_codes'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(32, 0, None, [])]
+review exit=0

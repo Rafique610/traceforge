@@ -1,0 +1,8 @@
+{"case_id": "tfa4-004", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.5, "graph_distance": 1, "semantic_similarity": 0.403}
+broken_reproducer [(0, 1, None, ['test_summary_title_is_the_first_product_ordered']), (0, 1, None, ['test_summary_title_is_the_first_product_ordered']), (0, 1, None, ['test_summary_title_is_the_first_product_ordered'])]
+broken_hidden [(0, 2, None, ['test_basket_order_not_catalogue_order_decides', 'test_three_products_keep_the_first_as_title'])]
+broken_visible [(33, 2, None, ['test_headline_and_counts', 'test_order_total_endpoint'])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(35, 0, None, [])]
+review exit=0

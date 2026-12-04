@@ -1,0 +1,8 @@
+{"case_id": "tfa4-025", "sandbox_ok": true, "gold_tree_equals_clean": true, "lexical_overlap": 0.0, "graph_distance": 1, "semantic_similarity": 0.444}
+broken_reproducer [(0, 1, None, ['test_a_reduced_amount_has_two_decimals']), (0, 1, None, ['test_a_reduced_amount_has_two_decimals']), (0, 1, None, ['test_a_reduced_amount_has_two_decimals'])]
+broken_hidden [(0, 2, None, ['test_capped_reduction_rounds_half_up', 'test_small_amount_with_ten_percent_off'])]
+broken_visible [(35, 0, None, [])]
+gold_reproducer [(1, 0, None, []), (1, 0, None, []), (1, 0, None, [])]
+gold_hidden [(2, 0, None, []), (2, 0, None, []), (2, 0, None, [])]
+gold_visible [(35, 0, None, [])]
+review exit=0
