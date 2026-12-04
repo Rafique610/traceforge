@@ -80,8 +80,8 @@
   "expected_repair": "add each event's quantity (+=)",
   "expected_repaired_result": "the reproducer and the hidden tests pass",
   "challenge_tags": [
-    "decoy_function",
-    "ambiguous_evidence"
+    "ambiguous_evidence",
+    "vocabulary_mismatch"
   ],
   "pair_id": null,
   "difficulty": "medium",

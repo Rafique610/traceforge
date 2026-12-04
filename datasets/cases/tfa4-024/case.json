@@ -82,7 +82,6 @@
   "expected_repaired_result": "the reproducer and the hidden tests pass",
   "challenge_tags": [
     "similar_symptom_pair",
-    "decoy_function",
     "combined_clues"
   ],
   "pair_id": "a4-credit-not-restored",

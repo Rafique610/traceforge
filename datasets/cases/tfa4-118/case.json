@@ -68,7 +68,7 @@
   "expected_repaired_result": "",
   "challenge_tags": [
     "generic_error",
-    "decoy_function"
+    "misleading_semantic"
   ],
   "pair_id": null,
   "difficulty": "hard",

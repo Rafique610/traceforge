@@ -77,7 +77,7 @@
   "expected_repaired_result": "the reproducer and the hidden tests pass",
   "challenge_tags": [
     "identifier_overlap",
-    "config_precedence"
+    "misleading_semantic"
   ],
   "pair_id": null,
   "difficulty": "hard",

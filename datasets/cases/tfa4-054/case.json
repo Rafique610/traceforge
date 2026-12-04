@@ -73,8 +73,7 @@
   "expected_repaired_result": "the reproducer and the hidden tests pass",
   "challenge_tags": [
     "vocabulary_mismatch",
-    "indirect_dependency",
-    "decoy_function"
+    "indirect_dependency"
   ],
   "pair_id": null,
   "difficulty": "medium",

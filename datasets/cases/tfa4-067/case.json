@@ -95,8 +95,7 @@
     "hidden_multi_file",
     "config_precedence",
     "shared_utility",
-    "combined_clues",
-    "decoy_function"
+    "combined_clues"
   ],
   "pair_id": null,
   "difficulty": "very_hard",

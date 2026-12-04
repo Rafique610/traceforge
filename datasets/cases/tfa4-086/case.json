@@ -75,8 +75,7 @@
   "expected_repaired_result": "the reproducer and the hidden tests pass",
   "challenge_tags": [
     "generic_error",
-    "misleading_semantic",
-    "shared_utility"
+    "misleading_semantic"
   ],
   "pair_id": null,
   "difficulty": "hard",

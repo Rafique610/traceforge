@@ -93,7 +93,6 @@
   "expected_repair": "check the key worker:heartbeat",
   "expected_repaired_result": "the reproducer and the hidden tests pass",
   "challenge_tags": [
-    "graph_misleads",
     "semantic_similarity",
     "misleading_semantic"
   ],

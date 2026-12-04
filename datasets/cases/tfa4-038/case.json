@@ -71,10 +71,10 @@
   "expected_repair": "raise OrderNotFound so the job is retried and finally parked",
   "expected_repaired_result": "the reproducer and the hidden tests pass",
   "challenge_tags": [
-    "test_link_away",
     "state_boundary_async",
     "ambiguous_evidence",
-    "similar_symptom_pair"
+    "similar_symptom_pair",
+    "test_link_toward"
   ],
   "pair_id": "a4-silent-drop",
   "difficulty": "hard",
