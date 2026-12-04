@@ -1,6 +1,4 @@
-"""TF-A4 gold resolution on the pristine lab corpus (audit 5 Dec 2026)."""
-
-import json
+"""TF-A4 gold resolution on the pristine lab corpus (audit 4 Dec 2026)."""
 
 import pytest
 
@@ -9,7 +7,7 @@ from traceforge.contracts.tfa4_case import TfA4Case
 from traceforge.faultgen import lab_tree
 from traceforge.faultgen.generate import materialize
 from traceforge.retrieval.corpus import build_corpus, qualified_id
-from traceforge.retrieval_bench.a4_gold import incident_query, resolve_gold
+from traceforge.retrieval_bench.a4_gold import condition_query, resolve_gold
 
 ROOT = lab_tree.repo_root()
 
@@ -43,10 +41,12 @@ def test_toml_values_are_indexed(corpus):
     assert "[plans.team]" in corpus.by_hit["cfg:BILLING_PLANS"].text
 
 
-def test_incident_only_query():
+def test_condition_b_has_no_test_output_and_a_has_it():
     c = _case("tfa4-089")
-    q = incident_query(c)
-    assert q == c.incident_text
+    sym = {"items": [{"test_id": "t.py::test_x", "check": "assert a == b", "left": "1",
+                      "right": "2", "detail": [], "request": []}]}  # fmt: skip
+    b, a = condition_query(c, "B", sym), condition_query(c, "A", sym)
+    assert "test_x" not in b and "assert" not in b and c.incident_text in b
+    assert "FAILED t.py::test_x" in a and "got 1, expected 2" in a
     for s in c.gold_symbols:
-        assert s.path not in q
-    assert json.dumps(q)
+        assert s.path not in b

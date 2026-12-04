@@ -1,4 +1,4 @@
-# TF-A4 corrections and re-audit, 5 Dec 2026
+# TF-A4 corrections and re-audit, 4 Dec 2026
 
 Done by Claude (claude-opus-5-5) under the revised plan. This is not independent human validation:
 the same model family built and reviewed the cases. No `case.json` was edited, so the frozen

@@ -238,6 +238,16 @@ Complex evaluation cases are never used to develop or debug components.
 | **Final architecture** | Hierarchical + Graph-Guided Retrieval with Semantic Anchor Discovery (§4.2) | — |
 | Supplementary: hybrid | current product G arm (BM25 + graph features) | reported only as "hybrid", never as Graph |
 
+#### 4.1a Retrieval evidence: fixed two-condition ablation (owner decision, 4 Dec 2026; supersedes "identical incident evidence" above)
+Every method (BM25-only, embedding-only, graph-only, final hybrid) is run under **both** conditions on the same cases, corpus snapshot, k=10 and scorer; results are reported side by side, never pooled.
+
+| Condition | Query text | Excluded |
+|---|---|---|
+| **A** (with test output) | incident + logs + stack trace + failing-test output (failing test ids, assertion line, produced vs expected values) captured once by `agent.symptom.collect_symptom` on the faulty tree (visible reproducer + visible suite) | gold, patches, hidden tests, reproducer source, reviewer notes |
+| **B** (without test output) | incident + logs | everything in A's extra column: stack trace, failing-test names, tracebacks, assertion details |
+
+Fairness: one frozen query file per condition (`datasets/tf-a4/retrieval/queries_A.jsonl`, `queries_B.jsonl`, built by `scripts/tfa4_retrieval_inputs.py` through `retrieval_bench.a4_gold.condition_query`); every method reads only that file. No method may run its own tests or read other case fields. Gold resolution is `a4_gold.resolve_gold` (corrections log `datasets/tf-a4/corrections_2026-12-04.md`). No TF-A4 log contains a traceback or file path (checked 4 Dec), so B is free of location hints except what the incident wording carries. The A−B difference per method is reported with a paired test (§5.1).
+
 ### 4.2 Final architecture: what must be specified before the freeze
 **Pipeline (owner decision, 2 Dec 2026):** Semantic Anchor Discovery → Hierarchical Retrieval → **Graph-Guided Retrieval** → Evidence-Based Ranking → Diagnosis / Abstention. Graph-Guided Retrieval is a **core, always-on component** of the shipped architecture, not an optional enhancement. The only configuration with graph traversal disabled is the "Graph OFF" ablation arm of the 2×2 (§6.1). It is never shipped and never reported as the final architecture.
 
@@ -317,6 +327,8 @@ Per-case ledger for every method; failures and negative results are reported; no
 ---
 
 ## 6. Separate experiment: the supervisor's 2×2 (L0/G0/L1/G1)
+
+> **WITHDRAWN (team decision, 4 Dec 2026).** The revised plan compares BM25-only, embedding-only, graph-only and the final hybrid under evidence conditions A and B (§4.1a). The 2×2 is not implemented, scheduled or run. §6 is kept as history only. The official brief (`docs/Assignment#4.pdf` §4) requires a comparison of at least two alternatives, which §4 satisfies.
 
 ### 6.1 Design
 | Condition | Retrieval | Feedback |

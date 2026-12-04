@@ -1,4 +1,4 @@
-"""Incident-only retrieval-bias labels + dev/final overlap audit (TF-A4 audit, 5 Dec 2026).
+"""Incident-only retrieval-bias labels + dev/final overlap audit (TF-A4 audit, 4 Dec 2026).
 Query = incident_text ONLY (team decision). Gold = retrieval_bench.a4_gold.resolve_gold.
 Run from repo/backend: .venv/Scripts/python.exe ../../audit-2026-12-05/bias_incident.py"""
 import collections, json, re, tempfile

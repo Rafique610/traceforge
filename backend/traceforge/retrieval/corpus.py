@@ -125,7 +125,7 @@ def _config_chunk(graph: Graph, nid: str, d: dict, src: dict[str, list[str]]) ->
 def _toml_values(repo: Path, decl_path: str, key: str, src: dict[str, list[str]]):
     """Lines of a TOML file next to a pydantic settings module that set this key's field
     (`net_days = 14`, or a `[plans.*]` table and its body for `BILLING_PLANS`). TOML files are a
-    value source for settings fields, not separate retrieval units (TF-A4 audit, 5 Dec 2026)."""
+    value source for settings fields, not separate retrieval units (TF-A4 audit, 4 Dec 2026)."""
     if not decl_path.endswith("settings.py"):
         return []
     folder = (repo / decl_path).parent
@@ -258,7 +258,7 @@ def qualified_id(chunk: Chunk, service: str) -> str:
         return chunk.hit_id
     svc = service or (chunk.services[0] if chunk.services else "")
     parts = chunk.path.split("/")
-    # a key declared inside another service's folder keeps that service (TF-A4 audit 5 Dec 2026:
+    # a key declared inside another service's folder keeps that service (TF-A4 audit 4 Dec 2026:
     # shop_api's TAX_RATE must not be credited as cfg:billing.TAX_RATE on a billing incident)
     if len(parts) > 2 and parts[0] == "lab" and parts[1] != svc and svc not in chunk.services:
         svc = parts[1]

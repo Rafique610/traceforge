@@ -1,4 +1,4 @@
-"""TF-A4 retrieval gold resolution and incident-only queries (TF-A4 audit, 5 Dec 2026).
+"""TF-A4 retrieval gold resolution and incident-only queries (TF-A4 audit, 4 Dec 2026).
 
 Gold resolution: a TF-A4 record names its config gold as `<service>.<KEY>` in the settings
 vocabulary of the fault generator (`billing.NET_DAYS`, `billing.plans.team`), while the corpus unit
@@ -7,9 +7,10 @@ inside that key's chunk). `resolve_gold` maps each gold item to exactly one corp
 bare-key fallback across services (the shop_api `TAX_RATE` collision), and reports any item it
 cannot resolve instead of dropping it. The record itself is not edited (frozen manifest hash).
 
-Retrieval input (team decision, 5 Dec 2026): `incident_text` ONLY. No logs, stack trace,
-reproduction steps, test names, test output or gold. `incident_query` is the single entry point
-every retrieval method uses for TF-A4.
+Retrieval input (ADR 0004 §4.1, owner decision 4 Dec 2026): a fixed evidence ablation run for all
+four methods. Condition A = incident + logs + failing-test output (stack trace, failing test ids,
+assertion line and values). Condition B = incident + logs only. Never: gold, patches, hidden tests,
+reproducer source, reviewer notes. `condition_query` is the single entry point.
 """
 
 from __future__ import annotations
@@ -26,8 +27,34 @@ SYMBOL_ALIASES = {
 }
 
 
+CONDITIONS = ("A", "B")
+
+
 def incident_query(case: TfA4Case) -> str:
     return case.incident_text
+
+
+def render_symptom(sym: dict) -> str:
+    """Failing-test output as an engineer sees it (from agent.symptom; hidden suite never run)."""
+    out = []
+    for it in sym.get("items", []):
+        out.append(f"FAILED {it['test_id']}")
+        if it.get("check"):
+            out.append(f"  {it['check']}")
+        if it.get("left") is not None:
+            out.append(f"  got {it['left']}, expected {it['right']}")
+        out += [f"  {x}" for x in it.get("detail", [])[:4]]
+        out += [f"  {r}" for r in it.get("request", [])]
+    return "\n".join(out)
+
+
+def condition_query(case: TfA4Case, condition: str, symptom: dict | None = None) -> str:
+    parts = [case.incident_text, case.logs]
+    if condition == "A":
+        parts += [case.stack_trace, render_symptom(symptom or {})]
+    elif condition != "B":
+        raise ValueError(f"unknown evidence condition {condition!r}")
+    return "\n".join(p for p in parts if p and p.strip())
 
 
 def _cfg(corpus: Corpus, service: str, key: str) -> str | None:
