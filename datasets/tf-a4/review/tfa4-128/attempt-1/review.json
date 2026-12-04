@@ -1,0 +1,18 @@
+{
+  "case_id": "tfa4-128",
+  "control": true,
+  "manifest_sha256": "8e292c3265dee4a34272a1628aff9c25cb1e5893461ad7e614ebcaff6ff6537d",
+  "base_sha_now": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "source": "builder verify (no patch to apply); independent check = reading the evidence",
+  "broken_reproducer": [],
+  "gold_tree_equals_clean": true,
+  "gold_reproducer": [],
+  "gold_visible": [],
+  "gold_hidden": [],
+  "broken_hidden": [],
+  "partial_fixes": [],
+  "lexical_overlap": "none",
+  "graph_distance": null,
+  "semantic_similarity": "none",
+  "note": "control: no patch, so no re-run of broken/gold trees; step results are set explicitly in the verdict"
+}

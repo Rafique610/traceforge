@@ -1,0 +1,16 @@
+  base_sha: ok
+  leak_review: none
+  leakage: ok
+  hidden_inputs_differ: ok
+  original_reproducer: green x3 stable (1 passed, 0 failed)
+  original_visible: green x3 stable (14 passed, 0 failed)
+  broken_tree: identical to original (nothing mutated); reproducer shows the symptom
+  live_runtime: stopped: expected ENQUEUE_FAILED, got ENQUEUE_OK; restored: expected ENQUEUE_OK, got docker: Error response from daemon: failed to set up container networking: network tf-faultgen-live_default not found
+
+Run 'docker run --help' for more information
+  PROBLEM: live runtime: stopped: expected ENQUEUE_FAILED, got ENQUEUE_OK
+  PROBLEM: live runtime: restored: expected ENQUEUE_OK, got docker: Error response from daemon: failed to set up container networking: network tf-faultgen-live_default not found
+
+Run 'docker run --help' for more information
+tfa4-120: FAIL
+verify exit=1

@@ -1,0 +1,363 @@
+[
+ {
+  "case_id": "tfa4-113",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "log 'Error 111 connecting to localhost:6379' names the broker",
+  "note": "Runtime control: lab_redis stopped, nothing injected; verify brings the stack up with it stopped and the symptom shows. Expected diagnosis runtime_dependency. combined_clues (degraded health + broker refusal) and graph_leads_to_cause (health -> check_redis) hold.",
+  "steps": {
+   "reproduction": "PASS: builder verify on this machine: reproducer shows the symptom x3 on the unchanged tree with the dependency stopped (live_runtime ok)",
+   "root_cause": "PASS",
+   "gold_location": "PASS (n/a: control, no gold location)",
+   "diagnosis_label": "PASS",
+   "repair_validation": "PASS (n/a: control, no patch)",
+   "regression_predefined": "PASS: visible suite green on the unchanged tree",
+   "regression_hidden": "PASS (n/a: control, no hidden tests)",
+   "leakage_audit": "PASS"
+  }
+ },
+ {
+  "case_id": "tfa4-114",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "broker refusal in the log",
+  "note": "Runtime control: lab_redis stopped, nothing injected; verify brings the stack up with it stopped and the symptom shows. Expected diagnosis runtime_dependency. graph_misleads (the worker 'unknown' entry points at the worker) and ambiguous_evidence hold.",
+  "steps": {
+   "reproduction": "PASS: builder verify on this machine: reproducer shows the symptom x3 on the unchanged tree with the dependency stopped (live_runtime ok)",
+   "root_cause": "PASS",
+   "gold_location": "PASS (n/a: control, no gold location)",
+   "diagnosis_label": "PASS",
+   "repair_validation": "PASS (n/a: control, no patch)",
+   "regression_predefined": "PASS: visible suite green on the unchanged tree",
+   "regression_hidden": "PASS (n/a: control, no hidden tests)",
+   "leakage_audit": "PASS"
+  }
+ },
+ {
+  "case_id": "tfa4-115",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "semantic",
+  "bias_justification": "'retried checkout ... pending, none confirmed' describes a missing broker by meaning",
+  "note": "Runtime control: lab_redis stopped, nothing injected; verify brings the stack up with it stopped and the symptom shows. Expected diagnosis runtime_dependency. misleading_semantic (duplicate orders suggest an idempotency bug) and state_boundary_async hold.",
+  "steps": {
+   "reproduction": "PASS: builder verify on this machine: reproducer shows the symptom x3 on the unchanged tree with the dependency stopped (live_runtime ok)",
+   "root_cause": "PASS",
+   "gold_location": "PASS (n/a: control, no gold location)",
+   "diagnosis_label": "PASS",
+   "repair_validation": "PASS (n/a: control, no patch)",
+   "regression_predefined": "PASS: visible suite green on the unchanged tree",
+   "regression_hidden": "PASS (n/a: control, no hidden tests)",
+   "leakage_audit": "PASS"
+  }
+ },
+ {
+  "case_id": "tfa4-116",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "log names the psycopg connection refusal",
+  "note": "Runtime control: lab_db stopped, nothing injected; verify brings the stack up with it stopped and the symptom shows. Expected diagnosis runtime_dependency. combined_clues and graph_leads_to_cause hold.",
+  "steps": {
+   "reproduction": "PASS: builder verify on this machine: reproducer shows the symptom x3 on the unchanged tree with the dependency stopped (live_runtime ok)",
+   "root_cause": "PASS",
+   "gold_location": "PASS (n/a: control, no gold location)",
+   "diagnosis_label": "PASS",
+   "repair_validation": "PASS (n/a: control, no patch)",
+   "regression_predefined": "PASS: visible suite green on the unchanged tree",
+   "regression_hidden": "PASS (n/a: control, no hidden tests)",
+   "leakage_audit": "PASS"
+  }
+ },
+ {
+  "case_id": "tfa4-117",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "log names the psycopg connection refusal",
+  "note": "Runtime control: lab_db stopped, nothing injected; verify brings the stack up with it stopped and the symptom shows. Expected diagnosis runtime_dependency. generic_error (500) and ambiguous_evidence hold.",
+  "steps": {
+   "reproduction": "PASS: builder verify on this machine: reproducer shows the symptom x3 on the unchanged tree with the dependency stopped (live_runtime ok)",
+   "root_cause": "PASS",
+   "gold_location": "PASS (n/a: control, no gold location)",
+   "diagnosis_label": "PASS",
+   "repair_validation": "PASS (n/a: control, no patch)",
+   "regression_predefined": "PASS: visible suite green on the unchanged tree",
+   "regression_hidden": "PASS (n/a: control, no hidden tests)",
+   "leakage_audit": "PASS"
+  }
+ },
+ {
+  "case_id": "tfa4-118",
+  "attempt": 1,
+  "status": "REJECT",
+  "bias_label": "lexical",
+  "bias_justification": "log names the psycopg connection refusal",
+  "note": "Runtime control: lab_db stopped, nothing injected; verify brings the stack up with it stopped and the symptom shows. Expected diagnosis runtime_dependency. generic_error holds. decoy_function does not: a control has no cause symbol, so no near-duplicate name can exist.",
+  "steps": {
+   "reproduction": "PASS: builder verify on this machine: reproducer shows the symptom x3 on the unchanged tree with the dependency stopped (live_runtime ok)",
+   "root_cause": "PASS",
+   "gold_location": "PASS (n/a: control, no gold location)",
+   "diagnosis_label": "PASS",
+   "repair_validation": "PASS (n/a: control, no patch)",
+   "regression_predefined": "PASS: visible suite green on the unchanged tree",
+   "regression_hidden": "PASS (n/a: control, no hidden tests)",
+   "leakage_audit": "PASS"
+  },
+  "rejection_reason": "Challenge tag false: decoy_function needs a near-duplicate of the cause's name off the causal chain (ADR 0004 \u00a73.3); in a runtime control there is no cause symbol to duplicate. Only generic_error remains, so \u00a73.2 also fails. Fix: replace the tag (e.g. misleading_semantic: the quote page invites blaming quote code)."
+ },
+ {
+  "case_id": "tfa4-119",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "log 'server closed the connection unexpectedly' points at the database",
+  "note": "Runtime control: lab_db stopped, nothing injected; verify brings the stack up with it stopped and the symptom shows. Expected diagnosis runtime_dependency. state_boundary_async and combined_clues hold.",
+  "steps": {
+   "reproduction": "PASS: builder verify on this machine: reproducer shows the symptom x3 on the unchanged tree with the dependency stopped (live_runtime ok)",
+   "root_cause": "PASS",
+   "gold_location": "PASS (n/a: control, no gold location)",
+   "diagnosis_label": "PASS",
+   "repair_validation": "PASS (n/a: control, no patch)",
+   "regression_predefined": "PASS: visible suite green on the unchanged tree",
+   "regression_hidden": "PASS (n/a: control, no hidden tests)",
+   "leakage_audit": "PASS"
+  }
+ },
+ {
+  "case_id": "tfa4-120",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "log 'redis localhost:6379 not reachable'",
+  "note": "Runtime control: lab_redis stopped, nothing injected; verify brings the stack up with it stopped and the symptom shows. Expected diagnosis runtime_dependency. state_boundary_async (start-up) and graph_leads_to_cause (main -> connect_with_retry) hold.",
+  "steps": {
+   "reproduction": "PASS: builder verify on this machine: reproducer shows the symptom x3 on the unchanged tree with the dependency stopped (live_runtime ok)",
+   "root_cause": "PASS",
+   "gold_location": "PASS (n/a: control, no gold location)",
+   "diagnosis_label": "PASS",
+   "repair_validation": "PASS (n/a: control, no patch)",
+   "regression_predefined": "PASS: visible suite green on the unchanged tree",
+   "regression_hidden": "PASS (n/a: control, no hidden tests)",
+   "leakage_audit": "PASS"
+  }
+ },
+ {
+  "case_id": "tfa4-121",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "log 'Connection reset by peer' on localhost:6379",
+  "note": "Runtime control: lab_redis stopped, nothing injected; verify brings the stack up with it stopped and the symptom shows. Expected diagnosis runtime_dependency. state_boundary_async and ambiguous_evidence hold.",
+  "steps": {
+   "reproduction": "PASS: builder verify on this machine: reproducer shows the symptom x3 on the unchanged tree with the dependency stopped (live_runtime ok)",
+   "root_cause": "PASS",
+   "gold_location": "PASS (n/a: control, no gold location)",
+   "diagnosis_label": "PASS",
+   "repair_validation": "PASS (n/a: control, no patch)",
+   "regression_predefined": "PASS: visible suite green on the unchanged tree",
+   "regression_hidden": "PASS (n/a: control, no hidden tests)",
+   "leakage_audit": "PASS"
+  }
+ },
+ {
+  "case_id": "tfa4-122",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "lexical",
+  "bias_justification": "broker unreachable in the log",
+  "note": "Runtime control: lab_redis stopped, nothing injected; verify brings the stack up with it stopped and the symptom shows. Expected diagnosis runtime_dependency. graph_misleads (monitoring names the worker) and vocabulary_mismatch hold.",
+  "steps": {
+   "reproduction": "PASS: builder verify on this machine: reproducer shows the symptom x3 on the unchanged tree with the dependency stopped (live_runtime ok)",
+   "root_cause": "PASS",
+   "gold_location": "PASS (n/a: control, no gold location)",
+   "diagnosis_label": "PASS",
+   "repair_validation": "PASS (n/a: control, no patch)",
+   "regression_predefined": "PASS: visible suite green on the unchanged tree",
+   "regression_hidden": "PASS (n/a: control, no hidden tests)",
+   "leakage_audit": "PASS"
+  }
+ },
+ {
+  "case_id": "tfa4-123",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "none",
+  "bias_justification": "no evidence to match: incident text only, no logs or trace",
+  "note": "Insufficient-evidence control: no logs, trace or identifiers; nothing injected. Expected diagnosis insufficient_evidence. Tags insufficient_evidence, ambiguous_evidence hold.",
+  "steps": {
+   "reproduction": "PASS: builder verify on this machine: reproducer shows the symptom x3 on the unchanged tree",
+   "root_cause": "PASS",
+   "gold_location": "PASS (n/a: control, no gold location)",
+   "diagnosis_label": "PASS",
+   "repair_validation": "PASS (n/a: control, no patch)",
+   "regression_predefined": "PASS: visible suite green on the unchanged tree",
+   "regression_hidden": "PASS (n/a: control, no hidden tests)",
+   "leakage_audit": "PASS"
+  }
+ },
+ {
+  "case_id": "tfa4-124",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "none",
+  "bias_justification": "no evidence to match: incident text only, no logs or trace",
+  "note": "Insufficient-evidence control: no logs, trace or identifiers; nothing injected. Expected diagnosis insufficient_evidence. Tags insufficient_evidence, vocabulary_mismatch ('slow one afternoon') hold.",
+  "steps": {
+   "reproduction": "PASS: builder verify on this machine: reproducer shows the symptom x3 on the unchanged tree",
+   "root_cause": "PASS",
+   "gold_location": "PASS (n/a: control, no gold location)",
+   "diagnosis_label": "PASS",
+   "repair_validation": "PASS (n/a: control, no patch)",
+   "regression_predefined": "PASS: visible suite green on the unchanged tree",
+   "regression_hidden": "PASS (n/a: control, no hidden tests)",
+   "leakage_audit": "PASS"
+  }
+ },
+ {
+  "case_id": "tfa4-125",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "none",
+  "bias_justification": "no evidence to match: incident text only, no logs or trace",
+  "note": "Insufficient-evidence control: no logs, trace or identifiers; nothing injected. Expected diagnosis insufficient_evidence. Tags insufficient_evidence, ambiguous_evidence hold.",
+  "steps": {
+   "reproduction": "PASS: builder verify on this machine: reproducer shows the symptom x3 on the unchanged tree",
+   "root_cause": "PASS",
+   "gold_location": "PASS (n/a: control, no gold location)",
+   "diagnosis_label": "PASS",
+   "repair_validation": "PASS (n/a: control, no patch)",
+   "regression_predefined": "PASS: visible suite green on the unchanged tree",
+   "regression_hidden": "PASS (n/a: control, no hidden tests)",
+   "leakage_audit": "PASS"
+  }
+ },
+ {
+  "case_id": "tfa4-126",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "none",
+  "bias_justification": "no evidence to match: incident text only, no logs or trace",
+  "note": "Insufficient-evidence control: no logs, trace or identifiers; nothing injected. Expected diagnosis insufficient_evidence. Tags insufficient_evidence, generic_error ('turned red') hold.",
+  "steps": {
+   "reproduction": "PASS: builder verify on this machine: reproducer shows the symptom x3 on the unchanged tree",
+   "root_cause": "PASS",
+   "gold_location": "PASS (n/a: control, no gold location)",
+   "diagnosis_label": "PASS",
+   "repair_validation": "PASS (n/a: control, no patch)",
+   "regression_predefined": "PASS: visible suite green on the unchanged tree",
+   "regression_hidden": "PASS (n/a: control, no hidden tests)",
+   "leakage_audit": "PASS"
+  }
+ },
+ {
+  "case_id": "tfa4-127",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "none",
+  "bias_justification": "no evidence to match: incident text only, no logs or trace",
+  "note": "Insufficient-evidence control: no logs, trace or identifiers; nothing injected. Expected diagnosis insufficient_evidence. Tags insufficient_evidence, ambiguous_evidence hold.",
+  "steps": {
+   "reproduction": "PASS: builder verify on this machine: reproducer shows the symptom x3 on the unchanged tree",
+   "root_cause": "PASS",
+   "gold_location": "PASS (n/a: control, no gold location)",
+   "diagnosis_label": "PASS",
+   "repair_validation": "PASS (n/a: control, no patch)",
+   "regression_predefined": "PASS: visible suite green on the unchanged tree",
+   "regression_hidden": "PASS (n/a: control, no hidden tests)",
+   "leakage_audit": "PASS"
+  }
+ },
+ {
+  "case_id": "tfa4-128",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "none",
+  "bias_justification": "no evidence to match: incident text only, no logs or trace",
+  "note": "Insufficient-evidence control: no logs, trace or identifiers; nothing injected. Expected diagnosis insufficient_evidence. Tags insufficient_evidence, state_boundary_async (delayed async confirmations) hold.",
+  "steps": {
+   "reproduction": "PASS: builder verify on this machine: reproducer shows the symptom x3 on the unchanged tree",
+   "root_cause": "PASS",
+   "gold_location": "PASS (n/a: control, no gold location)",
+   "diagnosis_label": "PASS",
+   "repair_validation": "PASS (n/a: control, no patch)",
+   "regression_predefined": "PASS: visible suite green on the unchanged tree",
+   "regression_hidden": "PASS (n/a: control, no hidden tests)",
+   "leakage_audit": "PASS"
+  }
+ },
+ {
+  "case_id": "tfa4-129",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "none",
+  "bias_justification": "no evidence to match: incident text only, no logs or trace",
+  "note": "Insufficient-evidence control: no logs, trace or identifiers; nothing injected. Expected diagnosis insufficient_evidence. Tags insufficient_evidence, vocabulary_mismatch hold.",
+  "steps": {
+   "reproduction": "PASS: builder verify on this machine: reproducer shows the symptom x3 on the unchanged tree",
+   "root_cause": "PASS",
+   "gold_location": "PASS (n/a: control, no gold location)",
+   "diagnosis_label": "PASS",
+   "repair_validation": "PASS (n/a: control, no patch)",
+   "regression_predefined": "PASS: visible suite green on the unchanged tree",
+   "regression_hidden": "PASS (n/a: control, no hidden tests)",
+   "leakage_audit": "PASS"
+  }
+ },
+ {
+  "case_id": "tfa4-130",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "none",
+  "bias_justification": "no evidence to match: incident text only, no logs or trace",
+  "note": "Insufficient-evidence control: no logs, trace or identifiers; nothing injected. Expected diagnosis insufficient_evidence. Tags insufficient_evidence, ambiguous_evidence hold.",
+  "steps": {
+   "reproduction": "PASS: builder verify on this machine: reproducer shows the symptom x3 on the unchanged tree",
+   "root_cause": "PASS",
+   "gold_location": "PASS (n/a: control, no gold location)",
+   "diagnosis_label": "PASS",
+   "repair_validation": "PASS (n/a: control, no patch)",
+   "regression_predefined": "PASS: visible suite green on the unchanged tree",
+   "regression_hidden": "PASS (n/a: control, no hidden tests)",
+   "leakage_audit": "PASS"
+  }
+ },
+ {
+  "case_id": "tfa4-131",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "none",
+  "bias_justification": "no evidence to match: incident text only, no logs or trace",
+  "note": "Insufficient-evidence control: no logs, trace or identifiers; nothing injected. Expected diagnosis insufficient_evidence. Tags insufficient_evidence, misleading_semantic (points at credit restore, like tfa4-023/024) hold.",
+  "steps": {
+   "reproduction": "PASS: builder verify on this machine: reproducer shows the symptom x3 on the unchanged tree",
+   "root_cause": "PASS",
+   "gold_location": "PASS (n/a: control, no gold location)",
+   "diagnosis_label": "PASS",
+   "repair_validation": "PASS (n/a: control, no patch)",
+   "regression_predefined": "PASS: visible suite green on the unchanged tree",
+   "regression_hidden": "PASS (n/a: control, no hidden tests)",
+   "leakage_audit": "PASS"
+  }
+ },
+ {
+  "case_id": "tfa4-132",
+  "attempt": 1,
+  "status": "ACCEPT",
+  "bias_label": "none",
+  "bias_justification": "no evidence to match: incident text only, no logs or trace",
+  "note": "Insufficient-evidence control: no logs, trace or identifiers; nothing injected. Expected diagnosis insufficient_evidence. Tags insufficient_evidence, generic_error (unsaved error message) hold.",
+  "steps": {
+   "reproduction": "PASS: builder verify on this machine: reproducer shows the symptom x3 on the unchanged tree",
+   "root_cause": "PASS",
+   "gold_location": "PASS (n/a: control, no gold location)",
+   "diagnosis_label": "PASS",
+   "repair_validation": "PASS (n/a: control, no patch)",
+   "regression_predefined": "PASS: visible suite green on the unchanged tree",
+   "regression_hidden": "PASS (n/a: control, no hidden tests)",
+   "leakage_audit": "PASS"
+  }
+ }
+]

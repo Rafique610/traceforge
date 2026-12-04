@@ -1,0 +1,15 @@
+  base_sha: ok
+  leak_review: none
+  leakage: ok
+  hidden_inputs_differ: ok
+  original_reproducer: green x3 stable (1 passed, 0 failed)
+  original_visible: green x3 stable (14 passed, 0 failed)
+  broken_tree: identical to original (nothing mutated); reproducer shows the symptom
+  live_runtime: could not start lab_redis: r tf-faultgen-live-lab_redis-1 Started 
+ Container tf-faultgen-live-lab_redis-1 Waiting 
+Error response from daemon: No such container: c97d6184d1e5d8656d81fec1552adb417181f8f5cf14a2ed11c413f5a8dc4b25
+  PROBLEM: live runtime: could not start lab_redis: r tf-faultgen-live-lab_redis-1 Started 
+ Container tf-faultgen-live-lab_redis-1 Waiting 
+Error response from daemon: No such container: c97d6184d1e5d8656d81fec1552adb417181f8f5cf14a2ed11c413f5a8dc4b25
+tfa4-121: FAIL
+verify exit=1
