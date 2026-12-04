@@ -1,0 +1,16 @@
+{
+  "frozen_at": "2026-12-04T11:40:42+00:00",
+  "manifest": "tf-a4-v1.json",
+  "manifest_sha256": "6e95b4d51e72ee41ab17269a1b6b969b839ad6df92339a0cc2db1a636f3c18b8",
+  "content_sha256": "d2df535ed7f05486ea11edc362b927945ee925f80f5cf4c07ba641f259fc8509",
+  "cases": 120,
+  "by_class": {
+    "application_code": 54,
+    "configuration": 46,
+    "runtime_dependency": 10,
+    "insufficient_evidence": 10
+  },
+  "acceptance_report": "datasets/tf-a4/acceptance_report.md",
+  "freeze_approval": "pending (Ruhan)",
+  "reviewer_status_source": "latest attempt in datasets/tf-a4/review_log.csv (case.json keeps 'pending' so review snapshot checksums still match)"
+}
