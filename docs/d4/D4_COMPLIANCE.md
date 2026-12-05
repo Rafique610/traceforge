@@ -14,7 +14,7 @@ Until committed, none of it is visible to the evaluator in the repository.
 
 | # | Blocker | Affects | Owner |
 |---|---|---|---|
-| 1 | No public deployment (README: "PENDING (no host configured yet)") | A3 eligibility, B1, B2, C5, D7, G1 | Taha (WP13) |
+| 1 | ~~No public deployment~~ Resolved: https://traceforge-sable.vercel.app (read-only showcase; deployed from the ruhank-dev session, not by Taha) | A3 eligibility, B1, B2, C5, D7, G1 | Taha (WP13) |
 | 2 | Uncommitted D4 work | every evidence row below, C1, E5 | Ruhan (approval) |
 | 3 | Human evaluation with independent raters not conducted (owner decision, 5 Dec 2026) | D6 | Accepted gap (Ruhan) |
 | 4 | Robustness suite and replicates not run; 2×2 incomplete (G0 123, L1 92, L0 48 of 132) | D5, E2, E3 | Claude runs; Ruhan approves spend ($3.07 left) |
@@ -27,15 +27,15 @@ Until committed, none of it is visible to the evaluator in the repository.
 |---|---|---|---|
 | A1 Track and scope; scope change agreed with supervisor | ADR 0004 §4.2; traceability R16 | PARTIAL | Final hybrid architecture is a significant change; supervisor email approved 2 Dec but no reply on file; no written supervisor approval exists ([`A3_FEEDBACK_RESPONSE.md`](A3_FEEDBACK_RESPONSE.md) §3). Ruhan: send/obtain written agreement |
 | A2 Submission complete | see §I | PARTIAL | Robustness results missing; human evaluation (D6) not conducted (owner decision) |
-| A3 Access: repo for instructor; deployed product reachable | `README.md` | NOT COMPLETE | No deployed link. Confirm instructor has repo access |
+| A3 Access: repo for instructor; deployed product reachable | `README.md`, https://traceforge-sable.vercel.app | PARTIAL | Deployed link live; confirm instructor has repo access |
 | A4 Team present | — | NOT COMPLETE (future) | All three attend demo and viva |
 
 ## B. Product completeness (20)
 
 | Req | Evidence | Status | Gap / next action |
 |---|---|---|---|
-| B1 Core features working in the deployed product (8) | Spine incident → evidence → diagnosis → patch → sandbox → hash-bound review; `docs/ARCHITECTURE.md`; G1 51/106 verified repairs | PARTIAL | Works locally only; deploy |
-| B2 Real frontend, backend, AI, data stores, external services (5) | `frontend/`, `backend/`, Postgres in `compose.prod.yaml`, Baseten | PARTIAL | Not deployed; E2E through the real UI on the public link not recorded |
+| B1 Core features working in the deployed product (8) | Spine incident → evidence → diagnosis → patch → sandbox → hash-bound review; `docs/ARCHITECTURE.md`; G1 51/106 verified repairs | PARTIAL | Full workflow works locally; public instance is a read-only showcase of recorded runs (no sandbox/LLM on the free host) |
+| B2 Real frontend, backend, AI, data stores, external services (5) | `frontend/`, `backend/`, Postgres in `compose.prod.yaml`, Baseten | PARTIAL | Public link serves real UI + real API + seeded data store; model and sandbox only in the local deployment |
 | B3 A3 feedback addressed; scope changes justified and agreed (3) | [`docs/d4/A3_FEEDBACK_RESPONSE.md`](A3_FEEDBACK_RESPONSE.md) (point-by-point response to the reused A3 supervisor email, `docs/d4/evidence/`); scope evidence: `results/a4_retrieval/v1.1/summary.md`, `docs/d4/EVALUATION_REPORT.md` §3 | PARTIAL | Feedback addressed and scope change justified; no written supervisor approval of the scope change exists |
 | B4 Robustness in use (4) | abstention, scope/test-literal checks, 409 on patch-hash mismatch, gateway retries (failure rate 0.0036), retriever fallback `TRACEFORGE_RETRIEVAL_FALLBACK=legacy`, Baseten budget cap | PARTIAL | Robustness suite not executed; runtime controls 3/10 (deterministic `final.decide()` planned) |
 
@@ -47,7 +47,7 @@ Until committed, none of it is visible to the evaluator in the repository.
 | C2 Dockerfile per service + one-command Compose (3) | `backend/Dockerfile`, `frontend/Dockerfile`, `compose.prod.yaml` (db, api, web) | PARTIAL | Clean-clone `docker compose -f compose.prod.yaml up` not verified; embedding service (Ollama) is outside Compose (falls back to legacy retriever) |
 | C3 Env config; no secrets in repo/history (2) | Pydantic `Settings`, `.env` ignored, `.env.example`; gitleaks audit (traceability §2, 2 Dec) | COMPLETE | Re-run gitleaks on the working tree before committing (new Baseten code reads `baseten_api` from `.env`) |
 | C4 CI on every change; build/deploy where possible (3) | `.github/workflows/ci.yml`: ruff, pytest (not docker/e2e), alembic, frontend lint/vitest/build, contracts | PARTIAL | No image build/deploy job; no gitleaks job (WP2b); show a recent green run |
-| C5 Public deployment incl. inference endpoints (2) | — | NOT COMPLETE | No host. Baseten endpoint exists; app host needed |
+| C5 Public deployment incl. inference endpoints (2) | https://traceforge-sable.vercel.app, `docs/d4/DEPLOYMENT.md`, `vercel.json`, `api/index.py` | PARTIAL | App is public (Vercel Hobby, free); inference endpoint (Baseten) not called from the public instance |
 | C6 Observability: model/prompt versions, latency, cost, errors (2) | gateway records latency, list-price USD, ok/error (`backend/traceforge/agent/gateway.py`, `baseten.py`, `runs/baseten_usage.jsonl`); prompt version in `agent/prompting.py`/`pipeline.py`; `results/d4/cost_latency.json` | PARTIAL | No dashboard (Langfuse/MLflow-style view); confirm tool calls and prompt version appear in the per-call log |
 
 ## D. Extensive AI evaluation (20) — details in `docs/d4/EVALUATION_REPORT.md`
@@ -77,7 +77,7 @@ Until committed, none of it is visible to the evaluator in the repository.
 
 | Req | Evidence | Status | Gap / next action |
 |---|---|---|---|
-| F1 README: purpose, setup, Docker, tests, deployment link, status (1) | `README.md` (modified) | PARTIAL | Deployment link PENDING |
+| F1 README: purpose, setup, Docker, tests, deployment link, status (1) | `README.md` (modified) | COMPLETE | Deployment link https://traceforge-sable.vercel.app |
 | F2 Architecture: diagram, components, data model, AI vs deterministic (2) | `docs/ARCHITECTURE.md` (revised architecture, mermaid, safeguards) | PARTIAL | No explicit data-model section found; add it (incident/evidence/patch/review entities) |
 | F3 AI card (2) | `docs/d4/AI_CARD.md` (4 components, operational figures, safeguards, risks) | COMPLETE | Update when D5 numbers arrive |
 | F4 Pitch 8–10 slides + updated Lean Canvas (5) | `docs/d4/pitch/TraceForge_Pitch.pdf` (10 slides + Lean Canvas), `pitch.html` | COMPLETE | Rehearse to ~5 min |
@@ -86,7 +86,7 @@ Until committed, none of it is visible to the evaluator in the repository.
 
 | Req | Evidence | Status | Gap / next action |
 |---|---|---|---|
-| G1 Live demo, ≥2 difficult/failure cases, every member presents (3) | Candidate failure cases: access boundary (3/3 abstain), scope rejection (tfa4-012), runtime control | NOT COMPLETE (future) | Needs the deployed link; rehearse |
+| G1 Live demo, ≥2 difficult/failure cases, every member presents (3) | Candidate failure cases: access boundary (3/3 abstain), scope rejection (tfa4-012), runtime control | NOT COMPLETE (future) | Deployed link available; demo itself is a future event, rehearse |
 | G2 Individual viva (8 each) | `docs/guide/viva.md` | NOT COMPLETE (future) | Each member prepares own code + evaluation |
 
 ## H. Deductions
@@ -107,7 +107,7 @@ Until committed, none of it is visible to the evaluator in the repository.
 | Paper PDF + source | `docs/d4/paper/TraceForge_Paper.pdf`, source `paper.md`, `paper.html` | COMPLETE |
 | Reproducibility package | `scripts/reproduce_main_tables.py` + results | PARTIAL (uncommitted) |
 | README, architecture doc, AI card | `README.md`, `docs/ARCHITECTURE.md`, `docs/d4/AI_CARD.md` | PARTIAL (link, data model) |
-| GitHub link with instructor access; deployed link | — | PARTIAL / NOT COMPLETE |
+| GitHub link with instructor access; deployed link | https://traceforge-sable.vercel.app | PARTIAL (instructor access to confirm) |
 | Evaluation datasets and results | `datasets/tf-a4/v1.1/`, `results/a4_retrieval/v1.1/`, `results/a4_ledger/`, `results/d4/` | PARTIAL (uncommitted parts) |
 | Pitch slides + Lean Canvas | `docs/d4/pitch/TraceForge_Pitch.pdf` | COMPLETE |
 | AI tool declaration | `docs/d4/AI_TOOL_DECLARATION.md` | COMPLETE |
@@ -126,7 +126,7 @@ Claude is the independent reviewer and evaluator, not a team member; its package
 | Rafique | WP10 | Scheduler / worker pool maintenance | COMPLETE | `5ccd811` |
 | Rafique + Taha | WP16 | Benchmark plumbing | PARTIAL | Code-free control build was missing; minimal fix added by the evaluator (uncommitted, completion doc §3) |
 | Rafique + Taha | WP12 (support) | Recruit, brief, collect two external raters | NOT COMPLETE (owner decision) | Human evaluation not conducted (decision of 5 Dec 2026) |
-| Taha | WP13 | Security hardening, CI images, **public deployment** | NOT COMPLETE | No host; no image build in CI |
+| Taha | WP13 | Security hardening, CI images, **public deployment** | PARTIAL | Public deployment done from the ruhank-dev session (not Taha's work); no image build in CI |
 | Taha (lead), Rafique | WP14 | Paper, AI card, architecture doc, pitch, Lean Canvas, AI tool declaration | PARTIAL | AI card, declaration, pitch done; paper PDF done (6 pp); data model in `docs/ARCHITECTURE.md` revised section |
 | Ruhan | WP17 | Review Claude's reports; freeze approval | COMPLETE (freeze) | v1.1 frozen on Ruhan's instruction |
 | Ruhan | WP17 | Approve commit of the uncommitted D4 work | NOT COMPLETE | `git status` shows ~50 changed/untracked paths |

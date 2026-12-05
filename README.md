@@ -12,7 +12,7 @@ AI-4009 Generative AI semester project (FAST-NUCES), R&D Product track.
 - **Evaluation:** frozen TF-A4 v1.1 benchmark, 132 cases (106 repairable faults + 26 controls/edge cases). Full architecture (G1): 51/106 verified repairs, 57/106 correct diagnoses. Human evaluation with independent raters (rubric D6) was not conducted; no human ratings or agreement scores are reported. Generated diagnoses are instead checked automatically against injected-fault ground truth and by deterministic evidence-grounding validators, and every patch requires an engineer's hash-bound approve/reject review in the product.
 - **D4 deliverables** (`docs/d4/`): [AI card](docs/d4/AI_CARD.md), [AI tool declaration](docs/d4/AI_TOOL_DECLARATION.md), [results tables](docs/d4/RESULTS_TABLES.md), [evaluation report](docs/d4/EVALUATION_REPORT.md), [A3 feedback response](docs/d4/A3_FEEDBACK_RESPONSE.md), [paper](docs/d4/paper/), [pitch](docs/d4/pitch/TraceForge_Pitch.pdf).
 - **Reproduce the main results** (from saved run records, no model calls): `python scripts/reproduce_main_tables.py`
-- **Public deployment:** PENDING (no host configured yet).
+- **Public deployment:** https://traceforge-sable.vercel.app (free Vercel Hobby; read-only showcase of real recorded TF-A4 runs; the full live workflow runs locally, see [docs/d4/DEPLOYMENT.md](docs/d4/DEPLOYMENT.md)).
 
 Older history: [`docs/DEV_LOG.md`](docs/DEV_LOG.md); newcomer guide: [`docs/guide/TraceForge-Explained.md`](docs/guide/TraceForge-Explained.md).
 

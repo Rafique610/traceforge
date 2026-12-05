@@ -1,3 +1,4 @@
+# NOT USED: Render requires a credit card for blueprints, databases and even the $0 web service. Public deployment is Vercel (docs/d4/DEPLOYMENT.md).
 # Render Blueprint (free tier, no payment method): Postgres + API (Docker) + reviewer UI (static).
 # The public instance is a read-only showcase of REAL recorded TF-A4 investigations: the free tier
 # has no Docker-in-Docker sandbox, no GPU/Ollama and no model key, so live investigation runs locally
