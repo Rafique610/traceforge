@@ -48,6 +48,12 @@ export async function apiPost<T>(path: string, body: unknown): Promise<T> {
   return (await res.json()) as T
 }
 
+export const SHOWCASE_NOTICE = 'Read-only public showcase: actions are disabled on this deployment'
+
+/** True when the server refused a write because it runs in read-only showcase mode. */
+export const isShowcase = (e: unknown): boolean => e instanceof ApiError && e.status === 403
+
 export function errorMessage(e: unknown): string {
+  if (isShowcase(e)) return SHOWCASE_NOTICE
   return e instanceof Error ? e.message : String(e)
 }

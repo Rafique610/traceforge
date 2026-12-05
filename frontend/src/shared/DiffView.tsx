@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { langOf, tokenize, type Lang } from './highlight'
 
 export type Kind = 'add' | 'del' | 'hunk' | 'meta' | 'ctx'
@@ -179,16 +179,46 @@ function SplitFile({ file }: { file: DiffFile }) {
 
 export function DiffView({ diff }: { diff: string }) {
   const [mode, setMode] = useState<'unified' | 'split'>('unified')
+  const [collapsed, setCollapsed] = useState<Record<number, boolean>>({})
+  const [current, setCurrent] = useState(0)
+  const files = useMemo(() => parseDiff(diff), [diff])
   if (!diff.trim()) return <p className="muted" style={{ padding: 16 }}>The patch diff is empty.</p>
-  const files = parseDiff(diff)
+  const shown = files.filter((f) => f.lines.some((l) => l.kind !== 'meta'))
+  const list = shown.length > 0 ? shown : files
+
+  function jump(i: number) {
+    const n = (i + list.length) % list.length
+    setCurrent(n)
+    setCollapsed((c) => ({ ...c, [n]: false }))
+    document.getElementById(`diff-file-${n}`)?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' })
+  }
+  const allCollapsed = list.every((_, i) => collapsed[i])
+
   return (
-    <div>
+    <div className="diffview">
       <div className="diff-toolbar">
         <span className="grow muted">
-          {files.length} file{files.length === 1 ? '' : 's'} ·{' '}
-          <span className="plus">+{files.reduce((a, f) => a + f.add, 0)}</span>{' '}
-          <span className="minus">−{files.reduce((a, f) => a + f.del, 0)}</span>
+          {list.length} file{list.length === 1 ? '' : 's'} changed ·{' '}
+          <span className="plus">+{list.reduce((a, f) => a + f.add, 0)}</span>{' '}
+          <span className="minus">−{list.reduce((a, f) => a + f.del, 0)}</span>
         </span>
+        {list.length > 1 && (
+          <div className="seg" role="group" aria-label="Jump between files">
+            <button type="button" onClick={() => jump(current - 1)} aria-label="Previous file">
+              ‹ Prev
+            </button>
+            <button type="button" onClick={() => jump(current + 1)} aria-label="Next file">
+              Next ›
+            </button>
+          </div>
+        )}
+        <button
+          type="button"
+          className="btn btn-sm btn-ghost"
+          onClick={() => setCollapsed(allCollapsed ? {} : Object.fromEntries(list.map((_, i) => [i, true])))}
+        >
+          {allCollapsed ? 'Expand all' : 'Collapse all'}
+        </button>
         <div className="seg" role="group" aria-label="Diff layout">
           <button type="button" aria-pressed={mode === 'unified'} onClick={() => setMode('unified')}>
             Unified
@@ -198,18 +228,53 @@ export function DiffView({ diff }: { diff: string }) {
           </button>
         </div>
       </div>
+      <ul className="file-tabs" aria-label="Affected files">
+        {list.map((f, i) => (
+          <li key={i}>
+            <button type="button" className="file-tab" aria-current={i === current ? 'true' : undefined} onClick={() => jump(i)}>
+              <span className="path">{f.path}</span>
+              <span className="plus">+{f.add}</span>
+              <span className="minus">−{f.del}</span>
+              <DiffBar add={f.add} del={f.del} />
+            </button>
+          </li>
+        ))}
+      </ul>
       <div className="diff" role="region" aria-label={mode === 'unified' ? 'Unified diff' : 'Split diff'} tabIndex={0}>
-        {files.map((f, i) => (
-          <div key={i} className="diff-file" data-path={f.path}>
+        {list.map((f, i) => (
+          <div key={i} id={`diff-file-${i}`} className="diff-file" data-path={f.path}>
             <div className="diff-file-head">
-              <span>{f.path}</span>
+              <button
+                type="button"
+                className="collapse-btn"
+                aria-expanded={!collapsed[i]}
+                aria-label={`${collapsed[i] ? 'Expand' : 'Collapse'} ${f.path}`}
+                onClick={() => setCollapsed((c) => ({ ...c, [i]: !c[i] }))}
+              >
+                {collapsed[i] ? '▸' : '▾'}
+              </button>
+              <span className="grow">{f.path}</span>
               <span className="plus">+{f.add}</span>
               <span className="minus">−{f.del}</span>
             </div>
-            {mode === 'unified' ? <UnifiedFile file={f} /> : <SplitFile file={f} />}
+            {!collapsed[i] && (mode === 'unified' ? <UnifiedFile file={f} /> : <SplitFile file={f} />)}
           </div>
         ))}
       </div>
     </div>
+  )
+}
+
+/** Five-block change bar like a code host: green share for additions, red for deletions. */
+function DiffBar({ add, del }: { add: number; del: number }) {
+  const total = add + del
+  const g = total ? Math.round((add / total) * 5) : 0
+  const r = total ? 5 - g : 0
+  return (
+    <span className="dbar" aria-hidden="true">
+      {Array.from({ length: 5 }, (_, i) => (
+        <i key={i} className={i < g ? 'a' : i < g + r ? 'd' : ''} />
+      ))}
+    </span>
   )
 }

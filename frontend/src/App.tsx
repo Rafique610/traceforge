@@ -8,22 +8,29 @@ import { NewIncidentPage } from './incidents/NewIncident'
 import { Shell } from './layout/Shell'
 import { ErrorBoundary, NotFound } from './shared/ErrorBoundary'
 import { useRoute } from './shared/router'
+import { ToastProvider } from './shared/toast'
+import { DeploymentsPage, RepositoryPage, SettingsPage } from './system/Pages'
 
 export default function App() {
   const route = useRoute()
   const key = route.name + ('id' in route ? route.id : '') + ('runs' in route ? route.runs.join(',') : '')
   return (
+    <ToastProvider>
     <Shell>
       <ErrorBoundary resetKey={key}>
         {route.name === 'dashboard' && <Dashboard />}
-        {route.name === 'list' && <IncidentList />}
+        {route.name === 'list' && <IncidentList key={window.location.hash} />}
         {route.name === 'new' && <NewIncidentPage />}
         {route.name === 'detail' && <IncidentDetail key={route.id} id={route.id} />}
         {route.name === 'eval-list' && <RunList />}
         {route.name === 'eval-detail' && <RunDetail key={route.id} id={route.id} />}
         {route.name === 'eval-compare' && <FactorialView runIds={route.runs} />}
+        {route.name === 'repository' && <RepositoryPage />}
+        {route.name === 'deployments' && <DeploymentsPage />}
+        {route.name === 'settings' && <SettingsPage />}
         {route.name === 'not-found' && <NotFound />}
       </ErrorBoundary>
     </Shell>
+    </ToastProvider>
   )
 }

@@ -25,7 +25,7 @@ export function RunList() {
   return (
     <>
       <PageHeader
-        title="Evaluation runs"
+        title="Experiments"
         sub="Raw counts per run. Computed metrics (Recall@K, MRR, repair rate) are shown on each run when the report endpoint can produce them."
       />
       {error && <ErrorBox onRetry={() => setReloadKey((k) => k + 1)}>Could not load runs: {error}</ErrorBox>}

@@ -17,3 +17,15 @@ export function relativeTime(iso: string | null | undefined, now: number = Date.
 export const exactTime = (iso: string | null | undefined): string => (iso ? new Date(iso).toLocaleString() : '—')
 
 export const shortId = (id: string): string => id.slice(0, 8)
+
+/** Compact duration ("4m 05s"). */
+export function formatElapsed(ms: number): string {
+  if (!Number.isFinite(ms) || ms < 0) return '—'
+  const s = Math.floor(ms / 1000)
+  const h = Math.floor(s / 3600)
+  const m = Math.floor((s % 3600) / 60)
+  const sec = s % 60
+  if (h > 0) return `${h}h ${m}m`
+  if (m > 0) return `${m}m ${String(sec).padStart(2, '0')}s`
+  return `${sec}s`
+}

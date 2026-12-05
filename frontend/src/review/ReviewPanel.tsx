@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { ApiError, apiPost, errorMessage } from '../shared/api'
+import { ApiError, SHOWCASE_NOTICE, apiPost, errorMessage, isShowcase } from '../shared/api'
 import { exactTime } from '../shared/format'
-import type { ReviewCreate, ReviewOut, ReviewView } from '../shared/types'
-import { CopyButton } from '../shared/ui'
+import type { ReviewCreate, ReviewDecision, ReviewOut, ReviewView } from '../shared/types'
+import { CopyButton, Icon } from '../shared/ui'
+import { useToast } from '../shared/toast'
 
 interface Props {
   incidentId: string
@@ -13,7 +14,11 @@ interface Props {
   onChanged: () => void
 }
 
-type Decision = 'approve' | 'reject'
+type Decision = ReviewDecision
+
+const VERB: Record<string, string> = { approve: 'Approve', reject: 'Reject', changes_requested: 'Request changes' }
+const DONE: Record<string, string> = { approve: 'Approved', reject: 'Rejected', changes_requested: 'Changes requested' }
+const CONFIRM: Record<string, string> = { approve: 'Confirm approve', reject: 'Confirm reject', changes_requested: 'Confirm request changes' }
 
 export function ReviewPanel({ incidentId, state, patchSha256, review, onChanged }: Props) {
   const [reviewer, setReviewer] = useState('')
@@ -28,6 +33,9 @@ export function ReviewPanel({ incidentId, state, patchSha256, review, onChanged 
   const confirmRef = useRef<HTMLButtonElement>(null)
   const approveRef = useRef<HTMLButtonElement>(null)
   const rejectRef = useRef<HTMLButtonElement>(null)
+  const changesRef = useRef<HTMLButtonElement>(null)
+  const [readOnly, setReadOnly] = useState(false)
+  const toast = useToast()
   const errorRef = useRef<HTMLInputElement>(null)
   const lastAsked = useRef<Decision>('approve')
 
@@ -42,7 +50,7 @@ export function ReviewPanel({ incidentId, state, patchSha256, review, onChanged 
     return (
       <div className="decision-card" ref={cardRef} tabIndex={-1} role="status" aria-label="Stored decision">
         <p className="big" style={{ margin: 0 }}>
-          <strong>{stored.decision === 'approve' ? 'Approved' : 'Rejected'}</strong>{' '}
+          <strong>{DONE[stored.decision] ?? stored.decision}</strong>{' '}
           <span className="muted" style={{ fontWeight: 400, fontSize: 14 }}>
             by {stored.reviewer} on {exactTime(stored.created_at)}
           </span>
@@ -83,10 +91,14 @@ export function ReviewPanel({ incidentId, state, patchSha256, review, onChanged 
     setBusy(true)
     try {
       setSaved(await apiPost<ReviewOut>(`/incidents/${incidentId}/review`, body))
+      toast(`${DONE[decision]}: decision recorded`, decision === 'reject' ? 'bad' : decision === 'approve' ? 'ok' : 'warn')
       onChanged()
     } catch (e) {
       setConfirming(null)
-      if (e instanceof ApiError && e.status === 409) {
+      if (isShowcase(e)) {
+        setReadOnly(true)
+        toast(SHOWCASE_NOTICE, 'warn')
+      } else if (e instanceof ApiError && e.status === 409) {
         setError(
           `Conflict (409): the patch changed since you loaded it, or the incident is not awaiting review. Reload and re-read the diff before deciding. Server said: ${e.message}`,
         )
@@ -138,6 +150,11 @@ export function ReviewPanel({ incidentId, state, patchSha256, review, onChanged 
           <span className="muted">No patch: this decision covers the diagnosis only.</span>
         )}
       </div>
+      {readOnly && (
+        <div className="notice warn-box" role="note">
+          {SHOWCASE_NOTICE}
+        </div>
+      )}
       {error && (
         <p role="alert" className="error">
           {error}
@@ -147,7 +164,7 @@ export function ReviewPanel({ incidentId, state, patchSha256, review, onChanged 
         <div className="confirm" role="group" aria-label="Confirm decision">
           <p>
             <strong>
-              {confirming === 'approve' ? 'Approve' : 'Reject'} as {reviewer.trim()}?
+              {VERB[confirming]} as {reviewer.trim()}?
             </strong>{' '}
             {patchSha256 ? 'The decision is bound to the patch hash shown above.' : 'There is no patch; this covers the diagnosis only.'}{' '}
             This cannot be changed afterwards.
@@ -155,12 +172,12 @@ export function ReviewPanel({ incidentId, state, patchSha256, review, onChanged 
           <div className="row">
             <button
               type="button"
-              className={confirming === 'approve' ? 'btn btn-primary' : 'btn btn-danger solid'}
+              className={confirming === 'approve' ? 'btn btn-primary' : confirming === 'reject' ? 'btn btn-danger solid' : 'btn btn-dark'}
               ref={confirmRef}
               disabled={busy}
               onClick={() => submit(confirming)}
             >
-              {busy ? 'Saving…' : `Confirm ${confirming}`}
+              {busy ? 'Saving…' : CONFIRM[confirming]}
             </button>
             <button
               type="button"
@@ -168,7 +185,8 @@ export function ReviewPanel({ incidentId, state, patchSha256, review, onChanged 
               disabled={busy}
               onClick={() => {
                 setConfirming(null)
-                setTimeout(() => (lastAsked.current === 'approve' ? approveRef : rejectRef).current?.focus(), 0)
+                const back = { approve: approveRef, reject: rejectRef, changes_requested: changesRef }[lastAsked.current]
+                setTimeout(() => back.current?.focus(), 0)
               }}
             >
               Cancel
@@ -178,9 +196,15 @@ export function ReviewPanel({ incidentId, state, patchSha256, review, onChanged 
       ) : (
         <div className="decision-bar">
           <button type="button" ref={approveRef} className="btn btn-primary" disabled={busy || notReady} onClick={() => ask('approve')}>
+            <Icon name="check" size={14} />
             Approve
           </button>
+          <button type="button" ref={changesRef} className="btn" disabled={busy || notReady} onClick={() => ask('changes_requested')}>
+            <Icon name="message" size={14} />
+            Request changes
+          </button>
           <button type="button" ref={rejectRef} className="btn btn-danger" disabled={busy || notReady} onClick={() => ask('reject')}>
+            <Icon name="x" size={14} />
             Reject
           </button>
         </div>

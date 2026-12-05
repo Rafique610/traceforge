@@ -219,7 +219,7 @@ export function NewIncident({ onCreated }: { onCreated: (i: Incident) => void })
 export function NewIncidentPage() {
   return (
     <div className="page-narrow">
-      <PageHeader title="New incident" sub="Start from a lab bug, import a public GitHub issue, or report a failing service by hand." />
+      <PageHeader title="New investigation" sub="Start from a lab bug, import a public GitHub issue, or describe a failing service with its error and logs." />
       <NewIncident
         onCreated={(i) => {
           window.location.hash = incidentHref(i.id)

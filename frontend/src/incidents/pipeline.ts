@@ -127,3 +127,126 @@ export function deriveStages(state: string, events: AuditEvent[] | null, report:
 
   return [evidence, retrieval, diagnosis, patch, sandbox, review]
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// Nine-stage workflow of the revised architecture, derived ONLY from incident state, audit events and the report.
+// Stages the backend does not report on (no event, no payload field) say "Not reported"; nothing is inferred.
+// ---------------------------------------------------------------------------------------------------------------
+
+export interface WorkflowStage {
+  key: string
+  title: string
+  status: StageStatus
+  label: string
+  detail?: string
+  at?: string
+}
+
+/** Parsed hybrid-retrieval reason ("hybrid:cos=0.512", "hybrid:evidence_graph=0.300 hops=2"), or null. */
+export function parseReason(r: string): { name: string; score: number | null; hops: number | null } | null {
+  const m = /^hybrid:([a-z_]+)(?:=(-?[\d.]+))?(?:\s+hops=(\d+))?$/.exec(r.trim())
+  if (!m) return null
+  return { name: m[1], score: m[2] != null ? Number(m[2]) : null, hops: m[3] != null ? Number(m[3]) : null }
+}
+
+/** The ranked hits the CONTEXT_RETRIEVED event recorded (payload.ranked), or []. */
+function rankedOf(events: AuditEvent[] | null): { score: number; reasons: string[] }[] {
+  const r = events?.find((e) => e.to_state === 'CONTEXT_RETRIEVED')?.payload?.ranked
+  return Array.isArray(r) ? (r as { score: number; reasons: string[] }[]) : []
+}
+
+/** States in which the backend still has work to do on its own. */
+export const RUNNING_STATES = new Set([
+  'SNAPSHOT_LOCKED',
+  'EVIDENCE_COLLECTED',
+  'CONTEXT_RETRIEVED',
+  'DIAGNOSED',
+  'PATCH_PROPOSED',
+  'VALIDATING',
+  'VERIFIED',
+])
+
+export function failureEvent(events: AuditEvent[] | null): AuditEvent | undefined {
+  return [...(events ?? [])].reverse().find((e) => e.event_type === 'investigation_failed')
+}
+
+export function deriveWorkflow(
+  incident: { state: string; created_at: string; base_sha: string | null; source: string },
+  events: AuditEvent[] | null,
+  report: Report,
+): WorkflowStage[] {
+  const six = deriveStages(incident.state, events, report)
+  const [evidence, retrieval, diagnosis, patch, sandbox, review] = six
+  const ranked = rankedOf(events)
+  const reasons = ranked.flatMap((h) => (Array.isArray(h.reasons) ? h.reasons : []))
+  const retrievalRan = retrieval.status === 'done'
+  const notReported = (key: string, title: string): WorkflowStage => ({
+    key,
+    title,
+    status: 'idle',
+    label: retrievalRan ? 'Not reported' : 'Not run',
+  })
+
+  const snap = events?.find((e) => e.to_state === 'SNAPSHOT_LOCKED')
+  const intake: WorkflowStage = {
+    key: 'intake',
+    title: 'Incident intake',
+    status: 'done',
+    label: snap ? 'Snapshot locked' : 'Received',
+    detail: incident.base_sha ? `${incident.source} · ${incident.base_sha.slice(0, 8)}` : incident.source,
+    at: snap?.created_at ?? incident.created_at,
+  }
+
+  const anchorReasons = reasons.filter((r) => /anchor/i.test(r))
+  const anchor: WorkflowStage = anchorReasons.length
+    ? { key: 'anchor', title: 'Semantic anchor discovery', status: 'done', label: 'Done', detail: `${anchorReasons.length} anchor reasons` }
+    : notReported('anchor', 'Semantic anchor discovery')
+
+  const graphReasons = reasons.map(parseReason).filter((p) => p && (p.name === 'evidence_graph' || p.name === 'semantic_graph'))
+  const graph: WorkflowStage = retrievalRan
+    ? {
+        ...retrieval,
+        key: 'graph',
+        title: 'Hierarchical & graph-guided retrieval',
+        detail: [retrieval.detail, graphReasons.length ? `${graphReasons.length} graph-scored` : null].filter(Boolean).join(' · ') || undefined,
+      }
+    : { ...retrieval, key: 'graph', title: 'Hierarchical & graph-guided retrieval' }
+
+  const ranking: WorkflowStage = ranked.length
+    ? {
+        key: 'ranking',
+        title: 'Evidence ranking',
+        status: 'done',
+        label: 'Ranked',
+        detail: `${ranked.length} ranked · top ${typeof ranked[0].score === 'number' ? ranked[0].score.toFixed(2) : '—'}`,
+        at: retrieval.at,
+      }
+    : notReported('ranking', 'Evidence ranking')
+
+  const wf: WorkflowStage[] = [
+    intake,
+    anchor,
+    { ...evidence, title: 'Evidence retrieval' },
+    graph,
+    ranking,
+    { ...diagnosis, title: 'Diagnosis / abstention', label: diagnosis.label === 'Inconclusive' ? 'Abstained' : diagnosis.label },
+    patch,
+    { ...sandbox, title: 'Sandbox validation', label: sandbox.label === 'Running' ? 'Running tests' : sandbox.label },
+    { ...review, title: 'Engineer review' },
+  ]
+
+  // A recorded failure marks the first stage that had not completed; a running backend marks it active.
+  const failed = failureEvent(events)
+  const order = ['intake', 'evidence', 'graph', 'diagnosis', 'patch', 'sandbox', 'review']
+  const next = order.map((k) => wf.find((s) => s.key === k)!).find((s) => s.status === 'idle')
+  if (next && failed) {
+    next.status = 'fail'
+    next.label = 'Failed'
+    next.detail = typeof failed.payload.error === 'string' ? failed.payload.error : undefined
+    next.at = failed.created_at
+  } else if (next && RUNNING_STATES.has(incident.state)) {
+    next.status = 'active'
+    next.label = 'In progress'
+  }
+  return wf
+}

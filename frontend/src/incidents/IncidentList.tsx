@@ -28,7 +28,10 @@ export function IncidentList() {
   const [page, setPage] = useState<IncidentPage | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [reloadKey, setReloadKey] = useState(0)
-  const [search, setSearch] = useState('')
+  const [search, setSearch] = useState(() => {
+    const m = /[?&]q=([^&]*)/.exec(window.location.hash)
+    return m ? decodeURIComponent(m[1]) : ''
+  })
 
   useEffect(() => {
     const on = () => {
@@ -65,7 +68,7 @@ export function IncidentList() {
   return (
     <>
       <PageHeader
-        title="Incidents"
+        title="Investigations"
         sub="Every incident the pipeline has seen, newest first."
         actions={
           <a className="btn btn-primary" href="#/incidents/new">

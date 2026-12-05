@@ -178,8 +178,10 @@ export interface Report {
   limitations: string
 }
 
+export type ReviewDecision = 'approve' | 'reject' | 'changes_requested'
+
 export interface ReviewCreate {
-  decision: 'approve' | 'reject'
+  decision: ReviewDecision
   reviewer: string
   patch_sha256?: string | null
   comment?: string | null
@@ -189,7 +191,7 @@ export interface ReviewOut {
   id: string
   incident_id: string
   patch_sha256: string | null
-  decision: 'approve' | 'reject'
+  decision: ReviewDecision
   reviewer: string
   comment: string | null
   created_at: string
@@ -257,4 +259,21 @@ export interface AuditEvent {
   payload: Record<string, unknown>
   payload_sha256: string
   created_at: string
+}
+
+// Engineer guidance (POST/GET /incidents/{id}/guidance): fed to the agent as labelled engineer evidence.
+export type GuidanceKind = 'hint' | 'constraint' | 'question' | 'evidence' | 'change_request'
+
+export interface GuidanceCreate {
+  kind: GuidanceKind
+  text: string
+}
+
+export interface Guidance {
+  id: string
+  incident_id: string
+  kind: GuidanceKind
+  text: string
+  created_at: string
+  consumed: boolean
 }

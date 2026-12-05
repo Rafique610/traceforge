@@ -46,6 +46,9 @@ describe('app shell', () => {
     expect(parseHash('#/incidents?state=VERIFIED')).toEqual({ name: 'list' })
     expect(parseHash('#/incidents/new')).toEqual({ name: 'new' })
     expect(parseHash('#/incidents/abc')).toEqual({ name: 'detail', id: 'abc' })
+    expect(parseHash('#/repository')).toEqual({ name: 'repository' })
+    expect(parseHash('#/deployments')).toEqual({ name: 'deployments' })
+    expect(parseHash('#/settings')).toEqual({ name: 'settings' })
     expect(parseHash('#/x')).toEqual({ name: 'not-found' })
   })
 
@@ -53,8 +56,10 @@ describe('app shell', () => {
     render(<App />)
     expect(await screen.findByText('Page not found')).toBeInTheDocument()
     const nav = screen.getByRole('navigation', { name: 'Main navigation' })
-    for (const l of ['Dashboard', 'All incidents', 'New incident', 'Runs']) expect(nav).toHaveTextContent(l)
-    for (const g of ['Overview', 'Incidents', 'Evaluation', 'System']) expect(nav).toHaveTextContent(g)
+    for (const l of ['Dashboard', 'New Investigation', 'Investigations', 'Repository', 'Experiments', 'Deployments', 'Settings'])
+      expect(nav).toHaveTextContent(l)
+    for (const g of ['Workspace', 'Platform']) expect(nav).toHaveTextContent(g)
+    expect(screen.getByText('lab services')).toBeInTheDocument()
     expect(screen.getByRole('navigation', { name: 'Breadcrumb' })).toHaveTextContent('Not found')
     expect(await screen.findByText('API ok')).toBeInTheDocument()
   })
@@ -72,7 +77,7 @@ describe('app shell', () => {
   it('marks the current page in the nav', async () => {
     window.location.hash = '#/incidents/new'
     render(<App />)
-    const link = await screen.findByRole('link', { name: 'New incident', current: 'page' })
+    const link = await screen.findByRole('link', { name: 'New Investigation', current: 'page' })
     expect(link).toHaveAttribute('href', '#/incidents/new')
   })
 })

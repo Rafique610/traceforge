@@ -8,6 +8,9 @@ export type Route =
   | { name: 'eval-list' }
   | { name: 'eval-detail'; id: string }
   | { name: 'eval-compare'; runs: string[] }
+  | { name: 'repository' }
+  | { name: 'deployments' }
+  | { name: 'settings' }
   | { name: 'not-found' }
 
 export function parseHash(hash: string): Route {
@@ -16,6 +19,9 @@ export function parseHash(hash: string): Route {
   if (path === '/incidents') return { name: 'list' }
   if (path === '/incidents/new') return { name: 'new' }
   if (path === '/evaluation') return { name: 'eval-list' }
+  if (path === '/repository') return { name: 'repository' }
+  if (path === '/deployments') return { name: 'deployments' }
+  if (path === '/settings') return { name: 'settings' }
   if (path === '/evaluation/compare') {
     const q = new URLSearchParams(hash.split('?')[1] ?? '')
     return { name: 'eval-compare', runs: (q.get('runs') ?? '').split(',').filter(Boolean) }

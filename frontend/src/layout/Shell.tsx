@@ -1,11 +1,9 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { HealthBadge } from '../health/HealthBadge'
-import { BASE } from '../shared/api'
 import { useRoute, type Route } from '../shared/router'
 import { ThemeToggle } from '../shared/theme'
-import { Icon, LogoMark } from '../shared/ui'
-
-type IconName = Parameters<typeof Icon>[0]['name']
+import { Icon, LogoMark, type IconName } from '../shared/ui'
+import { GlobalSearch, Notifications, ProfileMenu } from './TopbarWidgets'
 
 interface NavItem {
   href: string
@@ -15,17 +13,27 @@ interface NavItem {
 }
 
 const GROUPS: { label: string; items: NavItem[] }[] = [
-  { label: 'Overview', items: [{ href: '#/', label: 'Dashboard', icon: 'grid', active: (r) => r.name === 'dashboard' }] },
   {
-    label: 'Incidents',
+    label: 'Workspace',
     items: [
-      { href: '#/incidents', label: 'All incidents', icon: 'list', active: (r) => r.name === 'list' || r.name === 'detail' },
-      { href: '#/incidents/new', label: 'New incident', icon: 'plus', active: (r) => r.name === 'new' },
+      { href: '#/', label: 'Dashboard', icon: 'grid', active: (r) => r.name === 'dashboard' },
+      { href: '#/incidents/new', label: 'New Investigation', icon: 'plus', active: (r) => r.name === 'new' },
+      { href: '#/incidents', label: 'Investigations', icon: 'list', active: (r) => r.name === 'list' || r.name === 'detail' },
     ],
   },
   {
-    label: 'Evaluation',
-    items: [{ href: '#/evaluation', label: 'Runs', icon: 'flask', active: (r) => r.name === 'eval-list' || r.name === 'eval-detail' }],
+    label: 'Platform',
+    items: [
+      { href: '#/repository', label: 'Repository', icon: 'repo', active: (r) => r.name === 'repository' },
+      {
+        href: '#/evaluation',
+        label: 'Experiments & Analytics',
+        icon: 'flask',
+        active: (r) => r.name === 'eval-list' || r.name === 'eval-detail' || r.name === 'eval-compare',
+      },
+      { href: '#/deployments', label: 'Deployments', icon: 'server', active: (r) => r.name === 'deployments' },
+      { href: '#/settings', label: 'Settings', icon: 'settings', active: (r) => r.name === 'settings' },
+    ],
   },
 ]
 
@@ -35,17 +43,23 @@ export function breadcrumbs(r: Route): { label: string; href?: string }[] {
     case 'dashboard':
       return [home, { label: 'Dashboard' }]
     case 'list':
-      return [home, { label: 'Incidents' }]
+      return [home, { label: 'Investigations' }]
     case 'new':
-      return [home, { label: 'Incidents', href: '#/incidents' }, { label: 'New incident' }]
+      return [home, { label: 'Investigations', href: '#/incidents' }, { label: 'New investigation' }]
     case 'detail':
-      return [home, { label: 'Incidents', href: '#/incidents' }, { label: r.id.slice(0, 8) }]
+      return [home, { label: 'Investigations', href: '#/incidents' }, { label: r.id.slice(0, 8) }]
     case 'eval-list':
-      return [home, { label: 'Evaluation' }]
+      return [home, { label: 'Experiments' }]
     case 'eval-compare':
-      return [home, { label: 'Evaluation', href: '#/evaluation' }, { label: 'Compare conditions' }]
+      return [home, { label: 'Experiments', href: '#/evaluation' }, { label: 'Compare conditions' }]
     case 'eval-detail':
-      return [home, { label: 'Evaluation', href: '#/evaluation' }, { label: r.id }]
+      return [home, { label: 'Experiments', href: '#/evaluation' }, { label: r.id }]
+    case 'repository':
+      return [home, { label: 'Repository' }]
+    case 'deployments':
+      return [home, { label: 'Deployments' }]
+    case 'settings':
+      return [home, { label: 'Settings' }]
     default:
       return [home, { label: 'Not found' }]
   }
@@ -85,19 +99,11 @@ export function Shell({ children }: { children: ReactNode }) {
               ))}
             </div>
           ))}
-          <div className="nav-group">
-            <div className="nav-label">System</div>
-            <a className="nav-link" href={`${BASE}/openapi.json`} target="_blank" rel="noreferrer">
-              <Icon name="code" />
-              OpenAPI schema
-            </a>
-            <a className="nav-link" href={`${BASE}/health`} target="_blank" rel="noreferrer">
-              <Icon name="pulse" />
-              Health JSON
-            </a>
-          </div>
         </nav>
-        <div className="side-foot">Review-first diagnosis. Nothing is deployed automatically.</div>
+        <div className="side-foot">
+          <Icon name="shield" size={14} />
+          <span>Review-first diagnosis. Nothing is deployed automatically.</span>
+        </div>
       </aside>
       <div className="scrim" data-open={open} onClick={() => setOpen(false)} aria-hidden="true" />
       <div className="main-col">
@@ -112,6 +118,13 @@ export function Shell({ children }: { children: ReactNode }) {
           >
             <Icon name={open ? 'close' : 'menu'} />
           </button>
+          <div className="repo-ctx" title="Indexed target: the lab services repository on its main branch">
+            <Icon name="repo" size={14} />
+            <span>lab services</span>
+            <span className="sep">·</span>
+            <Icon name="branch" size={14} />
+            <span className="mono">main</span>
+          </div>
           <nav className="crumbs" aria-label="Breadcrumb">
             <ol>
               {crumbs.map((c, i) => (
@@ -121,8 +134,11 @@ export function Shell({ children }: { children: ReactNode }) {
               ))}
             </ol>
           </nav>
+          <GlobalSearch />
           <HealthBadge />
+          <Notifications />
           <ThemeToggle />
+          <ProfileMenu />
         </header>
         <main className="content">{children}</main>
       </div>

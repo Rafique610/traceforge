@@ -131,6 +131,10 @@ export function Dashboard() {
   const pending = counts?.byState.REVIEW_PENDING ?? 0
   const verified = counts?.byState.VERIFIED ?? 0
   const other = counts ? counts.total - pending - verified : 0
+  const pct = (n: number, d: number) => (d > 0 ? `${((n / d) * 100).toFixed(0)}%` : '—')
+  const abstained = counts?.byState.INCONCLUSIVE ?? 0
+  const latest = runs && runs.length > 0 ? runs[0] : null
+  const labVerified = latest ? (latest.outcome_counts.TEST_VERIFIED_IN_LAB ?? 0) : 0
 
   return (
     <>
@@ -139,7 +143,7 @@ export function Dashboard() {
         sub="Live counts from the TraceForge API. Nothing here is estimated."
         actions={
           <a className="btn btn-primary" href="#/incidents/new">
-            New incident
+            New investigation
           </a>
         }
       />
@@ -151,6 +155,21 @@ export function Dashboard() {
         <Kpi label="Verified" value={counts ? verified : undefined} href="#/incidents?state=VERIFIED" note="state VERIFIED" loading={!counts && !error} />
         <Kpi label="Other states" value={counts ? other : undefined} note="in progress, inconclusive, unverified, reviewed, closed" loading={!counts && !error} />
       </div>
+      {counts && (
+        <div className="rates" aria-label="Outcome rates">
+          <span>
+            <strong>{pct(abstained, counts.total)}</strong> abstained <span className="muted">({abstained} of {counts.total} incidents in state INCONCLUSIVE)</span>
+          </span>
+          {latest && (
+            <span>
+              <strong>{pct(labVerified, latest.n_records)}</strong> verified in lab{' '}
+              <span className="muted">
+                ({labVerified} of {latest.n_records} records, run <a href={runHref(latest.run_id)}>{latest.run_id}</a>)
+              </span>
+            </span>
+          )}
+        </div>
+      )}
 
       <div className="grid-2">
         <section className="card" aria-labelledby="d-recent">
