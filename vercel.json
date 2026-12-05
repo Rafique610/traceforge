@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "cd frontend && corepack enable && pnpm install --frozen-lockfile",
-  "buildCommand": "cd frontend && VITE_API_URL=/api pnpm build",
+  "installCommand": "cd frontend && npx -y pnpm@10 install --frozen-lockfile",
+  "buildCommand": "cd frontend && VITE_API_URL=/api npx -y pnpm@10 build",
   "outputDirectory": "frontend/dist",
   "functions": {
     "api/index.py": { "includeFiles": "backend/traceforge/**", "maxDuration": 30 }
