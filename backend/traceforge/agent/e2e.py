@@ -32,6 +32,7 @@ from traceforge.agent.real_sources import (
     real_sources,
 )
 from traceforge.agent.repair_run import run_case_with_repair
+from traceforge.agent.retrieval_select import select_retrieval
 from traceforge.agent.symptoms import symptom_for
 from traceforge.config import Settings
 from traceforge.contracts.case_manifest import REPAIRABLE, CaseManifest
@@ -64,6 +65,24 @@ def _git(repo: Path, *args: str) -> str:
     return p.stdout.strip()
 
 
+def _mutation(case_dir: Path) -> str:
+    """The case's mutation patch. TF-A4 control cases (runtime dependency, insufficient evidence)
+    inject nothing into the code: they have no mutation.patch, `faults: []` in case.json and a
+    meta.json saying so, and their tree is the unmodified lab. A missing patch is accepted only
+    with that explicit record; anything else is still an error."""
+    p = case_dir / "mutation.patch"
+    if p.is_file():
+        return p.read_text("utf-8")
+    try:
+        meta = json.loads((case_dir / "meta.json").read_text("utf-8"))
+        faults = json.loads((case_dir / "case.json").read_text("utf-8")).get("faults")
+    except (OSError, ValueError):
+        meta, faults = {}, None
+    if faults == [] and str(meta.get("notes", "")).startswith("nothing injected"):
+        return ""
+    raise FileNotFoundError(f"{p} is missing and the case does not record a code-free control")
+
+
 def build_repo(case: CaseManifest, datasets: Path, dest: Path) -> tuple[Path, str]:
     """Faulty tree as a git repo (the repair loop works on worktrees of its HEAD)."""
     if case.origin == "bugsinpy":  # a real project's buggy commit, in the lab layout (P5-S05)
@@ -71,8 +90,7 @@ def build_repo(case: CaseManifest, datasets: Path, dest: Path) -> tuple[Path, st
 
         materialize_case(case, dest)
     else:
-        patch = (datasets / "cases" / case.case_id / "mutation.patch").read_text("utf-8")
-        materialize(patch, dest, service=case.service)
+        materialize(_mutation(datasets / "cases" / case.case_id), dest, service=case.service)
     subprocess.run(["git", "init", "-q", "-b", "main", str(dest)], check=True)  # noqa: S603,S607
     _git(dest, "config", "core.autocrlf", "false")
     _git(dest, "add", "-A")
@@ -138,7 +156,7 @@ def run(a: argparse.Namespace) -> dict:
 
     case = ManifestCaseSource(a.manifest).get(a.case)
     repo, head = build_repo(case, datasets, repo_dir)
-    src = real_sources(a.manifest, a.evidence_dir, repo)
+    src = select_retrieval(real_sources(a.manifest, a.evidence_dir, repo), repo)
     guard = HiddenLeakGuard(
         datasets / "hidden_tests",
         [case.case_id],

@@ -67,3 +67,6 @@ results/analysis/e1-test-all151/
 # BugsInPy-derived test dirs (no licence on BugsInPy metadata; regenerate with traceforge.external.bugsinpy)
 datasets/reproducers/bugsinpy-*/
 datasets/hidden_tests/bugsinpy-*/
+!results/a4_ledger/
+results/a4_ledger/*.csv
+!results/d4/

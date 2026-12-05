@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     db_password: SecretStr = SecretStr("")
 
     # LLM gateway: any OpenAI-compatible provider
-    llm_provider: Literal["ollama", "openrouter", "mistral", "groq", "beatapi", "axforge"] = (
+    llm_provider: Literal["ollama", "openrouter", "mistral", "groq", "beatapi", "axforge", "baseten"] = (
         "ollama"
     )
     llm_model: str = "qwen2.5-coder:7b"
@@ -38,6 +38,11 @@ class Settings(BaseSettings):
     openrouter_api_key: SecretStr = SecretStr("")
     mistral_api_key: SecretStr = SecretStr("")
     groq_api_key: SecretStr = SecretStr("")
+    # Baseten Model APIs (promotional credit; spend cap in agent/baseten.py). Env/.env: baseten_api
+    baseten_api_key: SecretStr = Field(
+        default=SecretStr(""),
+        validation_alias=AliasChoices("baseten_api", "BASETEN_API", "TRACEFORGE_BASETEN_API_KEY"),
+    )
     # BeatAPI free-only profile (only glm-5.3-flash-free; see agent/beatapi.py). The key may be
     # set as TRACEFORGE_BEATAPI_API_KEY or plain BEATAPI_API_KEY.
     beatapi_api_key: SecretStr = Field(

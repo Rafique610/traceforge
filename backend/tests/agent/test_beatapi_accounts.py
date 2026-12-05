@@ -94,7 +94,7 @@ def test_each_account_uses_its_own_key(tmp_path):
 
 
 def test_account_without_key_is_refused_by_label_only(tmp_path):
-    s = settings(tmp_path, beatapi_account="worker_4")
+    s = settings(tmp_path, beatapi_account="worker_4", beatapi_api_key_4=SecretStr(""))  # not .env
     with pytest.raises(GatewayError) as e:
         make_client(s)
     assert "worker_4" in str(e.value) and "sk-" not in str(e.value)

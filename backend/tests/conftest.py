@@ -25,3 +25,24 @@ def _slot2_marker_isolated(tmp_path, monkeypatch):
     from traceforge.agent import axforge
 
     monkeypatch.setattr(axforge, "ENABLE_MARKER", tmp_path / "no_keys_verified.json")
+
+
+@pytest.fixture(autouse=True)
+def _beatapi_stop_files_isolated(tmp_path_factory, monkeypatch):
+    """Tests never read or write the real BeatAPI pause / hard-stop files (a test 402 once wrote a
+    hard stop for worker_1 into the real .cache). Tests that patch ROOT themselves still win."""
+    d = tmp_path_factory.mktemp("beatapi_root")
+    monkeypatch.setattr(beatapi, "PAUSE_FILE", d / ".cache" / "beatapi_PAUSE")
+    monkeypatch.setattr(beatapi, "ERROR_LEDGER", d / "beatapi_errors.jsonl")
+    monkeypatch.setattr(beatapi, "AUTH_FILE", d / ".cache" / "beatapi_AUTHORIZED.json")
+    # Fake-client tests use several labels; the single-account gate has its own tests.
+    monkeypatch.setattr(beatapi, "is_authorized", lambda account: True)
+    real = beatapi.hard_stop_file
+
+    def isolated(account):
+        return d / real(account).name if beatapi.ROOT == ROOT_REAL else real(account)
+
+    monkeypatch.setattr(beatapi, "hard_stop_file", isolated)
+
+
+ROOT_REAL = beatapi.ROOT

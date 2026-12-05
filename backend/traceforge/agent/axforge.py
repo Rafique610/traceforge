@@ -414,9 +414,19 @@ def raise_floor(path: Path | None = None, slot="1") -> int:
     floor = max(_read_floor(path, slot), totals(path, slot)["committed_tokens"])
     f = _floor_path(path, slot)
     f.parent.mkdir(parents=True, exist_ok=True)
-    tmp = f.with_name(f.name + ".tmp")
+    tmp = f.with_name(f"{f.name}.{os.getpid()}.{threading.get_ident()}.tmp")  # per writer
     tmp.write_text(json.dumps({"committed_tokens": floor}), encoding="utf-8")
-    tmp.replace(f)
+    for i in range(50):  # Windows: replace fails while another process has the file open
+        try:
+            if _read_floor(path, slot) <= floor:  # never lower a floor another writer raised
+                tmp.replace(f)
+            else:
+                tmp.unlink(missing_ok=True)
+            break
+        except PermissionError:
+            if i == 49:
+                raise
+            time.sleep(0.05 + random.random() * 0.1)
     return floor
 
 

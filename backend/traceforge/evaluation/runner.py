@@ -42,7 +42,9 @@ def check_freeze(manifest_path: Path, sha: str, split: str) -> None:
     """Test split runs only when the manifest hash equals the frozen `test.sha256` beside it."""
     if split != "test":
         return
-    frozen = manifest_path.parent / "test.sha256"
+    # TF-A4: tf-a4-v1.1.json is frozen as tf-a4-v1.1.sha256
+    own = manifest_path.with_suffix(".sha256")
+    frozen = own if own.is_file() else manifest_path.parent / "test.sha256"
     if not frozen.is_file():
         raise FreezeError("test split refused: no test.sha256 (manifest not frozen)")
     if frozen.read_text("utf-8").split()[0].lower() != sha:
@@ -107,8 +109,12 @@ def _final_refusal(a: argparse.Namespace) -> str | None:
         return "--final-rc1 needs --pipeline v5 --split test (and not --diagnose-only)"
     if "final" not in {x.lower() for x in a.out.resolve().parts}:
         return "--final-rc1 needs an --out directory under 'final'"
-    if (a.provider or "axforge") != "axforge" or (a.model or "glm-5.3-flash") != "glm-5.3-flash":
-        return "the final evaluation uses AxForge glm-5.3-flash only"
+    final_models = {("axforge", "glm-5.3-flash"), ("baseten", "zai-org/GLM-5.3-Flash")}
+    if ((a.provider or "axforge"), (a.model or "glm-5.3-flash")) not in final_models:
+        return (
+            "the final evaluation uses GLM-5.3-Flash only "
+            "(AxForge glm-5.3-flash or Baseten zai-org/GLM-5.3-Flash)"
+        )
     if not a.selection or not a.selection.is_file() or not a.rc_fingerprint:
         return "--final-rc1 needs --selection and --rc-fingerprint"
     chosen = {c for g in _json.loads(a.selection.read_text("utf-8"))["cases"] for c in [g]}

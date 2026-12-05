@@ -15,12 +15,13 @@ from datetime import UTC, datetime
 from functools import partial
 from pathlib import Path
 
-from traceforge.agent import gateway
+from traceforge.agent import config_grounding, gateway
 from traceforge.agent.e2e import allowlist, build_repo, rm_tree, slug, visible_sources
 from traceforge.agent.lab_collect import SCRATCH
 from traceforge.agent.persist import RunLog
 from traceforge.agent.real_sources import HiddenLeakGuard, make_sandbox_run_tests, real_sources
 from traceforge.agent.repair_run import run_case_with_repair
+from traceforge.agent.retrieval_select import retrieval_mode, select_retrieval
 from traceforge.config import Settings
 from traceforge.contracts.agent_run import AgentRunRecord
 from traceforge.contracts.case_manifest import CaseManifest
@@ -98,6 +99,11 @@ def request_recorder(chat_fn, log: list[dict]):
         return resp
 
     return recorded
+
+
+def _live_mode(fn: str):
+    """Lazily import retrieval_next.live (only needed when hybrid retrieval is active)."""
+    return getattr(__import__("traceforge.retrieval_next.live", fromlist=[fn]), fn)()
 
 
 def components(pipeline: str) -> dict:
@@ -221,7 +227,9 @@ def make_real_run_fn(
         try:
             t_start = time.monotonic()
             repo, head = build_repo(case, datasets, repo_dir)
-            src = real_sources(manifest, evidence_dir, repo)
+            src = config_grounding.apply(
+                select_retrieval(real_sources(manifest, evidence_dir, repo), repo)
+            )
             guard = HiddenLeakGuard(
                 datasets / "hidden_tests",
                 [case.case_id],
@@ -374,7 +382,10 @@ def _save_artifacts(run_dir, case, replicate, rec, art, guard, tier, provider, m
         "attempts": rec.attempts,
         "stage": "patch" if art.get("patch_source") else "diagnosis",
         "patch_source": art.get("patch_source"),
-        "pipeline_version": rec.pipeline_version,
+        "pipeline_version": rec.pipeline_version, "retrieval": retrieval_mode(),
+        "evidence_grounding": config_grounding.grounding_mode(),
+        "hybrid_graph": _live_mode("graph_mode") if retrieval_mode() == "hybrid" else None,
+        "hybrid_anchors": _live_mode("anchors_mode") if retrieval_mode() == "hybrid" else None,
         "code_fingerprint": code_fingerprint() if rec.pipeline_version == "v5" else None,
         "pipeline_components": components(rec.pipeline_version),
         "symptom_status": art["sym_obj"].status if art.get("sym_obj") is not None else None,

@@ -270,6 +270,112 @@ def retry_after_s(exc: BaseException) -> float | None:
     return None
 
 
+# --- pool-wide pause and per-account hard stop (persist across processes) ---
+# PAUSE_FILE: create it to stop every BeatAPI request on this machine at once (all accounts, all
+# processes); delete it to resume. A hard stop is written when an account gets 401/402/403: that
+# account sends nothing more until the owner deletes its file after investigating (no automatic
+# retry, no switching the work to another account).
+PAUSE_FILE = ROOT / ".cache" / "beatapi_PAUSE"
+HARD_STOP_STATUSES = (401, 402, 403)
+
+
+def paused() -> bool:
+    return PAUSE_FILE.exists()
+
+
+def pause(reason: str = "") -> None:
+    PAUSE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    PAUSE_FILE.write_text(json.dumps({"ts": time.time(), "reason": reason}), "utf-8")
+
+
+def resume() -> None:
+    PAUSE_FILE.unlink(missing_ok=True)
+
+
+def hard_stop_file(account: str) -> Path:
+    return ROOT / ".cache" / f"beatapi_hardstop_{_check_account(account)}.json"
+
+
+def hard_stopped(account: str) -> dict | None:
+    p = hard_stop_file(account)
+    try:
+        return json.loads(p.read_text("utf-8")) if p.is_file() else None
+    except (OSError, ValueError):
+        return {"status": "unknown"}
+
+
+def record_hard_stop(account: str, info: dict) -> None:
+    p = hard_stop_file(account)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps({"ts": time.time(), "account": account, **info}, indent=1), "utf-8")
+
+
+# Single-account authorization (after the Dec 2026 multi-account ban). Nothing is sent unless
+# AUTH_FILE exists, names exactly the account in use, and carries the owner's record of BeatAPI's
+# clearance. Only the owner writes it (after BeatAPI support explicitly authorizes resumption);
+# code never creates it. Every other account is refused; work is never moved to another account.
+AUTH_FILE = ROOT / ".cache" / "beatapi_AUTHORIZED.json"
+AUTH_FIELDS = ("account", "authorized_by", "beatapi_clearance_ref")
+
+
+def authorized_account() -> str | None:
+    try:
+        d = json.loads(AUTH_FILE.read_text("utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(d, dict) or not all(d.get(k) for k in AUTH_FIELDS):
+        return None
+    return d["account"] if d["account"] in ACCOUNTS else None
+
+
+def is_authorized(account: str) -> bool:
+    return authorized_account() == account
+
+
+ERROR_LEDGER = ROOT / "runs" / "beatapi_errors.jsonl"  # failed attempts; LEDGER = completed usage
+
+
+def record_attempt_error(account: str, details: dict, *, path: Path | None = None) -> None:
+    """Failed attempts are kept in their own persistent ledger (no secrets: status/code only)."""
+    p = path or ERROR_LEDGER
+    keep = {k: details.get(k) for k in ("status", "error_type", "code", "request_id")}
+    row = {"ts": time.time(), "type": "error", "model": FREE_MODEL, "account": account, **keep}
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(row) + chr(10))
+
+
+def requests_today(account: str, *, paths: tuple[Path, ...] | None = None,
+                   now: float | None = None) -> int:  # fmt: skip
+    """Requests (successful and failed) this UTC day for `account`, from the persistent ledgers."""
+    day = int((now or time.time()) // 86400)
+    rows = []
+    for p in paths or (LEDGER, ERROR_LEDGER):
+        try:
+            rows += [json.loads(x) for x in p.read_text("utf-8").splitlines() if x.strip()]
+        except (OSError, ValueError):
+            continue
+    mine = (r for r in rows if r.get("account") == account)
+    return sum(1 for r in mine if int(r.get("ts", 0) // 86400) == day)
+
+
+def error_details(exc: BaseException) -> dict:
+    """Safe diagnostic fields of a provider error: status, the error object's code/type/message
+    (message cut to 300 chars) and the request id header. Never the key or the request."""
+    resp = getattr(exc, "response", None)
+    headers = getattr(resp, "headers", None)
+    body = getattr(exc, "body", None)
+    err = body.get("error", body) if isinstance(body, dict) else {}
+    err = err if isinstance(err, dict) else {"message": str(err)}
+    rid = None
+    if hasattr(headers, "get"):
+        rid = headers.get("x-request-id") or headers.get("request-id") or headers.get("cf-ray")
+    msg = err.get("message")
+    return {"status": getattr(exc, "status_code", None), "error_type": type(exc).__name__,
+            "code": err.get("code"), "type": err.get("type"),
+            "message": str(msg)[:300] if msg is not None else None, "request_id": rid}  # fmt: skip
+
+
 # --- the first failure halts the provider --------------------------------------------------------
 _halt_reason: str | None = None
 

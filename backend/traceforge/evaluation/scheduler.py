@@ -43,6 +43,7 @@ from pathlib import Path
 
 from traceforge.agent import axforge
 from traceforge.agent.beatapi import FileLock
+from traceforge.agent.beatapi import paused as beatapi_paused
 
 SLOTS = ("1", "2")
 PENDING, RUNNING, DONE, FAILED = "pending", "running", "done", "failed"
@@ -181,6 +182,15 @@ class Scheduler:
             return 0.0
 
     def _slot_ok(self, slot: str) -> bool:
+        from traceforge.agent import beatapi
+
+        if beatapi.paused():  # pool-wide pause: start nothing new on any slot
+            return False
+        if slot in beatapi.ACCOUNTS and not beatapi.is_authorized(slot):
+            return False  # only the one owner-authorized account is ever scheduled
+        if slot in beatapi.ACCOUNTS and (hs := beatapi.hard_stopped(slot)) is not None:
+            self.halted.setdefault(slot, f"hard stop {hs.get('status')} (owner must investigate)")
+            return False
         return slot not in self.halted and self._blocked_until(slot) <= self.now()
 
     def _deps_ok(self, j: Job) -> bool:
@@ -254,6 +264,9 @@ class Scheduler:
                         threads.append(t)
                         t.start()
                     if not self.running and not self._waiting_for_cooldown():
+                        break
+                    if not self.running and beatapi_paused():
+                        self.log("pool paused (PAUSE file): stopping; pending jobs stay pending")
                         break
                     self.cond.wait(timeout=self.poll_s)
         finally:

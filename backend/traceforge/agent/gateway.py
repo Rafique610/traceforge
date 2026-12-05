@@ -8,13 +8,14 @@ from typing import Any
 import openai
 from pydantic import BaseModel
 
-from traceforge.agent import axforge, beatapi, cache
+from traceforge.agent import axforge, baseten, beatapi, cache
 from traceforge.agent.call_log import log_call
 from traceforge.config import Settings, get_settings
 
 BASE_URLS = {
     "axforge": axforge.BASE_URL,
     "beatapi": beatapi.BASE_URL,
+    "baseten": baseten.BASE_URL,
     "openrouter": "https://openrouter.ai/api/v1",
     "mistral": "https://api.mistral.ai/v1",
     "groq": "https://api.groq.com/openai/v1",
@@ -85,6 +86,12 @@ def check_allowed(s: Settings) -> None:
             beatapi.guard_model(s.llm_model)
         except beatapi.BeatApiRefused as e:
             raise GatewayError(str(e)) from e
+    if s.llm_provider == "baseten":  # promotional credit: own model guard and USD spend cap
+        try:
+            baseten.guard_model(s.llm_model)
+        except baseten.BasetenRefused as e:
+            raise GatewayError(str(e)) from e
+        return
     if not s.llm_free_only:
         return
     if s.llm_provider not in s.llm_free_allowlist:
@@ -159,7 +166,22 @@ def _call_beatapi(client: Any, kwargs: dict[str, Any], s: Settings | None = None
             raise GatewayError(
                 f"beatapi halted after the first provider failure ({why}); not retried"
             )
+        if beatapi.paused():
+            beatapi.halt("pool paused")
+            raise GatewayError("beatapi pool paused (PAUSE file present); nothing sent")
+        if (hs := beatapi.hard_stopped(account)) is not None:
+            beatapi.halt(f"hard stop {hs.get('status')}")
+            raise GatewayError(f"beatapi account {account} hard-stopped ({hs.get('status')}); "
+                               "owner must investigate; nothing sent")  # fmt: skip
+        if not beatapi.is_authorized(account):  # one owner-authorized account only, never another
+            beatapi.halt("account not authorized")
+            raise GatewayError(f"beatapi account {account} is not the owner-authorized account "
+                               "(.cache/beatapi_AUTHORIZED.json); nothing sent")  # fmt: skip
         beatapi.pace(state_file=state, interval=s.beatapi_min_interval_s)
+        if beatapi.paused():  # paused while waiting for the slot
+            beatapi.stamp_done(state_file=state)
+            beatapi.halt("pool paused")
+            raise GatewayError("beatapi pool paused (PAUSE file present); nothing sent")
         try:  # streamed: long silent replies were cut off by the provider (beatapi.stream_kwargs)
             raw = client.chat.completions.create(**beatapi.stream_kwargs(kwargs))
             resp = beatapi.collect_stream(raw)
@@ -171,6 +193,17 @@ def _call_beatapi(client: Any, kwargs: dict[str, Any], s: Settings | None = None
                 else getattr(e, "status_code", None)
             )
             what = "cannot reach beatapi" if status is None else f"{status}: {type(e).__name__}"
+            details = beatapi.error_details(e)
+            beatapi.record_attempt_error(account, details)
+            if status in beatapi.HARD_STOP_STATUSES:  # no retry, no move to another account
+                beatapi.record_hard_stop(account, details)
+                beatapi.halt(what)
+                log_call(s.llm_call_log, provider="beatapi", account=account, ok=False,
+                         hard_stop=True, **details)  # fmt: skip
+                raise GatewayError(
+                    f"beatapi call failed ({status}): {type(e).__name__}; not retried; "
+                    f"hard stop for {account}"
+                ) from e
             retryable = status is None or status == 429 or status >= 500
             if retryable and attempt < s.beatapi_max_retries:
                 after = beatapi.retry_after_s(e) if status == 429 else None
@@ -181,9 +214,10 @@ def _call_beatapi(client: Any, kwargs: dict[str, Any], s: Settings | None = None
                     time.time() + wait, state_file=state
                 )  # seen by the scheduler too
                 log_call(s.llm_call_log, provider="beatapi", account=account, ok=False,
-                         retry=attempt + 1, status=status, wait_s=round(wait, 1))  # fmt: skip
+                         retry=attempt + 1, wait_s=round(wait, 1), **details)  # fmt: skip
                 continue  # the next pace() waits out the block; same request bytes are re-sent
             beatapi.halt(what)
+            log_call(s.llm_call_log, provider="beatapi", account=account, ok=False, **details)
             if status is None:
                 raise GatewayError("cannot reach beatapi") from e
             raise GatewayError(
@@ -256,6 +290,54 @@ def _call_axforge(client: Any, kwargs: dict[str, Any], slot: str = "1") -> Any:
         axforge.release(reserved, slot)
 
 
+def _call_baseten(client: Any, kwargs: dict[str, Any]) -> Any:
+    """Bounded retries (429/5xx/connection: exponential backoff + jitter, honouring Retry-After),
+    spend cap checked before every attempt, every attempt recorded. No model change, no fallback."""
+    try:
+        baseten.guard_model(kwargs.get("model", ""))
+    except baseten.BasetenRefused as e:
+        raise GatewayError(str(e)) from e
+    kwargs.pop("seed", None)
+    est_in = axforge.estimate_input_tokens(kwargs)
+    max_out = int(kwargs.get("max_tokens") or 4096)
+    for attempt in range(MAX_RETRIES):
+        try:
+            worst = baseten.reserve_check(est_in, max_out)
+        except baseten.BasetenRefused as e:
+            raise GatewayError(str(e)) from e
+        baseten.acquire_slot(est_in + 1024)  # shared 15 RPM / 100K TPM limiter (with margin)
+        t0 = time.monotonic()
+        try:
+            resp = client.chat.completions.create(**kwargs, timeout=600)
+        except Exception as e:
+            ms = (time.monotonic() - t0) * 1000
+            status = (
+                None
+                if isinstance(e, openai.APIConnectionError)
+                else getattr(e, "status_code", None)
+            )
+            baseten.record(None, model=kwargs["model"], latency_ms=ms, worst_usd=worst, ok=False,
+                           status=status, attempt=attempt)  # fmt: skip
+            retryable = status is None or status == 429 or status >= 500
+            if not retryable:
+                raise GatewayError(f"baseten call failed ({status}): {type(e).__name__}") from e
+            if attempt == MAX_RETRIES - 1:
+                raise GatewayError(f"baseten failed after {MAX_RETRIES} tries ({status})") from e
+            hdr = getattr(getattr(e, "response", None), "headers", None) or {}
+            try:
+                after = float(hdr.get("retry-after"))
+            except (TypeError, ValueError):
+                after = None
+            time.sleep((after if after is not None else min(2.0 * 2**attempt, 60.0))
+                       + random.uniform(0, 1))  # fmt: skip
+            continue
+        baseten.record(getattr(resp, "usage", None), model=kwargs["model"],
+                       latency_ms=(time.monotonic() - t0) * 1000, worst_usd=worst,
+                       attempt=attempt)  # fmt: skip
+        return resp
+    raise AssertionError("unreachable")
+
+
 def _call(client: Any, s: Settings, request: dict[str, Any]) -> Any:
     skip = ("provider", "replicate_index", "attempt_index")
     kwargs = {k: v for k, v in request.items() if k not in skip and v is not None}
@@ -263,6 +345,8 @@ def _call(client: Any, s: Settings, request: dict[str, Any]) -> Any:
         return _call_axforge(client, kwargs, s.axforge_key_slot)
     if s.llm_provider == "beatapi":
         return _call_beatapi(client, kwargs, s)
+    if s.llm_provider == "baseten":
+        return _call_baseten(client, kwargs)
     for attempt in range(MAX_RETRIES):
         _throttle(s.llm_max_rps)
         try:
@@ -289,6 +373,8 @@ def reasoning_effort(s: Settings) -> str | None:
         return s.llm_reasoning_effort
     if s.llm_provider == "beatapi":
         return s.llm_reasoning_effort or "low"
+    if s.llm_provider == "baseten":  # same setting as the AxForge GLM runs (batch sets "low")
+        return s.llm_reasoning_effort
     return None
 
 
@@ -334,6 +420,7 @@ def chat(
         "model": s.llm_model,
         "key": key,
         "n_messages": len(messages),
+        "reasoning_effort": effort,  # what was sent (None: provider default)
     }
     if s.llm_provider == "axforge":
         log["slot"] = s.axforge_key_slot  # the slot name only, never the key
@@ -392,5 +479,8 @@ def chat(
         tokens_out=tout,
         latency_ms=resp.latency_ms,
         list_price_usd=resp.list_price_usd,
+        served_model=getattr(raw, "model", None),  # identity the provider reports it served
+        system_fingerprint=getattr(raw, "system_fingerprint", None),
+        finish_reason=resp.finish_reason,
     )
     return resp
