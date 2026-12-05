@@ -1,0 +1,88 @@
+{
+ "requests": {
+  "total": 1963,
+  "failed_or_retried": 7,
+  "failure_rate": 0.0036,
+  "latency_s_p50": 3.27,
+  "latency_s_p95": 19.39,
+  "input_tokens": 8782159,
+  "cached_input_tokens": 1924864,
+  "output_tokens": 677588,
+  "cost_usd_total_list_price": 1.4254,
+  "cost_usd_per_request_mean": 0.000726,
+  "fallback_provider_used": 0,
+  "note": "no fallback provider exists (Baseten only); failures = HTTP 429/5xx/connection, retried by the gateway"
+ },
+ "per_case_by_condition": {
+  "pilot | G1/hybrid/v5/incident_only/baseten:zai-org/GLM-5.3-Flash": {
+   "cases": 9,
+   "wall_s_p50": 81.83,
+   "wall_s_p95": 273.73,
+   "requests_mean": 4.89,
+   "tokens_in_mean": 23481,
+   "tokens_out_mean": 1757,
+   "cost_usd_per_case_mean": 0.00397,
+   "cost_usd_total": 0.0358
+  },
+  "pilot | G1/hybrid/v5/retrieved_config/baseten:zai-org/GLM-5.3-Flash": {
+   "cases": 7,
+   "wall_s_p50": 85.42,
+   "wall_s_p95": 246.44,
+   "requests_mean": 3.71,
+   "tokens_in_mean": 19433,
+   "tokens_out_mean": 1537,
+   "cost_usd_per_case_mean": 0.0033,
+   "cost_usd_total": 0.0231
+  },
+  "pilot | L1/hybrid_graphoff/v5/incident_only/baseten:zai-org/GLM-5.3-Flash": {
+   "cases": 1,
+   "wall_s_p50": 51.17,
+   "wall_s_p95": 51.17,
+   "requests_mean": 2.0,
+   "tokens_in_mean": 6559,
+   "tokens_out_mean": 454,
+   "cost_usd_per_case_mean": 0.00121,
+   "cost_usd_total": 0.0012
+  },
+  "test | G0/hybrid/v5/incident_only/baseten:zai-org/GLM-5.3-Flash": {
+   "cases": 123,
+   "wall_s_p50": 115.41,
+   "wall_s_p95": 319.5,
+   "requests_mean": 4.98,
+   "tokens_in_mean": 22500,
+   "tokens_out_mean": 1407,
+   "cost_usd_per_case_mean": 0.00352,
+   "cost_usd_total": 0.433
+  },
+  "test | G1/hybrid/v5/incident_only/baseten:zai-org/GLM-5.3-Flash": {
+   "cases": 132,
+   "wall_s_p50": 104.18,
+   "wall_s_p95": 301.43,
+   "requests_mean": 4.75,
+   "tokens_in_mean": 21963,
+   "tokens_out_mean": 1819,
+   "cost_usd_per_case_mean": 0.0035,
+   "cost_usd_total": 0.462
+  },
+  "test | L0/hybrid_graphoff/v5/incident_only/baseten:zai-org/GLM-5.3-Flash": {
+   "cases": 48,
+   "wall_s_p50": 214.24,
+   "wall_s_p95": 382.1,
+   "requests_mean": 3.92,
+   "tokens_in_mean": 16126,
+   "tokens_out_mean": 555,
+   "cost_usd_per_case_mean": 0.00242,
+   "cost_usd_total": 0.116
+  },
+  "test | L1/hybrid_graphoff/v5/incident_only/baseten:zai-org/GLM-5.3-Flash": {
+   "cases": 92,
+   "wall_s_p50": 113.57,
+   "wall_s_p95": 397.64,
+   "requests_mean": 4.91,
+   "tokens_in_mean": 21602,
+   "tokens_out_mean": 2290,
+   "cost_usd_per_case_mean": 0.00383,
+   "cost_usd_total": 0.3526
+  }
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "note": "per recorded run dir (requests.jsonl); provider-side ledgers (runs/*_usage*.jsonl) also count non-case calls",
+ "by_provider_model": {
+  "beatapi:glm-5.3-flash": {
+   "runs": 1,
+   "request_count": 1,
+   "live_requests": 1,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "beatapi:glm-5.3-flash-free": {
+   "runs": 12,
+   "request_count": 25,
+   "live_requests": 25,
+   "input_tokens": 60056,
+   "output_tokens": 3029
+  },
+  "baseten:zai-org/GLM-5.3-Flash": {
+   "runs": 432,
+   "request_count": 2023,
+   "live_requests": 2023,
+   "input_tokens": 9085828,
+   "output_tokens": 690367
+  },
+  "axforge:glm-5.3-flash": {
+   "runs": 54,
+   "request_count": 158,
+   "live_requests": 158,
+   "input_tokens": 655746,
+   "output_tokens": 27921
+  }
+ }
+}

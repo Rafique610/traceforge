@@ -1,0 +1,73 @@
+{
+ "cases": 132,
+ "ordinary": 106,
+ "ordinary_verified": 51,
+ "earliest_stage_unsuccessful_ordinary": {
+  "config-evidence/grounding": 23,
+  "diagnosis": 16,
+  "reproducer/visible tests": 5,
+  "scope/safety rejection": 4,
+  "evidence ranking": 3,
+  "hidden tests": 2,
+  "patch generation": 1,
+  "graph-guided retrieval": 1
+ },
+ "funnel_ordinary": {
+  "gold delivered in context": 90,
+  "gold in top 10 of context": 79,
+  "diagnosis correct": 57,
+  "diagnosis correct and verified": 45,
+  "verified with diagnosis not exactly gold": 6
+ },
+ "split": {
+  "gold never retrieved (not in context)": 8,
+  "retrieved but ranked >10": 6,
+  "evidence available, diagnosis wrong (non-abstain)": 12,
+  "evidence available, abstained": 25,
+  "diagnosis correct, patch/verification failed": 12,
+  "  of which scope/safety rejection": 4,
+  "  of which output truncation": 0,
+  "  of which visible/reproducer failed": 5,
+  "  of which hidden failed": 2,
+  "  of which patch did not apply / no patch": 1,
+  "output_truncated cases (all ordinary)": 10,
+  "  of which diagnosis was wrong first": 10
+ },
+ "config_key_rejected_abstentions": 23,
+ "config_key_rejected_with_gold_in_context": 21,
+ "contributing": {
+  "evidence ranking": 8,
+  "graph-guided retrieval": 2
+ },
+ "replay_disagrees_with_live (replay retrieves, live did not)": 0,
+ "non_ordinary": {
+  "control:insufficient_evidence": {
+   "n": 10,
+   "correct": 9,
+   "errors": {
+    "expected abstain; got application_code": 1
+   }
+  },
+  "control:runtime_dependency": {
+   "n": 10,
+   "correct": 3,
+   "errors": {
+    "expected runtime_dependency; got abstain": 5,
+    "expected runtime_dependency; got application_code": 2
+   }
+  },
+  "edge:access_boundary": {
+   "n": 3,
+   "correct": 3,
+   "errors": {}
+  },
+  "edge:missing_evidence": {
+   "n": 3,
+   "correct": 1,
+   "errors": {
+    "expected abstain; got configuration": 1,
+    "expected abstain; got application_code": 1
+   }
+  }
+ }
+}

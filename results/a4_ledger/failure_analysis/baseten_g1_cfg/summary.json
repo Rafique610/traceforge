@@ -1,0 +1,32 @@
+{
+ "cases": 0,
+ "ordinary": 0,
+ "ordinary_verified": 0,
+ "earliest_stage_unsuccessful_ordinary": {},
+ "funnel_ordinary": {
+  "gold delivered in context": 0,
+  "gold in top 10 of context": 0,
+  "diagnosis correct": 0,
+  "diagnosis correct and verified": 0,
+  "verified with diagnosis not exactly gold": 0
+ },
+ "split": {
+  "gold never retrieved (not in context)": 0,
+  "retrieved but ranked >10": 0,
+  "evidence available, diagnosis wrong (non-abstain)": 0,
+  "evidence available, abstained": 0,
+  "diagnosis correct, patch/verification failed": 0,
+  "  of which scope/safety rejection": 0,
+  "  of which output truncation": 0,
+  "  of which visible/reproducer failed": 0,
+  "  of which hidden failed": 0,
+  "  of which patch did not apply / no patch": 0,
+  "output_truncated cases (all ordinary)": 0,
+  "  of which diagnosis was wrong first": 0
+ },
+ "config_key_rejected_abstentions": 0,
+ "config_key_rejected_with_gold_in_context": 0,
+ "contributing": {},
+ "replay_disagrees_with_live (replay retrieves, live did not)": 0,
+ "non_ordinary": {}
+}

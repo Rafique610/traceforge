@@ -1,0 +1,16 @@
+{
+  "case_id": "tfa4-151",
+  "result": "PASS",
+  "blocked": "",
+  "checks": {
+    "base_sha": "ok",
+    "leak_review": "none",
+    "leakage": "ok",
+    "hidden_inputs_differ": "ok",
+    "original_reproducer": "green x3 stable (1 passed, 0 failed)",
+    "original_visible": "green x3 stable (35 passed, 0 failed)",
+    "broken_tree": "identical to original (nothing mutated); reproducer shows the symptom",
+    "live_runtime": "skipped (--no-live)"
+  },
+  "problems": []
+}

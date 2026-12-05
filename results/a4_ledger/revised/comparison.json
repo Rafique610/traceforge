@@ -1,0 +1,121 @@
+{
+ "conditions": {
+  "G1": {
+   "cases": 132,
+   "interrupted": 0,
+   "verified_repair_ordinary": "51/106",
+   "diagnosis_correct_ordinary": "57/106",
+   "retrieval_R@10_ordinary": "79/106",
+   "retrieval_MRR_ordinary": 0.336,
+   "abstained_ordinary": 29,
+   "scope_or_safety_rejections": 5,
+   "evidence_grounded": "82/93",
+   "controls_and_edge_correct": "16/26",
+   "by_category_correct": {
+    "control:insufficient_evidence": "9/10",
+    "control:runtime_dependency": "3/10",
+    "edge:access_boundary": "3/3",
+    "edge:missing_evidence": "1/3"
+   },
+   "tokens_in": 2899066,
+   "tokens_out": 240083,
+   "requests": 627
+  },
+  "G0": {
+   "cases": 123,
+   "interrupted": 0,
+   "verified_repair_ordinary": "56/106",
+   "diagnosis_correct_ordinary": "61/106",
+   "retrieval_R@10_ordinary": "79/106",
+   "retrieval_MRR_ordinary": 0.336,
+   "abstained_ordinary": 21,
+   "scope_or_safety_rejections": 7,
+   "evidence_grounded": "82/94",
+   "controls_and_edge_correct": "12/17",
+   "by_category_correct": {
+    "control:insufficient_evidence": "1/1",
+    "control:runtime_dependency": "6/10",
+    "edge:access_boundary": "3/3",
+    "edge:missing_evidence": "2/3"
+   },
+   "tokens_in": 2767531,
+   "tokens_out": 173091,
+   "requests": 613
+  },
+  "L1": {
+   "cases": 92,
+   "interrupted": 0,
+   "verified_repair_ordinary": "51/92",
+   "diagnosis_correct_ordinary": "56/92",
+   "retrieval_R@10_ordinary": "58/92",
+   "retrieval_MRR_ordinary": 0.3,
+   "abstained_ordinary": 15,
+   "scope_or_safety_rejections": 7,
+   "evidence_grounded": "66/78",
+   "controls_and_edge_correct": "0/0",
+   "by_category_correct": {},
+   "tokens_in": 1987341,
+   "tokens_out": 210669,
+   "requests": 452
+  },
+  "L0": {
+   "cases": 48,
+   "interrupted": 0,
+   "verified_repair_ordinary": "39/48",
+   "diagnosis_correct_ordinary": "44/48",
+   "retrieval_R@10_ordinary": "33/48",
+   "retrieval_MRR_ordinary": 0.345,
+   "abstained_ordinary": 2,
+   "scope_or_safety_rejections": 5,
+   "evidence_grounded": "45/46",
+   "controls_and_edge_correct": "0/0",
+   "by_category_correct": {},
+   "tokens_in": 774066,
+   "tokens_out": 26644,
+   "requests": 188
+  }
+ },
+ "paired_verified_repair": {
+  "G1 vs G0: feedback effect (graph ON)": {
+   "n": 106,
+   "a_rate": 0.481,
+   "b_rate": 0.528,
+   "a_only": 6,
+   "b_only": 11,
+   "p_exact": 0.3323
+  },
+  "L1 vs L0: feedback effect (graph OFF)": {
+   "n": 48,
+   "a_rate": 0.792,
+   "b_rate": 0.812,
+   "a_only": 2,
+   "b_only": 3,
+   "p_exact": 1.0
+  },
+  "G1 vs L1: graph effect (feedback ON)": {
+   "n": 92,
+   "a_rate": 0.511,
+   "b_rate": 0.554,
+   "a_only": 1,
+   "b_only": 5,
+   "p_exact": 0.2188
+  },
+  "G0 vs L0: graph effect (feedback OFF)": {
+   "n": 48,
+   "a_rate": 0.833,
+   "b_rate": 0.812,
+   "a_only": 3,
+   "b_only": 2,
+   "p_exact": 1.0
+  }
+ },
+ "interaction_(G1-G0)-(L1-L0)": {
+  "n": 48,
+  "mean": -0.042,
+  "ci95": [
+   -0.146,
+   0.062
+  ]
+ },
+ "robustness": {}
+}

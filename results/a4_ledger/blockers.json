@@ -1,0 +1,12 @@
+{
+ "as_of": "2026-12-05",
+ "provider": "Baseten zai-org/GLM-5.3-Flash is the active provider (BeatAPI banned; AxForge not used). Spend $1.4254 of the $4.50 cap, $3.07 remaining (results/d4/cost_latency.json). Further runs need the owner's go-ahead to spend credit.",
+ "pilot": "run on Baseten (G1 incident_only 9 cases, G1 retrieved_config 7, L1 1; docs/d4/RESULTS_TABLES.md T8); no blocker",
+ "test": "partial: G1 132/132, G0 123/132, L1 92/132, L0 48/132 case-runs; halted by a power failure, then stopped at the owner's instruction to preserve credit; resumable with scripts/tfa4_batch.py. Not run: G1 + retrieved_config, no-semantic-anchors on test",
+ "replicate": "not run (20 cases in datasets/tf-a4/v1.1/replicate_cases.json); needs owner approval to spend credit",
+ "robustness": "not run end to end; 40 inputs built (datasets/tf-a4/robustness/inputs.jsonl); needs owner approval to spend credit",
+ "human_eval": "not conducted (owner decision, 5 Dec 2026). Human evaluation with independent raters (rubric D6) was not conducted; no human ratings or agreement scores are reported. Generated diagnoses are instead checked automatically against injected-fault ground truth and by deterministic evidence-grounding validators, and every patch requires an engineer's hash-bound approve/reject review in the product.",
+ "deployment": "no public host; README deployment link PENDING (WP13, Taha)",
+ "a3_feedback": "response written: docs/d4/A3_FEEDBACK_RESPONSE.md, reusing the A3 supervisor email of 18 Nov 2026 (docs/d4/evidence/) because no further supervisor response has been received; no written supervisor approval of the revised retrieval architecture (scope change) exists",
+ "commit": "all D4 work (docs/d4/, scripts, result files, code fixes) is uncommitted, awaiting owner approval"
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>TraceForge — Seed pitch</title>
+<style>
+@page{size:1280px 720px;margin:0}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;color:#1d2433}
+.s{width:1280px;height:720px;box-sizing:border-box;padding:56px 72px;page-break-after:always;position:relative;background:#fff}
+.s:nth-child(odd){background:#f6f8fb}
+h1{font-size:44px;margin:0 0 18px;color:#14365c}h2{font-size:34px;margin:0 0 22px;color:#14365c}
+p,li{font-size:22px;line-height:1.45}ul{margin:0;padding-left:28px}
+.big{font-size:64px;font-weight:700;color:#14365c}.muted{color:#5b667a;font-size:18px}
+.n{position:absolute;right:40px;bottom:24px;color:#8a94a6;font-size:16px}
+table{border-collapse:collapse;font-size:19px;width:100%}td,th{border:1px solid #c9d2e0;padding:8px 10px;text-align:left}th{background:#e6edf6}
+.flow{display:flex;gap:10px;align-items:center;margin:26px 0}.flow div{background:#14365c;color:#fff;padding:14px 16px;border-radius:8px;font-size:19px}.flow span{font-size:26px;color:#14365c}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr 0.6fr;gap:6px;height:540px}.grid div{border:2px solid #14365c;padding:8px 10px;font-size:15px;line-height:1.3;background:#fff}.grid b{display:block;font-size:16px;color:#14365c;margin-bottom:4px}
+</style></head><body>
+
+<div class="s"><h1>TraceForge</h1><p style="font-size:28px">Trace the failure. Forge the fix.</p>
+<p>From a failing Docker service to an evidence-linked root cause and a sandbox-verified patch, ready for one-click engineer review.</p>
+<p class="muted">Muhammad Ruhan Kamran · Muhammad Rafique · Taha Ahmed — FAST-NUCES · Seed round</p><div class="n">1</div></div>
+
+<div class="s"><h2>Problem</h2><ul>
+<li>When a containerised service breaks, the cause hides across logs, environment/config and code. A wrong config key and a code bug look identical from the outside.</li>
+<li>Engineers correlate this by hand; coding assistants write plausible patches without runtime evidence and without refusing when the cause is infrastructure.</li>
+<li>Wrong AI patches cost more than no patch: they need review, rollback and trust repair.</li></ul><div class="n">2</div></div>
+
+<div class="s"><h2>Solution</h2>
+<div class="flow"><div>Incident</div><span>→</span><div>Evidence</div><span>→</span><div>Diagnosis / abstain</div><span>→</span><div>Patch</div><span>→</span><div>Sandbox tests</div><span>→</span><div>Hash-bound review</div></div>
+<ul><li><b>Evidence-anchored code graph:</b> semantic anchors + typed call/config/Compose/test edges find the exact function or config key.</li>
+<li><b>Refuses when it should:</b> infrastructure outages and thin evidence produce an explained abstention, not a patch.</li>
+<li><b>Verified, not hoped:</b> every patch passes hidden tests in an isolated sandbox; nothing deploys without a human.</li></ul><div class="n">3</div></div>
+
+<div class="s"><h2>Product demo (live)</h2><ul>
+<li>Create an incident in the reviewer UI → TraceForge collects logs, health and effective config read-only.</li>
+<li>Ranked evidence and graph path shown to the engineer; diagnosis with cited evidence ids.</li>
+<li>Patch diff with visible + hidden test results; approve/reject bound to the diff hash.</li>
+<li>Failure cases shown live: a database outage (abstains as runtime dependency) and an incident without enough evidence (abstains, names what is missing).</li></ul><div class="n">4</div></div>
+
+<div class="s"><h2>Traction: evidence, not promises</h2>
+<table><tr><th>Measured on 132 frozen incidents (TF-A4 v1.1)</th><th>Result</th></tr>
+<tr><td>Root cause in top-10 retrieved (hybrid vs BM25 / dense / graph-only)</td><td>74.5% vs 56.6% / 21.7% / 49.1%</td></tr>
+<tr><td>Incidents fully repaired and verified by hidden tests (GLM-5.3-Flash)</td><td>51 of 106 repairable</td></tr>
+<tr><td>Correct refusal on insufficient-evidence and access-boundary incidents</td><td>9/10 and 3/3</td></tr>
+<tr><td>Model cost per incident</td><td>≈ $0.004 (median wall time ≈ 1–2 min)</td></tr></table>
+<p class="muted">Full tables, ablations and failure analysis in the paper and evaluation report.</p><div class="n">5</div></div>
+
+<div class="s"><h2>Target market</h2><ul>
+<li><b>Beachhead:</b> small and mid-size Python backend / platform teams running Docker Compose or Kubernetes, 5–50 engineers.</li>
+<li><b>Buyer:</b> engineering lead or SRE owner measured on incident time-to-resolution.</li>
+<li><b>Validation plan:</b> 10–15 team interviews and 2 pilot deployments (no customers claimed yet).</li></ul><div class="n">6</div></div>
+
+<div class="s"><h2>Business model and running costs</h2>
+<table><tr><th>Item</th><th>Assumption</th></tr>
+<tr><td>Price (to validate)</td><td>USD 49–149 per team / month with an incident quota; paid onboarding for self-hosted</td></tr>
+<tr><td>Model cost</td><td>300 incidents/month × ≈ $0.004 ≈ $1.2 (Baseten GLM-5.3-Flash list price, measured)</td></tr>
+<tr><td>Infrastructure</td><td>One small VM + Postgres + sandbox runner ≈ USD 35–80 / month</td></tr>
+<tr><td>Gross margin at 20 teams × $99</td><td>&gt; 90% (model cost is negligible; compute and support dominate)</td></tr></table><div class="n">7</div></div>
+
+<div class="s"><h2>Competition</h2>
+<table><tr><th></th><th>Runtime evidence</th><th>Config as root cause</th><th>Abstains</th><th>Hidden-test verification</th><th>Human review gate</th></tr>
+<tr><td>Log/APM tools</td><td>✔</td><td>partial</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>General coding agents</td><td>—</td><td>—</td><td>—</td><td>visible tests</td><td>PR review</td></tr>
+<tr><td><b>TraceForge</b></td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔ hash-bound</td></tr></table><div class="n">8</div></div>
+
+<div class="s"><h2>Team</h2><ul>
+<li><b>Muhammad Ruhan Kamran</b>: agent pipeline, model gateway, repair loop, reviewer UI, final hybrid retrieval architecture, project lead.</li>
+<li><b>Muhammad Rafique</b>: victim lab, sandbox, evidence collector, code graph, pure-graph and semantic baselines, dataset.</li>
+<li><b>Taha Ahmed</b>: billing lab service, configuration and control cases, integration, deployment, paper lead.</li></ul><div class="n">9</div></div>
+
+<div class="s"><h2>The ask</h2><p class="big">USD 120k seed</p><ul>
+<li>45% engineering: Kubernetes evidence collector, more languages, hosted sandbox.</li>
+<li>25% two design-partner pilots and security review.</li>
+<li>20% go-to-market: open-source core, benchmark, developer content.</li>
+<li>10% inference and infrastructure for 18 months.</li></ul><p class="muted">Milestone: 2 paying pilot teams and a public benchmark within 9 months.</p><div class="n">10</div></div>
+
+<div class="s"><h2>Appendix: Lean Canvas (updated after A4 evaluation)</h2><div class="grid">
+<div><b>Problem</b>Manual correlation of logs, config and code; plausible-but-wrong AI patches; no audit trail.</div>
+<div><b>Solution</b>Evidence-anchored graph retrieval; diagnosis with abstention; sandbox + hidden-test verification; hash-bound review.</div>
+<div style="grid-row:span 2"><b>Unique value proposition</b>From incident to a verified, evidence-cited fix, and a clear refusal when the cause is not in the code. Measured: 74.5% root cause in top 10; ≈ $0.004 per incident.</div>
+<div><b>Unfair advantage</b>Frozen 132-incident benchmark with controls; graph over code + config + Compose; measured per-stage failure analysis.</div>
+<div style="grid-row:span 2"><b>Customer segments</b>Python backend / platform teams on Docker (5–50 engineers); internal platform groups.</div>
+<div><b>Key metrics</b>Verified repair rate; correct abstention; time-to-diagnosis; reviewer acceptance.</div>
+<div><b>Channels</b>Open-source core + benchmark; university and local industry pilots; technical blog.</div>
+<div style="grid-column:span 2"><b>Cost structure</b>Model ≈ $0.004/incident (measured); VM + DB + sandbox USD 35–80/month; engineering and support.</div>
+<div style="grid-column:span 3"><b>Revenue streams</b>USD 49–149 / team / month by incident quota (hypothesis); paid onboarding and self-hosted licence.</div></div><div class="n">A</div></div>
+</body></html>

@@ -6,30 +6,32 @@ TraceForge diagnoses reproducible failures in Dockerized Python services, links 
 
 AI-4009 Generative AI semester project (FAST-NUCES), R&D Product track.
 
-## Status
+## Current status (A4 final)
 
-Release candidate RC1 (pipeline v5) is implemented and a staged, **reduced** final evaluation has been run on a seeded subset of the frozen test split: 35 variant groups at replicate 0, 12 at replicate 1, 8 at replicate 2 (stage 1 had 12 groups, stage 2 added 23); not the full 151-case protocol and not the A3 protocol (L0 vs G0 on at least 50 cases). No claim that the graph arm or feedback is better is established. Results, deviations and limitations: [`docs/research/final-evaluation-report.md`](docs/research/final-evaluation-report.md) (section 10 lists limitations). Architecture: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Two-key provider operations: [`docs/research/dual-key-operations.md`](docs/research/dual-key-operations.md). Chronology: [`docs/DEV_LOG.md`](docs/DEV_LOG.md). Plans: [`docs/plans/README.md`](docs/plans/README.md); newcomer guide: [`docs/guide/TraceForge-Explained.md`](docs/guide/TraceForge-Explained.md).
+- **Architecture:** revised, evidence-anchored single agent: semantic anchors (local jina-code embeddings via Ollama) + graph-guided retrieval + hierarchical narrowing + evidence ranking, then LLM diagnosis/abstention and scoped patching (zai-org/GLM-5.3-Flash on Baseten). See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), section "Revised architecture".
+- **Evaluation:** frozen TF-A4 v1.1 benchmark, 132 cases (106 repairable faults + 26 controls/edge cases). Full architecture (G1): 51/106 verified repairs, 57/106 correct diagnoses. Human evaluation with independent raters (rubric D6) was not conducted; no human ratings or agreement scores are reported. Generated diagnoses are instead checked automatically against injected-fault ground truth and by deterministic evidence-grounding validators, and every patch requires an engineer's hash-bound approve/reject review in the product.
+- **D4 deliverables** (`docs/d4/`): [AI card](docs/d4/AI_CARD.md), [AI tool declaration](docs/d4/AI_TOOL_DECLARATION.md), [results tables](docs/d4/RESULTS_TABLES.md), [evaluation report](docs/d4/EVALUATION_REPORT.md), [A3 feedback response](docs/d4/A3_FEEDBACK_RESPONSE.md), [paper](docs/d4/paper/), [pitch](docs/d4/pitch/TraceForge_Pitch.pdf).
+- **Reproduce the main results** (from saved run records, no model calls): `python scripts/reproduce_main_tables.py`
+- **Public deployment:** PENDING (no host configured yet).
 
-## Evaluation pipeline v5 (RC1) in brief
+Older history: [`docs/DEV_LOG.md`](docs/DEV_LOG.md); newcomer guide: [`docs/guide/TraceForge-Explained.md`](docs/guide/TraceForge-Explained.md).
 
-1. Dataset: generated fault cases with a frozen, hash-verified split (`datasets/manifests/test.json` + `test.sha256`).
-2. Symptom: derived from the visible tests run on the base commit (no gold terms), redacted.
-3. Evidence: logs, health, effective config, tracebacks, labelled by scope/basis/origin; deterministic diagnostics findings added.
-4. Retrieval: lexical (L) or code-graph (G, with symptom-derived anchors), packed into a token-budgeted context.
-5. Diagnosis: model plus local read-only tools; claims and targets are validated.
-6. Patch: scoped edit proposal, up to 3 attempts; visible-test feedback (with provenance) on attempts 2-3 only in the `1` conditions.
-7. Verification: the hidden suite runs once in a Docker sandbox on the frozen final patch and is never shown to a model.
-8. Conditions: L0, G0, L1, G1 (retrieval arm x feedback).
-9. Review: hash-bound evidence report, approve/reject by an engineer; nothing is auto-deployed.
-10. Guards: leak guard, code-fingerprint gate, token ledger and 30 s pacing for the AxForge provider.
+## Run the whole system with Docker
 
-## Running the final evaluation
+```powershell
+Copy-Item .env.example .env   # fill in TRACEFORGE_DB_NAME, _USER, _PASSWORD (never commit .env)
+docker compose -f compose.prod.yaml up -d --build
+```
+
+This starts Postgres, the API and the web UI (http://localhost:8080, or `TRACEFORGE_WEB_PORT`). Retrieval defaults to `TRACEFORGE_RETRIEVAL=hybrid`, which needs Ollama with the embedding model reachable at `TRACEFORGE_OLLAMA_BASE_URL` (default `http://host.docker.internal:11434`); if it is not reachable the API falls back to the legacy BM25+graph retriever (`TRACEFORGE_RETRIEVAL_FALLBACK=legacy`).
+
+## Running the earlier RC1 evaluation (legacy, pre-A4)
 
 One replicate stage per invocation, from the repo root: `bash scripts/final_eval.sh K [CASES_FILE]` (K = replicate index; order L0, G0, then L1/G1 from the shared diagnosis; halts at the first failure, never retries). Two-key job scheduling: `python scripts/parallel_eval.py --jobs jobs.json` (see `docs/research/dual-key-operations.md`). BeatAPI multi-account pool (up to six owner-authorised accounts, keys in the git-ignored `.env`): `python scripts/parallel_eval.py --provider beatapi --slots worker_1,worker_2 --jobs jobs.json`; real-account pacing/throughput check: `python scripts/beatapi_pool_check.py --accounts worker_1 --calls 10 --interval 62` (ADR 0004 §6.5). These make real provider requests and spend a limited token allowance: run only with the owner's approval. Usage report (from `backend/`): `python -m traceforge.evaluation.usage_report`.
 
 ## Tests and Docker
 
-- Backend: `task test` (or `cd backend; .venv/Scripts/python.exe -m pytest`); lint with `task lint`.
+- Backend: `task test` (or `cd backend; .venv/Scripts/python.exe -m pytest`); lint with `task lint`. CI (`.github/workflows/ci.yml`) runs ruff + pytest (excluding docker/e2e), frontend lint/test/build, a contract-schema drift check and image builds, offline with no provider keys.
 - Frontend: `task web:test`, `task web:build`.
 - Docker: `docker compose up -d --wait db` starts Postgres for development (`compose.yaml`); `compose.prod.yaml` runs db + api + web (the API container runs `alembic upgrade head` on start).
 

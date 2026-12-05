@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Muhammad Ruhan Kamran, Muhammad Rafique, Taha Ahmed — FAST-NUCES, AI-4009 Generative AI" />
+  <title>TraceForge</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  @page { size: letter; margin: 0.7in 0.6in 0.75in 0.6in; }
+  html { font-family: "Times New Roman", Times, "Liberation Serif", serif; font-size: 10pt; line-height: 1.22; color:#000; }
+  body { margin:0; max-width:none; padding:0; column-count:2; column-gap:0.25in; text-align:justify; hyphens:auto; }
+  header#title-block-header { column-span: all; text-align:center; margin-bottom:10pt; }
+  h1.title { font-size:20pt; font-weight:normal; margin:0 0 6pt 0; line-height:1.15; text-align:center; }
+  p.author { font-size:11pt; margin:0 0 4pt 0; font-style:italic; }
+  h1 { font-size:10pt; font-variant:small-caps; text-align:center; margin:9pt 0 4pt; font-weight:normal; letter-spacing:0.5px; break-after:avoid; }
+  h2 { font-size:10pt; font-style:italic; font-weight:normal; margin:6pt 0 3pt; break-after:avoid; }
+  p { margin:0 0 4pt; text-indent:0; }
+  ul, ol { margin:2pt 0 4pt; padding-left:14pt; }
+  li { margin-bottom:1.5pt; }
+  blockquote { margin:4pt 10pt; font-style:normal; }
+  code { font-family:"Courier New", monospace; font-size:8.5pt; }
+  table { border-collapse:collapse; width:100%; font-size:7.6pt; line-height:1.15; margin:3pt 0 2pt; text-align:center; }
+  caption { caption-side:top; font-size:8pt; font-variant:small-caps; margin-bottom:3pt; text-align:center; }
+  th { border-top:1px solid #000; border-bottom:0.6px solid #000; padding:1.5pt 2pt; font-weight:bold; }
+  td { padding:1pt 2pt; }
+  tbody tr:last-child td { border-bottom:1px solid #000; }
+  td:first-child, th:first-child { text-align:left; }
+  .wide { column-span: all; margin:6pt 0 8pt; break-inside:avoid; }
+  .narrow { break-inside:avoid; margin:4pt 0 6pt; }
+  figure.pipeline { margin:0; text-align:center; }
+  figure.pipeline svg { width:100%; height:auto; }
+  figcaption { font-size:8pt; text-align:justify; margin-top:2pt; }
+  body > p:first-of-type { font-weight:bold; font-size:9pt; }
+  a { color:#000; text-decoration:none; }
+  #refs, h1#references ~ p { font-size:8pt; }
+  html, body { font-size:10pt !important; background:#fff !important; color:#000 !important; }
+  td { white-space:nowrap; }
+  .wide td, .wide th { font-size:7.6pt; }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Evidence-Anchored Graph Retrieval for Verified Repair
+of Configuration and Code Faults in Dockerized Services</h1>
+<p class="author">Muhammad Ruhan Kamran, Muhammad Rafique, Taha Ahmed —
+FAST-NUCES, AI-4009 Generative AI</p>
+</header>
+<p><strong>Abstract.</strong> Engineers debugging a failing
+containerised service must link runtime evidence (logs, health checks,
+effective configuration, failing tests) to the exact function or
+configuration key that caused it. We present TraceForge, a single-agent
+system that retrieves code and configuration over an evidence-anchored
+heterogeneous code knowledge graph, diagnoses the root cause or
+abstains, proposes a scoped patch, verifies it in a Docker sandbox
+against hidden tests, and hands it to a human through hash-bound review.
+Retrieval has four stages: semantic anchor discovery, graph-guided
+retrieval, hierarchical narrowing and evidence-based ranking. On TF-A4
+v1.1, a frozen benchmark of 132 injected-fault and control incidents
+(106 repairable faults, 26 runtime, insufficient-evidence and
+evidence-boundary controls), the hybrid retriever reaches Recall@10
+0.745 (95% CI 0.66–0.83), against 0.566 for BM25, 0.491 for pure graph
+retrieval and 0.217 for dense retrieval when test output is available;
+without test output, pure graph retrieval cannot start and the hybrid
+keeps 0.632. Removing the graph from the hybrid lowers Recall@10 by
+0.123 (CI −0.208 to −0.038). End to end with GLM-5.3-Flash, the full
+system verifies 51 of 106 repairable faults and handles 16 of 26
+controls correctly. In a partially completed 2×2 Graph × test-feedback
+design, none of the four paired comparisons is significant (exact
+McNemar, p ≥ 0.22): at this sample size, better retrieval does not
+translate into measurably more verified repairs. A per-case
+earliest-failing-stage analysis explains why: the dominant failure is
+not retrieval but configuration grounding. The root-cause key is
+retrieved, but the incident text never names it, so a strict evidence
+validator turns correct diagnoses into abstentions.</p>
+<h1 id="introduction">1 Introduction</h1>
+<p>Failures of Dockerized Python services look alike at the surface (an
+HTTP 500, a wrong total, a stalled queue) but have different causes: a
+defect in application code, a wrong configuration value, or an
+infrastructure fault that no code change should touch. General coding
+agents [1–4] edit repositories from an issue text; they are rarely given
+runtime evidence, and rarely asked to refuse. Graph-guided localisation
+[5] and repository retrieval [6, 7] improve where an agent looks, but
+are usually evaluated on code-only benchmarks [1, 10], where
+configuration is not a first-class target.</p>
+<p>TraceForge addresses one workflow: <strong>Incident → Evidence →
+Diagnosis → Patch → Sandbox tests → Hash-bound human review</strong>.
+Its research question is:</p>
+<blockquote>
+<p><em>Does anchoring retrieval in runtime evidence over a heterogeneous
+code/configuration graph improve root-cause localisation and verified
+repair of configuration and application-code faults, compared with
+lexical, dense and graph-only retrieval, and which components carry the
+effect?</em></p>
+</blockquote>
+<p>Contributions:</p>
+<ol type="1">
+<li>A <strong>retrieval architecture</strong> with four stages: semantic
+anchor discovery, bounded graph-guided retrieval over typed call,
+import, configuration, Compose and test edges, hierarchical file
+narrowing, and evidence-based score fusion. Abstention is decided in the
+diagnosis stage.</li>
+<li><strong>TF-A4 v1.1</strong>, a frozen benchmark of 132 incidents
+with injected-fault ground truth and hidden tests. Every case was
+accepted by an independent reviewer under a nine-step protocol, and the
+benchmark includes runtime-dependency, insufficient-evidence,
+missing-evidence and access-boundary controls.</li>
+<li>A <strong>controlled evaluation</strong> with fixed data, model,
+prompts, budgets and validators: four retrieval baselines under two
+evidence conditions; single-component ablations with paired bootstrap
+intervals; a 2×2 Graph × Feedback end-to-end design with exact paired
+tests; cost and latency; and a per-case earliest-failing-stage
+analysis.</li>
+<li>A <strong>negative end-to-end result, reported as such</strong>: a
+significant retrieval gain from the graph does not produce a detectable
+gain in verified repair, and the failure analysis locates the bottleneck
+downstream of retrieval.</li>
+</ol>
+<h1 id="related-work">2 Related work</h1>
+<p><strong>Repository-level repair agents.</strong> SWE-bench [1]
+established issue-to-patch evaluation on real repositories. SWE-agent
+[2] added an agent-computer interface. Agentless [3] showed that a fixed
+localise–repair–validate pipeline competes with free-form agents.
+AutoCodeRover [4] used program structure for search. SWE-Gym [8] and
+SWE-smith [9] scale training data. BugsInPy [10] provides reproducible
+real Python bugs. All operate on code-only issues without runtime
+evidence, and none scores abstention on infrastructure or
+insufficient-evidence incidents, which are central here.</p>
+<p><strong>Graph and retrieval for code.</strong> LocAgent [5] builds a
+heterogeneous code graph and lets an LLM agent traverse it for
+localisation. RepoCoder [6] iterates retrieval and generation.
+CodeRAG-Bench [7] shows that retrieval quality varies strongly by source
+and task. BM25 [14] remains a strong lexical baseline, and dense code
+embeddings [15] capture paraphrase but are diluted by long noisy
+queries. We combine the two families: dense hits seed a bounded graph
+walk, together with anchors extracted from evidence (stack frames,
+failing tests, configuration keys).</p>
+<p><strong>Validation and overfitting.</strong> Test-passing patches can
+overfit [13]. We therefore run hidden tests exactly once on the frozen
+final patch, never show them to the model, and reject patches that copy
+test literals or edit outside the diagnosed target. Long contexts
+degrade use of middle content [11], which motivates a small ranked
+context (k = 10) over larger dumps. ReAct-style tool use [12] underlies
+the read-only diagnosis tools.</p>
+<p><strong>Gap.</strong> No prior system we know of evaluates
+evidence-anchored retrieval jointly on <em>configuration</em> and code
+faults, with explicit abstention controls, hidden-test verification and
+per-stage failure attribution.</p>
+<h1 id="method">3 Method</h1>
+<p>Fig. 1 shows the pipeline. Stages 1–4 are deterministic retrieval;
+stage 5 onward involves the language model, deterministic validators and
+the Docker sandbox.</p>
+<div class="wide">
+<figure class="pipeline">
+<svg viewBox="0 0 1000 150" xmlns="http://www.w3.org/2000/svg" font-family="Times New Roman, Times, serif" font-size="13">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<g stroke="#333" fill="#fff" stroke-width="1.2">
+<rect x="5" y="40" width="100" height="56" rx="5" fill="#f2f2f2"/>
+<rect x="130" y="40" width="100" height="56" rx="5" fill="#e6eef7"/>
+<rect x="255" y="40" width="100" height="56" rx="5" fill="#e6eef7"/>
+<rect x="380" y="40" width="100" height="56" rx="5" fill="#e6eef7"/>
+<rect x="505" y="40" width="100" height="56" rx="5" fill="#e6eef7"/>
+<rect x="630" y="40" width="100" height="56" rx="5" fill="#fbeee0"/>
+<rect x="755" y="40" width="100" height="56" rx="5" fill="#fbeee0"/>
+<rect x="880" y="40" width="115" height="56" rx="5" fill="#e8f3e8"/>
+</g>
+<g stroke="#333" stroke-width="1.2" marker-end="url(#ar)">
+<line x1="105" y1="68" x2="128" y2="68"/><line x1="230" y1="68" x2="253" y2="68"/><line x1="355" y1="68" x2="378" y2="68"/><line x1="480" y1="68" x2="503" y2="68"/><line x1="605" y1="68" x2="628" y2="68"/><line x1="730" y1="68" x2="753" y2="68"/><line x1="855" y1="68" x2="878" y2="68"/>
+</g>
+<path d="M805,96 C805,130 680,130 680,98" stroke="#a33" stroke-dasharray="4,3" fill="none" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="742" y="138" text-anchor="middle" font-size="11" fill="#a33">visible-test feedback (F1 only)</text>
+<g text-anchor="middle">
+<text x="55" y="64">Incident +</text><text x="55" y="80">evidence E</text>
+<text x="180" y="64">1 Semantic</text><text x="180" y="80">anchors</text>
+<text x="305" y="64">2 Graph-guided</text><text x="305" y="80">retrieval</text>
+<text x="430" y="64">3 Hierarchical</text><text x="430" y="80">narrowing</text>
+<text x="555" y="64">4 Evidence</text><text x="555" y="80">ranking (k=10)</text>
+<text x="680" y="58">5 Diagnosis</text><text x="680" y="74">or abstain</text><text x="680" y="89" font-size="10">+ validators</text>
+<text x="805" y="64">6 Patch +</text><text x="805" y="80">sandbox tests</text>
+<text x="937" y="58">7 Hidden tests</text><text x="937" y="74">(once) + hash-</text><text x="937" y="89">bound review</text>
+</g>
+<g font-size="11" fill="#444" text-anchor="middle">
+<text x="367" y="25">deterministic retrieval over code/config knowledge graph (Graph OFF: stage 2 disabled)</text>
+<text x="742" y="25">GLM-5.3-Flash</text>
+<text x="937" y="25">Docker sandbox</text>
+</g>
+</svg>
+<figcaption>Fig. 1. TraceForge pipeline. Blue: deterministic retrieval stages 1–4; orange: model stages with deterministic validators; green: verification and human review. The dashed arrow is the test-feedback channel varied in the F1/F0 factor.</figcaption>
+</figure>
+</div>
+<h2 id="knowledge-graph">3.1 Knowledge graph</h2>
+<p><code>codeintel/</code> parses every service snapshot with Python
+<code>ast</code> and Compose files into a typed networkx graph.</p>
+<ul>
+<li><strong>Nodes:</strong> modules, classes, functions/methods,
+configuration keys, settings fields, Compose services, routes and
+tests.</li>
+<li><strong>Edges:</strong> <code>calls</code>, <code>imports</code>,
+<code>reads_config</code>/<code>declares_config</code>,
+<code>service_env</code>/<code>service_runs</code>/<code>depends_on</code>
+(Compose), <code>tests_covers</code>, and trace-frame links
+(runtime).</li>
+<li><strong>Provenance and confidence:</strong> every edge records how
+it was derived and a confidence weight. A configuration key and the
+settings field that binds it form one unit.</li>
+<li><strong>Rebuilds:</strong> the graph is rebuilt per snapshot,
+deterministically.</li>
+</ul>
+<h2 id="retrieval-stages-14">3.2 Retrieval (stages 1–4)</h2>
+<p>Let <em>E</em> be the evidence bundle: incident text and logs, plus
+visible-test output in evidence condition A (condition B omits the test
+output).</p>
+<ol type="1">
+<li><strong>Semantic anchor discovery.</strong> The incident and log
+text is embedded with jina-embeddings-v2-base-code [15] (local) and
+matched against symbol/configuration chunks; the cosine score is
+<em>cos</em>. The top 10 hits become <em>semantic anchors</em> with
+strength = cosine.</li>
+<li><strong>Graph-guided retrieval.</strong> From each anchor, a
+best-first walk follows the typed edges in both directions: at most 2
+hops from semantic anchors and at most 3 hops from <em>evidence
+anchors</em> (frames, failing tests to covered code, configuration keys
+named in the evidence). Step cost = 1/(weight × confidence), damped at
+hub nodes; score = Σ strength/(1 + path cost), giving <em>ga</em>
+(semantic-anchor graph score) and <em>gs</em> (evidence-anchor graph
+score).</li>
+<li><strong>Hierarchical narrowing.</strong> Candidates are grouped by
+file, and only the best 10 files are kept. Graph-reached symbols always
+survive the cut.</li>
+<li><strong>Evidence-based ranking.</strong> Each signal is min–max
+normalised, and s = 0.5·cos + 0.5·gs + 0.5·ga, minus 0.2 for chunks of
+another service. BM25 was evaluated as a fourth signal and excluded on
+the development set (weight 0).</li>
+</ol>
+<p>The top k = 10 are packed into a token-budgeted context. The
+configuration was fixed on the 20-case development split before any test
+run and is frozen. Two further arms were tried on the development split
+only and rejected under the pre-registered rule: configuration-flow
+propagation (objective +0.024, 95% CI [−0.044, 0.086]; R@10 under
+condition A −0.0625) and a cross-encoder reranker
+(jina-reranker-v2-base-multilingual; objective −0.002, CI [−0.029,
+0.023]) that also added a p50 latency of 19.4 s (p95 40.1 s) per
+query.</p>
+<h2 id="diagnosis-patch-and-verification-stages-57">3.3 Diagnosis, patch
+and verification (stages 5–7)</h2>
+<p>A single tool-calling agent (GLM-5.3-Flash, served as
+<code>zai-org/GLM-5.3-Flash</code> on Baseten) with read-only tools
+(<code>read_symbol</code>, <code>search</code>) returns a structured
+diagnosis: cause class, target symbol or configuration key, supporting
+and contradicting evidence ids, and a rationale. It may abstain as
+<code>insufficient_evidence</code> or classify the incident as
+<code>runtime_dependency</code>.</p>
+<p>Deterministic validators reject a diagnosis whose target, or whose
+configuration key, appears in no evidence item, and turn it into an
+abstention. This rule protects against hallucinated targets; Section 6
+shows that it also has a large cost.</p>
+<p>The patch stage proposes scoped search/replace edits. Each attempt
+runs the reproducer and visible suite in a Docker sandbox:</p>
+<ul>
+<li><strong>F1 (feedback ON):</strong> up to 3 attempts, where attempts
+2–3 see visible-test feedback with provenance.</li>
+<li><strong>F0 (feedback OFF):</strong> independent attempts with no
+feedback.</li>
+</ul>
+<p>The frozen final patch then runs the hidden suite once. A leak guard
+blocks hidden-test names from every prompt. Review approval re-hashes
+the stored diff, so a changed patch invalidates it. The model is never
+asked to do arithmetic, rule checks or metric computation: all metrics,
+validators and the scope policy are deterministic code.</p>
+<h1 id="experimental-setup">4 Experimental setup</h1>
+<p><strong>Lab services.</strong> Faults are injected into three
+Dockerized Python lab services: <code>shop_api</code>,
+<code>worker</code> and <code>billing</code>. Each snapshot carries its
+Compose file, effective configuration, a reproducer, a visible test
+suite and a hidden test suite.</p>
+<p><strong>Dataset (TF-A4 v1.1).</strong> The frozen test split has 132
+cases: 106 <em>ordinary</em> repairable injected faults
+(application-code and configuration targets) and 26 control/edge cases —
+10 runtime-dependency controls (an infrastructure fault; the correct
+answer is <code>runtime_dependency</code>, not a patch), 10
+insufficient-evidence controls (correct answer: abstain), 3
+missing-evidence cases and 3 access-boundary cases. A separate 20-case
+development split was used for every configuration choice (retrieval
+weights, hop limits, the rejected arms above, prompts). Every case was
+independently reviewed under a nine-step protocol. Hidden tests are
+never shown to the model.</p>
+<p><strong>Model and prompts.</strong> GLM-5.3-Flash on Baseten,
+reasoning effort <em>low</em>, temperature 0. Prompts are frozen and
+identified by a release-candidate fingerprint (RC1); budgets (attempts,
+tokens, tool calls) are fixed across conditions.</p>
+<p><strong>Retrieval evaluation.</strong> Four retrievers are compared
+on the 106 ordinary cases: BM25 [14], dense embeddings [15], pure graph
+retrieval from evidence anchors, and the hybrid (Section 3.2), under
+conditions A (incident + logs + visible-test output) and B (incident +
+logs). Metrics are R@1, R@5, R@10, strict R@10, MRR and nDCG@10, with
+95% bootstrap CIs over cases. We also report R@10 after removing cases
+that overlap the development split. Single-component ablations replay
+the frozen retriever with one component removed (or BM25 added) and
+report the paired difference to FULL with a paired bootstrap CI and the
+number of cases lost/gained.</p>
+<p><strong>End-to-end design.</strong> A 2×2 design crosses Graph (G:
+hybrid with graph; L: graph stages disabled,
+i.e. <code>gs = ga = 0</code>) with test feedback (1 = F1, 0 = F0). The
+primary metric is <em>verified repair</em>: the final patch passes
+reproducer, visible and hidden tests and the scope check. Secondary
+metrics: diagnosis correctness, context R@10 and MRR, abstentions, and
+control/edge correctness. Paired conditions are compared with the exact
+McNemar test [16] on the cases both conditions completed; the Graph ×
+Feedback interaction is estimated by a paired bootstrap on the cases
+common to all four cells.</p>
+<p><strong>Run completeness.</strong> G1 completed all 132 cases. G0
+completed 123 (the 9 missing are insufficient-evidence controls, so all
+106 ordinary cases are present). L1 completed 92 and L0 48 ordinary
+cases; the runs were halted by a power failure and then stopped to
+preserve API credit. The L0 subset is the first 48 cases in id order and
+is dominated by application-code faults, which are easier than
+configuration faults. <strong>Absolute rates of L0 and L1 are therefore
+not comparable with G1/G0; only paired differences on common cases are
+meaningful.</strong></p>
+<p><strong>Failure attribution.</strong> For every unsuccessful ordinary
+G1 case, a deterministic script assigns the earliest failing stage
+(retrieval, ranking, configuration grounding, diagnosis, patch
+generation, scope/safety, reproducer/visible tests, hidden tests) from
+logged artefacts, and a replay check confirms that the replayed
+retriever never retrieves a target that the live run missed.</p>
+<h1 id="results">5 Results</h1>
+<h2 id="retrieval-baselines">5.1 Retrieval baselines</h2>
+<p>Table I lists the four retrievers. With test output (A), the hybrid
+reaches R@10 0.745 [0.66, 0.83] and MRR 0.329, well above BM25 (0.566),
+pure graph (0.491) and dense embeddings (0.217); the hybrid’s confidence
+interval does not overlap those of graph or dense retrieval. The ranking
+is stable when development-overlap cases are removed (hybrid 0.710, BM25
+0.538) and under strict matching (hybrid 0.651).</p>
+<div class="wide">
+<table style="width:100%;">
+<caption>TABLE I. Retrieval baselines on the 106 ordinary test cases
+(95% bootstrap CI). A: incident + logs + visible-test output; B:
+incident + logs.</caption>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th>Method</th>
+<th>Cond</th>
+<th>R@1</th>
+<th>R@5</th>
+<th>R@10</th>
+<th>strict R@10</th>
+<th>MRR</th>
+<th>nDCG@10</th>
+<th>R@10 w/o dev overlap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BM25</td>
+<td>A</td>
+<td>0.038</td>
+<td>0.387</td>
+<td>0.566 [0.47, 0.66]</td>
+<td>0.462</td>
+<td>0.175</td>
+<td>0.250</td>
+<td>0.538</td>
+</tr>
+<tr>
+<td>Embedding</td>
+<td>A</td>
+<td>0.019</td>
+<td>0.132</td>
+<td>0.217 [0.14, 0.29]</td>
+<td>0.142</td>
+<td>0.069</td>
+<td>0.089</td>
+<td>0.204</td>
+</tr>
+<tr>
+<td>Graph</td>
+<td>A</td>
+<td>0.066</td>
+<td>0.330</td>
+<td>0.491 [0.40, 0.58]</td>
+<td>0.368</td>
+<td>0.170</td>
+<td>0.225</td>
+<td>0.484</td>
+</tr>
+<tr>
+<td><strong>Hybrid</strong></td>
+<td>A</td>
+<td><strong>0.189</strong></td>
+<td><strong>0.528</strong></td>
+<td><strong>0.745 [0.66, 0.83]</strong></td>
+<td><strong>0.651</strong></td>
+<td><strong>0.329</strong></td>
+<td><strong>0.406</strong></td>
+<td><strong>0.710</strong></td>
+</tr>
+<tr>
+<td>BM25</td>
+<td>B</td>
+<td>0.104</td>
+<td>0.264</td>
+<td>0.434 [0.34, 0.53]</td>
+<td>0.387</td>
+<td>0.176</td>
+<td>0.225</td>
+<td>0.409</td>
+</tr>
+<tr>
+<td>Embedding</td>
+<td>B</td>
+<td>0.075</td>
+<td>0.358</td>
+<td>0.472 [0.38, 0.57]</td>
+<td>0.396</td>
+<td>0.184</td>
+<td>0.234</td>
+<td>0.441</td>
+</tr>
+<tr>
+<td>Graph</td>
+<td>B</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000 [0.00, 0.00]</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td><strong>Hybrid</strong></td>
+<td>B</td>
+<td><strong>0.189</strong></td>
+<td><strong>0.491</strong></td>
+<td><strong>0.632 [0.55, 0.72]</strong></td>
+<td><strong>0.575</strong></td>
+<td><strong>0.309</strong></td>
+<td><strong>0.369</strong></td>
+<td><strong>0.602</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Two effects are worth noting. First, pure graph retrieval needs
+evidence anchors (frames, failing tests); without test output (B) it has
+no start node and scores 0. The hybrid degrades gracefully to 0.632
+because semantic anchors still seed the walk. Second, dense retrieval
+<em>improves</em> when test output is removed (0.217 → 0.472): long,
+noisy test logs dilute the query embedding, consistent with [11, 15].
+The hybrid avoids this because test output feeds the graph through
+explicit anchors rather than through the embedding.</p>
+<h2 id="component-ablations">5.2 Component ablations</h2>
+<p>Table II removes one component at a time from the frozen hybrid
+(replay harness; FULL reproduces R@10 0.726 in condition A).</p>
+<div class="wide">
+<table style="width:100%;">
+<caption>TABLE II. Single-component retrieval ablations (replay, 106
+ordinary cases). Δ vs FULL with 95% paired bootstrap CI; lost/gained =
+cases whose gold leaves/enters the top 10.</caption>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Cond</th>
+<th>Arm</th>
+<th>R@10</th>
+<th>MRR</th>
+<th>ΔR@10 [CI]</th>
+<th>ΔMRR [CI]</th>
+<th>lost/gained</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>FULL (frozen)</td>
+<td>0.726</td>
+<td>0.322</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>A</td>
+<td>− semantic-anchor graph (ga=0)</td>
+<td>0.764</td>
+<td>0.308</td>
+<td>+0.038 [−0.019, 0.094]</td>
+<td>−0.014 [−0.057, 0.027]</td>
+<td>3/7</td>
+</tr>
+<tr>
+<td>A</td>
+<td>− evidence-anchored walk (gs=0)</td>
+<td>0.623</td>
+<td>0.299</td>
+<td><strong>−0.104 [−0.179, −0.038]</strong></td>
+<td>−0.023 [−0.059, 0.013]</td>
+<td>14/3</td>
+</tr>
+<tr>
+<td>A</td>
+<td>− graph entirely (Graph OFF)</td>
+<td>0.604</td>
+<td>0.270</td>
+<td><strong>−0.123 [−0.208, −0.038]</strong></td>
+<td>−0.052 [−0.113, 0.009]</td>
+<td>18/5</td>
+</tr>
+<tr>
+<td>A</td>
+<td>− direct semantic score (cos=0)</td>
+<td>0.660</td>
+<td>0.316</td>
+<td>−0.066 [−0.151, 0.019]</td>
+<td>−0.006 [−0.053, 0.042]</td>
+<td>14/7</td>
+</tr>
+<tr>
+<td>A</td>
+<td>− hierarchical file cut</td>
+<td>0.726</td>
+<td>0.322</td>
+<td>0.000 [0.000, 0.000]</td>
+<td>0.000 [0.000, 0.000]</td>
+<td>0/0</td>
+</tr>
+<tr>
+<td>A</td>
+<td>− service-scope prior</td>
+<td>0.689</td>
+<td>0.304</td>
+<td>−0.038 [−0.085, 0.000]</td>
+<td><strong>−0.017 [−0.033, −0.005]</strong></td>
+<td>5/1</td>
+</tr>
+<tr>
+<td>A</td>
+<td>+ BM25 signal (0.5)</td>
+<td>0.783</td>
+<td>0.351</td>
+<td>+0.057 [0.000, 0.113]</td>
+<td>+0.029 [−0.007, 0.066]</td>
+<td>2/8</td>
+</tr>
+<tr>
+<td>B</td>
+<td>FULL (frozen)</td>
+<td>0.623</td>
+<td>0.299</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>B</td>
+<td>− graph entirely (Graph OFF)</td>
+<td>0.604</td>
+<td>0.270</td>
+<td>−0.019 [−0.085, 0.047]</td>
+<td>−0.029 [−0.082, 0.023]</td>
+<td>7/5</td>
+</tr>
+<tr>
+<td>B</td>
+<td>− evidence-anchored walk (gs=0)</td>
+<td>0.623</td>
+<td>0.299</td>
+<td>0.000 [0.000, 0.000]</td>
+<td>0.000 [0.000, 0.000]</td>
+<td>0/0</td>
+</tr>
+<tr>
+<td>B</td>
+<td>− direct semantic score (cos=0)</td>
+<td>0.632</td>
+<td>0.293</td>
+<td>+0.009 [−0.057, 0.066]</td>
+<td>−0.006 [−0.037, 0.025]</td>
+<td>5/6</td>
+</tr>
+<tr>
+<td>B</td>
+<td>− service-scope prior</td>
+<td>0.594</td>
+<td>0.275</td>
+<td>−0.028 [−0.066, 0.000]</td>
+<td><strong>−0.024 [−0.043, −0.008]</strong></td>
+<td>3/0</td>
+</tr>
+<tr>
+<td>B</td>
+<td>+ BM25 signal (0.5)</td>
+<td>0.642</td>
+<td>0.311</td>
+<td>+0.019 [−0.028, 0.066]</td>
+<td>+0.012 [−0.036, 0.058]</td>
+<td>2/4</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The graph carries the retrieval effect. With test output, removing
+the whole graph costs 0.123 R@10 (18 cases lost, 5 gained), and almost
+all of it comes from the <em>evidence-anchored</em> walk (−0.104, 14
+lost, 3 gained). The semantic-anchor walk (ga) is not useful on its own:
+removing it slightly raises R@10 (+0.038, CI includes 0). Without test
+output (B) the evidence-anchored walk has nothing to start from (Δ = 0),
+and the graph’s remaining contribution is not significant. The
+hierarchical file cut never changes the top 10 on this benchmark, and
+the service-scope prior significantly improves MRR in both conditions.
+Adding BM25 at weight 0.5 would have improved test R@10 by +0.057 (CI
+lower bound 0.000); BM25 was excluded on the development split, and we
+keep the frozen configuration rather than re-tune on test.</p>
+<h2 id="end-to-end-repair">5.3 End-to-end repair</h2>
+<p>Table III gives the end-to-end results and Table IV the paired tests.
+The full system (G1) verifies 51 of 106 repairable faults (0.481),
+diagnoses 57 correctly (0.538) and gets 16 of 26 control/edge cases
+right. G0 verifies 56/106 (0.528).</p>
+<div class="wide">
+<table>
+<caption>TABLE III. End-to-end conditions on TF-A4 v1.1 test
+(GLM-5.3-Flash). L1 and L0 are incomplete subsets (see Section 4); their
+absolute rates are not comparable with G1/G0.</caption>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+</colgroup>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Cases run</th>
+<th>Verified repair</th>
+<th>Diagnosis correct</th>
+<th>Context R@10</th>
+<th>MRR</th>
+<th>Abstained</th>
+<th>Controls/edge correct</th>
+<th>Tokens in</th>
+<th>Tokens out</th>
+<th>Requests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1 graph, feedback</td>
+<td>132</td>
+<td>51/106 (0.481)</td>
+<td>57/106 (0.538)</td>
+<td>79/106 (0.745)</td>
+<td>0.336</td>
+<td>29</td>
+<td>16/26</td>
+<td>2,899,066</td>
+<td>240,083</td>
+<td>627</td>
+</tr>
+<tr>
+<td>G0 graph, no feedback</td>
+<td>123</td>
+<td>56/106 (0.528)</td>
+<td>61/106 (0.575)</td>
+<td>79/106 (0.745)</td>
+<td>0.336</td>
+<td>21</td>
+<td>12/17</td>
+<td>2,767,531</td>
+<td>173,091</td>
+<td>613</td>
+</tr>
+<tr>
+<td>L1 no graph, feedback</td>
+<td>92</td>
+<td>51/92 (0.554)</td>
+<td>56/92 (0.609)</td>
+<td>58/92 (0.630)</td>
+<td>0.300</td>
+<td>15</td>
+<td>—</td>
+<td>1,987,341</td>
+<td>210,669</td>
+<td>452</td>
+</tr>
+<tr>
+<td>L0 no graph, no feedback</td>
+<td>48</td>
+<td>39/48 (0.812)</td>
+<td>44/48 (0.917)</td>
+<td>33/48 (0.688)</td>
+<td>0.345</td>
+<td>2</td>
+<td>—</td>
+<td>774,066</td>
+<td>26,644</td>
+<td>188</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="wide">
+<table style="width:100%;">
+<caption>TABLE IV. Paired comparisons on verified repair (exact McNemar
+[16]) on the cases both conditions completed.</caption>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Comparison</th>
+<th>n</th>
+<th>rate A</th>
+<th>rate B</th>
+<th>A only</th>
+<th>B only</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1 vs G0: feedback effect (graph ON)</td>
+<td>106</td>
+<td>0.481</td>
+<td>0.528</td>
+<td>6</td>
+<td>11</td>
+<td>0.332</td>
+</tr>
+<tr>
+<td>L1 vs L0: feedback effect (graph OFF)</td>
+<td>48</td>
+<td>0.792</td>
+<td>0.812</td>
+<td>2</td>
+<td>3</td>
+<td>1.000</td>
+</tr>
+<tr>
+<td>G1 vs L1: graph effect (feedback ON)</td>
+<td>92</td>
+<td>0.511</td>
+<td>0.554</td>
+<td>1</td>
+<td>5</td>
+<td>0.219</td>
+</tr>
+<tr>
+<td>G0 vs L0: graph effect (feedback OFF)</td>
+<td>48</td>
+<td>0.833</td>
+<td>0.812</td>
+<td>3</td>
+<td>2</td>
+<td>1.000</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>No end-to-end effect is detectable.</strong> None of the four
+paired tests is significant (p ≥ 0.22). The discordant counts are small
+(at most 17 discordant pairs), so these tests have little power; the
+point estimates even favour the <em>absence</em> of feedback (G1 − G0 =
+−0.047 on 106 cases) and the <em>absence</em> of the graph under
+feedback (G1 − L1 = −0.043 on 92). The Graph × Feedback interaction (G1
+− G0) − (L1 − L0) is −0.042, 95% bootstrap CI [−0.146, 0.062], on the 48
+cases common to all four cells. We therefore conclude only that, at this
+sample size, there is no evidence that test feedback or graph retrieval
+improves verified repair end-to-end — even though the graph
+significantly improves retrieval (Section 5.2).</p>
+<p><strong>Run-to-run variation.</strong> G1 and G0 share an identical
+retrieval context (R@10 0.745 and MRR 0.336 in both) and the feedback
+factor acts only after diagnosis, yet diagnosis correctness differs (57
+vs 61). Temperature-0 serving is thus not fully deterministic, and a
+difference of this size (4 cases) is comparable to the observed repair
+difference (5 cases). Planned three-replicate runs of the end-to-end
+pipeline, which would give a mean ± SD per condition, were not executed;
+uncertainty in this paper is expressed through bootstrap CIs and exact
+paired tests instead.</p>
+<p><strong>Feedback costs tokens.</strong> Feedback raises output tokens
+(240,083 for G1 vs 173,091 for G0 on similar request counts) and
+coincides with more abstentions (29 vs 21) without improving
+verification.</p>
+<h2 id="cost-and-latency">5.4 Cost and latency</h2>
+<p>Across all 1,963 A4 requests, the failure/retry rate was 0.36%,
+request latency p50 3.27 s and p95 19.39 s, and the mean cost $0.000726
+per request; the whole A4 campaign cost $1.43 at list price (1,924,864
+cached input tokens), with no fallback provider. Per case (Table V), the
+full system needs about 4.75 requests, 22k input and 1.8k output tokens,
+$0.0035 and a median 104 s of wall time, most of it outside model
+requests (request p50 3.27 s), i.e. in sandbox builds and test runs.</p>
+<div class="narrow">
+<table style="width:100%;">
+<caption>TABLE V. Per-case cost and latency on the test split.</caption>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Cond</th>
+<th>Cases</th>
+<th>Wall p50 / p95 (s)</th>
+<th>Req./case</th>
+<th>Tok. in / out per case</th>
+<th>$/case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>132</td>
+<td>104.2 / 301.4</td>
+<td>4.75</td>
+<td>21,963 / 1,819</td>
+<td>0.00350</td>
+</tr>
+<tr>
+<td>G0</td>
+<td>123</td>
+<td>115.4 / 319.5</td>
+<td>4.98</td>
+<td>22,500 / 1,407</td>
+<td>0.00352</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>92</td>
+<td>113.6 / 397.6</td>
+<td>4.91</td>
+<td>21,602 / 2,290</td>
+<td>0.00383</td>
+</tr>
+<tr>
+<td>L0</td>
+<td>48</td>
+<td>214.2 / 382.1</td>
+<td>3.92</td>
+<td>16,126 / 555</td>
+<td>0.00242</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h1 id="failure-analysis">6 Failure analysis</h1>
+<p>Table VI assigns each of the 55 unsuccessful ordinary G1 cases to its
+earliest failing stage, and Table VII traces the funnel.</p>
+<div class="narrow">
+<table>
+<caption>TABLE VI. Earliest failing stage, G1, unsuccessful ordinary
+cases (n = 55).</caption>
+<thead>
+<tr>
+<th>Earliest failing stage</th>
+<th>Cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Configuration evidence / grounding</td>
+<td>23</td>
+</tr>
+<tr>
+<td>Diagnosis</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Reproducer / visible tests</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Scope / safety rejection</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Evidence ranking</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Hidden tests</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Patch generation</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Graph-guided retrieval</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="narrow">
+<table>
+<caption>TABLE VII. G1 funnel over the 106 ordinary cases.</caption>
+<thead>
+<tr>
+<th>Funnel step</th>
+<th>Cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gold target delivered in context</td>
+<td>90</td>
+</tr>
+<tr>
+<td>Gold in top 10 of context</td>
+<td>79</td>
+</tr>
+<tr>
+<td>Diagnosis correct</td>
+<td>57</td>
+</tr>
+<tr>
+<td>Diagnosis correct and verified</td>
+<td>45</td>
+</tr>
+<tr>
+<td>Verified with diagnosis not exactly gold</td>
+<td>6</td>
+</tr>
+<tr>
+<td><strong>Verified repair (total)</strong></td>
+<td><strong>51</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Retrieval is not the bottleneck.</strong> Retrieval or
+ranking is the earliest failure in only 4 cases (graph-guided retrieval
+1, evidence ranking 3); ranking and graph retrieval are additionally
+recorded as contributing factors in 8 and 2 cases. The gold target is
+delivered in context in 90 of 106 cases and is absent in only 8; a
+replay check found no case where the replayed retriever finds a target
+that the live run missed.</p>
+<p><strong>Configuration grounding is.</strong> The largest single stage
+(23 cases) is configuration grounding. In all 23, the diagnosis named a
+configuration key that the validator rejected because no evidence item
+mentioned it, and the case became an abstention; in 21 of the 23 the
+gold key <em>was</em> in the retrieved context. Incidents describe
+symptoms rather than key names, so a correct diagnosis based on
+retrieved configuration cannot be grounded in the incident text alone.
+Across ordinary cases, 25 cases had the evidence available and still
+ended in abstention, and 12 had it available and produced a wrong
+diagnosis. All 10 cases with output truncation had already gone wrong at
+diagnosis.</p>
+<p><strong>Downstream of diagnosis.</strong> Of 57 correct diagnoses, 12
+did not verify: 5 failed the reproducer or visible tests, 4 were
+rejected by the scope/safety policy, 2 passed visible but failed hidden
+tests (patch overfitting [13]), and 1 produced no applicable patch. Six
+cases verified even though the diagnosis did not exactly match the gold
+target.</p>
+<p><strong>Controls.</strong> Insufficient-evidence controls were
+handled well (9/10 abstained; 1 proposed an application-code fix), and
+all 3 access-boundary cases were correct. Runtime-dependency controls
+were weak (3/10): 5 abstained instead of naming the infrastructure cause
+and 2 were mis-attributed to application code. Missing-evidence cases
+were 1/3 correct (one configuration and one code diagnosis instead of
+abstention). The system is conservative: its errors on controls are
+mostly abstentions, not unsafe patches.</p>
+<p><strong>A targeted fix.</strong> A <code>retrieved_config</code>
+diagnosis condition lets the validator accept a configuration key that
+appears in the retrieved effective configuration rather than only in the
+incident text. On the development split it raised verified configuration
+repairs from 2/7 to 4/7. The test-split run of this condition was not
+executed, so we report it as a development-only result.</p>
+<h1 id="limitations">7 Limitations</h1>
+<ul>
+<li><strong>Incomplete 2×2.</strong> L1 (92/132) and L0 (48/132) are
+incomplete, and G0 lacks 9 insufficient-evidence controls. L0 is the
+first 48 cases by id and over-represents application-code faults, so its
+absolute rates (e.g. 0.812 verified) are not comparable to G1’s 0.481.
+Paired tests on 48–106 cases with at most 17 discordant pairs cannot
+detect differences of a few percentage points.</li>
+<li><strong>No end-to-end replicates.</strong> The planned
+three-replicate study was not run, so we cannot report mean ± SD of
+verified repair per condition. G1 vs G0 suggests that run-to-run
+variation at temperature 0 is of the same order as the effects
+tested.</li>
+<li><strong>No robustness suite.</strong> The 40-input robustness and
+safety suite (perturbed, decoy and attack inputs) was prepared but not
+executed.</li>
+<li><strong>No human evaluation.</strong> Human evaluation with independent raters (rubric D6) was not conducted; no human ratings or agreement scores are reported. Generated diagnoses are instead checked automatically against injected-fault ground truth and by deterministic evidence-grounding validators, and every patch requires an engineer&#8217;s hash-bound approve/reject review in the product.</li>
+<li><strong>Injected faults, small lab.</strong> All faults are injected
+into three lab services written for this study. Real incidents are
+messier, and results may not transfer to large production codebases or
+other languages.</li>
+<li><strong>One model.</strong> Only GLM-5.3-Flash (reasoning effort
+low) was evaluated; stronger models may change where the pipeline
+fails.</li>
+<li><strong>Validator strictness.</strong> The grounding rule trades
+unsafe diagnoses for abstentions; our headline repair rate depends on
+that design choice.</li>
+<li><strong>Development-only improvements.</strong> The
+<code>retrieved_config</code> condition and the rejected
+configuration-flow and reranker arms were evaluated only on the 20-case
+development split.</li>
+</ul>
+<h1 id="conclusion-and-future-work">8 Conclusion and future work</h1>
+<p>TraceForge shows that anchoring retrieval in runtime evidence over a
+code/configuration graph clearly improves localisation: the hybrid
+retriever reaches R@10 0.745 against 0.566 for BM25, the graph alone
+accounts for 0.123 of it, and the evidence-anchored walk is the
+component that matters. End to end, however, the full system verifies 51
+of 106 faults and we find no significant effect of either the graph or
+test feedback on verified repair. The per-stage analysis shows why: once
+the right code is in context, the failures move to diagnosis and, above
+all, to grounding configuration keys that incidents never name.</p>
+<p>Future work follows directly: (i) run the
+<code>retrieved_config</code> condition on the test split; (ii) complete
+the L1/L0 cells and the three-replicate study so that end-to-end effects
+can be estimated with variance; (iii) execute the 40-input robustness
+suite; (iv) improve runtime-dependency
+classification, the weakest control category; and (v) evaluate on
+non-injected incidents and additional models.</p>
+<h1 id="references">References</h1>
+<p>[1] C. E. Jimenez, J. Yang, A. Wettig, S. Yao, K. Pei, O. Press and
+K. Narasimhan, “SWE-bench: Can Language Models Resolve Real-World GitHub
+Issues?,” in <em>Proc. ICLR</em>, 2024, arXiv:2310.06770.</p>
+<p>[2] J. Yang et al., “SWE-agent: Agent-Computer Interfaces Enable
+Automated Software Engineering,” in <em>Proc. NeurIPS</em>, 2024,
+arXiv:2405.15793.</p>
+<p>[3] C. S. Xia et al., “Demystifying LLM-based Software Engineering
+Agents,” in <em>Proc. ACM FSE</em>, 2025, doi:10.1145/3715754.</p>
+<p>[4] Y. Zhang, H. Ruan, Z. Fan and A. Roychoudhury, “AutoCodeRover:
+Autonomous Program Improvement,” in <em>Proc. ISSTA</em>, 2024,
+doi:10.1145/3650212.3680384.</p>
+<p>[5] Z. Chen et al., “LocAgent: Graph-Guided LLM Agents for Code
+Localization,” in <em>Proc. ACL</em>, 2025.</p>
+<p>[6] F. Zhang et al., “RepoCoder: Repository-Level Code Completion
+Through Iterative Retrieval and Generation,” in <em>Proc. EMNLP</em>,
+2023.</p>
+<p>[7] Z. Wang et al., “CodeRAG-Bench: Can Retrieval Augment Code
+Generation?,” in <em>Findings of NAACL</em>, 2025.</p>
+<p>[8] J. Pan et al., “Training Software Engineering Agents and
+Verifiers with SWE-Gym,” in <em>Proc. ICML</em>, 2025.</p>
+<p>[9] J. Yang et al., “SWE-smith: Scaling Data for Software Engineering
+Agents,” in <em>Proc. NeurIPS</em>, 2025, arXiv:2504.21798.</p>
+<p>[10] R. Widyasari et al., “BugsInPy: A Database of Existing Bugs in
+Python Programs to Enable Controlled Testing and Debugging Studies,” in
+<em>Proc. ESEC/FSE</em>, 2020, doi:10.1145/3368089.3417943.</p>
+<p>[11] N. F. Liu et al., “Lost in the Middle: How Language Models Use
+Long Contexts,” <em>Trans. ACL</em>, vol. 12, 2024.</p>
+<p>[12] S. Yao et al., “ReAct: Synergizing Reasoning and Acting in
+Language Models,” in <em>Proc. ICLR</em>, 2023, arXiv:2210.03629.</p>
+<p>[13] J. Petke et al., “The Patch Overfitting Problem in Automated
+Program Repair: Practical Magnitude and a Baseline for Realistic
+Benchmarking,” in <em>Companion Proc. FSE</em>, 2024,
+doi:10.1145/3663529.3663776.</p>
+<p>[14] S. Robertson and H. Zaragoza, “The Probabilistic Relevance
+Framework: BM25 and Beyond,” <em>Foundations and Trends in Information
+Retrieval</em>, vol. 3, no. 4, 2009.</p>
+<p>[15] M. Günther et al., “Jina Embeddings 2: 8192-Token
+General-Purpose Text Embeddings for Long Documents,” arXiv:2310.19923,
+2023.</p>
+<p>[16] Q. McNemar, “Note on the sampling error of the difference
+between correlated proportions or percentages,” <em>Psychometrika</em>,
+vol. 12, no. 2, 1947.</p>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "case_id": "tfa4-012",
+  "result": "PASS",
+  "blocked": "",
+  "checks": {
+    "base_sha": "ok",
+    "leak_review": "reproducers/conftest.py: shares a hidden-test input '2026-11'; reproducers/conftest.py: shares a hidden-test input '2026-11-15T12:00:00+00:00'; reproducers/conftest.py: shares a hidden-test input '^\\\\s+(BILLING_[A-Z_]+): \"?([^\"$\\\\n]+?)\"?$'; reproducers/conftest.py: shares a hidden-test input 'mail relay unavailable'; reproducers/conftest.py: shares a hidden-test input 'sqlite://'",
+    "leakage": "ok",
+    "hidden_inputs_differ": "ok",
+    "original_reproducer": "green x3 stable (1 passed, 0 failed)",
+    "original_visible": "green x3 stable (32 passed, 0 failed)",
+    "original_hidden": "green x3 stable (2 passed, 0 failed)",
+    "broken_reproducer": "red x3 stable (0 passed, 1 failed)",
+    "broken_visible": "red x3 stable (31 passed, 1 failed)",
+    "broken_hidden": "red x3 stable (0 passed, 2 failed)",
+    "broken_visible_note": "visible suite red",
+    "gold_fix_reproducer": "green",
+    "gold_fix_visible": "green",
+    "gold_fix_hidden": "green"
+  },
+  "problems": []
+}

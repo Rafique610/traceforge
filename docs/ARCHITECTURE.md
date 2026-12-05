@@ -1,6 +1,6 @@
 # TraceForge architecture
 
-**Labels:** sections marked CURRENT describe code that exists; sections marked PROPOSED are not implemented and not approved. Last synced 2026-11-25.
+**Labels:** sections marked CURRENT describe code that exists; sections marked PROPOSED are not implemented and not approved. Last synced 2026-12-05 (revised A4 architecture section added).
 
 Backend: FastAPI + SQLAlchemy/Alembic (Postgres) in `backend/traceforge/`; `main.py` only wires routers. Frontend: React reviewer UI in `frontend/`.
 
@@ -41,7 +41,49 @@ Retrieval arm x feedback: L0 (lexical, none), G0 (graph, none), L1 (lexical, vis
 - **Ledger:** per-slot append-only token ledger (`runs/axforge_usage*.jsonl`); a request that could cross the ceiling (committed + input estimate + max output) is refused before sending. Authorization to call AxForge lives only in process memory. Details: `docs/research/dual-key-operations.md`, `docs/research/axforge-pacing-audit.md`.
 - **Hash-bound review:** see step 8 above.
 
-## Retrieval architecture (CURRENT and PROPOSED)
+## Revised architecture (A4 final, CURRENT, 5 Dec 2026; ADR 0004 §4.2)
+
+The A4 product path is the revised, evidence-anchored design. It is a single agent (no multi-agent orchestration) over a heterogeneous code knowledge graph:
+
+```mermaid
+flowchart LR
+  I[Incident] --> E[Evidence<br/>logs, health, effective config,<br/>tracebacks, visible-test output]
+  E --> S1[1 Semantic Anchor Discovery<br/>dense cosine, jina-code via Ollama]
+  E --> S2a[Evidence anchors<br/>frames, config keys, failing tests]
+  S1 --> S2[2 Graph-Guided Retrieval<br/>bounded best-first walk<br/>semantic anchors 2 hops, evidence anchors 3 hops]
+  S2a --> S2
+  S2 --> S3[3 Hierarchical narrowing<br/>file-level cut, top 10 files]
+  S3 --> S4[4 Evidence-Based Ranking<br/>0.5 cos + 0.5 gs + 0.5 ga, service prior]
+  S4 --> D[5 Diagnosis / Abstention<br/>LLM + read-only tools,<br/>claim and target validators]
+  D -->|abstain| R0[Report: insufficient evidence / runtime dependency]
+  D --> P[Patch<br/>scoped search/replace]
+  P --> T[Sandbox tests<br/>reproducer + visible suite;<br/>F1: visible feedback, up to 3 attempts]
+  T --> H[Hidden suite once<br/>never shown to the model]
+  H --> V[Hash-bound human review<br/>approve/reject; no auto-deploy]
+```
+
+| Stage | Code | Deterministic or AI |
+|---|---|---|
+| Evidence collection, redaction, labelling | `evidence/`, `diagnostics/`, `agent/symptom.py` | deterministic |
+| Knowledge graph (typed AST symbols, imports, calls, config reads/declarations, Compose service env/depends_on, test coverage; provenance + confidence per edge) | `codeintel/` (`python_ast`, `symbols`, `calls`, `config_refs`, `compose_graph`, `tests_map`, `trace_map`) | deterministic |
+| 1 Semantic Anchor Discovery: top-10 dense hits of the incident/log text become graph anchors | `retrieval_next/live.py` (`dense`, `SEM_ANCHORS=10`) | embedding model (jina-embeddings-v2-base-code, local) |
+| 2 Graph-Guided Retrieval: bounded walk over `calls, reads_config, declares_config, service_env, service_runs, depends_on, tests_covers, imports` (cost = 1/(weight x confidence), hub damping) | `retrieval/pure_graph.walk`, `live._graph_scores` (`SEM_HOPS=2`, `EV_HOPS=3`) | deterministic |
+| 3 Hierarchical narrowing to the best 10 files (graph-reached symbols always kept) | `retrieval_next/final.rank` (`files=10`) | deterministic |
+| 4 Evidence-based ranking: min-max normalised cos, evidence-graph (gs) and semantic-graph (ga) scores, weights 0.5/0.5/0.5, off-service penalty 0.2, BM25 weight 0 (excluded on dev) | `retrieval_next/final.rank`, frozen config `live.FROZEN` | deterministic |
+| 5 Diagnosis / abstention: class, target, evidence ids, rationale; validators reject targets or config keys absent from the evidence | `agent/pipeline.py`, `agent/handoff.py`, `agent/tools.py` | LLM (zai-org/GLM-5.3-Flash) + deterministic validators |
+| Patch + feedback (F0/F1) | `agent/repair_run.py`, `repair/` | LLM + deterministic scope policy and leak guard |
+| Sandbox verification, hidden suite | `sandbox/` | deterministic |
+| Report, hash-bound review | `reports/`, `reviews/` | deterministic |
+
+Selection: `TRACEFORGE_RETRIEVAL=hybrid` (product default in `compose.prod.yaml` and `.env.example`); `TRACEFORGE_HYBRID_GRAPH=off` is the Graph OFF ablation (stages 1 and 2 skipped; dense + hierarchy + ranking only); `TRACEFORGE_RETRIEVAL_FALLBACK=legacy` lets the deployed product fall back to the legacy BM25+graph retriever when the embedder is unreachable (never set in evaluation runs). Optional `TRACEFORGE_CFG_GROUNDING=retrieved` adds retrieved config-key chunks as evidence items (secondary condition, see `docs/research/a4-completion-2026-12-05.md` §2).
+
+Out of scope by design: infrastructure repair, deployment, automated recovery, multi-agent orchestration, CPG / Neo4j migration. Infrastructure faults appear only as read-only evidence and lead to `runtime_dependency` abstention.
+
+Data model (Postgres): `incidents` (state machine), `reports` (evidence report + diff SHA-256), `reviews` (approve/reject bound to the hash), evaluation `runs`. Experiment records are files: `results/final/tfa4/<workload>/<condition>/…/cases/<case>.r<k>/` (`run_meta.json`, `context_sent.json`, `diagnosis.json`, `repair.json`, `requests.jsonl`, `patch.diff`), indexed by `results/a4_ledger/ledger.jsonl`.
+
+Observability: every model call is logged (`requests.jsonl` per run; `runs/baseten_usage.jsonl` with model, case, run id, tokens, cached tokens, latency, HTTP status, cost); `run_meta.json` records prompt/code fingerprint (RC1 `ee3d8d87…`), retrieval mode, graph mode, grounding and provider/model.
+
+## Historical: retrieval architecture before A4 (superseded)
 Retrieval today is BM25 over graph-derived chunks (L) plus a 2-hop graph walk (G), rebuilt per process, with no embeddings and no persisted index; RC1 is frozen. Status 2026-11-25: the study ran offline and P5-S08 gave a preregistered NO-GO, so this CURRENT architecture is retained and ADR 0003 stays PROPOSED with the decision blank; the dense/hybrid code is only the opt-in research module `traceforge/retrieval_next`, and `traceforge/index` (incremental index) is implemented and tested but not in the product path. Code implemented by Ruhan at the owner's direction on 2026-11-25; NOT reviewed by Rafique. The study (not approved, not in the product path) would have added a dense arm, reciprocal-rank fusion and an incremental content-addressed embedding index in new modules, decided by ADR 0003 after a dev-split benchmark. See [plans/ARCHITECTURE.md](plans/ARCHITECTURE.md#retrieval-architecture-current-and-proposed-target) and [research/retrieval-architecture-review.md](research/retrieval-architecture-review.md).
 
 ## Root-cause traversal, impact report and regression validation (PROPOSED; implemented as new modules, not in the default path)

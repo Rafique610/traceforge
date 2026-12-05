@@ -1,0 +1,6 @@
+TRACK DECLARATION - Assignment 3
+Project title: TraceForge - Evidence-Guided Root-Cause Diagnosis and Verified Code/Configuration Repair
+Track: R&D Product
+Supervisor: Sir Akhtar Jamil
+Group: Muhammad Ruhan Kamran (23i-0062, CS-A), Muhammad Rafique (23i-0747, CS-B), Taha Ahmed (23i-0532, CS-A)
+Repository: https://github.com/Rafique610/traceforge
