@@ -1,0 +1,53 @@
+# Render Blueprint (free tier, no payment method): Postgres + API (Docker) + reviewer UI (static).
+# The public instance is a read-only showcase of REAL recorded TF-A4 investigations: the free tier
+# has no Docker-in-Docker sandbox, no GPU/Ollama and no model key, so live investigation runs locally
+# (docker compose -f compose.prod.yaml up). See docs/d4/DEPLOYMENT.md.
+databases:
+  - name: traceforge-db
+    plan: free
+    databaseName: traceforge
+    user: traceforge
+
+services:
+  - type: web
+    name: traceforge-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: TRACEFORGE_ENV
+        value: prod
+      - key: TRACEFORGE_SHOWCASE_MODE
+        value: "true"
+      - key: TRACEFORGE_SHOWCASE_SEED
+        value: "true"
+      - key: TRACEFORGE_CORS_ORIGINS
+        value: '["https://traceforge-web.onrender.com"]'
+      - key: TRACEFORGE_DB_HOST
+        fromDatabase: {name: traceforge-db, property: host}
+      - key: TRACEFORGE_DB_PORT
+        fromDatabase: {name: traceforge-db, property: port}
+      - key: TRACEFORGE_DB_USER
+        fromDatabase: {name: traceforge-db, property: user}
+      - key: TRACEFORGE_DB_PASSWORD
+        fromDatabase: {name: traceforge-db, property: password}
+      - key: TRACEFORGE_DB_NAME
+        fromDatabase: {name: traceforge-db, property: database}
+
+  - type: web
+    name: traceforge-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://traceforge-api.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

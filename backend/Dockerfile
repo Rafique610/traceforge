@@ -20,4 +20,5 @@ COPY traceforge ./traceforge
 USER app
 EXPOSE 8000
 # Migrate first (idempotent), then serve: a clean database becomes a working one on first start.
-CMD ["sh", "-c", "alembic upgrade head && exec uvicorn traceforge.main:app --host 0.0.0.0 --port 8000"]
+# TRACEFORGE_SHOWCASE_SEED=true: fill an empty database with recorded TF-A4 runs (no LLM, no sandbox).
+CMD ["sh", "-c", "alembic upgrade head && if [ \"$TRACEFORGE_SHOWCASE_SEED\" = true ]; then python -m traceforge.showcase_seed; fi && exec uvicorn traceforge.main:app --host 0.0.0.0 --port 8000"]

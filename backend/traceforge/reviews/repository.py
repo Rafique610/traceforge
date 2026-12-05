@@ -15,4 +15,6 @@ def add_review(db: Session, review: Review) -> Review:
 
 
 def get_review(db: Session, incident_id: uuid.UUID) -> Review | None:
-    return db.scalars(select(Review).where(Review.incident_id == incident_id)).one_or_none()
+    """The latest review (earlier rounds can only be `changes_requested`)."""
+    stmt = select(Review).where(Review.incident_id == incident_id)
+    return db.scalars(stmt.order_by(Review.created_at.desc(), Review.id).limit(1)).first()

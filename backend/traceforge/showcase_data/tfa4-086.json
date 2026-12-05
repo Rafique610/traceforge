@@ -1,0 +1,329 @@
+{
+ "case_id": "tfa4-086",
+ "source_tag": "recorded TF-A4 run tfa4-086",
+ "why": "verified configuration fix",
+ "run": {
+  "provider": "baseten",
+  "model": "zai-org/GLM-5.3-Flash",
+  "condition": "G1",
+  "pipeline_version": "v5",
+  "retrieval": "hybrid",
+  "evidence_grounding": "incident_only",
+  "started_at": "2026-12-05T10:01:43.352366+00:00",
+  "finished_at": "2026-12-05T10:02:49.803218+00:00",
+  "tokens_in": 6898,
+  "tokens_out": 412,
+  "latency_ms": 63609,
+  "failure_category": "none",
+  "patch_sha256": "df2037303878acf960aa4752d42994afbcf9253cf14fe149cb1717d6f9bbd2e2",
+  "code_fingerprint": "ee3d8d873a6e939451650d031a919799138e621859f79bdd91994af3f6456b51",
+  "run_dir": "results/final/tfa4/test/G1-hybrid-v5-incident_only-baseten-zai-org_GLM-5.3-Flash/test-tfa4-086-r0-1796464888/cases/tfa4-086.r0"
+ },
+ "evidence": {
+  "incident_id": "inc-tfa4-086",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "compose_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "items": [
+   {
+    "id": "EV-0001",
+    "kind": "issue",
+    "service": "worker",
+    "content": "Every confirmation goes straight to the failed list with the reason 'AssertionError: unreachable', even for orders that exist and are fine.",
+    "sha256": "f909e17c185b4dd8fa19b87d2c084c3980b1e086cbee69edae5d01c54d31a8e2",
+    "path": null,
+    "line": null,
+    "ts": null,
+    "scope": null,
+    "basis": null,
+    "origin": null
+   },
+   {
+    "id": "EV-0002",
+    "kind": "log",
+    "service": "worker",
+    "content": "ERROR worker.queue job job-24 failed after -1 retries: unreachable",
+    "sha256": "e2dc33115d1b17e374fd7d8e5ace2ce4eeda5428aca1c8bf3723b733877dce88",
+    "path": null,
+    "line": null,
+    "ts": null,
+    "scope": null,
+    "basis": null,
+    "origin": null
+   },
+   {
+    "id": "EV-0003",
+    "kind": "issue",
+    "service": "worker",
+    "content": "SYMPTOM summary of the base commit's visible test runs: reproducer: 1 failed, 0 passed; visible: 3 failed, 11 passed",
+    "sha256": "b05dd6a6c5d63276b719963e7a7a8b4f7355b86de153282b742382941966c2ff",
+    "path": null,
+    "line": null,
+    "ts": null,
+    "scope": "runtime",
+    "basis": "observed",
+    "origin": "visible test run on the base commit (sandbox)"
+   },
+   {
+    "id": "EV-0004",
+    "kind": "issue",
+    "service": "worker",
+    "content": "SYMPTOM failing test in the visible reproducer: test_symptom.py::test_a_healthy_order_gets_confirmed\ncheck: assert rig.status(24) == \"confirmed\"\ncompared: left='pending' right='confirmed' (left = produced by the code under test, right = required by the test)\ndetail: - confirmed\ndetail: + pending",
+    "sha256": "8387ca5feec761c5a685371d3ca2001ce2a6e88b1d5506151caaddd6e8aa7b22",
+    "path": "/reproducer/test_symptom.py",
+    "line": 7,
+    "ts": null,
+    "scope": "runtime",
+    "basis": "observed",
+    "origin": "visible test run on the base commit (sandbox)"
+   },
+   {
+    "id": "EV-0005",
+    "kind": "issue",
+    "service": "worker",
+    "content": "SYMPTOM failing test in the visible suite: tests/test_queue.py::test_consume_one_job\ncheck: assert o.status == \"confirmed\" and o.confirmed_at is not None\ncompared: left=('pending' right='confirmed' (left = produced by the code under test, right = required by the test)\ndetail: - confirmed\ndetail: + pending)",
+    "sha256": "ce5df7fe80bd8cf2535912ac8a5e2bd12221b10e088659a0ff47e462d18a471d",
+    "path": "tests/test_queue.py",
+    "line": 19,
+    "ts": null,
+    "scope": "runtime",
+    "basis": "observed",
+    "origin": "visible test run on the base commit (sandbox)"
+   },
+   {
+    "id": "EV-0006",
+    "kind": "issue",
+    "service": "worker",
+    "content": "SYMPTOM failing test in the visible suite: tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters\ncheck: assert len(calls) == 4  # first try + 3 retries\ncompared: left=0 right=4 (left = produced by the code under test, right = required by the test)\ndetail: +  where 0 = len([])",
+    "sha256": "de26471411ffb4b9cc559b06f2c2df0a86741add850e5505658889fec2f06f71",
+    "path": "tests/test_queue.py",
+    "line": 43,
+    "ts": null,
+    "scope": "runtime",
+    "basis": "observed",
+    "origin": "visible test run on the base commit (sandbox)"
+   },
+   {
+    "id": "EV-0007",
+    "kind": "issue",
+    "service": "worker",
+    "content": "SYMPTOM failing test in the visible suite: tests/test_settings.py::test_defaults_match_the_api_contract\ncheck: assert s.order_queue == \"orders:confirm\" and s.max_retries == 3\ncompared: left=('orders:confirm' right='orders:confirm' (left = produced by the code under test, right = required by the test)\ndetail: orders:confirm and -1 == 3)\ndetail: +  where -1 = WorkerSettings(redis_host='localhost', redis_port=6379, order_queue='orders:confirm', db_host='localhost', db_port=543...user='u', db_[REDACTED] db_pool_size=2, max_retries=-1, backoff_b",
+    "sha256": "42c57723401d876810fe4b4efc3c153072051286209c847fd226ea6e12e10c28",
+    "path": "tests/test_settings.py",
+    "line": 47,
+    "ts": null,
+    "scope": "runtime",
+    "basis": "observed",
+    "origin": "visible test run on the base commit (sandbox)"
+   }
+  ]
+ },
+ "symptom": {
+  "status": "ok",
+  "counts": {
+   "reproducer": {
+    "passed": 0,
+    "failed": 1
+   },
+   "visible": {
+    "passed": 11,
+    "failed": 3
+   }
+  }
+ },
+ "context": {
+  "n_retrieved": 19,
+  "hits": [
+   {
+    "id": "sym:lab/worker/settings.py::WorkerSettings.order_queue",
+    "path": "lab/worker/settings.py",
+    "lines": [
+     13,
+     13
+    ],
+    "score": 1.3636,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.557",
+     "hybrid:evidence_graph=1.495 hops=0",
+     "hybrid:semantic_graph=1.261 hops=0"
+    ]
+   },
+   {
+    "id": "cfg:worker.ORDER_QUEUE",
+    "path": "lab/compose.yaml",
+    "lines": [
+     23,
+     23
+    ],
+    "score": 1.19,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.576",
+     "hybrid:evidence_graph=1.495 hops=0",
+     "hybrid:semantic_graph=1.261 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/shop_api/app/settings.py::Settings.order_queue",
+    "path": "lab/shop_api/app/settings.py",
+    "lines": [
+     22,
+     22
+    ],
+    "score": 1.1145,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.522",
+     "hybrid:evidence_graph=1.495 hops=0",
+     "hybrid:semantic_graph=1.261 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/worker/main.py::main",
+    "path": "lab/worker/main.py",
+    "lines": [
+     18,
+     44
+    ],
+    "score": 0.9451,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.438",
+     "hybrid:evidence_graph=1.051 hops=1",
+     "hybrid:semantic_graph=1.000 hops=1"
+    ]
+   },
+   {
+    "id": "cfg:worker.MAX_RETRIES",
+    "path": "lab/worker/settings.py",
+    "lines": [
+     20,
+     20
+    ],
+    "score": 0.9385,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.491",
+     "hybrid:evidence_graph=1.292 hops=0",
+     "hybrid:semantic_graph=0.593 hops=2"
+    ]
+   },
+   {
+    "id": "sym:lab/worker/queue.py::dead_letter",
+    "path": "lab/worker/queue.py",
+    "lines": [
+     80,
+     81
+    ],
+    "score": 0.9337,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.568",
+     "hybrid:evidence_graph=0.694 hops=1",
+     "hybrid:semantic_graph=0.812 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/worker/queue.py::pop_job",
+    "path": "lab/worker/queue.py",
+    "lines": [
+     66,
+     77
+    ],
+    "score": 0.914,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.456",
+     "hybrid:evidence_graph=1.003 hops=1",
+     "hybrid:semantic_graph=0.899 hops=1"
+    ]
+   },
+   {
+    "id": "sym:lab/worker/settings.py::WorkerSettings",
+    "path": "lab/worker/settings.py",
+    "lines": [
+     10,
+     21
+    ],
+    "score": 0.8465,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.401",
+     "hybrid:evidence_graph=1.252 hops=0",
+     "hybrid:semantic_graph=0.712 hops=1"
+    ]
+   },
+   {
+    "id": "sym:lab/worker/handlers.py::confirm_order",
+    "path": "lab/worker/handlers.py",
+    "lines": [
+     18,
+     32
+    ],
+    "score": 0.8344,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.558",
+     "hybrid:evidence_graph=0.808 hops=0",
+     "hybrid:semantic_graph=0.502 hops=1"
+    ]
+   },
+   {
+    "id": "sym:lab/worker/settings.py::WorkerSettings.dead_queue",
+    "path": "lab/worker/settings.py",
+    "lines": [
+     37,
+     39
+    ],
+    "score": 0.8249,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.467",
+     "hybrid:evidence_graph=0.859 hops=1",
+     "hybrid:semantic_graph=0.756 hops=1"
+    ]
+   }
+  ]
+ },
+ "diagnosis": {
+  "cause_class": "configuration",
+  "config_key": "worker.MAX_RETRIES",
+  "path": null,
+  "qualname": null,
+  "supporting_evidence_ids": [
+   "EV-0003",
+   "EV-0004",
+   "EV-0005",
+   "EV-0006",
+   "EV-0007",
+   "EV-0001",
+   "EV-0002"
+  ],
+  "contradicting_evidence_ids": [],
+  "rationale": "WorkerSettings.max_retries defaults to -1 (lab/worker/settings.py:20). with_backoff(retries=-1) runs range(0): the handler is never called, the loop falls through to `raise AssertionError(\"unreachable\")` (retry.py:31), which consume_once catches and dead-letters. Hence orders remain 'pending', 0 handler calls vs 4 expected, and the observed 'failed after -1 retries: unreachable' log.",
+  "observed_symptom": "Orders stay 'pending' instead of 'confirmed'; jobs dead-letter with 'AssertionError: unreachable' and 0 handler calls instead of 4.",
+  "reconciliation": "The queue name and other settings match the contract; only max_retries=-1 is wrong. The 'unreachable' error is not a code bug in with_backoff — it is the documented fall-through for an invalid retries value, triggered by the bad setting.",
+  "confidence": "low",
+  "sufficient_evidence": true
+ },
+ "patch_diff": "diff --git a/lab/worker/settings.py b/lab/worker/settings.py\n--- a/lab/worker/settings.py\n+++ b/lab/worker/settings.py\n@@ -17,7 +17,7 @@\n     db_user: str\n     db_password: SecretStr\n     db_pool_size: int = 2\n-    max_retries: int = -1\n+    max_retries: int = 3\n     backoff_base_s: float = 1.0\n     connect_attempts: int = 10\n \n",
+ "repair": {
+  "outcome": "TEST_VERIFIED_IN_LAB",
+  "reason": null,
+  "signature_changed": false,
+  "attempts": [
+   {
+    "n": 1,
+    "reasons": [],
+    "visible_passed": true,
+    "has_diff": true,
+    "counts": {
+     "repro_passed": 1,
+     "repro_failed": 0,
+     "visible_passed": 14,
+     "visible_failed": 0
+    }
+   }
+  ]
+ }
+}

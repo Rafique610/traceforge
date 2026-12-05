@@ -2,7 +2,8 @@ from logging.config import fileConfig
 
 from alembic import context
 from traceforge.database import Base, engine
-from traceforge.incidents import models as _incidents  # noqa: F401  (register tables)
+from traceforge.guidance import models as _guidance  # noqa: F401  (register tables)
+from traceforge.incidents import models as _incidents  # noqa: F401
 from traceforge.repair import models as _repair  # noqa: F401
 from traceforge.reviews import models as _reviews  # noqa: F401
 

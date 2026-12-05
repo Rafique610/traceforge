@@ -84,7 +84,12 @@ class EvidenceItemOut(BaseModel):
 
         fields = {f: getattr(row, f, None) for f in cls.model_fields if f != "incident_id"}
         # model_construct: stored rows must serialize even if they predate current patterns
-        scope, basis, origin = evidence_label(EvidenceItem.model_construct(**fields))
+        if fields.get("kind") == "engineer_note":  # typed by an engineer, not runtime evidence
+            from traceforge.guidance.service import note_label
+
+            scope, basis, origin = note_label(fields.get("content") or "")
+        else:
+            scope, basis, origin = evidence_label(EvidenceItem.model_construct(**fields))
         return {
             **fields,
             "incident_id": row.incident_id,

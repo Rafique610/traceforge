@@ -10,6 +10,7 @@ from alembic.operations import Operations
 from alembic.script import ScriptDirectory
 
 from traceforge.database import Base
+from traceforge.guidance import models as _g  # noqa: F401
 from traceforge.incidents import models as _i  # noqa: F401
 from traceforge.repair import models as _r  # noqa: F401
 from traceforge.reviews import models as _rv  # noqa: F401

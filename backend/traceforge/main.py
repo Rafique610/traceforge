@@ -5,6 +5,7 @@ from traceforge.config import get_settings
 from traceforge.evaluation.analysis.router import router as evaluation_report_router
 from traceforge.evaluation.router import router as evaluation_router
 from traceforge.github.router import router as github_router
+from traceforge.guidance.router import router as guidance_router
 from traceforge.health.http import RequestHygieneMiddleware, register_error_handlers
 from traceforge.health.router import router as health_router
 from traceforge.incidents.router import register_handlers as register_incident_handlers
@@ -32,6 +33,7 @@ register_error_handlers(app)
 app.include_router(health_router)
 app.include_router(incidents_router)
 app.include_router(investigation_router)
+app.include_router(guidance_router)
 app.include_router(lab_cases_router)
 app.include_router(github_router)
 app.include_router(reports_router)

@@ -14,7 +14,8 @@
             "config",
             "trace_frame",
             "compose",
-            "issue"
+            "issue",
+            "engineer_note"
           ],
           "title": "Kind",
           "type": "string"

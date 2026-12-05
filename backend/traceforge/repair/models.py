@@ -12,7 +12,6 @@ from sqlalchemy import (
     Integer,
     String,
     Text,
-    UniqueConstraint,
     Uuid,
     event,
 )
@@ -41,7 +40,8 @@ class Patch(Base):
     """The frozen patch of an incident. sha256 = SHA-256 of the UTF-8 diff text."""
 
     __tablename__ = "patches"
-    __table_args__ = (UniqueConstraint("incident_id", name="uq_patches_incident_id"),)
+    # No longer unique per incident (migration 0003): a re-investigation after `changes_requested`
+    # freezes a new patch; the latest one is the incident's current patch.
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
     incident_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("incidents.id"), index=True)

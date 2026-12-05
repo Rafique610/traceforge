@@ -321,7 +321,8 @@
     "builder": {
       "enum": [
         "rafique",
-        "taha"
+        "taha",
+        "claude"
       ],
       "title": "Builder",
       "type": "string"
@@ -336,6 +337,24 @@
       "minLength": 10,
       "title": "Label Provenance",
       "type": "string"
+    },
+    "evidence_access": {
+      "default": "full",
+      "enum": [
+        "full",
+        "withheld",
+        "restricted"
+      ],
+      "title": "Evidence Access",
+      "type": "string"
+    },
+    "withheld_paths": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Withheld Paths",
+      "type": "array"
     },
     "reviewer_status": {
       "default": "pending",

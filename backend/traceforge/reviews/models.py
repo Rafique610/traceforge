@@ -1,7 +1,7 @@
 import uuid
 from datetime import UTC, datetime
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, String, Text, UniqueConstraint, Uuid
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, String, Text, Uuid
 from sqlalchemy.orm import Mapped, mapped_column
 
 from traceforge.database import Base
@@ -9,12 +9,14 @@ from traceforge.repair.models import forbid_mutation
 
 
 class Review(Base):
-    """Insert-only. One review per incident (= per frozen patch)."""
+    """Insert-only. One review per review round: `changes_requested` sends the incident back to
+    CREATED for re-investigation, so an incident can have several rows (latest one counts)."""
 
     __tablename__ = "reviews"
     __table_args__ = (
-        CheckConstraint("decision in ('approve','reject')", name="ck_reviews_decision"),
-        UniqueConstraint("incident_id", name="uq_reviews_incident_id"),
+        CheckConstraint(
+            "decision in ('approve','reject','changes_requested')", name="ck_reviews_decision"
+        ),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)

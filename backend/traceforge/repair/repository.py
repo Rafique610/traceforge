@@ -15,7 +15,9 @@ def add_patch(db: Session, patch: Patch) -> Patch:
 
 
 def get_patch(db: Session, incident_id: uuid.UUID) -> Patch | None:
-    return db.scalars(select(Patch).where(Patch.incident_id == incident_id)).one_or_none()
+    """The latest frozen patch (several only after a re-investigation)."""
+    stmt = select(Patch).where(Patch.incident_id == incident_id)
+    return db.scalars(stmt.order_by(Patch.created_at.desc(), Patch.id).limit(1)).first()
 
 
 def add_validation_run(db: Session, run: ValidationRun) -> ValidationRun:

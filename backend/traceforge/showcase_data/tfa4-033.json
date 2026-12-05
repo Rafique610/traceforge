@@ -1,0 +1,295 @@
+{
+ "case_id": "tfa4-033",
+ "source_tag": "recorded TF-A4 run tfa4-033",
+ "why": "patch rejected by validation (visible tests failed)",
+ "run": {
+  "provider": "baseten",
+  "model": "zai-org/GLM-5.3-Flash",
+  "condition": "G1",
+  "pipeline_version": "v5",
+  "retrieval": "hybrid",
+  "evidence_grounding": "incident_only",
+  "started_at": "2026-12-05T09:41:36.510043+00:00",
+  "finished_at": "2026-12-05T09:43:57.271653+00:00",
+  "tokens_in": 15249,
+  "tokens_out": 1227,
+  "latency_ms": 124657,
+  "failure_category": "visible_failed",
+  "patch_sha256": "a96a7957c2aeb0a70edfc77df63e673e4d3846dc6d831482d8665aab77d0f093",
+  "code_fingerprint": "ee3d8d873a6e939451650d031a919799138e621859f79bdd91994af3f6456b51",
+  "run_dir": "results/final/tfa4/test/G1-hybrid-v5-incident_only-baseten-zai-org_GLM-5.3-Flash/test-tfa4-033-r0-1796463675/cases/tfa4-033.r0"
+ },
+ "evidence": {
+  "incident_id": "inc-tfa4-033",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "compose_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "items": [
+   {
+    "id": "EV-0001",
+    "kind": "issue",
+    "service": "shop_api",
+    "content": "New orders fail with 'order queue unavailable' while the health page shows the broker as ok.",
+    "sha256": "db5fa2772146ec22be0102aedf8b8c46e49ad020789112b65cc87ca664d86c37",
+    "path": null,
+    "line": null,
+    "ts": null,
+    "scope": null,
+    "basis": null,
+    "origin": null
+   },
+   {
+    "id": "EV-0002",
+    "kind": "issue",
+    "service": "shop_api",
+    "content": "SYMPTOM summary of the base commit's visible test runs: reproducer: 1 failed, 0 passed; visible: 1 failed, 34 passed",
+    "sha256": "54cc57522dbb1f6cea8fe3846f96089648f1484c41d820c723c9a07df9b6d632",
+    "path": null,
+    "line": null,
+    "ts": null,
+    "scope": "runtime",
+    "basis": "observed",
+    "origin": "visible test run on the base commit (sandbox)"
+   },
+   {
+    "id": "EV-0003",
+    "kind": "issue",
+    "service": "shop_api",
+    "content": "SYMPTOM failing test in the visible reproducer: test_symptom.py::test_health_reports_a_broker_that_refuses_connections\nrequest made by the test: GET /health\ncheck: assert body[\"redis\"].startswith(\"down\")\ndetail: AssertionError: assert False\ndetail: +  where False = <built-in method startswith of str object at 0x...>('down')\ndetail: +    where <built-in method startswith of str object at 0x...> = 'ok'.startswith",
+    "sha256": "3c21fdd26dec850328577cdb1b8de2d0b17603b57e71b16e730b8ccf437fc820",
+    "path": "/reproducer/test_symptom.py",
+    "line": 6,
+    "ts": null,
+    "scope": "runtime",
+    "basis": "observed",
+    "origin": "visible test run on the base commit (sandbox)"
+   },
+   {
+    "id": "EV-0004",
+    "kind": "issue",
+    "service": "shop_api",
+    "content": "SYMPTOM failing test in the visible suite: tests/test_api.py::test_health_reports_redis_down\nrequest made by the test: GET /health\ncheck: assert client.get(\"/health\").status_code == 200\ncompared: left=503 right=200 (left = produced by the code under test, right = required by the test)\ndetail: +  where 503 = <Response [503 Service Unavailable]>.status_code\ndetail: +    where <Response [503 Service Unavailable]> = get('/health')\ndetail: +      where get = <starlette.testclient.TestClient object at 0x...>.get",
+    "sha256": "33a44f7b6155db8b54cf56c17b43d78a5faa4e6fc798d075eef86a5ac9cd024b",
+    "path": "tests/test_api.py",
+    "line": 96,
+    "ts": null,
+    "scope": "runtime",
+    "basis": "observed",
+    "origin": "visible test run on the base commit (sandbox)"
+   }
+  ]
+ },
+ "symptom": {
+  "status": "ok",
+  "counts": {
+   "reproducer": {
+    "passed": 0,
+    "failed": 1
+   },
+   "visible": {
+    "passed": 34,
+    "failed": 1
+   }
+  }
+ },
+ "context": {
+  "n_retrieved": 23,
+  "hits": [
+   {
+    "id": "sym:lab/shop_api/app/settings.py::Settings.order_queue",
+    "path": "lab/shop_api/app/settings.py",
+    "lines": [
+     22,
+     22
+    ],
+    "score": 0.8784,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.532",
+     "hybrid:semantic_graph=0.828 hops=1"
+    ]
+   },
+   {
+    "id": "sym:lab/shop_api/tests/conftest.py::FakeQueue.enqueue_confirmation",
+    "path": "lab/shop_api/tests/conftest.py",
+    "lines": [
+     23,
+     27
+    ],
+    "score": 0.863,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.601",
+     "hybrid:semantic_graph=0.601 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/shop_api/app/routes/orders.py::create_order",
+    "path": "lab/shop_api/app/routes/orders.py",
+    "lines": [
+     24,
+     43
+    ],
+    "score": 0.857,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.598",
+     "hybrid:semantic_graph=0.598 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/shop_api/app/queue.py::OrderQueue.enqueue_confirmation",
+    "path": "lab/shop_api/app/queue.py",
+    "lines": [
+     30,
+     40
+    ],
+    "score": 0.7526,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.504",
+     "hybrid:semantic_graph=0.701 hops=1"
+    ]
+   },
+   {
+    "id": "sym:lab/worker/settings.py::WorkerSettings.order_queue",
+    "path": "lab/worker/settings.py",
+    "lines": [
+     13,
+     13
+    ],
+    "score": 0.7042,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.547",
+     "hybrid:semantic_graph=0.828 hops=1"
+    ]
+   },
+   {
+    "id": "sym:lab/shop_api/app/main.py::health_check",
+    "path": "lab/shop_api/app/main.py",
+    "lines": [
+     56,
+     68
+    ],
+    "score": 0.6901,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.425",
+     "hybrid:evidence_graph=0.800 hops=0"
+    ]
+   },
+   {
+    "id": "cfg:shop_api.ORDER_QUEUE",
+    "path": "lab/compose.yaml",
+    "lines": [
+     23,
+     23
+    ],
+    "score": 0.6531,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.518",
+     "hybrid:semantic_graph=0.828 hops=1"
+    ]
+   },
+   {
+    "id": "sym:lab/shop_api/app/orders.py::create_order",
+    "path": "lab/shop_api/app/orders.py",
+    "lines": [
+     41,
+     65
+    ],
+    "score": 0.5765,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.530",
+     "hybrid:semantic_graph=0.332 hops=1"
+    ]
+   },
+   {
+    "id": "sym:lab/shop_api/app/health.py::check_worker",
+    "path": "lab/shop_api/app/health.py",
+    "lines": [
+     31,
+     35
+    ],
+    "score": 0.5473,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.522",
+     "hybrid:evidence_graph=0.300 hops=1"
+    ]
+   },
+   {
+    "id": "sym:lab/shop_api/app/health.py::check_redis",
+    "path": "lab/shop_api/app/health.py",
+    "lines": [
+     22,
+     28
+    ],
+    "score": 0.5319,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.513",
+     "hybrid:evidence_graph=0.300 hops=1"
+    ]
+   }
+  ]
+ },
+ "diagnosis": {
+  "cause_class": "application_code",
+  "config_key": null,
+  "path": "lab/shop_api/app/health.py",
+  "qualname": "check_redis",
+  "supporting_evidence_ids": [
+   "EV-0002",
+   "EV-0003",
+   "EV-0004",
+   "EV-0001"
+  ],
+  "contradicting_evidence_ids": [],
+  "rationale": "check_redis only touches queue.client, which lazily builds a redis.Redis object without connecting, so it returns \"ok\" even when the broker refuses connections. It must actively ping (queue.ping()) to detect an unreachable broker; that also explains EV-0001 (health ok while orders fail with queue unavailable).",
+  "observed_symptom": "/health reports redis \"ok\" (200) even when the broker refuses connections; tests expect \"down...\" and 503.",
+  "reconciliation": null,
+  "confidence": "high",
+  "sufficient_evidence": true
+ },
+ "patch_diff": "diff --git a/lab/shop_api/app/health.py b/lab/shop_api/app/health.py\n--- a/lab/shop_api/app/health.py\n+++ b/lab/shop_api/app/health.py\n@@ -21,7 +21,7 @@\n \n def check_redis(queue: OrderQueue) -> str:\n     try:\n-        queue.client\n+        queue.client.ping()\n         return \"ok\"\n     except Exception as exc:\n         logger.warning(\"health: dependency check failed: %s\", exc)\n",
+ "repair": {
+  "outcome": "REJECTED",
+  "reason": "visible_failed",
+  "signature_changed": false,
+  "attempts": [
+   {
+    "n": 1,
+    "reasons": [],
+    "visible_passed": false,
+    "has_diff": true,
+    "counts": {
+     "repro_passed": 1,
+     "repro_failed": 0,
+     "visible_passed": 34,
+     "visible_failed": 1
+    }
+   },
+   {
+    "n": 2,
+    "reasons": [
+     "test_literal:lab/shop_api/app/health.py"
+    ],
+    "visible_passed": null,
+    "has_diff": false,
+    "counts": null
+   },
+   {
+    "n": 3,
+    "reasons": [
+     "no_match"
+    ],
+    "visible_passed": null,
+    "has_diff": false,
+    "counts": null
+   }
+  ]
+ }
+}

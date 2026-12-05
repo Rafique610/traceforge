@@ -1,0 +1,302 @@
+{
+ "case_id": "tfa4-076",
+ "source_tag": "recorded TF-A4 run tfa4-076",
+ "why": "verified configuration fix",
+ "run": {
+  "provider": "baseten",
+  "model": "zai-org/GLM-5.3-Flash",
+  "condition": "G1",
+  "pipeline_version": "v5",
+  "retrieval": "hybrid",
+  "evidence_grounding": "incident_only",
+  "started_at": "2026-12-05T09:58:51.668319+00:00",
+  "finished_at": "2026-12-05T10:00:11.603907+00:00",
+  "tokens_in": 6451,
+  "tokens_out": 389,
+  "latency_ms": 79217,
+  "failure_category": "none",
+  "patch_sha256": "b99be20684f47e41d63e753d16f5b5f8eb82ceb79f2a4d508f88bb03fdad2a3a",
+  "code_fingerprint": "ee3d8d873a6e939451650d031a919799138e621859f79bdd91994af3f6456b51",
+  "run_dir": "results/final/tfa4/test/G1-hybrid-v5-incident_only-baseten-zai-org_GLM-5.3-Flash/test-tfa4-076-r0-1796464711/cases/tfa4-076.r0"
+ },
+ "evidence": {
+  "incident_id": "inc-tfa4-076",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "compose_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "items": [
+   {
+    "id": "EV-0001",
+    "kind": "issue",
+    "service": "shop_api",
+    "content": "Without a broker port set explicitly, the shop answers 503 to every order: the connection to the broker is refused, but redis-cli on the same machine connects fine.",
+    "sha256": "3dd96b4a024e1c833f8d4b63b1bcb1064ac3cf52f84dae63edc6409a076cad8d",
+    "path": null,
+    "line": null,
+    "ts": null,
+    "scope": null,
+    "basis": null,
+    "origin": null
+   },
+   {
+    "id": "EV-0002",
+    "kind": "log",
+    "service": "shop_api",
+    "content": "ERROR app.orders order 1 confirmation enqueue failed\nredis.exceptions.ConnectionError: Error 111 connecting to localhost:6739. Connection refused.",
+    "sha256": "bb1237aba956f5ba4c81a385043cff6dfffb64ec3aef6160c235d61d92375f74",
+    "path": null,
+    "line": null,
+    "ts": null,
+    "scope": null,
+    "basis": null,
+    "origin": null
+   },
+   {
+    "id": "EV-0003",
+    "kind": "issue",
+    "service": "shop_api",
+    "content": "SYMPTOM summary of the base commit's visible test runs: reproducer: 1 failed, 0 passed; visible: 1 failed, 34 passed",
+    "sha256": "54cc57522dbb1f6cea8fe3846f96089648f1484c41d820c723c9a07df9b6d632",
+    "path": null,
+    "line": null,
+    "ts": null,
+    "scope": "runtime",
+    "basis": "observed",
+    "origin": "visible test run on the base commit (sandbox)"
+   },
+   {
+    "id": "EV-0004",
+    "kind": "issue",
+    "service": "shop_api",
+    "content": "SYMPTOM failing test in the visible reproducer: test_symptom.py::test_the_shop_dials_the_standard_broker_port\nrequest made by the test: POST /orders\ncheck: assert _dialled(shop, monkeypatch, \"2.00\")[\"port\"] == 6379\ncompared: left=6739 right=6379 (left = produced by the code under test, right = required by the test)",
+    "sha256": "24f1a263fc8906eb0bc0f86ff7eedbbceb0d913bbfef82133b33d90e6265d035",
+    "path": "/reproducer/test_symptom.py",
+    "line": 22,
+    "ts": null,
+    "scope": "runtime",
+    "basis": "observed",
+    "origin": "visible test run on the base commit (sandbox)"
+   },
+   {
+    "id": "EV-0005",
+    "kind": "issue",
+    "service": "shop_api",
+    "content": "SYMPTOM failing test in the visible suite: tests/test_settings.py::test_defaults\ncheck: assert (s.db_port, s.db_pool_size, s.redis_port, s.order_queue) == (\ncompared: left=(5432, 5, 673...ders:confirm') right=(5432, 5, 637...ders:confirm') (left = produced by the code under test, right = required by the test)\ndetail: At index 2 diff: 6739 != 6379\ndetail: Use -v to get more diff",
+    "sha256": "6b69655b81481d17430898e5977b6ab834224710813e23fa20595573f6238f1d",
+    "path": "tests/test_settings.py",
+    "line": 48,
+    "ts": null,
+    "scope": "runtime",
+    "basis": "observed",
+    "origin": "visible test run on the base commit (sandbox)"
+   }
+  ]
+ },
+ "symptom": {
+  "status": "ok",
+  "counts": {
+   "reproducer": {
+    "passed": 0,
+    "failed": 1
+   },
+   "visible": {
+    "passed": 34,
+    "failed": 1
+   }
+  }
+ },
+ "context": {
+  "n_retrieved": 19,
+  "hits": [
+   {
+    "id": "sym:lab/shop_api/app/settings.py::Settings.redis_port",
+    "path": "lab/shop_api/app/settings.py",
+    "lines": [
+     21,
+     21
+    ],
+    "score": 1.1721,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.578",
+     "hybrid:evidence_graph=0.597 hops=1",
+     "hybrid:semantic_graph=2.164 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/shop_api/app/settings.py::Settings.redis_host",
+    "path": "lab/shop_api/app/settings.py",
+    "lines": [
+     20,
+     20
+    ],
+    "score": 1.0696,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.567",
+     "hybrid:evidence_graph=0.618 hops=1",
+     "hybrid:semantic_graph=1.768 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/shop_api/app/settings.py::Settings.order_queue",
+    "path": "lab/shop_api/app/settings.py",
+    "lines": [
+     22,
+     22
+    ],
+    "score": 1.0296,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.502",
+     "hybrid:evidence_graph=1.402 hops=0",
+     "hybrid:semantic_graph=0.845 hops=2"
+    ]
+   },
+   {
+    "id": "sym:lab/worker/settings.py::WorkerSettings.redis_port",
+    "path": "lab/worker/settings.py",
+    "lines": [
+     12,
+     12
+    ],
+    "score": 1.0128,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.603",
+     "hybrid:evidence_graph=0.597 hops=1",
+     "hybrid:semantic_graph=2.164 hops=0"
+    ]
+   },
+   {
+    "id": "cfg:shop_api.REDIS_PORT",
+    "path": "lab/compose.yaml",
+    "lines": [
+     22,
+     22
+    ],
+    "score": 1.0121,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.602",
+     "hybrid:evidence_graph=0.597 hops=1",
+     "hybrid:semantic_graph=2.164 hops=0"
+    ]
+   },
+   {
+    "id": "cfg:shop_api.REDIS_HOST",
+    "path": "lab/compose.yaml",
+    "lines": [
+     21,
+     21
+    ],
+    "score": 0.9073,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.590",
+     "hybrid:evidence_graph=0.618 hops=1",
+     "hybrid:semantic_graph=1.768 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/worker/settings.py::WorkerSettings.redis_host",
+    "path": "lab/worker/settings.py",
+    "lines": [
+     11,
+     11
+    ],
+    "score": 0.8978,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.584",
+     "hybrid:evidence_graph=0.618 hops=1",
+     "hybrid:semantic_graph=1.768 hops=0"
+    ]
+   },
+   {
+    "id": "cfg:shop_api.ORDER_QUEUE",
+    "path": "lab/compose.yaml",
+    "lines": [
+     23,
+     23
+    ],
+    "score": 0.8812,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.533",
+     "hybrid:evidence_graph=1.402 hops=0",
+     "hybrid:semantic_graph=0.845 hops=2"
+    ]
+   },
+   {
+    "id": "sym:lab/shop_api/app/settings.py::Settings",
+    "path": "lab/shop_api/app/settings.py",
+    "lines": [
+     11,
+     19
+    ],
+    "score": 0.867,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.430",
+     "hybrid:evidence_graph=1.104 hops=0",
+     "hybrid:semantic_graph=1.109 hops=1"
+    ]
+   },
+   {
+    "id": "sym:lab/worker/settings.py::WorkerSettings.order_queue",
+    "path": "lab/worker/settings.py",
+    "lines": [
+     13,
+     13
+    ],
+    "score": 0.8582,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.519",
+     "hybrid:evidence_graph=1.402 hops=0",
+     "hybrid:semantic_graph=0.845 hops=2"
+    ]
+   }
+  ]
+ },
+ "diagnosis": {
+  "cause_class": "configuration",
+  "config_key": "shop_api.REDIS_PORT",
+  "path": "lab/shop_api/app/settings.py",
+  "qualname": "Settings.redis_port",
+  "supporting_evidence_ids": [
+   "EV-0003",
+   "EV-0004",
+   "EV-0005",
+   "EV-0002"
+  ],
+  "contradicting_evidence_ids": [
+   "EV-0001"
+  ],
+  "rationale": "Settings.redis_port default is 6739 (settings.py:21) while the standard broker port is 6379 (compose REDIS_PORT, worker default 6379). get_client uses s.redis_port, so without REDIS_PORT set the shop connects to localhost:6739 and enqueue fails with ConnectionError -> 503. Both failing tests assert 6379.",
+  "observed_symptom": "Shop dials broker on port 6739 instead of 6379: POST /orders fails, test_the_shop_dials_the_standard_broker_port and test_defaults fail (6739 != 6379).",
+  "reconciliation": "EV-0001 notes redis-cli works on the same machine: the broker is fine; the shop simply dials the wrong port 6739, matching the ConnectionError log to localhost:6739.",
+  "confidence": "high",
+  "sufficient_evidence": true
+ },
+ "patch_diff": "diff --git a/lab/shop_api/app/settings.py b/lab/shop_api/app/settings.py\n--- a/lab/shop_api/app/settings.py\n+++ b/lab/shop_api/app/settings.py\n@@ -18,7 +18,7 @@\n     db_password: SecretStr\n     db_pool_size: int = 5\n     redis_host: str = \"localhost\"\n-    redis_port: int = 6739\n+    redis_port: int = 6379\n     order_queue: str = \"orders:confirm\"\n     # pricing rules (see app/quote.py)\n     tax_rate: Decimal = Decimal(\"0.17\")\n",
+ "repair": {
+  "outcome": "TEST_VERIFIED_IN_LAB",
+  "reason": null,
+  "signature_changed": false,
+  "attempts": [
+   {
+    "n": 1,
+    "reasons": [],
+    "visible_passed": true,
+    "has_diff": true,
+    "counts": {
+     "repro_passed": 1,
+     "repro_failed": 0,
+     "visible_passed": 35,
+     "visible_failed": 0
+    }
+   }
+  ]
+ }
+}

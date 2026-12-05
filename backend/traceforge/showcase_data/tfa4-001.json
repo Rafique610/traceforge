@@ -1,0 +1,287 @@
+{
+ "case_id": "tfa4-001",
+ "source_tag": "recorded TF-A4 run tfa4-001",
+ "why": "verified application-code fix",
+ "run": {
+  "provider": "baseten",
+  "model": "zai-org/GLM-5.3-Flash",
+  "condition": "G1",
+  "pipeline_version": "v5",
+  "retrieval": "hybrid",
+  "evidence_grounding": "incident_only",
+  "started_at": "2026-12-05T09:11:56.841668+00:00",
+  "finished_at": "2026-12-05T09:12:50.069921+00:00",
+  "tokens_in": 6728,
+  "tokens_out": 536,
+  "latency_ms": 48858,
+  "failure_category": "none",
+  "patch_sha256": "bb1f3d7e3d605d95f147b5c183b745582d119c7ea137eed317f062ddc2b56720",
+  "code_fingerprint": "ee3d8d873a6e939451650d031a919799138e621859f79bdd91994af3f6456b51",
+  "run_dir": "results/final/tfa4/test/G1-hybrid-v5-incident_only-baseten-zai-org_GLM-5.3-Flash/test-tfa4-001-r0-1796461903/cases/tfa4-001.r0"
+ },
+ "evidence": {
+  "incident_id": "inc-tfa4-001",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "compose_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "items": [
+   {
+    "id": "EV-0001",
+    "kind": "issue",
+    "service": "shop_api",
+    "content": "On the order summary, the per-piece figure for an order of several pieces of one product equals the whole order amount instead of the product's own figure.",
+    "sha256": "89e500c14078fe175b503a8e974dfaa2f31d64eb5bf31a65e566225e439dee4c",
+    "path": null,
+    "line": null,
+    "ts": null,
+    "scope": null,
+    "basis": null,
+    "origin": null
+   },
+   {
+    "id": "EV-0002",
+    "kind": "issue",
+    "service": "shop_api",
+    "content": "SYMPTOM summary of the base commit's visible test runs: reproducer: 1 failed, 0 passed; visible: 1 failed, 34 passed",
+    "sha256": "54cc57522dbb1f6cea8fe3846f96089648f1484c41d820c723c9a07df9b6d632",
+    "path": null,
+    "line": null,
+    "ts": null,
+    "scope": "runtime",
+    "basis": "observed",
+    "origin": "visible test run on the base commit (sandbox)"
+   },
+   {
+    "id": "EV-0003",
+    "kind": "issue",
+    "service": "shop_api",
+    "content": "SYMPTOM failing test in the visible reproducer: test_symptom.py::test_per_piece_figure_matches_the_shelf_figure\nrequest made by the test: POST /orders; GET /orders/1/total\ncheck: assert body[\"average_unit_price\"] == \"2.50\"\ncompared: left='10.00' right='2.50' (left = produced by the code under test, right = required by the test)\ndetail: - 2.50\ndetail: + 10.00",
+    "sha256": "52672a9ea6b242949bcc89bec8c5471e9b4b798eaf40131eb9ff2b20ec63715a",
+    "path": "/reproducer/test_symptom.py",
+    "line": 6,
+    "ts": null,
+    "scope": "runtime",
+    "basis": "observed",
+    "origin": "visible test run on the base commit (sandbox)"
+   },
+   {
+    "id": "EV-0004",
+    "kind": "issue",
+    "service": "shop_api",
+    "content": "SYMPTOM failing test in the visible suite: tests/test_api.py::test_order_total_endpoint\nrequest made by the test: POST /orders; GET /orders/1/total\ncheck: assert t[\"average_unit_price\"] == \"11.00\" and t[\"headline\"] == \"Mug\"\ncompared: left=('16.50' right='11.00' (left = produced by the code under test, right = required by the test)\ndetail: - 11.00\ndetail: + 16.50)",
+    "sha256": "edab897642e2ca10c30c595a798817f000e07dab59f6b5b92cf81865c5976812",
+    "path": "tests/test_api.py",
+    "line": 80,
+    "ts": null,
+    "scope": "runtime",
+    "basis": "observed",
+    "origin": "visible test run on the base commit (sandbox)"
+   }
+  ]
+ },
+ "symptom": {
+  "status": "ok",
+  "counts": {
+   "reproducer": {
+    "passed": 0,
+    "failed": 1
+   },
+   "visible": {
+    "passed": 34,
+    "failed": 1
+   }
+  }
+ },
+ "context": {
+  "n_retrieved": 19,
+  "hits": [
+   {
+    "id": "sym:lab/shop_api/app/orders.py::order_total",
+    "path": "lab/shop_api/app/orders.py",
+    "lines": [
+     17,
+     24
+    ],
+    "score": 1.3143,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.538",
+     "hybrid:evidence_graph=0.778 hops=1",
+     "hybrid:semantic_graph=1.446 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/shop_api/app/orders.py::order_average_price",
+    "path": "lab/shop_api/app/orders.py",
+    "lines": [
+     36,
+     38
+    ],
+    "score": 1.0437,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.484",
+     "hybrid:evidence_graph=0.485 hops=1",
+     "hybrid:semantic_graph=1.271 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/shop_api/app/routes/orders.py::get_order_total",
+    "path": "lab/shop_api/app/routes/orders.py",
+    "lines": [
+     54,
+     63
+    ],
+    "score": 0.9815,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.376",
+     "hybrid:evidence_graph=0.985 hops=0",
+     "hybrid:semantic_graph=1.037 hops=1"
+    ]
+   },
+   {
+    "id": "sym:lab/shop_api/app/schemas.py::OrderTotalOut",
+    "path": "lab/shop_api/app/schemas.py",
+    "lines": [
+     50,
+     55
+    ],
+    "score": 0.8595,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.480",
+     "hybrid:evidence_graph=0.433 hops=1",
+     "hybrid:semantic_graph=0.822 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/shop_api/app/pricing.py::line_total",
+    "path": "lab/shop_api/app/pricing.py",
+    "lines": [
+     14,
+     15
+    ],
+    "score": 0.8486,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.459",
+     "hybrid:evidence_graph=0.369 hops=2",
+     "hybrid:semantic_graph=0.967 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/shop_api/app/orders.py::unit_count",
+    "path": "lab/shop_api/app/orders.py",
+    "lines": [
+     32,
+     33
+    ],
+    "score": 0.8217,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.460",
+     "hybrid:evidence_graph=0.433 hops=1",
+     "hybrid:semantic_graph=0.807 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/shop_api/app/pricing.py::average_unit_price",
+    "path": "lab/shop_api/app/pricing.py",
+    "lines": [
+     18,
+     20
+    ],
+    "score": 0.8124,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.467",
+     "hybrid:evidence_graph=0.318 hops=2",
+     "hybrid:semantic_graph=0.879 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/shop_api/app/schemas.py::OrderOut",
+    "path": "lab/shop_api/app/schemas.py",
+    "lines": [
+     27,
+     30
+    ],
+    "score": 0.762,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.433",
+     "hybrid:evidence_graph=0.611 hops=1",
+     "hybrid:semantic_graph=0.560 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/shop_api/app/schemas.py::QuoteOut",
+    "path": "lab/shop_api/app/schemas.py",
+    "lines": [
+     33,
+     40
+    ],
+    "score": 0.7531,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.460",
+     "hybrid:evidence_graph=0.133 hops=3",
+     "hybrid:semantic_graph=0.958 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/shop_api/app/routes/orders.py::create_order",
+    "path": "lab/shop_api/app/routes/orders.py",
+    "lines": [
+     24,
+     43
+    ],
+    "score": 0.7441,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.250",
+     "hybrid:evidence_graph=1.237 hops=0",
+     "hybrid:semantic_graph=0.670 hops=1"
+    ]
+   }
+  ]
+ },
+ "diagnosis": {
+  "cause_class": "application_code",
+  "config_key": null,
+  "path": "lab/shop_api/app/orders.py",
+  "qualname": "order_average_price",
+  "supporting_evidence_ids": [
+   "EV-0001",
+   "EV-0002",
+   "EV-0003",
+   "EV-0004"
+  ],
+  "contradicting_evidence_ids": [],
+  "rationale": "order_average_price divides order_total by len(items), the number of order lines, not the number of units. For a single line with quantity 3, average = total/1 = total, matching EV-0001 (per-piece figure equals whole order amount). It should divide by orders.unit_count(items) (sum of quantities).",
+  "observed_symptom": "GET /orders/1/total returns average_unit_price equal to the whole order total instead of per-unit price (e.g. 16.50 vs 11.00, 10.00 vs 2.50); 2 tests fail.",
+  "reconciliation": "No contradicting evidence; pricing.average_unit_price and money() are correct — the bug is the wrong divisor passed in orders.order_average_price.",
+  "confidence": "low",
+  "sufficient_evidence": true
+ },
+ "patch_diff": "diff --git a/lab/shop_api/app/orders.py b/lab/shop_api/app/orders.py\n--- a/lab/shop_api/app/orders.py\n+++ b/lab/shop_api/app/orders.py\n@@ -35,7 +35,7 @@\n \n def order_average_price(items: list[OrderItem]) -> Decimal:\n     \"\"\"Average price per unit; 0.00 for an order without lines.\"\"\"\n-    return average_unit_price(order_total(items), len(items)) if items else ZERO\n+    return average_unit_price(order_total(items), unit_count(items)) if items else ZERO\n \n \n def create_order(session: Session, payload: OrderIn) -> Order:\n",
+ "repair": {
+  "outcome": "TEST_VERIFIED_IN_LAB",
+  "reason": null,
+  "signature_changed": false,
+  "attempts": [
+   {
+    "n": 1,
+    "reasons": [],
+    "visible_passed": true,
+    "has_diff": true,
+    "counts": {
+     "repro_passed": 1,
+     "repro_failed": 0,
+     "visible_passed": 35,
+     "visible_failed": 0
+    }
+   }
+  ]
+ }
+}

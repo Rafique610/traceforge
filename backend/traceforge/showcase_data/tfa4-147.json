@@ -1,0 +1,250 @@
+{
+ "case_id": "tfa4-147",
+ "source_tag": "recorded TF-A4 run tfa4-147",
+ "why": "control: runtime dependency, no patch proposed",
+ "run": {
+  "provider": "baseten",
+  "model": "zai-org/GLM-5.3-Flash",
+  "condition": "G1",
+  "pipeline_version": "v5",
+  "retrieval": "hybrid",
+  "evidence_grounding": "incident_only",
+  "started_at": "2026-12-05T10:24:58.762796+00:00",
+  "finished_at": "2026-12-05T10:26:10.298620+00:00",
+  "tokens_in": 9657,
+  "tokens_out": 450,
+  "latency_ms": 70969,
+  "failure_category": "no_patch",
+  "patch_sha256": null,
+  "code_fingerprint": "ee3d8d873a6e939451650d031a919799138e621859f79bdd91994af3f6456b51",
+  "run_dir": "results/final/tfa4/test/G1-hybrid-v5-incident_only-baseten-zai-org_GLM-5.3-Flash/test-tfa4-147-r0-1796466274/cases/tfa4-147.r0"
+ },
+ "evidence": {
+  "incident_id": "inc-tfa4-147",
+  "base_sha": "5ec94a43f8b9f5728a5d11bb40639588b7495296",
+  "compose_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "items": [
+   {
+    "id": "EV-0001",
+    "kind": "issue",
+    "service": "shop_api",
+    "content": "Customers get 'order queue unavailable' at checkout. Product pages load normally.",
+    "sha256": "1315e21e9a06e2372200eea049911a337cdb14592e8b0f8068d50eea6516b87b",
+    "path": null,
+    "line": null,
+    "ts": null,
+    "scope": null,
+    "basis": null,
+    "origin": null
+   },
+   {
+    "id": "EV-0002",
+    "kind": "log",
+    "service": "shop_api",
+    "content": "ERROR app.orders order 7 confirmation enqueue failed\nredis.exceptions.ConnectionError: Error 111 connecting to lab_redis:6379. Connection refused.",
+    "sha256": "77cf5a25c5de0df8bde352bd99b95532d53e2ee215d21486fb968ca09613125c",
+    "path": null,
+    "line": null,
+    "ts": null,
+    "scope": null,
+    "basis": null,
+    "origin": null
+   },
+   {
+    "id": "EV-0003",
+    "kind": "issue",
+    "service": "shop_api",
+    "content": "SYMPTOM summary of the base commit's visible test runs: reproducer: 0 failed, 1 passed; visible: 0 failed, 35 passed",
+    "sha256": "8c32ebafdd802c8e1e792187f35e843ec5595eb33f1b0cd4dc9ae4f6e6369696",
+    "path": null,
+    "line": null,
+    "ts": null,
+    "scope": "runtime",
+    "basis": "observed",
+    "origin": "visible test run on the base commit (sandbox)"
+   }
+  ]
+ },
+ "symptom": {
+  "status": "no_failure",
+  "counts": {
+   "reproducer": {
+    "passed": 1,
+    "failed": 0
+   },
+   "visible": {
+    "passed": 35,
+    "failed": 0
+   }
+  }
+ },
+ "context": {
+  "n_retrieved": 24,
+  "hits": [
+   {
+    "id": "sym:lab/shop_api/app/health.py::check_redis",
+    "path": "lab/shop_api/app/health.py",
+    "lines": [
+     22,
+     28
+    ],
+    "score": 0.8433,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.651",
+     "hybrid:semantic_graph=0.651 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/shop_api/app/settings.py::Settings.redis_host",
+    "path": "lab/shop_api/app/settings.py",
+    "lines": [
+     20,
+     20
+    ],
+    "score": 0.7594,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.548",
+     "hybrid:semantic_graph=0.793 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/shop_api/tests/conftest.py::FakeQueue.ping",
+    "path": "lab/shop_api/tests/conftest.py",
+    "lines": [
+     29,
+     32
+    ],
+    "score": 0.7583,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.610",
+     "hybrid:semantic_graph=0.610 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/shop_api/app/settings.py::Settings.redis_port",
+    "path": "lab/shop_api/app/settings.py",
+    "lines": [
+     21,
+     21
+    ],
+    "score": 0.7514,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.549",
+     "hybrid:semantic_graph=0.775 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/shop_api/tests/conftest.py::FakeQueue.enqueue_confirmation",
+    "path": "lab/shop_api/tests/conftest.py",
+    "lines": [
+     23,
+     27
+    ],
+    "score": 0.7464,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.604",
+     "hybrid:semantic_graph=0.604 hops=0"
+    ]
+   },
+   {
+    "id": "cfg:shop_api.REDIS_HOST",
+    "path": "lab/compose.yaml",
+    "lines": [
+     21,
+     21
+    ],
+    "score": 0.6382,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.599",
+     "hybrid:semantic_graph=0.793 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/shop_api/app/settings.py::Settings.order_queue",
+    "path": "lab/shop_api/app/settings.py",
+    "lines": [
+     22,
+     22
+    ],
+    "score": 0.6199,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.538",
+     "hybrid:semantic_graph=0.557 hops=1"
+    ]
+   },
+   {
+    "id": "sym:lab/worker/main.py::main",
+    "path": "lab/worker/main.py",
+    "lines": [
+     18,
+     44
+    ],
+    "score": 0.6043,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.524",
+     "hybrid:semantic_graph=0.948 hops=1"
+    ]
+   },
+   {
+    "id": "cfg:shop_api.REDIS_PORT",
+    "path": "lab/compose.yaml",
+    "lines": [
+     22,
+     22
+    ],
+    "score": 0.601,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.581",
+     "hybrid:semantic_graph=0.775 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/worker/settings.py::WorkerSettings.redis_host",
+    "path": "lab/worker/settings.py",
+    "lines": [
+     11,
+     11
+    ],
+    "score": 0.5989,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.574",
+     "hybrid:semantic_graph=0.793 hops=0"
+    ]
+   }
+  ]
+ },
+ "diagnosis": {
+  "cause_class": "runtime_dependency",
+  "config_key": null,
+  "path": null,
+  "qualname": null,
+  "supporting_evidence_ids": [
+   "EV-0001",
+   "EV-0002",
+   "EV-0003"
+  ],
+  "contradicting_evidence_ids": [],
+  "rationale": "shop_api's queue client connects to REDIS_HOST=lab_redis:6379 as configured in compose (settings.py:20-21, queue.py get_client). The runtime log shows connection refused to that exact host:port, so the Redis broker itself is unreachable/down, not a code or config error. Product pages (DB-only) work, matching a broker-only outage.",
+  "observed_symptom": "Checkout fails with 'order queue unavailable'; enqueue raises redis ConnectionError 111 (connection refused) to lab_redis:6379.",
+  "reconciliation": "Visible tests all pass because conftest injects FakeQueue, so tests never touch real Redis; this does not contradict the runtime broker outage.",
+  "confidence": "medium",
+  "sufficient_evidence": true
+ },
+ "patch_diff": "",
+ "repair": {
+  "outcome": null,
+  "reason": null,
+  "signature_changed": false,
+  "attempts": []
+ }
+}

@@ -33,7 +33,8 @@ ALLOWED: dict[State, set[State]] = {
     S.VALIDATING: {S.VERIFIED, S.UNVERIFIED},
     S.VERIFIED: {S.REVIEW_PENDING},
     S.UNVERIFIED: {S.REVIEW_PENDING},
-    S.REVIEW_PENDING: {S.REVIEWED},
+    # REVIEW_PENDING -> CREATED: reviewer requested changes; the incident can be re-investigated.
+    S.REVIEW_PENDING: {S.REVIEWED, S.CREATED},
     S.REVIEWED: {S.CLOSED},
     S.CLOSED: set(),
 }

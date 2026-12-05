@@ -2,7 +2,11 @@
 
 The route answers 202 at once; the frontend polls GET /incidents/{id} for the state changes the
 pipeline writes (SNAPSHOT_LOCKED ... DIAGNOSED -> PATCH_PROPOSED -> VALIDATING ->
-VERIFIED/UNVERIFIED -> REVIEW_PENDING, or INCONCLUSIVE -> REVIEW_PENDING). Gateway, case source
+VERIFIED/UNVERIFIED -> REVIEW_PENDING, or INCONCLUSIVE -> REVIEW_PENDING), and GET
+/incidents/{id}/events for those transitions plus the progress events written here
+(`investigation_started`, one `sandbox_run` per finished sandbox test run); see
+docs/API_ENGINEER_ACTIONS.md. Unconsumed engineer guidance is handed to the model as labelled
+`engineer_note` evidence (`_EngineerGuidanceContext`). Gateway, case source
 and sandbox come from an injectable `InvestigationFactory` (override `get_factory` in tests);
 the default one builds them from Settings and answers 503 when no provider/manifest is
 configured. Hidden tests, max attempts and isolation are those of agent/repair_run.py and are
@@ -110,6 +114,64 @@ class _SymptomPersistingEvidence:
         return getattr(self.inner, name)
 
 
+class _EngineerGuidanceContext:
+    """Context source that, right after retrieval, appends the incident's engineer guidance to
+    the evidence bundle as `engineer_note` items (origin `engineer:<kind>`, content prefixed
+    "ENGINEER-SUPPLIED NOTE"), stores them and marks the guidance consumed. It wraps the context
+    source, not the evidence source, because the v5 pipeline appends symptom items after
+    collection: notes added here come after them, so stored and in-memory ids agree.
+    Retrieval itself is unchanged (it runs on the collected evidence only). Same pattern as
+    agent/config_grounding.py; the frozen pipeline is not changed."""
+
+    def __init__(self, inner: Any, db: Session, incident_id: uuid.UUID):
+        self.inner, self.db, self.incident_id = inner, db, incident_id
+
+    def retrieve(self, evidence: Any, *a: Any, **k: Any) -> Any:
+        from traceforge.guidance.service import attach_guidance
+
+        ctx = self.inner.retrieve(evidence, *a, **k)
+        attach_guidance(self.db, self.incident_id, evidence)
+        return ctx
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self.inner, name)
+
+
+def _progress(sf: sessionmaker, incident_id: uuid.UUID, kind: str, payload: dict) -> None:
+    """A progress audit event (no state change), in its own session; never raises."""
+    try:
+        with sf() as db:
+            inc = repository.get_incident(db, incident_id)
+            repository.add_event(
+                db,
+                AuditEvent(
+                    incident_id=incident_id, actor="system", event_type=kind,
+                    from_state=inc.state if inc else None, to_state=None, payload=payload,
+                    payload_sha256=hashlib.sha256(
+                        json.dumps(payload, sort_keys=True).encode()
+                    ).hexdigest(),
+                ),
+            )  # fmt: skip
+            db.commit()
+    except Exception:  # pragma: no cover
+        log.exception("could not record %s", kind)
+
+
+def _reporting(run_tests: Callable[..., Any], sf: sessionmaker, incident_id: uuid.UUID):
+    """run_tests that writes a `sandbox_run` event (counts only) after every finished run."""
+
+    def run(req: Any) -> Any:
+        res = run_tests(req)
+        _progress(
+            sf, incident_id, "sandbox_run",
+            {"suite": req.suite, "passed": res.passed, "failed": res.failed,
+             "timed_out": bool(res.timed_out), "error": bool(res.error)},
+        )  # fmt: skip
+        return res
+
+    return run
+
+
 def provider_ready(s: Settings) -> bool:
     """True when the configured provider can be called (a key is set; ollama needs none).
     Only presence is checked: key values are never read out or logged."""
@@ -164,6 +226,7 @@ class InvestigationFactory:
             make_sandbox_run_tests,
             real_sources,
         )
+        from traceforge.agent.retrieval_select import select_retrieval
         from traceforge.repair.worktree import worktree
 
         manifest = Path(settings.manifest)
@@ -172,7 +235,7 @@ class InvestigationFactory:
         repo_dir = SCRATCH / "repos" / f"inv-{incident.id}"
         rm_tree(repo_dir)
         repo, head = build_repo(case, datasets, repo_dir)
-        src = real_sources(manifest, settings.evidence_dir, repo)
+        src = select_retrieval(real_sources(manifest, settings.evidence_dir, repo), repo)
         guard = HiddenLeakGuard(
             datasets / "hidden_tests",
             [case.case_id],
@@ -247,6 +310,11 @@ def investigate(
     plan: Plan | None = None
     try:
         with sf() as db:
+            from traceforge.guidance.repository import list_guidance
+
+            pending = len(list_guidance(db, incident_id, unconsumed=True))
+        _progress(sf, incident_id, "investigation_started", {"engineer_guidance_pending": pending})
+        with sf() as db:
             inc = repository.get_incident(db, incident_id)
             plan = factory.build(settings, inc)
             case = plan.sources.cases.get(inc.case_id)
@@ -254,7 +322,8 @@ def investigate(
                 plan.sources.evidence = _SymptomPersistingEvidence(
                     plan.sources.evidence, db, plan.symptom
                 )
-            runlog, artifacts = RunLog(plan.run_tests), {}
+            plan.sources.context = _EngineerGuidanceContext(plan.sources.context, db, incident_id)
+            runlog, artifacts = RunLog(_reporting(plan.run_tests, sf, incident_id)), {}
             rec = run_case_with_repair(
                 inc, plan.condition, plan.sources, repo_path=plan.repo_path,
                 base_sha=plan.base_sha, run_tests=runlog, allowlist=plan.allowlist,

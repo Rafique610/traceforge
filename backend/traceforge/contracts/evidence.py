@@ -11,7 +11,8 @@ from pydantic import BaseModel, Field
 
 class EvidenceItem(BaseModel):
     id: str = Field(pattern=r"^EV-\d{4}$")
-    kind: Literal["log", "health", "config", "trace_frame", "compose", "issue"]
+    # engineer_note: guidance an engineer typed in (POST /incidents/{id}/guidance), not runtime data
+    kind: Literal["log", "health", "config", "trace_frame", "compose", "issue", "engineer_note"]
     service: str
     content: str
     sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
