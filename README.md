@@ -17,6 +17,8 @@ AI-4009 Generative AI semester project (FAST-NUCES), R&D Product track.
 - **Reproduce the main results** (from saved run records, no model calls): `python scripts/reproduce_main_tables.py`; the full list of commands, including the RC2 report and the D6 agreement recompute (`python scripts/tfa4_d6_agreement.py`), is in [REPRODUCE.md](REPRODUCE.md)
 - **Public deployment:** https://traceforge-sable.vercel.app (free Vercel Hobby; read-only showcase of real recorded TF-A4 runs; its Experiments > Results tab and home page lead with RC2 85/106 versus frozen RC1 67/106, the three-run and dev-split checks and the D6 round-2 agreement; the full live workflow runs locally, see [docs/d4/DEPLOYMENT.md](docs/d4/DEPLOYMENT.md)).
 
+Architecture diagrams (plain-language, technical, design reasoning and one page per module): [`docs/architecture/traceforge-architecture.drawio`](docs/architecture/traceforge-architecture.drawio), open at https://app.diagrams.net.
+
 Older history: [`docs/DEV_LOG.md`](docs/DEV_LOG.md); newcomer guide: [`docs/guide/TraceForge-Explained.md`](docs/guide/TraceForge-Explained.md).
 
 ## Run the whole system with Docker
