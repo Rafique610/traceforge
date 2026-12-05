@@ -3,18 +3,20 @@ import { GuidancePanel } from '../review/GuidancePanel'
 import { ReviewPanel } from '../review/ReviewPanel'
 import { ApiError, BASE, SHOWCASE_NOTICE, apiGet, apiPost, errorMessage, isShowcase } from '../shared/api'
 import { DiffView } from '../shared/DiffView'
-import { exactTime, formatElapsed, shortId } from '../shared/format'
+import { exactTime, shortId } from '../shared/format'
 import { StateBadge } from '../shared/StateBadge'
-import type { AuditEvent, EvidenceItem, GuidanceKind, Incident, Report } from '../shared/types'
+import type { AuditEvent, EvidenceItem, GuidanceKind, Incident, Report, ReviewDecision } from '../shared/types'
 import { useToast } from '../shared/toast'
 import { CopyButton, Empty, ErrorBox, Icon, PageHeader, Pill, Skeleton, Time } from '../shared/ui'
 import { AuditTimeline } from './AuditTimeline'
 import { HitPath } from './HitPath'
-import { RatingForm } from '../review/RatingForm'
+import { clock } from './parts'
 import { RUNNING_STATES } from './pipeline'
 import { runCounts } from './facts'
 import { ProvenanceTag } from './provenance'
-import { WorkflowRail } from './WorkflowRail'
+import { StageTracker } from './StageTracker'
+import { EvidenceSources } from './EvidenceSources'
+import { ReadyCard } from './ReadyCard'
 import { ContextColumn } from './ContextColumn'
 import { IncidentColumn } from './IncidentColumn'
 import { workspaceView } from './view'
@@ -62,6 +64,7 @@ export function IncidentDetail({ id }: { id: string }) {
   const [now, setNow] = useState(() => Date.now())
   const [tab, setTab] = useState<'patch' | 'context' | 'evidence'>('patch')
   const [preset, setPreset] = useState<{ kind: GuidanceKind; n: number } | null>(null)
+  const [decide, setDecide] = useState<{ decision: ReviewDecision; n: number } | null>(null)
   const toast = useToast()
 
   useEffect(() => {
@@ -69,6 +72,11 @@ export function IncidentDetail({ id }: { id: string }) {
     window.addEventListener('tf-show-evidence', on)
     return () => window.removeEventListener('tf-show-evidence', on)
   }, [])
+
+  function review(decision: ReviewDecision) {
+    setDecide((d) => ({ decision, n: (d?.n ?? 0) + 1 }))
+    document.getElementById('sec-review')?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
+  }
 
   function ask(kind: GuidanceKind) {
     setPreset((p) => ({ kind, n: (p?.n ?? 0) + 1 }))
@@ -211,30 +219,38 @@ export function IncidentDetail({ id }: { id: string }) {
   const times = (events ?? []).map((e) => new Date(e.created_at).getTime()).filter((t) => !Number.isNaN(t))
   const t0 = times.length ? Math.min(...times) : new Date(incident.created_at).getTime()
   const t1 = running ? now : times.length ? Math.max(...times) : new Date(incident.updated_at).getTime()
-  const elapsed = formatElapsed(t1 - t0)
 
   const canReinvestigate = incident.state === 'CREATED' && !!incident.case_id && !polling
   const reinvestigateHint = !incident.case_id
     ? 'Only lab bugs can be re-investigated: the sandbox needs the bug’s code and tests.'
     : `The backend starts an investigation only from CREATED; this incident is ${incident.state}. Guidance you add is kept for the next run.`
 
+  const current =
+    workflow.find((s) => s.status === 'active' || s.status === 'fail') ?? [...workflow].reverse().find((s) => s.status !== 'idle')
+  const reviewOpen = incident.state === 'REVIEW_PENDING' && !report.review
+  const added = files.reduce((a, f) => a + f.add, 0)
+  const removed = files.reduce((a, f) => a + f.del, 0)
+
   return (
     <article className="workspace">
       <PageHeader
-        title={`Investigation ${shortId(incident.id)}`}
+        title={`Investigation #${shortId(incident.id)}`}
         badge={<StateBadge state={incident.state} />}
         sub={
           <>
-            {report.header.service ?? 'No service'} · {report.header.origin}
-            {report.header.case_id ? ` (${report.header.case_id})` : ''} · created <Time iso={report.header.created_at} /> ·{' '}
-            <span className="elapsed" title="From the first recorded event to the latest (or now, while running)">
-              <Icon name="clock" size={13} /> {elapsed}
-            </span>
+            {current ? `${current.title}: ${current.label}` : 'No stage reported yet'} · {report.header.service ?? 'No service'}
+            {report.header.case_id ? ` · ${report.header.case_id}` : ''} · created <Time iso={report.header.created_at} />
             {polling && <span className="live-dot"> live, refreshing every 2 s</span>}
           </>
         }
         actions={
           <>
+            <span className="elapsed big-clock" title="From the first recorded event to the latest (or now, while running)">
+              <Icon name="clock" size={16} /> Elapsed: {clock(t1 - t0)}
+            </span>
+            <button type="button" className="btn btn-soft" onClick={() => document.getElementById('sec-audit')?.scrollIntoView?.({ behavior: 'smooth' })}>
+              View Logs <Icon name="chevron-right" size={14} />
+            </button>
             <a className="btn" href={`${BASE}/incidents/${id}/report?format=md`} target="_blank" rel="noreferrer">
               Report (Markdown)
             </a>
@@ -251,6 +267,13 @@ export function IncidentDetail({ id }: { id: string }) {
           </>
         }
       />
+      <section className="card tracker-card" aria-labelledby="wf-h">
+        <h2 id="wf-h" className="sr-only">
+          Workflow
+        </h2>
+        <StageTracker stages={workflow} />
+        {!events && <p className="steps-hint">Audit trail unavailable; stages derived from state and report.</p>}
+      </section>
       {error && <ErrorBox>Refresh failed: {error}</ErrorBox>}
       <div ref={statusRef} tabIndex={-1} role="status" aria-live="polite" className="muted status-line">
         {investigateNote}
@@ -267,16 +290,21 @@ export function IncidentDetail({ id }: { id: string }) {
         <IncidentColumn v={v} polling={polling} />
         {/* ---------------- CENTRE: stages, patch, validation, controls ---------------- */}
         <div className="ws-centre">
-          <section className="card wf-card" aria-labelledby="wf-h">
-            <header>
-              <h2 id="wf-h">Workflow</h2>
-              <span className="muted small">from the audit trail{events ? '' : ' (unavailable; derived from state and report)'}</span>
-            </header>
-            <WorkflowRail stages={workflow} />
-            <p className="steps-hint">Stages without a backend signal show Not reported or Not run; nothing is assumed to have succeeded.</p>
-          </section>
-
-          <Section id="sec-patch" title="Proposed patch" className="patch-card" aside={patch && <CopyButton text={patch.diff} label="Copy diff" />}>
+          <Section
+            id="sec-patch"
+            title="Proposed patch"
+            className="patch-card"
+            aside={
+              patch && (
+                <span className="badges">
+                  <span className="delta">
+                    <span className="plus">+{added}</span> / <span className="minus">-{removed}</span>
+                  </span>
+                  <CopyButton text={patch.diff} label="Copy diff" />
+                </span>
+              )
+            }
+          >
             <div className="tabs" role="tablist" aria-label="Patch views">
               {(
                 [
@@ -294,12 +322,6 @@ export function IncidentDetail({ id }: { id: string }) {
             <div role="tabpanel" id="panel-patch" aria-labelledby="tab-patch" hidden={tab !== 'patch'}>
               {patch ? (
                 <>
-                  <div className="why">
-                    <div className="why-h">
-                      Why this fix? <span className="tag">model explanation</span>
-                    </div>
-                    <p className="prewrap">{rationale ?? 'The diagnosis recorded no rationale.'}</p>
-                  </div>
                   <div className="pad hash-pad">
                     <div className="hash-line">
                       <span className="muted">patch sha256</span> <span className="mono">{patch.sha256}</span>
@@ -317,6 +339,15 @@ export function IncidentDetail({ id }: { id: string }) {
                     </ul>
                   )}
                   <DiffView diff={patch.diff} />
+                  <div className="why">
+                    <Icon name="check-circle" size={20} />
+                    <div>
+                      <div className="why-h">
+                        Why this fix? <span className="tag">model explanation</span>
+                      </div>
+                      <p className="prewrap">{rationale ?? 'The diagnosis recorded no rationale.'}</p>
+                    </div>
+                  </div>
                   {patch.impact.length > 0 && (
                     <details className="fold">
                       <summary>Impact ({patch.impact.length})</summary>
@@ -412,6 +443,44 @@ export function IncidentDetail({ id }: { id: string }) {
             </div>
           </Section>
 
+          <section className="card action-bar" aria-label="Engineer actions">
+            <button type="button" className="btn btn-primary" disabled={!reviewOpen} onClick={() => review('approve')}>
+              <Icon name="check" size={15} /> Approve Fix
+            </button>
+            <button type="button" className="btn btn-danger" disabled={!reviewOpen} onClick={() => review('reject')}>
+              <Icon name="x" size={15} /> Reject Fix
+            </button>
+            <button type="button" className="btn" disabled={!reviewOpen} onClick={() => review('changes_requested')}>
+              <Icon name="refresh" size={15} /> Request Changes
+            </button>
+            <button type="button" className="btn" onClick={() => ask('question')}>
+              <Icon name="message" size={15} /> Request Hint
+            </button>
+            <button type="button" className="btn" onClick={() => ask('change_request')}>
+              <Icon name="send" size={15} /> Give Feedback
+            </button>
+            <button type="button" className="btn" onClick={() => ask('constraint')}>
+              <Icon name="plus" size={15} /> Add Instruction
+            </button>
+            {!reviewOpen && (
+              <p className="small muted ab-note">
+                {report.review ? 'A review decision is already recorded.' : `Review opens at REVIEW_PENDING (now ${incident.state}).`} Guidance can be added at any time.
+              </p>
+            )}
+          </section>
+        </div>
+
+        {/* ---------------- RIGHT: diagnosis + repository context ---------------- */}
+        <ContextColumn v={v} incident={incident} />
+      </div>
+
+      <div className="ws-bottom">
+        <EvidenceSources v={v} />
+        <ReadyCard v={v} state={incident.state} />
+      </div>
+
+      <div className="ws-more">
+        <div className="ws-more-col">
           {(failed || testsFailed) && (
             <Section id="sec-problem" title="Investigation problem" className="problem-card">
               <dl className="problem">
@@ -545,22 +614,12 @@ export function IncidentDetail({ id }: { id: string }) {
               </li>
             </ul>
             <div className="review-wrap">
-              <ReviewPanel incidentId={id} state={incident.state} patchSha256={patch?.sha256 ?? null} review={report.review} onChanged={load} />
-            </div>
-            <div className="assist">
-              <span className="muted small">Steer the agent:</span>
-              <button type="button" className="btn btn-sm" onClick={() => ask('question')}>
-                <Icon name="message" size={14} /> Request Hint
-              </button>
-              <button type="button" className="btn btn-sm" onClick={() => ask('change_request')}>
-                <Icon name="send" size={14} /> Give Feedback
-              </button>
-              <button type="button" className="btn btn-sm" onClick={() => ask('constraint')}>
-                <Icon name="shield" size={14} /> Add Instruction
-              </button>
+              <ReviewPanel incidentId={id} state={incident.state} patchSha256={patch?.sha256 ?? null} review={report.review} onChanged={load} request={decide} />
             </div>
           </Section>
 
+        </div>
+        <div className="ws-more-col">
           <Section id="sec-guidance" title="Guidance">
             <GuidancePanel
               incidentId={id}
@@ -576,13 +635,7 @@ export function IncidentDetail({ id }: { id: string }) {
             {events ? <AuditTimeline events={events} /> : <p className="muted pad">The audit trail could not be loaded.</p>}
           </Section>
 
-          <Section id="sec-rating" title="Rate this report">
-            <RatingForm incidentId={id} />
-          </Section>
         </div>
-
-        {/* ---------------- RIGHT: compact context ---------------- */}
-        <ContextColumn v={v} incident={incident} />
       </div>
     </article>
   )

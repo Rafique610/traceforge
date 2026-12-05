@@ -1,4 +1,4 @@
-/* TraceForge design tokens. Warm light theme by default; dark via prefers-color-scheme or [data-theme=dark]. */
+/* TraceForge design tokens. Light theme by default; dark only via the theme toggle ([data-theme=dark]). */
 :root {
   --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
@@ -54,21 +54,6 @@
   --del-text: #9b2c2c;
   --focus: #079669;
   color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --bg: #12161c; --surface: #191e25; --surface-2: #20262e; --border: #2b323c; --border-strong: #3a434f;
-    --text: #e9ecf0; --text-2: #c5ccd5; --muted: #98a2af;
-    --accent: #4cc39f; --accent-hover: #6dd3b3; --accent-text: #08231b; --accent-soft: #163229;
-    --ok: #6fd3a8; --ok-soft: #163229; --warn: #e9b65b; --warn-soft: #33290f; --bad: #f08a80; --bad-soft: #3a1c1a;
-    --info: #8fb4ec; --info-soft: #1a2738; --neutral-soft: #252b33;
-    --side-bg: #151a20; --side-text: #aab3bf; --side-text-strong: #eef1f4; --side-active: #222932; --side-border: #262d36; --side-label: #77818d;
-    --code-bg: #151a20; --diff-add-bg: #14302a; --diff-add-gutter: #1a4136; --diff-del-bg: #3a1c1a; --diff-del-gutter: #522623; --diff-hunk-bg: #1a2738;
-    --tok-kw: #cf9bf2; --tok-str: #84d6a5; --tok-num: #f0b46a; --tok-com: #8792a0; --tok-fn: #8db8f5; --tok-key: #6cc7e0;
-    --shadow: 0 1px 2px rgb(0 0 0 / 35%); --shadow-pop: 0 10px 30px rgb(0 0 0 / 50%); --focus: #6dd3b3;
-    --mint: #163229; --add-text: #9be3c3; --del-text: #f3a9a2; --err: #f08a80; --warning: #e9b65b;
-    color-scheme: dark;
-  }
 }
 :root[data-theme='dark'] {
   --bg: #12161c; --surface: #191e25; --surface-2: #20262e; --border: #2b323c; --border-strong: #3a434f;

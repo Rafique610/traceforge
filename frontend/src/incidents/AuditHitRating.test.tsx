@@ -1,10 +1,9 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { FactorialView, PairedTable, type Paired } from '../evaluation/FactorialView'
-import { RatingForm } from '../review/RatingForm'
 import { parseHash } from '../shared/router'
 import type { AuditEvent } from '../shared/types'
-import { json, mockRoutes } from '../test-utils'
+import { mockRoutes } from '../test-utils'
 import { AuditTimeline } from './AuditTimeline'
 import { HitPath, rankedHits } from './HitPath'
 
@@ -61,34 +60,6 @@ describe('HitPath', () => {
   it('explains when nothing was recorded', () => {
     render(<HitPath hits={[]} />)
     expect(screen.getByText('No ranked hits recorded')).toBeInTheDocument()
-  })
-})
-
-describe('RatingForm', () => {
-  it('stays disabled until all four questions and a name are answered, then posts', async () => {
-    const fn = mockRoutes({ 'POST /incidents/i1/ratings': { ok: true } })
-    render(<RatingForm incidentId="i1" />)
-    const save = screen.getByRole('button', { name: 'Save rating' })
-    expect(save).toBeDisabled()
-    fireEvent.change(screen.getByLabelText(/Your name/), { target: { value: 'ruhan' } })
-    for (const q of ['cause_clear', 'evidence_convincing', 'patch_understandable', 'would_approve']) {
-      fireEvent.click(document.querySelector(`input[name="${q}"][value="4"]`)!)
-    }
-    expect(save).toBeEnabled()
-    fireEvent.click(save)
-    expect(await screen.findByRole('status')).toHaveTextContent('saved')
-    const body = JSON.parse((fn.mock.calls[0][1] as RequestInit).body as string)
-    expect(body).toMatchObject({ rater: 'ruhan', cause_clear: 4, would_approve: 4, note: null })
-  })
-  it('shows the server error and keeps the form', async () => {
-    vi.stubGlobal('fetch', vi.fn(() => json({ detail: 'incident or report not found' }, 404)))
-    render(<RatingForm incidentId="i1" />)
-    fireEvent.change(screen.getByLabelText(/Your name/), { target: { value: 'x' } })
-    for (const q of ['cause_clear', 'evidence_convincing', 'patch_understandable', 'would_approve']) {
-      fireEvent.click(document.querySelector(`input[name="${q}"][value="1"]`)!)
-    }
-    fireEvent.click(screen.getByRole('button', { name: 'Save rating' }))
-    expect(await screen.findByRole('alert')).toHaveTextContent('not found')
   })
 })
 

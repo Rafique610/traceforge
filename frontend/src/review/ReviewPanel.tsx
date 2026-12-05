@@ -12,6 +12,8 @@ interface Props {
   review: ReviewView | null
   /** Called after a successful review, and after a 409 so the page can reload fresh data. */
   onChanged: () => void
+  /** A decision asked for from the workspace action bar; `n` changes on every click. */
+  request?: { decision: ReviewDecision; n: number } | null
 }
 
 type Decision = ReviewDecision
@@ -20,7 +22,7 @@ const VERB: Record<string, string> = { approve: 'Approve', reject: 'Reject', cha
 const DONE: Record<string, string> = { approve: 'Approved', reject: 'Rejected', changes_requested: 'Changes requested' }
 const CONFIRM: Record<string, string> = { approve: 'Confirm approve', reject: 'Confirm reject', changes_requested: 'Confirm request changes' }
 
-export function ReviewPanel({ incidentId, state, patchSha256, review, onChanged }: Props) {
+export function ReviewPanel({ incidentId, state, patchSha256, review, onChanged, request }: Props) {
   const [reviewer, setReviewer] = useState('')
   const [comment, setComment] = useState('')
   const [error, setError] = useState<string | null>(null)
@@ -46,6 +48,14 @@ export function ReviewPanel({ incidentId, state, patchSha256, review, onChanged 
   useEffect(() => {
     if (saved) cardRef.current?.focus()
   }, [saved])
+  // Action-bar request: same path as the in-panel buttons (name check, then explicit confirmation).
+  const asked = useRef(0)
+  useEffect(() => {
+    if (!request || request.n === asked.current) return
+    asked.current = request.n
+    if (state === 'REVIEW_PENDING' && !saved && !review) ask(request.decision)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [request])
   if (stored) {
     return (
       <div className="decision-card" ref={cardRef} tabIndex={-1} role="status" aria-label="Stored decision">

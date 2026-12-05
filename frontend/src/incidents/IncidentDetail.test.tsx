@@ -48,32 +48,31 @@ describe('IncidentDetail', () => {
   it('renders sections in the engineer reasoning order', async () => {
     routes('REVIEW_PENDING', baseReport())
     render(<IncidentDetail id="i1" />)
-    await screen.findByRole('heading', { name: 'Incident details' })
+    await screen.findByRole('heading', { name: 'Incident Details' })
     const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
     expect(headings).toEqual([
-      'Incident details',
-      'Live activity',
       'Workflow',
+      'Incident Details',
+      'Live Activity',
       'Proposed patch',
+      'Diagnosis',
+      'Repository Context',
+      'Evidence Sources',
       'Validation',
       'Engineer review',
       'Guidance',
       'Audit timeline (0)',
-      'Rate this report',
-      'Context',
-      'Root cause',
-      'Next steps',
-      'Evidence sources',
     ])
+    expect(screen.queryByRole('heading', { name: 'Rate this report' })).toBeNull()
     expect(screen.getAllByText('Traceback boom').length).toBeGreaterThan(0)
     expect(screen.getByRole('button', { name: 'Investigate' })).toBeEnabled()
     expect(screen.getByLabelText('Unified diff')).toBeInTheDocument()
   })
 
-  it('shows the retrieval-not-exposed note and the patch file list with counts', async () => {
+  it('shows the evidence-sources empty note and the patch file list with counts', async () => {
     routes('REVIEW_PENDING', baseReport())
     render(<IncidentDetail id="i1" />)
-    expect(await screen.findByText(/retrieved snippets themselves are not exposed by the API yet/)).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Evidence Sources' })).toBeInTheDocument()
     const files = screen.getByLabelText('Affected files')
     expect(files).toHaveTextContent('app/cfg.py')
     expect(files).toHaveTextContent('+1')
@@ -144,7 +143,7 @@ describe('IncidentDetail investigate', () => {
   it('posts, shows progress, polls until the state changes', async () => {
     const fn = setup(() => res({ status: 'started', incident_id: 'i1' }, 202), ['CREATED', 'CREATED', 'REVIEW_PENDING', 'REVIEW_PENDING'])
     render(<IncidentDetail id="i1" />)
-    await screen.findByRole('heading', { name: 'Incident details' })
+    await screen.findByRole('heading', { name: 'Incident Details' })
     vi.useFakeTimers()
     await click()
     expect(fn.mock.calls.some(([u, init]) => u === '/api/incidents/i1/investigate' && (init as RequestInit)?.method === 'POST')).toBe(true)
@@ -159,7 +158,7 @@ describe('IncidentDetail investigate', () => {
   it('explains a 409 in plain language', async () => {
     setup(() => res({ detail: 'already running' }, 409), ['CREATED'])
     render(<IncidentDetail id="i1" />)
-    await screen.findByRole('heading', { name: 'Incident details' })
+    await screen.findByRole('heading', { name: 'Incident Details' })
     await click()
     expect(await screen.findByRole('alert')).toHaveTextContent(/already being investigated/)
     expect(screen.getByRole('button', { name: 'Investigate' })).toBeEnabled()
@@ -168,7 +167,7 @@ describe('IncidentDetail investigate', () => {
   it('explains a 503 with the server detail', async () => {
     setup(() => res({ detail: 'OPENROUTER_API_KEY is not set' }, 503), ['CREATED'])
     render(<IncidentDetail id="i1" />)
-    await screen.findByRole('heading', { name: 'Incident details' })
+    await screen.findByRole('heading', { name: 'Incident Details' })
     await click()
     const alert = await screen.findByRole('alert')
     expect(alert).toHaveTextContent(/No model provider is configured/)
@@ -178,7 +177,7 @@ describe('IncidentDetail investigate', () => {
   it('shows the server reason for a 422', async () => {
     setup(() => res({ detail: 'no saved evidence for case c1' }, 422), ['CREATED'])
     render(<IncidentDetail id="i1" />)
-    await screen.findByRole('heading', { name: 'Incident details' })
+    await screen.findByRole('heading', { name: 'Incident Details' })
     await click()
     expect(await screen.findByRole('alert')).toHaveTextContent('(error 422): no saved evidence for case c1')
   })
@@ -190,7 +189,7 @@ describe('IncidentDetail investigate', () => {
       'GET /incidents/i1/evidence': evidence,
     })
     render(<IncidentDetail id="i1" />)
-    await screen.findByRole('heading', { name: 'Incident details' })
+    await screen.findByRole('heading', { name: 'Incident Details' })
     expect(screen.getByRole('button', { name: 'Investigate' })).toBeDisabled()
     expect(screen.getByText(/Only lab bugs can be investigated/)).toBeInTheDocument()
   })
@@ -198,7 +197,7 @@ describe('IncidentDetail investigate', () => {
   it('shows a network error without a raw stack', async () => {
     setup(() => Promise.reject(new TypeError('Failed to fetch')), ['CREATED'])
     render(<IncidentDetail id="i1" />)
-    await screen.findByRole('heading', { name: 'Incident details' })
+    await screen.findByRole('heading', { name: 'Incident Details' })
     await click()
     expect(await screen.findByRole('alert')).toHaveTextContent(/Could not reach the server/)
   })
@@ -206,7 +205,7 @@ describe('IncidentDetail investigate', () => {
   it('stops polling on unmount', async () => {
     const fn = setup(() => res({ status: 'started', incident_id: 'i1' }, 202), ['CREATED'])
     const { unmount } = render(<IncidentDetail id="i1" />)
-    await screen.findByRole('heading', { name: 'Incident details' })
+    await screen.findByRole('heading', { name: 'Incident Details' })
     vi.useFakeTimers()
     await click()
     await act(async () => { await vi.advanceTimersByTimeAsync(2100) })

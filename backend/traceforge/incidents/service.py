@@ -66,10 +66,15 @@ def _event(incident_id: uuid.UUID, actor: str, kind: str, frm, to, payload) -> A
     )
 
 
-def create_incident(db: Session, data: IncidentCreate) -> Incident:
+def create_incident(
+    db: Session, data: IncidentCreate, incident_id: uuid.UUID | None = None
+) -> Incident:
+    """`incident_id` is only for the showcase seed (stable ids across instances)."""
+    fixed = {"id": incident_id} if incident_id else {}
     incident = repository.add_incident(
         db,
         Incident(
+            **fixed,
             case_id=data.case_id,
             service=data.service,
             symptom=redact_text(data.symptom) if data.symptom else data.symptom,

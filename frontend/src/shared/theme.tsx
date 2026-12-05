@@ -4,17 +4,9 @@ import { Icon } from './ui'
 export type Theme = 'light' | 'dark'
 const KEY = 'tf-theme'
 
-function systemTheme(): Theme {
-  try {
-    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-  } catch {
-    return 'light'
-  }
-}
-
 function currentTheme(): Theme {
   const attr = document.documentElement.getAttribute('data-theme')
-  return attr === 'dark' || attr === 'light' ? attr : systemTheme()
+  return attr === 'dark' || attr === 'light' ? attr : 'light'
 }
 
 export function ThemeToggle() {

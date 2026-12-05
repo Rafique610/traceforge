@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { HealthBadge } from '../health/HealthBadge'
+import { HealthBadge, useHealth } from '../health/HealthBadge'
 import { useRoute, type Route } from '../shared/router'
 import { ThemeToggle } from '../shared/theme'
 import { Icon, LogoMark, type IconName } from '../shared/ui'
@@ -16,22 +16,22 @@ const GROUPS: { label: string; items: NavItem[] }[] = [
   {
     label: 'Workspace',
     items: [
-      { href: '#/', label: 'Dashboard', icon: 'grid', active: (r) => r.name === 'dashboard' },
-      { href: '#/incidents/new', label: 'New Investigation', icon: 'plus', active: (r) => r.name === 'new' },
-      { href: '#/incidents', label: 'Investigations', icon: 'list', active: (r) => r.name === 'list' || r.name === 'detail' },
+      { href: '#/', label: 'Dashboard', icon: 'home', active: (r) => r.name === 'dashboard' },
+      { href: '#/incidents/new', label: 'New Investigation', icon: 'play', active: (r) => r.name === 'new' },
+      { href: '#/incidents', label: 'Investigations', icon: 'history', active: (r) => r.name === 'list' || r.name === 'detail' },
     ],
   },
   {
     label: 'Platform',
     items: [
-      { href: '#/repository', label: 'Repository', icon: 'repo', active: (r) => r.name === 'repository' },
+      { href: '#/repository', label: 'Repository', icon: 'database', active: (r) => r.name === 'repository' },
       {
         href: '#/evaluation',
         label: 'Experiments & Analytics',
-        icon: 'flask',
+        icon: 'chart',
         active: (r) => r.name === 'eval-list' || r.name === 'eval-detail' || r.name === 'eval-compare',
       },
-      { href: '#/deployments', label: 'Deployments', icon: 'server', active: (r) => r.name === 'deployments' },
+      { href: '#/deployments', label: 'Deployments', icon: 'cloud', active: (r) => r.name === 'deployments' },
       { href: '#/settings', label: 'Settings', icon: 'settings', active: (r) => r.name === 'settings' },
     ],
   },
@@ -84,8 +84,11 @@ export function Shell({ children }: { children: ReactNode }) {
     <div className="shell">
       <aside className="sidebar" id="app-sidebar" data-open={open} aria-label="Primary">
         <a className="brand" href="#/" aria-label="TraceForge home">
-          <LogoMark />
-          <span>TraceForge</span>
+          <LogoMark size={30} />
+          <span className="brand-text">
+            <span>TraceForge</span>
+            <small>Autonomous Code Repair</small>
+          </span>
         </a>
         <nav aria-label="Main navigation">
           {GROUPS.map((g) => (
@@ -100,10 +103,7 @@ export function Shell({ children }: { children: ReactNode }) {
             </div>
           ))}
         </nav>
-        <div className="side-foot">
-          <Icon name="shield" size={14} />
-          <span>Review-first diagnosis. Nothing is deployed automatically.</span>
-        </div>
+        <SystemCard />
       </aside>
       <div className="scrim" data-open={open} onClick={() => setOpen(false)} aria-hidden="true" />
       <div className="main-col">
@@ -142,6 +142,21 @@ export function Shell({ children }: { children: ReactNode }) {
         </header>
         <main className="content">{children}</main>
       </div>
+    </div>
+  )
+}
+
+/** Sidebar status card: the real /health result and backend version. */
+function SystemCard() {
+  const { state, health } = useHealth(30000)
+  const label = state === 'ok' ? 'System Online' : state === 'loading' ? 'Checking system…' : state === 'degraded' ? 'System degraded' : 'API unreachable'
+  return (
+    <div className="side-foot sys-card" data-state={state} role="status">
+      <span className="sys-dot" aria-hidden="true" />
+      <span>
+        <strong>{label}</strong>
+        <small>{health ? `v${health.version}` : 'Nothing is deployed automatically'}</small>
+      </span>
     </div>
   )
 }

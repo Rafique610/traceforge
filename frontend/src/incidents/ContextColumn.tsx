@@ -1,176 +1,173 @@
 import { StateBadge } from '../shared/StateBadge'
-import type { Incident } from '../shared/types'
+import type { EvidenceItem, Incident } from '../shared/types'
 import { Icon, Pill, Time } from '../shared/ui'
 import { DevFields } from './DevFields'
-import { HitPath } from './HitPath'
 import { EvidenceIds, NA, Section, val } from './parts'
-import { ProvenanceTag } from './provenance'
 import type { WorkspaceView } from './view'
 
-/** Right column: compact context, diagnosis (model output) and retrieved evidence sources. */
+const base = (p: string) => p.split('/').pop() ?? p
+
+/** One line per cited evidence item, from its stored kind and location only. */
+function evidenceLine(e: EvidenceItem | undefined, id: string): string {
+  if (!e) return id
+  const where = e.path ? ` at ${base(e.path)}${e.line != null ? `:${e.line}` : ''}` : e.service ? ` from ${e.service}` : ''
+  return `${e.kind.replace(/_/g, ' ')}${where}`
+}
+
+function confidenceOf(payloads: Record<string, unknown>[]): string | null {
+  for (const p of payloads) if (typeof p.confidence === 'string' && p.confidence) return p.confidence
+  return null
+}
+
+/** Right column: diagnosis (model output, with its evidence) and repository/run context. */
 export function ContextColumn({ v, incident }: { v: WorkspaceView; incident: Incident }) {
-  const { report, rc, u, rationale, supporting, contradicting, abstainReason, diagPayloads, nextSteps, hits, ranked, withPath } = v
+  const { report, rc, u, rationale, supporting, contradicting, abstainReason, diagPayloads, nextSteps, evidence } = v
+  const byId = new Map(evidence.map((e) => [e.id, e]))
+  const conf = confidenceOf(diagPayloads)
+  const statusPill =
+    rc.status === 'SUPPORTED' ? (
+      <Pill tone="ok">{conf ? `${conf[0].toUpperCase()}${conf.slice(1)} Confidence` : 'Supported'}</Pill>
+    ) : rc.status === 'INCONCLUSIVE' ? (
+      <Pill tone="warn">Abstained</Pill>
+    ) : rc.status === 'RUNTIME_DEPENDENCY' ? (
+      <Pill tone="info">Runtime dependency</Pill>
+    ) : (
+      <Pill tone="none">Not diagnosed</Pill>
+    )
+  const cost = u('cost_usd') ? `$${u('cost_usd')}` : u('cost')
+  const tokens = u('tokens') ?? (u('tokens_in') || u('tokens_out') ? `${u('tokens_in') ?? '—'} in · ${u('tokens_out') ?? '—'} out` : null)
   return (
-      <aside className="ws-right" aria-label="Investigation context">
-        <Section id="sec-context" title="Context">
-          <dl className="facts compact">
-            <dt>Repository</dt>
-            <dd>{report.header.service ? `lab services / ${report.header.service}` : 'lab services'}</dd>
-            <dt>Commit</dt>
-            <dd>{report.header.base_sha ? <code>{report.header.base_sha.slice(0, 12)}</code> : NA}</dd>
-            <dt>Status</dt>
-            <dd>
-              <StateBadge state={incident.state} />
-            </dd>
-            <dt>Model</dt>
-            <dd>{u('model') ?? u('model_id') ?? NA}</dd>
-            <dt>Provider</dt>
-            <dd>{u('provider') ?? NA}</dd>
-            <dt>Tokens</dt>
-            <dd>
-              {u('tokens') ?? (u('tokens_in') || u('tokens_out') ? `${u('tokens_in') ?? '—'} in · ${u('tokens_out') ?? '—'} out` : NA)}
-            </dd>
-            <dt>Cost</dt>
-            <dd>{u('cost_usd') ? `$${u('cost_usd')}` : u('cost') ?? NA}</dd>
-            {report.header.case_id && (
+    <aside className="ws-right" aria-label="Investigation context">
+      <section id="sec-diagnosis" className="card section-anchor diag-card" aria-labelledby="sec-diagnosis-h">
+        <header>
+          <span className={`diag-mark diag-${rc.status.toLowerCase()}`} aria-hidden="true">
+            <Icon name={rc.status === 'SUPPORTED' ? 'check' : rc.status === 'NOT_DIAGNOSED' ? 'clock' : 'alert'} size={14} />
+          </span>
+          <h2 id="sec-diagnosis-h">Diagnosis</h2>
+          {statusPill}
+        </header>
+        <div className="pad diag-body">
+          <p className="diag-rc">
+            <strong>Root cause:</strong>{' '}
+            {rc.target ? (
               <>
-                <dt>Case id</dt>
-                <dd>
-                  <code>{report.header.case_id}</code>
-                </dd>
+                <code>{rc.cause_class ?? 'unclassified'}</code> in <code>{rc.target}</code>
               </>
-            )}
-            <dt>Updated</dt>
-            <dd>
-              <Time iso={incident.updated_at} />
-            </dd>
-          </dl>
-        </Section>
-
-        <Section
-          id="sec-diagnosis"
-          title="Root cause"
-          aside={
-            <Pill tone={rc.status === 'SUPPORTED' ? 'ok' : rc.status === 'INCONCLUSIVE' ? 'warn' : rc.status === 'RUNTIME_DEPENDENCY' ? 'info' : 'none'}>
-              {rc.status === 'NOT_DIAGNOSED' ? 'Not diagnosed' : rc.status === 'INCONCLUSIVE' ? 'Abstained' : rc.status.replace(/_/g, ' ').toLowerCase()}
-            </Pill>
-          }
-        >
-          <div className="pad">
-            <div className="gen-label">
-              <span className="tag">model output</span>
-            </div>
-            <dl className="kv stack">
-              <dt>Class</dt>
-              <dd>{rc.cause_class ? <code>{rc.cause_class}</code> : '—'}</dd>
-              <dt>Target</dt>
-              <dd>{rc.target ? <code>{rc.target}</code> : '—'}</dd>
-              <dt>Explanation</dt>
-              <dd className="prewrap">{rationale ?? <span className="muted">No rationale recorded.</span>}</dd>
-              <dt>Supporting evidence</dt>
-              <dd>
-                <EvidenceIds ids={supporting} />
-              </dd>
-              <dt>What remains uncertain</dt>
-              <dd>
-                {contradicting.length > 0 && (
-                  <div>
-                    Contradicting: <EvidenceIds ids={contradicting} />
-                  </div>
-                )}
-                {abstainReason && <div>Abstention reason: {abstainReason}</div>}
-                {rc.status === 'RUNTIME_DEPENDENCY' && <div>Runtime dependency {report.outcome.dependency ?? 'unknown'} is failing; nothing to patch in code.</div>}
-                {report.outcome.missing_evidence.length > 0 && <div>Missing evidence: {report.outcome.missing_evidence.join('; ')}</div>}
-                <div className="muted">{report.limitations || 'The report states no limitations.'}</div>
-              </dd>
-            </dl>
-            <DevFields payloads={diagPayloads} />
-            <details className="more">
-              <summary>Hypotheses ({report.hypotheses.length}) and model usage</summary>
-              {report.hypotheses.length === 0 ? (
-                <p className="muted">No hypotheses recorded.</p>
-              ) : (
-                <ul className="hyp">
-                  {report.hypotheses.map((h, i) => (
-                    <li key={i}>
-                      <code>{h.cause_class ?? 'unclassified'}</code>
-                      {h.target && (
-                        <>
-                          {' '}
-                          on <code>{h.target}</code>
-                        </>
-                      )}
-                      <div>
-                        Supporting: <EvidenceIds ids={h.supporting_ids} />
-                      </div>
-                      <div>
-                        Contradicting: <EvidenceIds ids={h.contradicting_ids} />
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {report.model_usage ? (
-                <dl className="kv">
-                  {Object.entries(report.model_usage).map(([k, v]) => (
-                    <div key={k} className="kvrow">
-                      <dt>{k.replace(/_/g, ' ')}</dt>
-                      <dd>{val(v)}</dd>
-                    </div>
-                  ))}
-                </dl>
-              ) : (
-                <p className="muted">No model usage recorded.</p>
-              )}
-            </details>
-          </div>
-        </Section>
-
-        <Section id="sec-next" title="Next steps">
-          <ol className="next">
-            {nextSteps.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ol>
-        </Section>
-
-        <Section
-          id="sec-retrieval"
-          title="Evidence sources"
-          aside={hits != null ? <span className="muted small">{hits} hit{hits === 1 ? '' : 's'}</span> : undefined}
-        >
-          <div className="retrieved">
-            {ranked.length > 0 ? (
-              <HitPath hits={ranked} snapshot={report.header.base_sha} />
+            ) : abstainReason ? (
+              `none supported (${abstainReason}).`
             ) : (
-              <div className="pad">
-                {hits == null && <p className="muted">No retrieval event recorded for this incident.</p>}
-                <p className="muted" style={{ margin: 0 }}>
-                  The retrieved snippets themselves are not exposed by the API yet, so only the hit count is shown.
-                </p>
-              </div>
+              <span className="na">not diagnosed</span>
             )}
-            {withPath.length > 0 && (
-              <div className="code-locs">
-                <h3 className="mini-h">Locations cited by evidence</h3>
-                <ul>
-                  {withPath.map((e) => (
-                    <li key={e.id}>
-                      <Icon name="file" size={13} />
-                      <code>
-                        {e.path}
-                        {e.line != null ? `:${e.line}` : ''}
-                      </code>
-                      <span className="tag">{e.kind}</span>
-                      <ProvenanceTag item={e} />
-                      <EvidenceIds ids={[e.id]} />
-                    </li>
-                  ))}
-                </ul>
-              </div>
+          </p>
+          {rationale && <p className="diag-why prewrap">{rationale}</p>}
+          <div className="diag-ev">
+            <strong>Evidence:</strong>
+            {supporting.length === 0 ? (
+              <p className="muted small">No supporting evidence cited.</p>
+            ) : (
+              <ul>
+                {supporting.slice(0, 5).map((id) => (
+                  <li key={id}>
+                    {evidenceLine(byId.get(id), id)} <EvidenceIds ids={[id]} />
+                  </li>
+                ))}
+                {supporting.length > 5 && <li className="muted">+{supporting.length - 5} more</li>}
+              </ul>
             )}
           </div>
-        </Section>
-      </aside>
+          <div className="diag-next">
+            <Icon name="chevron-right" size={18} />
+            <div>
+              <strong>Next Steps</strong>
+              {nextSteps.map((s) => (
+                <p key={s}>{s}</p>
+              ))}
+            </div>
+          </div>
+          <details className="more">
+            <summary>Uncertainty, hypotheses ({report.hypotheses.length}) and model usage</summary>
+            <span className="tag">model output</span>
+            {contradicting.length > 0 && (
+              <p>
+                Contradicting: <EvidenceIds ids={contradicting} />
+              </p>
+            )}
+            {report.outcome.missing_evidence.length > 0 && <p>Missing evidence: {report.outcome.missing_evidence.join('; ')}</p>}
+            <p className="muted">{report.limitations || 'The report states no limitations.'}</p>
+            <DevFields payloads={diagPayloads} />
+            {report.hypotheses.length > 0 && (
+              <ul className="hyp">
+                {report.hypotheses.map((h, i) => (
+                  <li key={i}>
+                    <code>{h.cause_class ?? 'unclassified'}</code>
+                    {h.target && (
+                      <>
+                        {' '}
+                        on <code>{h.target}</code>
+                      </>
+                    )}
+                    <div>
+                      Supporting: <EvidenceIds ids={h.supporting_ids} />
+                    </div>
+                    <div>
+                      Contradicting: <EvidenceIds ids={h.contradicting_ids} />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {report.model_usage && (
+              <dl className="kv">
+                {Object.entries(report.model_usage).map(([k, x]) => (
+                  <div key={k} className="kvrow">
+                    <dt>{k.replace(/_/g, ' ')}</dt>
+                    <dd>{val(x)}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </details>
+        </div>
+      </section>
+
+      <Section id="sec-context" title="Repository Context" className="repo-card">
+        <dl className="ctx">
+          <dt>
+            <Icon name="repo" size={14} /> Repository
+          </dt>
+          <dd>{report.header.service ? `lab services / ${report.header.service}` : 'lab services'}</dd>
+          <dt>
+            <Icon name="branch" size={14} /> Snapshot
+          </dt>
+          <dd>{report.header.base_sha ? <code>{report.header.base_sha.slice(0, 12)}</code> : NA}</dd>
+          <dt>
+            <Icon name="layers" size={14} /> Model
+          </dt>
+          <dd>{u('model') ?? u('model_id') ?? NA}</dd>
+          <dt>
+            <Icon name="server" size={14} /> Provider
+          </dt>
+          <dd>{u('provider') ?? NA}</dd>
+          <dt>
+            <Icon name="pulse" size={14} /> Tokens
+          </dt>
+          <dd>{tokens ?? NA}</dd>
+          <dt>
+            <Icon name="chart" size={14} /> Cost (this run)
+          </dt>
+          <dd>{cost ?? NA}</dd>
+          <dt>
+            <Icon name="flask" size={14} /> Case
+          </dt>
+          <dd>{report.header.case_id ? <code>{report.header.case_id}</code> : NA}</dd>
+          <dt>
+            <Icon name="clock" size={14} /> Status
+          </dt>
+          <dd>
+            <StateBadge state={incident.state} /> <span className="small muted"><Time iso={incident.updated_at} /></span>
+          </dd>
+        </dl>
+      </Section>
+    </aside>
   )
 }

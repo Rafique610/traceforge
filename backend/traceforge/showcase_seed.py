@@ -16,6 +16,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
+import uuid
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
@@ -77,9 +78,10 @@ def replay(db: Session, fx: dict) -> Incident:
     """Insert one recorded investigation through the normal lifecycle (commits)."""
     ev = fx["evidence"]
     svc = ev["items"][0]["service"]
-    inc = service.create_incident(
-        db, IncidentCreate(case_id=fx["case_id"], service=svc, source="lab_case")
-    )
+    # Stable id per recorded run, so links work across instances that each seed their own database.
+    key = f"traceforge-showcase/{fx['case_id']}/{fx['source_tag']}"
+    data = IncidentCreate(case_id=fx["case_id"], service=svc, source="lab_case")
+    inc = service.create_incident(db, data, incident_id=uuid.uuid5(uuid.NAMESPACE_URL, key))
     run = fx["run"]
     repository.add_event(db, _event(inc, "recorded_run", {"source_tag": fx["source_tag"],
                                                           "why": fx["why"], **run}))  # fmt: skip

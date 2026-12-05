@@ -92,12 +92,20 @@ export function eventText(e: AuditEvent): { text: string; tone: 'ok' | 'bad' | '
   return { text: base + extra, tone }
 }
 
+/** Offset from the first event as HH:MM:SS (the run clock shown in Live activity). */
+export function clock(ms: number): string {
+  if (!Number.isFinite(ms) || ms < 0) return '00:00:00'
+  const t = Math.floor(ms / 1000)
+  return [Math.floor(t / 3600), Math.floor((t % 3600) / 60), t % 60].map((n) => String(n).padStart(2, '0')).join(':')
+}
+
 export function LiveActivity({ events, live }: { events: AuditEvent[] | null; live: boolean }) {
   // Events newer than what was on screen at first render get a one-off highlight.
   const [seen] = useState(() => Math.max(0, ...(events ?? []).map((e) => e.id)))
   if (!events) return <p className="muted pad">The audit trail could not be loaded.</p>
   if (events.length === 0) return <Empty title="No activity yet" compact>Events appear here as the investigation runs.</Empty>
   const ordered = [...events].sort((a, b) => b.id - a.id)
+  const t0 = Math.min(...events.map((e) => new Date(e.created_at).getTime()).filter((t) => !Number.isNaN(t)))
   return (
     <ol className="activity" aria-label="Live activity" aria-live={live ? 'polite' : undefined}>
       {ordered.map((e) => {
@@ -108,7 +116,10 @@ export function LiveActivity({ events, live }: { events: AuditEvent[] | null; li
             <div>
               <div className="a-text">{t.text}</div>
               <div className="a-meta muted">
-                {e.actor} · <Time iso={e.created_at} />
+                <span className="a-clock mono" title="Time since the first recorded event">
+                  {clock(new Date(e.created_at).getTime() - t0)}
+                </span>{' '}
+                · {e.actor} · <Time iso={e.created_at} />
               </div>
             </div>
           </li>
