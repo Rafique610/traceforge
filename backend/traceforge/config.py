@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import AliasChoices, Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from sqlalchemy import URL
+from sqlalchemy import URL, make_url
 
 ROOT_ENV = Path(__file__).resolve().parents[2] / ".env"
 
@@ -126,6 +126,8 @@ class Settings(BaseSettings):
     # API hardening. cors_origins empty = no cross-origin access; "*" is refused in prod.
     cors_origins: list[str] = []
     max_request_bytes: int = Field(default=1_000_000, ge=1_000, le=50_000_000)
+    # Optional full SQLAlchemy URL; only the serverless read-only showcase uses it (SQLite in /tmp).
+    database_url_override: str = ""
 
     @model_validator(mode="after")
     def _check_consistency(self):
@@ -140,6 +142,8 @@ class Settings(BaseSettings):
 
     @property
     def database_url(self) -> URL:
+        if self.database_url_override:
+            return make_url(self.database_url_override)
         return URL.create(
             "postgresql+psycopg",
             username=self.db_user,

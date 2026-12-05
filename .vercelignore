@@ -1,0 +1,11 @@
+results
+runs
+docs
+data
+datasets
+graphify-out
+**/.venv
+**/node_modules
+**/__pycache__
+benchmarks
+spikes
