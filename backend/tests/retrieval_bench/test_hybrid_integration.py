@@ -39,14 +39,37 @@ def test_semantic_text_excludes_test_output_and_findings():
 
 
 CANDS = {
-    "sym:lab/a/x.py::f": {"path": "lab/a/x.py", "kind": "symbol", "cos": 0.6, "gs": None, "ga": [1.0, 1, 0], "bm25": None},
-    "cfg:K": {"path": "lab/a/settings.toml", "kind": "config_key", "cos": 0.2, "gs": None, "ga": None, "bm25": None},
-    "sym:lab/a/y.py::g": {"path": "lab/a/y.py", "kind": "symbol", "cos": 0.5, "gs": [2.0, 1, 1], "ga": None, "bm25": None},
+    "sym:lab/a/x.py::f": {
+        "path": "lab/a/x.py",
+        "kind": "symbol",
+        "cos": 0.6,
+        "gs": None,
+        "ga": [1.0, 1, 0],
+        "bm25": None,
+    },
+    "cfg:K": {
+        "path": "lab/a/settings.toml",
+        "kind": "config_key",
+        "cos": 0.2,
+        "gs": None,
+        "ga": None,
+        "bm25": None,
+    },
+    "sym:lab/a/y.py::g": {
+        "path": "lab/a/y.py",
+        "kind": "symbol",
+        "cos": 0.5,
+        "gs": [2.0, 1, 1],
+        "ga": None,
+        "bm25": None,
+    },
 }
 
 
 def test_rank_plus_off_equals_evaluated_hybrid():
-    cfg = Config(w={"cos": 0.5, "gs": 0.5, "ga": 0.5, "bm25": 0.0}, w_file=0.0, files=10, off_service=0.2)
+    cfg = Config(
+        w={"cos": 0.5, "gs": 0.5, "ga": 0.5, "bm25": 0.0}, w_file=0.0, files=10, off_service=0.2
+    )
     assert rank_plus({"cands": CANDS}, "a", cfg, Plus()) == rank({"cands": CANDS}, "a", cfg)
 
 
@@ -58,7 +81,9 @@ def test_propagation_lifts_key_read_by_a_strong_symbol():
 
 
 def test_rerank_reorders_head_only():
-    cfg = Config(w={"cos": 0.5, "gs": 0.5, "ga": 0.5, "bm25": 0.0}, w_file=0.0, files=10, off_service=0.2)
+    cfg = Config(
+        w={"cos": 0.5, "gs": 0.5, "ga": 0.5, "bm25": 0.0}, w_file=0.0, files=10, off_service=0.2
+    )
     base, _ = rank({"cands": CANDS}, "a", cfg)
     rr = {h: float(i) for i, h in enumerate(base)}  # reverse preference
     out, _ = rank_plus({"cands": CANDS}, "a", cfg, Plus(alpha=1.0, rr_k=2), rr_scores=rr)

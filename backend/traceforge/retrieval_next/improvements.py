@@ -43,7 +43,9 @@ def _stage(cands: dict, service: str, cfg: Config) -> dict[str, float]:
     return stage
 
 
-def propagate(stage: dict[str, float], readers: dict[str, list[str]], lam: float, mu: float) -> dict[str, float]:
+def propagate(
+    stage: dict[str, float], readers: dict[str, list[str]], lam: float, mu: float
+) -> dict[str, float]:
     if not lam and not mu:
         return stage
     out = dict(stage)
@@ -82,6 +84,7 @@ def rank_plus(cond_rec: dict, service: str, cfg: Config, plus: Plus = Plus(),
         b = {h: final[h] for h in head}
         r = {h: rr_scores[h] for h in head if h in rr_scores}
         if r:
+
             def mm(d):
                 lo, hi = min(d.values()), max(d.values())
                 return {h: (v - lo) / (hi - lo) if hi > lo else 1.0 for h, v in d.items()}
@@ -89,7 +92,10 @@ def rank_plus(cond_rec: dict, service: str, cfg: Config, plus: Plus = Plus(),
             nb, nr = mm(b), mm(r)
             comb = {h: plus.alpha * nr.get(h, 0.0) + (1 - plus.alpha) * nb[h] for h in head}
             head = sorted(head, key=lambda h: (-round(comb[h], 12), h))
-            final = {**{h: comb[h] + 10.0 for h in head}, **{h: final[h] for h in tail}}  # keep head above tail
+            final = {
+                **{h: comb[h] + 10.0 for h in head},
+                **{h: final[h] for h in tail},
+            }  # keep head above tail
             order = head + tail
     order = order[:k]
     return order, [round(final[h], 6) for h in order]

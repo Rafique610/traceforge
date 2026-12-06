@@ -37,7 +37,10 @@ def ret_g(ctx: RepoContext, query_text: QueryText, k: int) -> list[str]:
     return _ranked_ids(ctx, query_text, k, "G")
 
 
-@register("RET-GRAPH", settings={"max_hops": PG_MAX_HOPS, "walk_types": list(PG_WALK_TYPES), "uses_bm25": False})
+@register(
+    "RET-GRAPH",
+    settings={"max_hops": PG_MAX_HOPS, "walk_types": list(PG_WALK_TYPES), "uses_bm25": False},
+)
 def ret_graph(ctx: RepoContext, query_text: QueryText, k: int) -> list[str]:
     """Pure Graph (ADR 0004 §4.1): evidence anchors -> bounded traversal; no BM25 (P5-S18)."""
     ev = query_text.evidence or synth_evidence(query_text.qid, str(query_text), query_text.service)

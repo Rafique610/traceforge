@@ -44,7 +44,9 @@ class Config:
 
     def label(self) -> str:
         w = ",".join(f"{k}={v:g}" for k, v in self.w.items())
-        return f"{w};file={self.w_file:g};files={self.files};off={self.off_service:g};tau={self.tau:g}"
+        return (
+            f"{w};file={self.w_file:g};files={self.files};off={self.off_service:g};tau={self.tau:g}"
+        )
 
 
 def _val(x):
@@ -124,10 +126,18 @@ def decide(rec: dict, cond: str, logs: str, failing_tests: int, cfg: Config) -> 
     if acc:
         paths = tuple(sorted(acc.get("denied", [])))
         return Decision("request_access", "snapshot refuses read access to evidence", paths)
-    if _infra_failure(logs) and "trace" not in c["anchor_sources"] and not (cond == "A" and failing_tests):
-        return Decision("runtime_dependency", "logs show an infrastructure failure, no application frame")
+    if (
+        _infra_failure(logs)
+        and "trace" not in c["anchor_sources"]
+        and not (cond == "A" and failing_tests)
+    ):
+        return Decision(
+            "runtime_dependency", "logs show an infrastructure failure, no application frame"
+        )
     if cond == "A" and failing_tests == 0:
-        return Decision("abstain", "the visible tests pass: no reproducible application failure to localize")
+        return Decision(
+            "abstain", "the visible tests pass: no reproducible application failure to localize"
+        )
     if c["max_cos"] < cfg.tau and c["n_struct_anchors"] == 0:
         return Decision("abstain", f"max cosine {c['max_cos']:.3f} < tau and no evidence anchor")
     return Decision("answer", "")

@@ -29,10 +29,15 @@ from traceforge.retrieval.sources import RealContextSource
 from traceforge.retrieval_bench.repo_ctx import RepoContext, synth_evidence
 from traceforge.retrieval_next.final import Config, rank
 
-FROZEN = Config(w={"cos": 0.5, "gs": 0.5, "ga": 0.5, "bm25": 0.0}, w_file=0.0, files=10, off_service=0.2)
+FROZEN = Config(
+    w={"cos": 0.5, "gs": 0.5, "ga": 0.5, "bm25": 0.0}, w_file=0.0, files=10, off_service=0.2
+)
 POOL, SEM_ANCHORS, SEM_HOPS, EV_HOPS = 100, 10, 2, 3
 SEM_KINDS = ("issue", "log")
-INDEX_ROOT = Path(os.environ.get("TF_RETNEXT_INDEX_ROOT") or Path(__file__).resolve().parents[3] / "runs" / "bench_repos" / "embed_index")
+INDEX_ROOT = Path(
+    os.environ.get("TF_RETNEXT_INDEX_ROOT")
+    or Path(__file__).resolve().parents[3] / "runs" / "bench_repos" / "embed_index"
+)
 
 _DENSE = None
 
@@ -70,8 +75,15 @@ def _graph_scores(graph, corpus, anchors) -> dict[str, list[float]]:
     return out
 
 
-def hybrid_rank(evidence: EvidenceBundle, graph, repo: Path, service: str, cfg: Config = FROZEN, k: int = 40,
-                semantic: str | None = None):
+def hybrid_rank(
+    evidence: EvidenceBundle,
+    graph,
+    repo: Path,
+    service: str,
+    cfg: Config = FROZEN,
+    k: int = 40,
+    semantic: str | None = None,
+):
     """-> (ranked hit ids, scores, candidate signals, timings)."""
     corpus = get_corpus(graph)
     # one index namespace per repo tree: parallel investigations must not swap the same ACTIVE
@@ -109,7 +121,11 @@ def anchors_mode() -> str:
     """Single-component ablation (D4, 5 Dec 2026): TRACEFORGE_HYBRID_ANCHORS=off removes Semantic Anchor
     Discovery only (no semantic-anchor walks, ga absent); evidence-anchor walks, dense score, hierarchy
     and ranking unchanged. Same as replay arm "- semantic anchor discovery (ga=0)". Default on."""
-    return "off" if os.environ.get("TRACEFORGE_HYBRID_ANCHORS", "on").strip().lower() == "off" else "on"
+    return (
+        "off"
+        if os.environ.get("TRACEFORGE_HYBRID_ANCHORS", "on").strip().lower() == "off"
+        else "on"
+    )
 
 
 def graph_mode() -> str:
@@ -119,13 +135,17 @@ def graph_mode() -> str:
     component ablation "graph OFF (cos only, hierarchy on)" (results/a4_retrieval/v1.1/
     hybrid_component_ablation.json; replay over hybrid_features reproduces R@10 0.623 / MRR 0.274).
     Never the shipped architecture; default is on."""
-    return "off" if os.environ.get("TRACEFORGE_HYBRID_GRAPH", "on").strip().lower() == "off" else "on"
+    return (
+        "off" if os.environ.get("TRACEFORGE_HYBRID_GRAPH", "on").strip().lower() == "off" else "on"
+    )
 
 
 def synth_evidence_query(evidence: EvidenceBundle, text: str, service: str):
     from traceforge.retrieval_bench.types import QueryText
 
-    return QueryText(text, evidence.incident_id, synth_evidence(evidence.incident_id, text, service), service)
+    return QueryText(
+        text, evidence.incident_id, synth_evidence(evidence.incident_id, text, service), service
+    )
 
 
 class HybridContextSource(RealContextSource):
@@ -134,7 +154,9 @@ class HybridContextSource(RealContextSource):
 
     last_timing: dict | None = None
 
-    def retrieve(self, evidence: EvidenceBundle, graph, mode: str, token_budget: int) -> ContextBundle:
+    def retrieve(
+        self, evidence: EvidenceBundle, graph, mode: str, token_budget: int
+    ) -> ContextBundle:
         g = self.graph
         service = next((i.service for i in evidence.items if i.service), "")
         try:

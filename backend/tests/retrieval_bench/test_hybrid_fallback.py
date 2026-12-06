@@ -1,4 +1,4 @@
-"""Product-only fallback of the hybrid context source: off by default (evaluation), legacy when set."""
+"""Product-only fallback of the hybrid context source: off by default, legacy when set."""
 
 from __future__ import annotations
 
@@ -35,7 +35,11 @@ def test_no_fallback_by_default(monkeypatch):
 def test_legacy_fallback_when_enabled(monkeypatch):
     monkeypatch.setenv("TRACEFORGE_RETRIEVAL_FALLBACK", "legacy")
     called = {}
-    monkeypatch.setattr(live.RealContextSource, "retrieve", lambda self, *a: called.setdefault("legacy", a) and "ctx")
+    monkeypatch.setattr(
+        live.RealContextSource,
+        "retrieve",
+        lambda self, *a: called.setdefault("legacy", a) and "ctx",
+    )
     src = _src(monkeypatch)
     assert src.retrieve(_Ev(), None, "G", 1000) == "ctx"
     assert src.last_timing == {"fallback": "legacy", "error": "_Boom"}

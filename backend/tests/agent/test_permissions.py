@@ -5,6 +5,7 @@ import hashlib
 from types import SimpleNamespace
 
 import pytest
+
 from traceforge.agent import permissions as pm
 from traceforge.agent.tools import SubmitDiagnosisV2, validate_diagnosis
 from traceforge.contracts.evidence import EvidenceItem

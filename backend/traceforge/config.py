@@ -22,9 +22,9 @@ class Settings(BaseSettings):
     db_password: SecretStr = SecretStr("")
 
     # LLM gateway: any OpenAI-compatible provider
-    llm_provider: Literal["ollama", "openrouter", "mistral", "groq", "beatapi", "axforge", "baseten"] = (
-        "ollama"
-    )
+    llm_provider: Literal[
+        "ollama", "openrouter", "mistral", "groq", "beatapi", "axforge", "baseten"
+    ] = "ollama"
     llm_model: str = "qwen2.5-coder:7b"
     # Hard guard against paid use: only allowlisted providers, openrouter ids must end ':free'.
     llm_free_only: bool = True

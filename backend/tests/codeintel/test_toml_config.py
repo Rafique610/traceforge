@@ -3,6 +3,7 @@
 from pathlib import Path
 
 import pytest
+
 from traceforge.codeintel import build_graph
 from traceforge.codeintel.toml_config import bind, parse_toml
 

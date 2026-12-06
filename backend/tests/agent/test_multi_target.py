@@ -3,6 +3,7 @@
 from types import SimpleNamespace
 
 import pytest
+
 from traceforge.agent import multi_target as mt
 from traceforge.repair import scope as frozen
 
