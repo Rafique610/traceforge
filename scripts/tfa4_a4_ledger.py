@@ -197,7 +197,7 @@ def workload_of(path: Path, case_id: str, meta: dict | None) -> str:
 def condition_label(meta: dict | None, run_id: str) -> str:
     if not meta:
         return f"?{run_id}"
-    ret = meta.get("retrieval", "legacy") + ("_graphoff" if meta.get("hybrid_graph") == "off" else "") + ("_noanchors" if meta.get("hybrid_anchors") == "off" else "")
+    ret = meta.get("retrieval", "legacy") + ("_graphoff" if meta.get("hybrid_graph") == "off" else "") + ("_noanchors" if meta.get("hybrid_anchors") == "off" else "") + ("_declscope" if meta.get("config_scope") == "declared" else "")
     return "/".join([meta.get("condition", "?"), ret, meta.get("pipeline_version", "?"),
                      meta.get("evidence_grounding", "incident_only"), f"{meta.get('provider')}:{meta.get('model')}"])
 

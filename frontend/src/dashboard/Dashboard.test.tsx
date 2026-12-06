@@ -1,88 +1,58 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mockRoutes } from '../test-utils'
-import { ALL_STATES } from '../shared/types'
 import { Dashboard } from './Dashboard'
 
 afterEach(() => vi.unstubAllGlobals())
 
 const TS = '2026-01-01T00:00:00Z'
 const inc = (n: number, state: string) => ({
-  id: `id-${n}0000000`, case_id: null, service: `svc-${n}`, symptom: `symptom ${n}`, source: 'manual', state,
+  id: `id-${n}0000000`, case_id: `tfa4-00${n}`, service: `svc-${n}`, symptom: `symptom ${n}\nmore`, source: 'lab_case', state,
   cause_class: null, base_sha: null, created_at: TS, updated_at: TS,
 })
-const page = (items: unknown[], total: number) => ({ items, total, limit: 8, offset: 0 })
-
-const COUNTS: Record<string, number> = { REVIEW_PENDING: 3, VERIFIED: 1, CREATED: 2 }
+const SYS = {
+  version: '0.1.0', env: 'showcase', showcase: true, db: 'up', incidents_by_state: { REVIEW_PENDING: 5, CREATED: 1 }, incidents_total: 6,
+  model_calls_enabled: false, llm_provider: 'none', retrieval: 'hybrid', incidents_ever_reached: { VERIFIED: 3 }, reviews_by_decision: {},
+  recent_events: [{ incident_id: 'id-10000000', event_type: 'transition', actor: 'agent', to_state: 'VERIFIED', created_at: TS }],
+}
+const cond = (id: string, n: number) => ({ id, label: id, cases: 132, verified: { n, of: 106, rate: n / 106 }, diagnosis: { n: 1, of: 106, rate: 0 }, recall10: { n: 1, of: 106, rate: 0 }, mrr: 0, abstained: 0, controls: null, tokens_in: 0, tokens_out: 0, requests: 0 })
+const EXP = { dataset: 'TF-A4 test', conditions: [cond('G1', 51), cond('G0', 56), cond('L1', 55), cond('L0', 53)] }
 
 function routes(over: Record<string, unknown> = {}) {
-  const r: Record<string, unknown> = {
-    'GET /incidents?limit=8&offset=0': page([inc(1, 'REVIEW_PENDING'), inc(2, 'VERIFIED')], 6),
+  return mockRoutes({
+    'GET /insights/system': SYS,
+    'GET /incidents?limit=6&offset=0': { items: [inc(1, 'REVIEW_PENDING'), inc(2, 'CREATED')], total: 6, limit: 6, offset: 0 },
+    'GET /insights/experiments': EXP,
+    'GET /insights/repository': { graph_stats: { nodes: 475, edges: 1008, python_files: 78 }, index: { live: null } },
     'GET /health': { status: 'ok', db: 'up', version: '0.1.0' },
-    'GET /evaluation/runs': [],
     ...over,
-  }
-  for (const s of ALL_STATES) r[`GET /incidents?state=${s}&limit=1`] = page([], COUNTS[s] ?? 0)
-  return mockRoutes(r)
+  })
 }
-
 const kpi = (id: string) => screen.getByTestId(`kpi-${id}`)
 
 describe('Dashboard', () => {
-  it('computes KPIs only from the API totals', async () => {
+  it('takes every KPI from the API', async () => {
     routes()
     render(<Dashboard />)
     expect(await screen.findByText('symptom 1')).toBeInTheDocument()
-    expect(kpi('total-incidents')).toHaveTextContent('6')
-    expect(kpi('awaiting-review')).toHaveTextContent('3')
-    expect(kpi('verified')).toHaveTextContent('1')
-    expect(kpi('other-states')).toHaveTextContent('2')
+    expect(kpi('total')).toHaveTextContent('6')
+    expect(kpi('queue')).toHaveTextContent('5')
+    expect(kpi('verified')).toHaveTextContent('3')
+    await screen.findByRole('list', { name: 'Verified repair rate by condition' })
+    expect(kpi('bench')).toHaveTextContent('51/106')
   })
 
-  it('draws the state bars from real counts and hides empty states', async () => {
+  it('draws benchmark bars from the results snapshot and lists recent events', async () => {
     routes()
     render(<Dashboard />)
-    const list = await screen.findByRole('list', { name: 'Incidents by state' })
-    const rows = within(list).getAllByRole('listitem')
-    expect(rows).toHaveLength(3)
-    expect(within(list).getByText('REVIEW PENDING')).toBeInTheDocument()
-    expect(within(list).queryByText('CLOSED')).not.toBeInTheDocument()
-  })
-
-  it('shows honest empty states when there are no runs and no model usage', async () => {
-    routes()
-    render(<Dashboard />)
-    expect(await screen.findByText('No evaluation runs yet')).toBeInTheDocument()
-    expect(await screen.findByText('No model data recorded yet')).toBeInTheDocument()
-  })
-
-  it('takes model info and recent runs from the latest evaluation run meta', async () => {
-    routes({
-      'GET /evaluation/runs': [
-        {
-          run_id: 'r1',
-          meta: { run_id: 'r1', condition: 'G0', condition_alias: 'G1F0', model_id: 'model-x', provider: 'ollama', temperature: 0, started_at: TS, finished_at: null },
-          n_records: 3, n_expected: 4, complete: false, outcome_counts: {}, failure_reason_counts: {},
-        },
-      ],
-    })
-    render(<Dashboard />)
-    expect(await screen.findByText('model-x')).toBeInTheDocument()
-    expect(screen.getByText('3/4 (incomplete)')).toBeInTheDocument()
-    expect(screen.getByText('Latest evaluation run r1')).toBeInTheDocument()
-  })
-
-  it('reads model info from a report when no run exists', async () => {
-    routes({
-      'GET /incidents/id-10000000/report': { model_usage: { model: 'qwen-test', provider: 'ollama', tokens_in: 12 } },
-    })
-    render(<Dashboard />)
-    expect(await screen.findByText('qwen-test')).toBeInTheDocument()
-    expect(screen.getByText(/Diagnosis report of incident id-10000/)).toBeInTheDocument()
+    const bars = await screen.findByRole('list', { name: 'Verified repair rate by condition' })
+    expect(bars.querySelectorAll('[role=listitem]')).toHaveLength(4)
+    expect(screen.getByText('Sandbox tests passed')).toBeInTheDocument()
+    expect(screen.getByText('disabled on this deployment')).toBeInTheDocument()
   })
 
   it('shows an error with retry when counts cannot be loaded', async () => {
-    mockRoutes({ 'GET /health': { status: 'ok', db: 'up', version: '0.1.0' }, 'GET /evaluation/runs': [] })
+    routes({ 'GET /insights/system': undefined })
     render(<Dashboard />)
     expect(await screen.findByText(/Could not load incident counts/)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument()

@@ -1,0 +1,152 @@
+{
+ "embedding_model": "unclemusclez/jina-embeddings-v2-base-code",
+ "repo": "lab/ (copy)",
+ "steps": [
+  {
+   "step": "cold",
+   "graph": {
+    "python_files": 78,
+    "reparsed": 78,
+    "from_cache": 0,
+    "syntax_errors": 0,
+    "parse_seconds": 0.945,
+    "assemble_seconds": 0.086,
+    "total_seconds": 1.032
+   },
+   "graph_build_s": 1.033,
+   "chunks": 478,
+   "index_sync": {
+    "commit": "measure-cold",
+    "new": 478,
+    "modified": 0,
+    "deleted": 0,
+    "moved": 0,
+    "unchanged": 0,
+    "embed_calls": 15,
+    "texts_embedded": 472,
+    "reused": 0,
+    "edge_only_updates": 0,
+    "seconds": 27.181196099998488
+   },
+   "index_sync_s": 27.181,
+   "verify_problems": 0
+  },
+  {
+   "step": "warm (no change)",
+   "graph": {
+    "python_files": 78,
+    "reparsed": 0,
+    "from_cache": 78,
+    "syntax_errors": 0,
+    "parse_seconds": 0.075,
+    "assemble_seconds": 0.055,
+    "total_seconds": 0.129
+   },
+   "graph_build_s": 0.13,
+   "chunks": 478,
+   "index_sync": {
+    "commit": "measure-warm (no change)",
+    "new": 0,
+    "modified": 0,
+    "deleted": 0,
+    "moved": 0,
+    "unchanged": 478,
+    "embed_calls": 0,
+    "texts_embedded": 0,
+    "reused": 478,
+    "edge_only_updates": 0,
+    "seconds": 0.03283020000526449
+   },
+   "index_sync_s": 0.033,
+   "verify_problems": 0
+  },
+  {
+   "step": "edit one function body (lab/shop_api/app/coupons.py)",
+   "graph": {
+    "python_files": 78,
+    "reparsed": 1,
+    "from_cache": 77,
+    "syntax_errors": 0,
+    "parse_seconds": 0.082,
+    "assemble_seconds": 0.057,
+    "total_seconds": 0.139
+   },
+   "graph_build_s": 0.14,
+   "chunks": 478,
+   "index_sync": {
+    "commit": "measure-edit one function body (lab/shop_api/app/coupons.py)",
+    "new": 0,
+    "modified": 1,
+    "deleted": 0,
+    "moved": 0,
+    "unchanged": 477,
+    "embed_calls": 1,
+    "texts_embedded": 1,
+    "reused": 477,
+    "edge_only_updates": 0,
+    "seconds": 0.11893880000570789
+   },
+   "index_sync_s": 0.119,
+   "verify_problems": 0
+  },
+  {
+   "step": "rename one function (lab/shop_api/app/coupons.py)",
+   "graph": {
+    "python_files": 78,
+    "reparsed": 1,
+    "from_cache": 77,
+    "syntax_errors": 0,
+    "parse_seconds": 0.083,
+    "assemble_seconds": 0.058,
+    "total_seconds": 0.141
+   },
+   "graph_build_s": 0.142,
+   "chunks": 478,
+   "index_sync": {
+    "commit": "measure-rename one function (lab/shop_api/app/coupons.py)",
+    "new": 1,
+    "modified": 0,
+    "deleted": 1,
+    "moved": 0,
+    "unchanged": 477,
+    "embed_calls": 1,
+    "texts_embedded": 1,
+    "reused": 477,
+    "edge_only_updates": 3,
+    "seconds": 0.14305379999859724
+   },
+   "index_sync_s": 0.143,
+   "verify_problems": 0
+  },
+  {
+   "step": "delete one file (lab/billing/money.py)",
+   "graph": {
+    "python_files": 77,
+    "reparsed": 0,
+    "from_cache": 77,
+    "syntax_errors": 0,
+    "parse_seconds": 0.076,
+    "assemble_seconds": 0.084,
+    "total_seconds": 0.16
+   },
+   "graph_build_s": 0.161,
+   "chunks": 476,
+   "index_sync": {
+    "commit": "measure-delete one file (lab/billing/money.py)",
+    "new": 0,
+    "modified": 0,
+    "deleted": 2,
+    "moved": 0,
+    "unchanged": 476,
+    "embed_calls": 0,
+    "texts_embedded": 0,
+    "reused": 476,
+    "edge_only_updates": 5,
+    "seconds": 0.0343670000002021
+   },
+   "index_sync_s": 0.035,
+   "verify_problems": 0
+  }
+ ],
+ "note": "Measured once on this machine; timings vary. The live product path builds the graph with cache_dir=None (retrieval/sources.py), i.e. without the facts cache; the embedding index is incremental in the live path."
+}

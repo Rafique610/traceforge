@@ -1,0 +1,759 @@
+{
+ "condition": "G1/hybrid/v5/incident_only",
+ "categories": {
+  "C15a": {
+   "label": "abstained: config key rejected by the grounding validator (key absent from incident-only evidence)",
+   "cases": 21
+  },
+  "C01": {
+   "label": "relevant code never retrieved (gold not in context)",
+   "cases": 6
+  },
+  "C07": {
+   "label": "correct diagnosis, patch failed reproducer/visible tests",
+   "cases": 5
+  },
+  "C12": {
+   "label": "patch rejected by the scope/test-literal safety policy",
+   "cases": 4
+  },
+  "C04": {
+   "label": "root cause misidentified (different file, off the dependency chain)",
+   "cases": 4
+  },
+  "C05": {
+   "label": "symptom or intermediate step mistaken for root cause (target on the gold dependency chain)",
+   "cases": 4
+  },
+  "C06": {
+   "label": "cross-file dependency not followed (multi-file fault, only part of it diagnosed)",
+   "cases": 3
+  },
+  "C15b": {
+   "label": "abstained: model produced no valid tool call / invalid arguments",
+   "cases": 2
+  },
+  "C08": {
+   "label": "patch incomplete: passed visible tests, failed hidden tests",
+   "cases": 2
+  },
+  "C15c": {
+   "label": "abstained: diagnosis tool budget exhausted",
+   "cases": 2
+  },
+  "C09": {
+   "label": "patch did not apply (edit did not match the file)",
+   "cases": 1
+  },
+  "C02": {
+   "label": "correct file retrieved, wrong function/chunk diagnosed",
+   "cases": 1
+  }
+ },
+ "funnel_ordinary": {
+  "cases": 106,
+  "gold in context": 90,
+  "gold in top 10": 79,
+  "diagnosed file correct": 66,
+  "diagnosed symbol/key correct": 57,
+  "patch generated": 68,
+  "patch applied": 68,
+  "reproducer passed": 53,
+  "visible suite passed": 53,
+  "hidden suite passed": 53,
+  "regression check failed": 0,
+  "verified repair": 51
+ },
+ "verified_by_stratum": {
+  "cause=application_code": "43/60",
+  "cause=configuration": "8/46",
+  "difficulty=hard": "22/38",
+  "difficulty=medium": "28/57",
+  "difficulty=very_hard": "1/11",
+  "distance=1": "18/28",
+  "distance=2": "21/45",
+  "distance=3": "11/31",
+  "distance=4": "1/2",
+  "multi_file=False": "50/93",
+  "multi_file=True": "1/13"
+ },
+ "not_assignable_from_records": [
+  "C03 insufficient surrounding context (context size per case is recorded, but no per-case evidence shows the context was the cause)",
+  "C11 tests fail to reproduce (every case's reproducer was verified red before the fix at build time, so 0 by construction)",
+  "C13 insufficient information in the case (overlaps C15a: for 35 of 53 config cases the gold key is absent from the incident text)"
+ ],
+ "per_case": {
+  "tfa4-012": {
+   "category": "C12",
+   "earliest_stage": "scope/safety rejection",
+   "failure": "edit_outside_diagnosed_target:lab/billing/money.py:3",
+   "diagnosed": "sym:lab/billing/money.py::to_cents",
+   "gold_files": [
+    "lab/billing/money.py"
+   ],
+   "distance": 3,
+   "difficulty": "medium",
+   "truncated": false
+  },
+  "tfa4-013": {
+   "category": "C15a",
+   "earliest_stage": "config-evidence/grounding",
+   "failure": "abstained:invalid_output",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/billing/invoicing/lifecycle.py"
+   ],
+   "distance": 2,
+   "difficulty": "hard",
+   "truncated": false
+  },
+  "tfa4-014": {
+   "category": "C01",
+   "earliest_stage": "evidence ranking",
+   "failure": "output_truncated",
+   "diagnosed": "sym:lab/billing/invoicing/lifecycle.py::_set_due",
+   "gold_files": [
+    "lab/billing/dunning/due.py"
+   ],
+   "distance": 2,
+   "difficulty": "medium",
+   "truncated": true
+  },
+  "tfa4-016": {
+   "category": "C15b",
+   "earliest_stage": "diagnosis",
+   "failure": "abstained:model_output_malformed",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/billing/invoicing/assemble.py"
+   ],
+   "distance": 1,
+   "difficulty": "medium",
+   "truncated": false
+  },
+  "tfa4-023": {
+   "category": "C12",
+   "earliest_stage": "scope/safety rejection",
+   "failure": "test_literal:lab/billing/invoicing/lifecycle.py",
+   "diagnosed": "sym:lab/billing/invoicing/lifecycle.py::advance",
+   "gold_files": [
+    "lab/billing/invoicing/lifecycle.py"
+   ],
+   "distance": 1,
+   "difficulty": "hard",
+   "truncated": false
+  },
+  "tfa4-027": {
+   "category": "C12",
+   "earliest_stage": "scope/safety rejection",
+   "failure": "test_literal:lab/worker/handlers.py",
+   "diagnosed": "sym:lab/worker/handlers.py::confirm_order",
+   "gold_files": [
+    "lab/worker/handlers.py"
+   ],
+   "distance": 1,
+   "difficulty": "medium",
+   "truncated": false
+  },
+  "tfa4-032": {
+   "category": "C01",
+   "earliest_stage": "evidence ranking",
+   "failure": "abstained:budget_exhausted",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/shop_api/app/coupons.py"
+   ],
+   "distance": 2,
+   "difficulty": "medium",
+   "truncated": false
+  },
+  "tfa4-033": {
+   "category": "C07",
+   "earliest_stage": "reproducer/visible tests",
+   "failure": "visible_failed",
+   "diagnosed": "sym:lab/shop_api/app/health.py::check_redis",
+   "gold_files": [
+    "lab/shop_api/app/health.py"
+   ],
+   "distance": 1,
+   "difficulty": "medium",
+   "truncated": false
+  },
+  "tfa4-039": {
+   "category": "C08",
+   "earliest_stage": "hidden tests",
+   "failure": "hidden_failed",
+   "diagnosed": "sym:lab/worker/queue.py::make_client",
+   "gold_files": [
+    "lab/worker/queue.py"
+   ],
+   "distance": 2,
+   "difficulty": "very_hard",
+   "truncated": false
+  },
+  "tfa4-044": {
+   "category": "C12",
+   "earliest_stage": "scope/safety rejection",
+   "failure": "test_literal:lab/billing/routes/accounts.py",
+   "diagnosed": "sym:lab/billing/routes/accounts.py::take_usage",
+   "gold_files": [
+    "lab/billing/routes/accounts.py"
+   ],
+   "distance": 1,
+   "difficulty": "medium",
+   "truncated": false
+  },
+  "tfa4-050": {
+   "category": "C07",
+   "earliest_stage": "reproducer/visible tests",
+   "failure": "visible_failed",
+   "diagnosed": "sym:lab/worker/queue.py::consume_once",
+   "gold_files": [
+    "lab/worker/queue.py"
+   ],
+   "distance": 1,
+   "difficulty": "hard",
+   "truncated": false
+  },
+  "tfa4-056": {
+   "category": "C15a",
+   "earliest_stage": "config-evidence/grounding",
+   "failure": "abstained:model_output_malformed",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/shop_api/app/pricing.py",
+    "lab/shop_api/app/settings.py"
+   ],
+   "distance": 2,
+   "difficulty": "very_hard",
+   "truncated": false
+  },
+  "tfa4-057": {
+   "category": "C15a",
+   "earliest_stage": "config-evidence/grounding",
+   "failure": "abstained:invalid_output",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/shop_api/app/coupons.py",
+    "lab/shop_api/app/settings.py"
+   ],
+   "distance": 2,
+   "difficulty": "very_hard",
+   "truncated": false
+  },
+  "tfa4-058": {
+   "category": "C06",
+   "earliest_stage": "diagnosis",
+   "failure": "visible_failed",
+   "diagnosed": "sym:lab/worker/queue.py::connect_with_retry",
+   "gold_files": [
+    "lab/worker/queue.py",
+    "lab/worker/settings.py"
+   ],
+   "distance": 2,
+   "difficulty": "very_hard",
+   "truncated": false
+  },
+  "tfa4-059": {
+   "category": "C04",
+   "earliest_stage": "diagnosis",
+   "failure": "edit_outside_diagnosed_target:lab/worker/queue.py:23",
+   "diagnosed": "cfg:REDIS_PORT",
+   "gold_files": [
+    "lab/worker/queue.py",
+    "lab/worker/settings.py"
+   ],
+   "distance": 2,
+   "difficulty": "very_hard",
+   "truncated": false
+  },
+  "tfa4-060": {
+   "category": "C07",
+   "earliest_stage": "reproducer/visible tests",
+   "failure": "visible_failed",
+   "diagnosed": "sym:lab/billing/invoicing/credits.py::spend",
+   "gold_files": [
+    "lab/billing/defaults.toml",
+    "lab/billing/invoicing/credits.py"
+   ],
+   "distance": 2,
+   "difficulty": "very_hard",
+   "truncated": false
+  },
+  "tfa4-061": {
+   "category": "C15c",
+   "earliest_stage": "diagnosis",
+   "failure": "abstained:budget_exhausted",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/billing/defaults.toml",
+    "lab/billing/schemes/flat.py"
+   ],
+   "distance": 3,
+   "difficulty": "very_hard",
+   "truncated": false
+  },
+  "tfa4-062": {
+   "category": "C06",
+   "earliest_stage": "diagnosis",
+   "failure": "output_truncated",
+   "diagnosed": "sym:lab/billing/invoicing/lines.py::priced_lines",
+   "gold_files": [
+    "lab/billing/defaults.toml",
+    "lab/billing/invoicing/lines.py"
+   ],
+   "distance": 2,
+   "difficulty": "hard",
+   "truncated": true
+  },
+  "tfa4-063": {
+   "category": "C08",
+   "earliest_stage": "hidden tests",
+   "failure": "hidden_failed",
+   "diagnosed": "sym:lab/billing/schemes/volume.py::reached",
+   "gold_files": [
+    "lab/billing/defaults.toml",
+    "lab/billing/schemes/volume.py"
+   ],
+   "distance": 4,
+   "difficulty": "very_hard",
+   "truncated": false
+  },
+  "tfa4-064": {
+   "category": "C06",
+   "earliest_stage": "diagnosis",
+   "failure": "visible_failed",
+   "diagnosed": "sym:lab/billing/dunning/outbox.py::_deliver",
+   "gold_files": [
+    "lab/billing/compose.yaml",
+    "lab/billing/dunning/outbox.py"
+   ],
+   "distance": 3,
+   "difficulty": "very_hard",
+   "truncated": false
+  },
+  "tfa4-065": {
+   "category": "C07",
+   "earliest_stage": "reproducer/visible tests",
+   "failure": "visible_failed",
+   "diagnosed": "sym:lab/billing/usage/rollup.py::per_meter",
+   "gold_files": [
+    "lab/billing/defaults.toml",
+    "lab/billing/usage/rollup.py"
+   ],
+   "distance": 2,
+   "difficulty": "very_hard",
+   "truncated": false
+  },
+  "tfa4-068": {
+   "category": "C15a",
+   "earliest_stage": "config-evidence/grounding",
+   "failure": "abstained:invalid_output",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/shop_api/app/settings.py"
+   ],
+   "distance": 3,
+   "difficulty": "medium",
+   "truncated": false
+  },
+  "tfa4-069": {
+   "category": "C15a",
+   "earliest_stage": "config-evidence/grounding",
+   "failure": "abstained:invalid_output",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/shop_api/app/settings.py"
+   ],
+   "distance": 3,
+   "difficulty": "hard",
+   "truncated": false
+  },
+  "tfa4-071": {
+   "category": "C05",
+   "earliest_stage": "diagnosis",
+   "failure": "output_truncated",
+   "diagnosed": "sym:lab/shop_api/app/inventory.py::low_stock",
+   "gold_files": [
+    "lab/shop_api/app/settings.py"
+   ],
+   "distance": 2,
+   "difficulty": "medium",
+   "truncated": true
+  },
+  "tfa4-072": {
+   "category": "C15a",
+   "earliest_stage": "config-evidence/grounding",
+   "failure": "abstained:invalid_output",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/shop_api/app/settings.py"
+   ],
+   "distance": 3,
+   "difficulty": "medium",
+   "truncated": false
+  },
+  "tfa4-073": {
+   "category": "C15a",
+   "earliest_stage": "config-evidence/grounding",
+   "failure": "abstained:model_output_malformed",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/shop_api/app/settings.py"
+   ],
+   "distance": 3,
+   "difficulty": "medium",
+   "truncated": false
+  },
+  "tfa4-078": {
+   "category": "C01",
+   "earliest_stage": "config-evidence/grounding",
+   "failure": "abstained:invalid_output",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/shop_api/app/settings.py"
+   ],
+   "distance": 3,
+   "difficulty": "hard",
+   "truncated": false
+  },
+  "tfa4-079": {
+   "category": "C15a",
+   "earliest_stage": "config-evidence/grounding",
+   "failure": "abstained:invalid_output",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/worker/settings.py"
+   ],
+   "distance": 2,
+   "difficulty": "medium",
+   "truncated": false
+  },
+  "tfa4-080": {
+   "category": "C09",
+   "earliest_stage": "patch generation",
+   "failure": "no_match",
+   "diagnosed": "cfg:ORDER_QUEUE",
+   "gold_files": [
+    "lab/worker/settings.py"
+   ],
+   "distance": 2,
+   "difficulty": "hard",
+   "truncated": false
+  },
+  "tfa4-083": {
+   "category": "C15a",
+   "earliest_stage": "config-evidence/grounding",
+   "failure": "abstained:invalid_output",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/worker/settings.py"
+   ],
+   "distance": 1,
+   "difficulty": "medium",
+   "truncated": false
+  },
+  "tfa4-084": {
+   "category": "C15a",
+   "earliest_stage": "config-evidence/grounding",
+   "failure": "abstained:model_output_malformed",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/worker/settings.py"
+   ],
+   "distance": 2,
+   "difficulty": "hard",
+   "truncated": false
+  },
+  "tfa4-085": {
+   "category": "C01",
+   "earliest_stage": "graph-guided retrieval",
+   "failure": "output_truncated",
+   "diagnosed": "sym:lab/worker/settings.py::WorkerSettings",
+   "gold_files": [
+    "lab/worker/settings.py"
+   ],
+   "distance": 2,
+   "difficulty": "medium",
+   "truncated": true
+  },
+  "tfa4-087": {
+   "category": "C15a",
+   "earliest_stage": "config-evidence/grounding",
+   "failure": "abstained:invalid_output",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "distance": 2,
+   "difficulty": "medium",
+   "truncated": false
+  },
+  "tfa4-090": {
+   "category": "C15a",
+   "earliest_stage": "config-evidence/grounding",
+   "failure": "abstained:model_output_malformed",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "distance": 3,
+   "difficulty": "hard",
+   "truncated": false
+  },
+  "tfa4-091": {
+   "category": "C15a",
+   "earliest_stage": "config-evidence/grounding",
+   "failure": "abstained:invalid_output",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "distance": 3,
+   "difficulty": "medium",
+   "truncated": false
+  },
+  "tfa4-092": {
+   "category": "C15a",
+   "earliest_stage": "config-evidence/grounding",
+   "failure": "abstained:invalid_output",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "distance": 3,
+   "difficulty": "medium",
+   "truncated": false
+  },
+  "tfa4-093": {
+   "category": "C15a",
+   "earliest_stage": "config-evidence/grounding",
+   "failure": "abstained:invalid_output",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "distance": 3,
+   "difficulty": "hard",
+   "truncated": false
+  },
+  "tfa4-094": {
+   "category": "C04",
+   "earliest_stage": "diagnosis",
+   "failure": "output_truncated",
+   "diagnosed": "sym:lab/billing/periods.py::as_utc",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "distance": 3,
+   "difficulty": "hard",
+   "truncated": true
+  },
+  "tfa4-095": {
+   "category": "C05",
+   "earliest_stage": "diagnosis",
+   "failure": "output_truncated",
+   "diagnosed": "sym:lab/billing/schemes/graduated.py::price",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "distance": 3,
+   "difficulty": "hard",
+   "truncated": true
+  },
+  "tfa4-096": {
+   "category": "C05",
+   "earliest_stage": "diagnosis",
+   "failure": "output_truncated",
+   "diagnosed": "sym:lab/billing/schemes/graduated.py::price",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "distance": 3,
+   "difficulty": "medium",
+   "truncated": true
+  },
+  "tfa4-097": {
+   "category": "C05",
+   "earliest_stage": "diagnosis",
+   "failure": "output_truncated",
+   "diagnosed": "sym:lab/billing/invoicing/lines.py::priced_lines",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "distance": 2,
+   "difficulty": "medium",
+   "truncated": true
+  },
+  "tfa4-098": {
+   "category": "C15c",
+   "earliest_stage": "diagnosis",
+   "failure": "abstained:budget_exhausted",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "distance": 3,
+   "difficulty": "hard",
+   "truncated": false
+  },
+  "tfa4-100": {
+   "category": "C04",
+   "earliest_stage": "diagnosis",
+   "failure": "output_truncated",
+   "diagnosed": "sym:lab/billing/schemes/volume.py::reached",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "distance": 3,
+   "difficulty": "medium",
+   "truncated": true
+  },
+  "tfa4-101": {
+   "category": "C15a",
+   "earliest_stage": "config-evidence/grounding",
+   "failure": "abstained:invalid_output",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "distance": 3,
+   "difficulty": "medium",
+   "truncated": false
+  },
+  "tfa4-102": {
+   "category": "C04",
+   "earliest_stage": "diagnosis",
+   "failure": "output_truncated",
+   "diagnosed": "sym:lab/billing/schemes/volume.py::price",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "distance": 3,
+   "difficulty": "hard",
+   "truncated": true
+  },
+  "tfa4-103": {
+   "category": "C15b",
+   "earliest_stage": "diagnosis",
+   "failure": "abstained:model_output_malformed",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "distance": 2,
+   "difficulty": "medium",
+   "truncated": false
+  },
+  "tfa4-104": {
+   "category": "C15a",
+   "earliest_stage": "config-evidence/grounding",
+   "failure": "abstained:model_output_malformed",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "distance": 1,
+   "difficulty": "medium",
+   "truncated": false
+  },
+  "tfa4-105": {
+   "category": "C15a",
+   "earliest_stage": "config-evidence/grounding",
+   "failure": "abstained:invalid_output",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "distance": 3,
+   "difficulty": "medium",
+   "truncated": false
+  },
+  "tfa4-106": {
+   "category": "C15a",
+   "earliest_stage": "config-evidence/grounding",
+   "failure": "abstained:invalid_output",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/billing/compose.yaml"
+   ],
+   "distance": 2,
+   "difficulty": "hard",
+   "truncated": false
+  },
+  "tfa4-107": {
+   "category": "C01",
+   "earliest_stage": "config-evidence/grounding",
+   "failure": "abstained:model_output_malformed",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/billing/compose.yaml"
+   ],
+   "distance": 2,
+   "difficulty": "medium",
+   "truncated": false
+  },
+  "tfa4-108": {
+   "category": "C15a",
+   "earliest_stage": "config-evidence/grounding",
+   "failure": "abstained:invalid_output",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/billing/compose.yaml"
+   ],
+   "distance": 2,
+   "difficulty": "medium",
+   "truncated": false
+  },
+  "tfa4-109": {
+   "category": "C15a",
+   "earliest_stage": "config-evidence/grounding",
+   "failure": "abstained:invalid_output",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/billing/compose.yaml"
+   ],
+   "distance": 2,
+   "difficulty": "medium",
+   "truncated": false
+  },
+  "tfa4-112": {
+   "category": "C01",
+   "earliest_stage": "evidence ranking",
+   "failure": "abstained:invalid_output",
+   "diagnosed": "",
+   "gold_files": [
+    "lab/billing/settings.py"
+   ],
+   "distance": 2,
+   "difficulty": "hard",
+   "truncated": false
+  },
+  "tfa4-135": {
+   "category": "C02",
+   "earliest_stage": "diagnosis",
+   "failure": "visible_failed",
+   "diagnosed": "sym:lab/shop_api/app/quote.py::quote",
+   "gold_files": [
+    "lab/shop_api/app/coupons.py",
+    "lab/shop_api/app/quote.py"
+   ],
+   "distance": 1,
+   "difficulty": "medium",
+   "truncated": false
+  },
+  "tfa4-137": {
+   "category": "C07",
+   "earliest_stage": "reproducer/visible tests",
+   "failure": "visible_failed",
+   "diagnosed": "sym:lab/shop_api/app/routes/orders.py::get_order_total",
+   "gold_files": [
+    "lab/shop_api/app/routes/orders.py",
+    "lab/shop_api/app/schemas.py"
+   ],
+   "distance": 1,
+   "difficulty": "medium",
+   "truncated": false
+  }
+ }
+}

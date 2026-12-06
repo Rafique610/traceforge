@@ -10,6 +10,7 @@ from traceforge.health.http import RequestHygieneMiddleware, register_error_hand
 from traceforge.health.router import router as health_router
 from traceforge.incidents.router import register_handlers as register_incident_handlers
 from traceforge.incidents.router import router as incidents_router
+from traceforge.insights.router import router as insights_router
 from traceforge.investigation import lab_cases_router
 from traceforge.investigation import router as investigation_router
 from traceforge.ratings.router import router as ratings_router
@@ -41,5 +42,6 @@ app.include_router(reviews_router)
 app.include_router(evaluation_router)
 app.include_router(ratings_router)
 app.include_router(evaluation_report_router)
+app.include_router(insights_router)
 register_incident_handlers(app)
 register_review_handlers(app)

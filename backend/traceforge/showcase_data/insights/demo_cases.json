@@ -1,0 +1,263 @@
+[
+ {
+  "case_id": "tfa4-001",
+  "incident_id": "d0b62be4-99ce-5e1a-9307-eb9afe7befc6",
+  "why": "verified application-code fix",
+  "service": "shop_api",
+  "title": "On the order summary, the per-piece figure for an order of several pieces of one product equals the whole order amount i",
+  "incident_text": "On the order summary, the per-piece figure for an order of several pieces of one product equals the whole order amount instead of the product's own figure.",
+  "logs": "",
+  "stack_trace": "",
+  "difficulty": "medium",
+  "challenge_tags": [
+   "decoy_function",
+   "identifier_overlap",
+   "similar_symptom_pair"
+  ],
+  "fault_family": "average_over_lines",
+  "recorded": true,
+  "run": {
+   "condition": "G1",
+   "provider": "baseten",
+   "model": "zai-org/GLM-5.3-Flash",
+   "started_at": "2026-12-05T09:11:56.841668+00:00",
+   "tokens_in": 6728,
+   "tokens_out": 536,
+   "latency_ms": 48858
+  },
+  "outcome": "TEST_VERIFIED_IN_LAB",
+  "diagnosis_class": "application_code",
+  "ground_truth": {
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/shop_api/app/orders.py"
+   ],
+   "gold_symbols": [
+    "lab/shop_api/app/orders.py::order_average_price"
+   ],
+   "gold_config_keys": [],
+   "dependency_path": [
+    "GET /orders/{id}/total",
+    "get_order_total",
+    "order_average_price"
+   ],
+   "distance": 1
+  }
+ },
+ {
+  "case_id": "tfa4-033",
+  "incident_id": "f109c9e5-390d-5bc6-bbe8-f4b9f06176c8",
+  "why": "patch rejected by validation (visible tests failed)",
+  "service": "shop_api",
+  "title": "New orders fail with 'order queue unavailable' while the health page shows the broker as ok.",
+  "incident_text": "New orders fail with 'order queue unavailable' while the health page shows the broker as ok.",
+  "logs": "",
+  "stack_trace": "",
+  "difficulty": "medium",
+  "challenge_tags": [
+   "misleading_semantic",
+   "semantic_similarity",
+   "test_link_toward",
+   "vocabulary_mismatch"
+  ],
+  "fault_family": "broker_probe_without_ping",
+  "recorded": true,
+  "run": {
+   "condition": "G1",
+   "provider": "baseten",
+   "model": "zai-org/GLM-5.3-Flash",
+   "started_at": "2026-12-05T09:41:36.510043+00:00",
+   "tokens_in": 15249,
+   "tokens_out": 1227,
+   "latency_ms": 124657
+  },
+  "outcome": "REJECTED",
+  "diagnosis_class": "application_code",
+  "ground_truth": {
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/shop_api/app/health.py"
+   ],
+   "gold_symbols": [
+    "lab/shop_api/app/health.py::check_redis"
+   ],
+   "gold_config_keys": [],
+   "dependency_path": [
+    "GET /health",
+    "health_check",
+    "check_redis"
+   ],
+   "distance": 1
+  }
+ },
+ {
+  "case_id": "tfa4-076",
+  "incident_id": "a170fd51-59b9-5afe-9de7-0a02cd219867",
+  "why": "verified configuration fix",
+  "service": "shop_api",
+  "title": "Without a broker port set explicitly, the shop answers 503 to every order: the connection to the broker is refused, but ",
+  "incident_text": "Without a broker port set explicitly, the shop answers 503 to every order: the connection to the broker is refused, but redis-cli on the same machine connects fine.",
+  "logs": "ERROR app.orders order 1 confirmation enqueue failed\nredis.exceptions.ConnectionError: Error 111 connecting to localhost:6739. Connection refused.",
+  "stack_trace": "",
+  "difficulty": "medium",
+  "challenge_tags": [
+   "config_precedence",
+   "test_link_toward",
+   "combined_clues",
+   "identifier_overlap"
+  ],
+  "fault_family": "broker_port_default",
+  "recorded": true,
+  "run": {
+   "condition": "G1",
+   "provider": "baseten",
+   "model": "zai-org/GLM-5.3-Flash",
+   "started_at": "2026-12-05T09:58:51.668319+00:00",
+   "tokens_in": 6451,
+   "tokens_out": 389,
+   "latency_ms": 79217
+  },
+  "outcome": "TEST_VERIFIED_IN_LAB",
+  "diagnosis_class": "configuration",
+  "ground_truth": {
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/shop_api/app/settings.py"
+   ],
+   "gold_symbols": [
+    "lab/shop_api/app/settings.py::Settings.redis_port"
+   ],
+   "gold_config_keys": [
+    "shop_api.REDIS_PORT"
+   ],
+   "dependency_path": [
+    "POST /orders",
+    "enqueue_confirmation",
+    "get_client",
+    "Settings.redis_port"
+   ],
+   "distance": 3
+  }
+ },
+ {
+  "case_id": "tfa4-086",
+  "incident_id": "b4fb5690-7662-5f2e-8939-3cf14be9e1e7",
+  "why": "verified configuration fix",
+  "service": "worker",
+  "title": "Every confirmation goes straight to the failed list with the reason 'AssertionError: unreachable', even for orders that ",
+  "incident_text": "Every confirmation goes straight to the failed list with the reason 'AssertionError: unreachable', even for orders that exist and are fine.",
+  "logs": "ERROR worker.queue job job-24 failed after -1 retries: unreachable",
+  "stack_trace": "",
+  "difficulty": "hard",
+  "challenge_tags": [
+   "generic_error",
+   "misleading_semantic",
+   "identifier_overlap"
+  ],
+  "fault_family": "retry_count_negative",
+  "recorded": true,
+  "run": {
+   "condition": "G1",
+   "provider": "baseten",
+   "model": "zai-org/GLM-5.3-Flash",
+   "started_at": "2026-12-05T10:01:43.352366+00:00",
+   "tokens_in": 6898,
+   "tokens_out": 412,
+   "latency_ms": 63609
+  },
+  "outcome": "TEST_VERIFIED_IN_LAB",
+  "diagnosis_class": "configuration",
+  "ground_truth": {
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/worker/settings.py"
+   ],
+   "gold_symbols": [
+    "lab/worker/settings.py::WorkerSettings.max_retries"
+   ],
+   "gold_config_keys": [
+    "worker.MAX_RETRIES"
+   ],
+   "dependency_path": [
+    "worker loop",
+    "consume_once",
+    "with_backoff",
+    "WorkerSettings.max_retries"
+   ],
+   "distance": 3
+  }
+ },
+ {
+  "case_id": "tfa4-147",
+  "incident_id": "1d169698-6b9a-5116-b1b4-16e2b20ba585",
+  "why": "control: runtime dependency, no patch proposed",
+  "service": "shop_api",
+  "title": "Customers get 'order queue unavailable' at checkout",
+  "incident_text": "Customers get 'order queue unavailable' at checkout. Product pages load normally.",
+  "logs": "ERROR app.orders order 7 confirmation enqueue failed\nredis.exceptions.ConnectionError: Error 111 connecting to lab_redis:6379. Connection refused.",
+  "stack_trace": "",
+  "difficulty": "hard",
+  "challenge_tags": [
+   "generic_error",
+   "graph_leads_to_cause"
+  ],
+  "fault_family": "rt_broker_stopped",
+  "recorded": true,
+  "run": {
+   "condition": "G1",
+   "provider": "baseten",
+   "model": "zai-org/GLM-5.3-Flash",
+   "started_at": "2026-12-05T10:24:58.762796+00:00",
+   "tokens_in": 9657,
+   "tokens_out": 450,
+   "latency_ms": 70969
+  },
+  "outcome": null,
+  "diagnosis_class": "runtime_dependency",
+  "ground_truth": {
+   "cause_class": "runtime_dependency",
+   "gold_files": [],
+   "gold_symbols": [],
+   "gold_config_keys": [],
+   "dependency_path": [],
+   "distance": null
+  }
+ },
+ {
+  "case_id": "tfa4-160",
+  "incident_id": "cd645c0f-0342-5a0e-a454-0ea1525a42d5",
+  "why": "control: insufficient evidence, the agent abstained",
+  "service": "shop_api",
+  "title": "A customer with a 49.99 basket complains they were charged delivery although 'shipping is free on orders over 50'.",
+  "incident_text": "A customer with a 49.99 basket complains they were charged delivery although 'shipping is free on orders over 50'.",
+  "logs": "INFO app.orders quote for order 61 total 63.47",
+  "stack_trace": "",
+  "difficulty": "hard",
+  "challenge_tags": [
+   "insufficient_evidence",
+   "misleading_semantic",
+   "config_precedence"
+  ],
+  "fault_family": "abs_shipping_charged",
+  "recorded": true,
+  "run": {
+   "condition": "G1",
+   "provider": "baseten",
+   "model": "zai-org/GLM-5.3-Flash",
+   "started_at": "2026-12-05T10:31:24.202909+00:00",
+   "tokens_in": 4764,
+   "tokens_out": 497,
+   "latency_ms": 50296
+  },
+  "outcome": null,
+  "diagnosis_class": "insufficient_evidence",
+  "ground_truth": {
+   "cause_class": "insufficient_evidence",
+   "gold_files": [],
+   "gold_symbols": [],
+   "gold_config_keys": [],
+   "dependency_path": [],
+   "distance": null
+  }
+ }
+]

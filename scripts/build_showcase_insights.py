@@ -1,0 +1,172 @@
+# ruff: noqa: E501
+"""Build the read-only insight snapshots the UI shows (no model calls, no network).
+
+Writes backend/traceforge/showcase_data/insights/{experiments,repository,demo_cases}.json from
+committed result files, the frozen manifest, the showcase fixtures and the real code graph of lab/.
+Every number is copied from a cited file; nothing is computed that the source files do not hold,
+except file-level aggregation of graph edges and line counts.
+
+  backend/.venv/Scripts/python.exe scripts/build_showcase_insights.py
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+import uuid
+from collections import defaultdict
+from datetime import UTC, datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "backend"))
+OUT = ROOT / "backend/traceforge/showcase_data/insights"
+FIX = ROOT / "backend/traceforge/showcase_data"
+
+
+def jl(p: str):
+    return json.loads((ROOT / p).read_text(encoding="utf-8"))
+
+
+def frac(s: str) -> dict:
+    a, b = (int(x) for x in s.split("/"))
+    return {"n": a, "of": b, "rate": round(a / b, 3) if b else None}
+
+
+def experiments() -> dict:
+    cmp_ = jl("results/a4_ledger/revised/comparison.json")
+    cost = jl("results/d4/cost_latency.json")
+    ret = jl("results/a4_retrieval/v1.1/summary.json")
+    abl = jl("results/a4_retrieval/v1.1/component_ablation_single.json")
+    tax = jl("results/a4_ledger/failure_analysis/baseten_g1/taxonomy.json")
+    labels = {"G1": "Graph + Feedback", "G0": "Graph, no feedback", "L1": "No graph, feedback", "L0": "No graph, no feedback",
+              "G1+cfg": "G1 + retrieved-config grounding", "G1-anchors": "G1 without semantic anchors"}
+    conds = []
+    for k, v in cmp_["conditions"].items():
+        c = v["controls_and_edge_correct"]
+        conds.append({"id": k, "label": labels.get(k, k), "cases": v["cases"],
+                      "verified": frac(v["verified_repair_ordinary"]), "diagnosis": frac(v["diagnosis_correct_ordinary"]),
+                      "recall10": frac(v["retrieval_R@10_ordinary"]), "mrr": v["retrieval_MRR_ordinary"],
+                      "abstained": v["abstained_ordinary"], "controls": None if c == "0/0" else frac(c),
+                      "by_control": v.get("by_category_correct"), "tokens_in": v["tokens_in"], "tokens_out": v["tokens_out"], "requests": v["requests"]})  # fmt: skip
+    paired = [{"comparison": k, **v} for k, v in cmp_["paired_verified_repair"].items()]
+    retrieval = []
+    for key, r in ret["runs"].items():
+        m, cond = key.split("|")
+        a = r["all"]
+        retrieval.append({"method": m, "condition": cond, "r1": round(a["recall_any@1"]["mean"], 3), "r5": round(a["recall_any@5"]["mean"], 3),
+                          "r10": round(a["recall_any@10"]["mean"], 3), "r10_ci": [round(x, 3) for x in a["recall_any@10"]["ci95"]],
+                          "mrr": round(a["mrr"]["mean"], 3)})  # fmt: skip
+    ablations = [{"arm": k, **v} for k, v in abl.items() if "|" in k]
+    rq = cost["requests"]
+    return {
+        "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        "sources": ["results/a4_ledger/revised/comparison.json", "results/d4/cost_latency.json", "results/a4_retrieval/v1.1/summary.json",
+                    "results/a4_retrieval/v1.1/component_ablation_single.json", "results/a4_ledger/failure_analysis/baseten_g1/taxonomy.json"],
+        "model": "zai-org/GLM-5.3-Flash (Baseten), temperature 0", "dataset": "TF-A4 v1.1 test: 106 repairable faults + 26 control/edge cases",
+        "conditions": conds, "paired": paired, "interaction": cmp_["interaction_(G1-G0)-(L1-L0)"],
+        "config_cases": cmp_["config_cases_G1_vs_G1+cfg"], "replicates": cmp_["replicates"], "robustness": cmp_["robustness"],
+        "retrieval": retrieval, "ablations": ablations,
+        "taxonomy": {"categories": tax["categories"], "funnel": tax["funnel_ordinary"], "strata": tax["verified_by_stratum"]},
+        "cost": {"requests": rq["total"], "failure_rate": rq["failure_rate"], "p50_s": rq["latency_s_p50"], "p95_s": rq["latency_s_p95"],
+                 "total_usd": rq["cost_usd_total_list_price"], "per_request_usd": rq["cost_usd_per_request_mean"], "fallback": rq["fallback_provider_used"]},
+        "limitations": ["Human evaluation (independent raters) was not conducted.",
+                        "End-to-end differences between G1, G0, L1 and L0 are not statistically significant (exact McNemar p >= 0.22).",
+                        "Replicates cover G1 only (3 runs x 20 cases).",
+                        "All faults are injected into three lab services; one model was evaluated.",
+                        "Retrieved-config grounding raised repairs but lowered control accuracy; it is not the default."],
+    }  # fmt: skip
+
+
+def repository() -> dict:
+    from traceforge.codeintel import build_graph
+
+    lab = ROOT / "lab"
+    g = build_graph(lab, base_sha="snapshot", cache_dir=None)
+    nx = g.nx
+    files: dict[str, dict] = {}
+    for p in sorted(lab.rglob("*")):
+        if p.is_file() and "__pycache__" not in p.parts and ".pytest_cache" not in p.parts and p.suffix in {".py", ".toml", ".yaml", ".yml", ".example", ".ini", ".cfg", ".md", ".txt", ".json"}:
+            rel = p.relative_to(ROOT).as_posix()
+            files[rel] = {"path": rel, "lines": len(p.read_text(encoding="utf-8", errors="replace").splitlines()), "symbols": [],
+                          "in_graph": False}  # fmt: skip
+    node_file = {}
+    for nid, d in nx.nodes(data=True):
+        path = d.get("path")
+        if not path:
+            continue
+        rel = f"lab/{path}"
+        node_file[nid] = rel
+        f = files.get(rel)
+        if f is None:
+            continue
+        f["in_graph"] = True
+        if d.get("kind") in {"function", "class", "method", "settings_field", "config_key", "test"}:
+            f["symbols"].append({"id": nid, "kind": d["kind"], "name": d.get("name") or nid.split("::")[-1], "start": d.get("start"), "end": d.get("end")})
+    agg: dict[tuple[str, str], dict] = defaultdict(lambda: defaultdict(int))
+    sym_edges = []
+    for u, v, d in nx.edges(data=True):
+        if d.get("reverse") or d["type"] in {"defined_in"}:
+            continue
+        fu, fv = node_file.get(u), node_file.get(v)
+        if fu and fv and fu != fv:
+            agg[(fu, fv)][d["type"]] += 1
+        if d["type"] in {"calls", "reads_config", "declares_config", "tests_covers"}:
+            sym_edges.append({"from": u, "to": v, "type": d["type"], "provenance": d.get("provenance")})
+    for f in files.values():
+        f["symbols"].sort(key=lambda s: (s["start"] or 0))
+    try:
+        measured = jl("results/d4/incremental_index.json")
+    except FileNotFoundError:
+        measured = None
+    live = ROOT / "runs/bench_repos/embed_index/live"
+    active = sorted(live.glob("*/*/ACTIVE.json"))
+    idx = None
+    if active:
+        a = json.loads(active[-1].read_text(encoding="utf-8"))
+        man = json.loads((active[-1].parent / "manifests" / Path(a["manifest"]).name).read_text(encoding="utf-8")) if a.get("manifest") else {}
+        idx = {"model": active[-1].parent.parent.name, "dims": int(active[-1].parent.name), "chunks": len(man.get("chunks", [])),
+               "indexed_at": datetime.fromtimestamp(active[-1].stat().st_mtime, UTC).isoformat(timespec="seconds"), "commit": a.get("commit")}  # fmt: skip
+    toml = [p for p in files if p.endswith(".toml")]
+    return {
+        "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        "repository": "lab services (shop_api, billing, worker) used by TF-A4",
+        "services": sorted({p.split("/")[1] for p in files if p.count("/") >= 2}),
+        "graph_stats": {"nodes": nx.number_of_nodes(), "edges": sum(1 for *_, d in nx.edges(data=True) if not d.get("reverse")),
+                        "python_files": g.stats["python_files"], "build_s": round(g.stats["total_seconds"], 3)},
+        "files": list(files.values()),
+        "file_edges": [{"from": a, "to": b, "types": dict(t)} for (a, b), t in sorted(agg.items())],
+        "symbol_edges": sym_edges,
+        "index": {"live": idx, "measured_incremental": measured,
+                  "not_indexed": {"toml_files": toml, "note": "The code graph scans Python, Compose and .env files; TOML config files are not parsed into graph nodes."}},
+    }  # fmt: skip
+
+
+def demo_cases() -> list[dict]:
+    man = {c["case_id"]: c for c in jl("datasets/manifests/tf-a4-v1.1.json")}
+    out = []
+    for f in sorted(FIX.glob("tfa4-*.json")):
+        fx = json.loads(f.read_text(encoding="utf-8"))
+        c = man[fx["case_id"]]
+        key = f"traceforge-showcase/{fx['case_id']}/{fx['source_tag']}"
+        d = fx.get("diagnosis") or {}
+        out.append({
+            "case_id": fx["case_id"], "incident_id": str(uuid.uuid5(uuid.NAMESPACE_URL, key)), "why": fx["why"],
+            "service": c["service"], "title": c["incident_text"].split(". ")[0][:120], "incident_text": c["incident_text"],
+            "logs": (c.get("logs") or [])[:6] if isinstance(c.get("logs"), list) else c.get("logs"),
+            "stack_trace": c.get("stack_trace") or "", "difficulty": c.get("difficulty"), "challenge_tags": c.get("challenge_tags", []),
+            "fault_family": c.get("fault_family"), "recorded": True, "run": {k: fx["run"].get(k) for k in ("condition", "provider", "model", "started_at", "tokens_in", "tokens_out", "latency_ms")},
+            "outcome": (fx.get("repair") or {}).get("outcome"), "diagnosis_class": d.get("cause_class"),
+            "ground_truth": {"cause_class": c["cause_class"], "gold_files": c["gold_files"],
+                             "gold_symbols": [f"{s['path']}::{s['qualname']}" for s in c.get("gold_symbols", [])],
+                             "gold_config_keys": c.get("gold_config_keys", []), "dependency_path": c.get("dependency_path") or [],
+                             "distance": c.get("distance")},
+        })  # fmt: skip
+    return out
+
+
+if __name__ == "__main__":
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name, fn in (("experiments", experiments), ("repository", repository), ("demo_cases", demo_cases)):
+        (OUT / f"{name}.json").write_text(json.dumps(fn(), indent=1), encoding="utf-8")
+        print("wrote", OUT / f"{name}.json")

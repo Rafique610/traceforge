@@ -19,6 +19,7 @@ const GROUPS: { label: string; items: NavItem[] }[] = [
       { href: '#/', label: 'Dashboard', icon: 'home', active: (r) => r.name === 'dashboard' },
       { href: '#/incidents/new', label: 'New Investigation', icon: 'play', active: (r) => r.name === 'new' },
       { href: '#/incidents', label: 'Investigations', icon: 'history', active: (r) => r.name === 'list' || r.name === 'detail' },
+      { href: '#/demo', label: 'Guided Demo', icon: 'target', active: (r) => r.name === 'demo' },
     ],
   },
   {
@@ -31,7 +32,7 @@ const GROUPS: { label: string; items: NavItem[] }[] = [
         icon: 'chart',
         active: (r) => r.name === 'eval-list' || r.name === 'eval-detail' || r.name === 'eval-compare',
       },
-      { href: '#/deployments', label: 'Deployments', icon: 'cloud', active: (r) => r.name === 'deployments' },
+      { href: '#/deployments', label: 'Deployments & System', icon: 'cloud', active: (r) => r.name === 'deployments' },
       { href: '#/settings', label: 'Settings', icon: 'settings', active: (r) => r.name === 'settings' },
     ],
   },
@@ -57,7 +58,9 @@ export function breadcrumbs(r: Route): { label: string; href?: string }[] {
     case 'repository':
       return [home, { label: 'Repository' }]
     case 'deployments':
-      return [home, { label: 'Deployments' }]
+      return [home, { label: 'Deployments & System' }]
+    case 'demo':
+      return r.caseId ? [home, { label: 'Guided Demo', href: '#/demo' }, { label: r.caseId }] : [home, { label: 'Guided Demo' }]
     case 'settings':
       return [home, { label: 'Settings' }]
     default:

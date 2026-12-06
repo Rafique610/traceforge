@@ -11,6 +11,7 @@ export type Route =
   | { name: 'repository' }
   | { name: 'deployments' }
   | { name: 'settings' }
+  | { name: 'demo'; caseId: string | null; step: number }
   | { name: 'not-found' }
 
 export function parseHash(hash: string): Route {
@@ -22,6 +23,11 @@ export function parseHash(hash: string): Route {
   if (path === '/repository') return { name: 'repository' }
   if (path === '/deployments') return { name: 'deployments' }
   if (path === '/settings') return { name: 'settings' }
+  const d = /^\/demo(?:\/([^/]+))?$/.exec(path)
+  if (d) {
+    const step = Number(new URLSearchParams(hash.split('?')[1] ?? '').get('step') ?? 0)
+    return { name: 'demo', caseId: d[1] ? decodeURIComponent(d[1]) : null, step: Number.isFinite(step) ? step : 0 }
+  }
   if (path === '/evaluation/compare') {
     const q = new URLSearchParams(hash.split('?')[1] ?? '')
     return { name: 'eval-compare', runs: (q.get('runs') ?? '').split(',').filter(Boolean) }

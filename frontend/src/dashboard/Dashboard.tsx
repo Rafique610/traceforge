@@ -1,309 +1,265 @@
-import { useCallback, useEffect, useState } from 'react'
-import { completeness } from '../evaluation/format'
 import { useHealth } from '../health/HealthBadge'
-import { apiGet, errorMessage } from '../shared/api'
-import { incidentHref, runHref } from '../shared/router'
+import { EVENT_TEXT } from '../incidents/parts'
+import { useApi, type Experiments, type Repository, type SystemInfo } from '../insights/data'
+import { shortId } from '../shared/format'
+import { incidentHref } from '../shared/router'
 import { StateBadge } from '../shared/StateBadge'
-import { ALL_STATES, type Incident, type IncidentPage, type IncidentState, type Report, type RunSummary } from '../shared/types'
-import { Empty, ErrorBox, Loading, PageHeader, Skeleton, Time } from '../shared/ui'
+import type { IncidentPage } from '../shared/types'
+import { Empty, ErrorBox, Icon, Loading, Pill, Time, type IconName } from '../shared/ui'
 
-interface Counts {
-  total: number
-  byState: Record<IncidentState, number>
-  recent: Incident[]
-}
+const BENCH = ['G1', 'G0', 'L1', 'L0']
 
-interface ModelInfo {
-  source: string
-  href: string
-  rows: [string, string][]
-}
-
-/** Counts come from real totals: one `GET /incidents?state=X&limit=1` per state (no backend aggregate exists). */
-async function loadCounts(): Promise<Counts> {
-  const [recent, ...per] = await Promise.all([
-    apiGet<IncidentPage>('/incidents?limit=8&offset=0'),
-    ...ALL_STATES.map((s) => apiGet<IncidentPage>(`/incidents?state=${s}&limit=1`)),
-  ])
-  const byState = {} as Record<IncidentState, number>
-  ALL_STATES.forEach((s, i) => (byState[s] = per[i].total))
-  return { total: recent.total, byState, recent: recent.items }
-}
-
-function modelFromRun(r: RunSummary): ModelInfo {
-  return {
-    source: `Latest evaluation run ${r.run_id}`,
-    href: runHref(r.run_id),
-    rows: [
-      ['Model', r.meta.model_id],
-      ['Provider', r.meta.provider],
-      ['Condition', `${r.meta.condition} (${r.meta.condition_alias})`],
-      ['Temperature', String(r.meta.temperature)],
-    ],
-  }
-}
-
-async function modelFromReports(items: Incident[]): Promise<ModelInfo | null> {
-  const reports = await Promise.all(
-    items.slice(0, 5).map((i) => apiGet<Report>(`/incidents/${i.id}/report`).then((r) => ({ i, r }), () => null)),
-  )
-  for (const x of reports) {
-    const u = x?.r.model_usage
-    if (!x || !u) continue
-    const pick = (k: string): [string, string][] => (u[k] != null ? [[k, String(u[k])]] : [])
-    return {
-      source: `Diagnosis report of incident ${x.i.id.slice(0, 8)}`,
-      href: incidentHref(x.i.id),
-      rows: [...pick('model'), ...pick('provider'), ...pick('tokens_in'), ...pick('tokens_out'), ...pick('latency_ms')].map(
-        ([k, v]) => [k.replace(/_/g, ' '), v] as [string, string],
-      ),
-    }
-  }
-  return null
-}
-
-export function StateBars({ byState }: { byState: Record<IncidentState, number> }) {
-  const rows = ALL_STATES.filter((s) => byState[s] > 0)
-  const max = Math.max(1, ...rows.map((s) => byState[s]))
-  if (rows.length === 0) return <Empty title="No incidents yet" compact />
-  const cls = (s: IncidentState) =>
-    s === 'REVIEW_PENDING' ? 'pending' : s === 'VERIFIED' || s === 'REVIEWED' || s === 'CLOSED' ? 'good' : s === 'UNVERIFIED' || s === 'INCONCLUSIVE' ? 'attn' : ''
-  return (
-    <div className="bars" role="list" aria-label="Incidents by state">
-      {rows.map((s) => (
-        <div className="bar-row" role="listitem" key={s}>
-          <a className="bar-name" href={`#/incidents?state=${s}`} title={`Show ${s} incidents`}>
-            {s.replace(/_/g, ' ')}
-          </a>
-          <svg viewBox="0 0 100 12" preserveAspectRatio="none" role="img" aria-label={`${s}: ${byState[s]} of ${max} max`}>
-            <rect className="bar-bg" x="0" y="0" width="100" height="12" rx="3" />
-            <rect className={`bar-fill ${cls(s)}`} x="0" y="0" width={Math.max(2, (byState[s] / max) * 100)} height="12" rx="3" />
-          </svg>
-          <span className="count">{byState[s]}</span>
-        </div>
-      ))}
-    </div>
-  )
-}
-
+/** Workspace home. Every number is read from the API: /insights/system (live DB counts and the audit
+ *  trail), /incidents, and the committed D4 result snapshot (/insights/experiments). */
 export function Dashboard() {
-  const [counts, setCounts] = useState<Counts | null>(null)
-  const [error, setError] = useState<string | null>(null)
-  const [runs, setRuns] = useState<RunSummary[] | null>(null)
-  const [runsError, setRunsError] = useState<string | null>(null)
-  const [model, setModel] = useState<ModelInfo | null | undefined>(undefined)
-  const [reloadKey, setReloadKey] = useState(0)
-  const { state: health, health: healthBody } = useHealth()
+  const sys = useApi<SystemInfo>('/insights/system')
+  const recent = useApi<IncidentPage>('/incidents?limit=6&offset=0')
+  const exp = useApi<Experiments>('/insights/experiments')
+  const repo = useApi<Repository>('/insights/repository')
+  const { state: health, health: hb } = useHealth()
 
-  const load = useCallback(() => setReloadKey((k) => k + 1), [])
-
-  useEffect(() => {
-    let cancelled = false
-    setError(null)
-    setCounts(null)
-    loadCounts()
-      .then((c) => !cancelled && setCounts(c))
-      .catch((e) => !cancelled && setError(errorMessage(e)))
-    setRunsError(null)
-    setRuns(null)
-    apiGet<RunSummary[]>('/evaluation/runs')
-      .then((r) => !cancelled && setRuns(r))
-      .catch((e) => !cancelled && setRunsError(errorMessage(e)))
-    return () => {
-      cancelled = true
-    }
-  }, [reloadKey])
-
-  // Model info: latest run meta if any run exists; otherwise the newest report that recorded model_usage.
-  useEffect(() => {
-    if (!counts || runs === null) return
-    let cancelled = false
-    if (runs.length > 0) setModel(modelFromRun(runs[0]))
-    else
-      modelFromReports(counts.recent).then((m) => {
-        if (!cancelled) setModel(m)
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [counts, runs])
-
-  const pending = counts?.byState.REVIEW_PENDING ?? 0
-  const verified = counts?.byState.VERIFIED ?? 0
-  const other = counts ? counts.total - pending - verified : 0
-  const pct = (n: number, d: number) => (d > 0 ? `${((n / d) * 100).toFixed(0)}%` : '—')
-  const abstained = counts?.byState.INCONCLUSIVE ?? 0
-  const latest = runs && runs.length > 0 ? runs[0] : null
-  const labVerified = latest ? (latest.outcome_counts.TEST_VERIFIED_IN_LAB ?? 0) : 0
+  const s = sys.data
+  const g1 = exp.data?.conditions.find((c) => c.id === 'G1')
+  const verifiedEver = s?.incidents_ever_reached?.VERIFIED ?? 0
 
   return (
     <>
-      <PageHeader
-        title="Dashboard"
-        sub="Live counts from the TraceForge API. Nothing here is estimated."
-        actions={
-          <a className="btn btn-primary" href="#/incidents/new">
-            New investigation
-          </a>
-        }
-      />
-      {error && <ErrorBox onRetry={load}>Could not load incident counts: {error}</ErrorBox>}
-
-      <div className="kpis">
-        <Kpi label="Total incidents" value={counts?.total} href="#/incidents" note="all states" loading={!counts && !error} />
-        <Kpi label="Awaiting review" value={counts ? pending : undefined} href="#/incidents?state=REVIEW_PENDING" note="state REVIEW_PENDING" loading={!counts && !error} />
-        <Kpi label="Verified" value={counts ? verified : undefined} href="#/incidents?state=VERIFIED" note="state VERIFIED" loading={!counts && !error} />
-        <Kpi label="Other states" value={counts ? other : undefined} note="in progress, inconclusive, unverified, reviewed, closed" loading={!counts && !error} />
-      </div>
-      {counts && (
-        <div className="rates" aria-label="Outcome rates">
-          <span>
-            <strong>{pct(abstained, counts.total)}</strong> abstained <span className="muted">({abstained} of {counts.total} incidents in state INCONCLUSIVE)</span>
-          </span>
-          {latest && (
-            <span>
-              <strong>{pct(labVerified, latest.n_records)}</strong> verified in lab{' '}
-              <span className="muted">
-                ({labVerified} of {latest.n_records} records, run <a href={runHref(latest.run_id)}>{latest.run_id}</a>)
-              </span>
-            </span>
-          )}
+      <div className="pg-hero">
+        <div className="titles">
+          <h1>Welcome back</h1>
+          <div className="sub">
+            {s?.showcase
+              ? 'Read-only showcase: recorded investigations from the D4 evaluation. No model calls are made here.'
+              : 'Incident → evidence → diagnosis → patch → sandbox tests → engineer review.'}
+          </div>
         </div>
+        <a className="btn btn-primary" href="#/demo">
+          <Icon name="play" /> Start Guided Demo
+        </a>
+      </div>
+
+      {sys.error && (
+        <ErrorBox onRetry={sys.reload}>Could not load incident counts: {sys.error}</ErrorBox>
       )}
+      <div className="pg-kpis">
+        <Kpi id="total" icon="history" label="Total investigations" href="#/incidents" value={s?.incidents_total} note="Stored in this deployment" />
+        <Kpi
+          id="queue"
+          icon="shield"
+          label="Review queue"
+          href="#/incidents?state=REVIEW_PENDING"
+          value={s?.incidents_by_state.REVIEW_PENDING ?? (s ? 0 : undefined)}
+          note="Awaiting a hash-bound engineer decision"
+        />
+        <Kpi
+          id="verified"
+          icon="check-circle"
+          label="Sandbox-verified patches"
+          value={s ? verifiedEver : undefined}
+          note={s ? `of ${s.incidents_total} reached VERIFIED (audit trail)` : ''}
+        />
+        <Kpi
+          id="bench"
+          icon="trophy"
+          label="D4 benchmark (G1)"
+          href="#/evaluation"
+          value={g1 ? `${g1.verified.n}/${g1.verified.of}` : undefined}
+          note="Verified repairs, held-out test set"
+        />
+      </div>
 
-      <div className="grid-2">
-        <section className="card" aria-labelledby="d-recent">
-          <header>
-            <h2 id="d-recent">Recent incidents</h2>
-            <a href="#/incidents">View all</a>
-          </header>
-          {!counts && !error && <Loading label="Loading recent incidents…" />}
-          {counts && counts.recent.length === 0 && (
-            <Empty title="No incidents yet">
-              <a href="#/incidents/new">Create the first one</a>
-            </Empty>
-          )}
-          {counts && counts.recent.length > 0 && (
-            <ul className="list-rows">
-              {counts.recent.map((i) => (
-                <li key={i.id}>
-                  <div className="grow">
-                    <a href={incidentHref(i.id)}>{i.symptom ?? i.id}</a>
-                    <span className="cell-sub">
-                      {i.service ?? 'no service'} · <span className="mono">{i.id.slice(0, 8)}</span> · <Time iso={i.created_at} />
-                    </span>
-                  </div>
-                  <StateBadge state={i.state} />
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-
-        <div>
-          <section className="card" aria-labelledby="d-states">
+      <div className="pg-grid">
+        <div className="pg-col">
+          <section className="card" aria-labelledby="d-recent">
             <header>
-              <h2 id="d-states">Incidents by state</h2>
+              <h2 id="d-recent">Recent investigations</h2>
+              <a className="link-sm" href="#/incidents">
+                View all →
+              </a>
             </header>
-            {counts ? <StateBars byState={counts.byState} /> : <Loading label="Loading state counts…" lines={5} />}
+            {recent.error && (
+              <div className="pad">
+                <ErrorBox onRetry={recent.reload}>{recent.error}</ErrorBox>
+              </div>
+            )}
+            {!recent.data && !recent.error && <Loading label="Loading investigations…" lines={4} />}
+            {recent.data && recent.data.items.length === 0 && (
+              <Empty title="No investigations yet">
+                <p>
+                  <a href="#/incidents/new">Start one</a> or open the <a href="#/demo">guided demo</a>.
+                </p>
+              </Empty>
+            )}
+            {recent.data && recent.data.items.length > 0 && (
+              <ul className="pg-rows">
+                {recent.data.items.map((i) => (
+                  <li key={i.id}>
+                    <span className="id">{i.case_id ?? shortId(i.id)}</span>
+                    <a className="t" href={incidentHref(i.id)} title={i.symptom ?? undefined}>
+                      {firstLine(i.symptom) ?? <span className="muted">(no symptom)</span>}
+                    </a>
+                    <span className="muted hide-sm">{i.service ?? '—'}</span>
+                    <StateBadge state={i.state} />
+                    <span className="when">
+                      <Time iso={i.updated_at} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
+
+          <section className="card" aria-labelledby="d-exp">
+            <header>
+              <h2 id="d-exp">D4 evaluation: verified repair rate</h2>
+              <a className="link-sm" href="#/evaluation">
+                Open analytics →
+              </a>
+            </header>
+            {exp.error && <div className="pad"><ErrorBox onRetry={exp.reload}>{exp.error}</ErrorBox></div>}
+            {!exp.data && !exp.error && <Loading label="Loading results…" lines={4} />}
+            {exp.data && <BenchBars exp={exp.data} />}
+            {exp.data && (
+              <p className="muted" style={{ padding: '0 16px 14px', fontSize: 12.5, margin: 0 }}>
+                2×2 factorial on {exp.data.dataset}. Differences are not statistically significant (exact McNemar p ≥ 0.22); graph
+                retrieval raised Recall@10, but that did not translate into more repairs.
+              </p>
+            )}
+          </section>
+        </div>
+
+        <div className="pg-col">
           <section className="card" aria-labelledby="d-health">
             <header>
-              <h2 id="d-health">System</h2>
+              <h2 id="d-health">System health</h2>
+              {s && <Pill tone={s.showcase ? 'info' : 'accent'}>{s.showcase ? 'Read-only showcase' : s.env}</Pill>}
             </header>
-            <div className="pad" style={{ padding: 16 }}>
-              <dl className="kv">
-                <dt>API</dt>
-                <dd>
-                  <span className={`badge badge-${health}`}>{health === 'ok' ? 'ok' : health === 'loading' ? 'checking' : health}</span>
-                </dd>
-                <dt>Database</dt>
-                <dd>{healthBody ? healthBody.db : '—'}</dd>
-                <dt>Version</dt>
-                <dd>{healthBody ? healthBody.version : '—'}</dd>
-              </dl>
+            <div className="pg-health">
+              <span className={`mark ${health === 'ok' ? '' : health === 'loading' ? 'warn' : 'bad'}`}>
+                <Icon name={health === 'ok' ? 'check' : 'alert'} />
+              </span>
+              <span>
+                <strong>{health === 'ok' ? 'API and database up' : health === 'loading' ? 'Checking…' : `API ${health}`}</strong>
+                <span className="muted">{hb ? `version ${hb.version} · db ${hb.db}` : ''}</span>
+              </span>
+            </div>
+            <dl className="pg-kv">
+              <dt>Model calls</dt>
+              <dd>{s ? (s.model_calls_enabled ? `enabled (${s.llm_provider})` : 'disabled on this deployment') : '—'}</dd>
+              <dt>Retrieval</dt>
+              <dd>{s?.retrieval ?? '—'}</dd>
+              <dt>Embedding index</dt>
+              <dd>
+                {repo.data?.index.live
+                  ? `${repo.data.index.live.chunks} chunks · ${repo.data.index.live.model}, last built `
+                  : repo.data
+                    ? 'no live index recorded'
+                    : '—'}
+                {repo.data?.index.live && <Time iso={repo.data.index.live.indexed_at} />}
+              </dd>
+              <dt>Code graph</dt>
+              <dd>
+                {repo.data ? `${repo.data.graph_stats.nodes} nodes · ${repo.data.graph_stats.edges} edges · ${repo.data.graph_stats.python_files} Python files` : '—'}
+              </dd>
+            </dl>
+          </section>
+
+          <section className="card" aria-labelledby="d-act">
+            <header>
+              <h2 id="d-act">Latest state changes</h2>
+            </header>
+            {s && s.recent_events.length === 0 && <Empty title="No activity recorded" compact />}
+            {s && s.recent_events.length > 0 && (
+              <ul className="pg-feed">
+                {s.recent_events.map((e, k) => (
+                  <li key={k}>
+                    <span className={`dot ${e.to_state === 'UNVERIFIED' ? 'bad' : e.to_state === 'INCONCLUSIVE' ? 'warn' : ''}`} />
+                    <span>
+                      <a href={incidentHref(e.incident_id)}>{e.to_state ? (EVENT_TEXT[e.to_state] ?? e.to_state) : e.event_type.replace(/_/g, ' ')}</a>{' '}
+                      <span className="muted mono">{shortId(e.incident_id)}</span>
+                      <br />
+                      <span className="when">
+                        {e.actor} · <Time iso={e.created_at} />
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          <section className="card" aria-labelledby="d-quick">
+            <header>
+              <h2 id="d-quick">Quick actions</h2>
+            </header>
+            <div className="pg-quick">
+              <a href="#/demo">
+                <Icon name="play" /> Guided demo
+              </a>
+              <a href="#/incidents/new">
+                <Icon name="plus" /> New investigation
+              </a>
+              <a href="#/repository">
+                <Icon name="graph" /> Dependency graph
+              </a>
+              <a href="#/evaluation">
+                <Icon name="chart" /> Experiments
+              </a>
             </div>
           </section>
         </div>
-      </div>
-
-      <div className="grid-2e">
-        <section className="card" aria-labelledby="d-runs">
-          <header>
-            <h2 id="d-runs">Latest evaluation runs</h2>
-            <a href="#/evaluation">All runs</a>
-          </header>
-          {runsError && <div style={{ padding: 16 }}><ErrorBox onRetry={load}>Could not load runs: {runsError}</ErrorBox></div>}
-          {!runs && !runsError && <Loading label="Loading evaluation runs…" />}
-          {runs && runs.length === 0 && (
-            <Empty title="No evaluation runs yet">Runs appear here once the experiment runner has written results.</Empty>
-          )}
-          {runs && runs.length > 0 && (
-            <ul className="list-rows">
-              {runs.slice(0, 4).map((r) => (
-                <li key={r.run_id}>
-                  <div className="grow">
-                    <a href={runHref(r.run_id)}>{r.run_id}</a>
-                    <span className="cell-sub">
-                      {r.meta.condition} ({r.meta.condition_alias}) · {r.meta.provider}/{r.meta.model_id}
-                    </span>
-                  </div>
-                  <span className={`tag ${r.complete ? 'tag-ok' : 'tag-warn'}`}>{completeness(r)}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-
-        <section className="card" aria-labelledby="d-model">
-          <header>
-            <h2 id="d-model">Model information</h2>
-          </header>
-          {model === undefined && !error && (
-            <div style={{ padding: 16 }}>
-              <Skeleton lines={3} />
-            </div>
-          )}
-          {model === null && (
-            <Empty title="No model data recorded yet">
-              Shown from the latest evaluation run, or a diagnosis report that recorded model usage. Neither exists yet.
-            </Empty>
-          )}
-          {model && (
-            <div className="pad" style={{ padding: 16 }}>
-              <dl className="kv">
-                {model.rows.map(([k, v]) => (
-                  <div className="kvrow" key={k}>
-                    <dt>{k}</dt>
-                    <dd>{v}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="muted" style={{ marginTop: 12, marginBottom: 0 }}>
-                Source: <a href={model.href}>{model.source}</a>
-              </p>
-            </div>
-          )}
-        </section>
       </div>
     </>
   )
 }
 
-function Kpi({ label, value, note, href, loading }: { label: string; value?: number; note?: string; href?: string; loading?: boolean }) {
-  return (
-    <div className="kpi">
-      {href ? (
-        <a className="label" href={href}>
-          {label}
-        </a>
-      ) : (
-        <div className="label">{label}</div>
-      )}
-      <div className="value" data-testid={`kpi-${label.toLowerCase().replace(/\s+/g, '-')}`}>
-        {loading ? <div className="skeleton" style={{ height: 32, width: 56 }} /> : (value ?? '—')}
+function Kpi({ id, icon, label, value, note, href }: { id: string; icon: IconName; label: string; value: number | string | undefined; note: string; href?: string }) {
+  const body = (
+    <>
+      <div className="label">
+        <Icon name={icon} size={14} /> {label}
       </div>
-      {note && <div className="note">{note}</div>}
+      <div className="value">{value ?? '—'}</div>
+      <div className="note">{note}</div>
+    </>
+  )
+  return href ? (
+    <a className="pg-kpi" href={href} data-testid={`kpi-${id}`}>
+      {body}
+    </a>
+  ) : (
+    <div className="pg-kpi" data-testid={`kpi-${id}`}>
+      {body}
     </div>
   )
+}
+
+export function BenchBars({ exp }: { exp: Experiments }) {
+  const rows = BENCH.map((id) => exp.conditions.find((c) => c.id === id)).filter((c) => c != null)
+  const max = Math.max(0.01, ...rows.map((c) => c.verified.rate ?? 0))
+  return (
+    <>
+      <div className="pg-vbars" role="list" aria-label="Verified repair rate by condition">
+        {rows.map((c) => (
+          <div className="pg-vbar" role="listitem" key={c.id} title={`${c.label}: ${c.verified.n}/${c.verified.of}`}>
+            <span className="v">{((c.verified.rate ?? 0) * 100).toFixed(1)}%</span>
+            <span className={`b ${c.id === 'G1' ? 'primary' : ''}`} style={{ height: `${((c.verified.rate ?? 0) / max) * 100}%` }} />
+          </div>
+        ))}
+      </div>
+      <div className="pg-vbar-labels">
+        {rows.map((c) => (
+          <span key={c.id} title={c.label}>
+            {c.id} <span style={{ fontWeight: 400 }}>{c.verified.n}/{c.verified.of}</span>
+          </span>
+        ))}
+      </div>
+    </>
+  )
+}
+
+export const firstLine = (s: string | null | undefined): string | null => {
+  if (!s) return null
+  const t = s.trim().split('\n')[0]
+  return t.length > 140 ? `${t.slice(0, 137)}…` : t
 }

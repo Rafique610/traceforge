@@ -41,19 +41,19 @@ Fig. 1 shows the pipeline. Stages 1–4 are deterministic retrieval; stage 5 onw
 <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
 <g stroke="#333" fill="#fff" stroke-width="1.2">
 <rect x="5" y="40" width="100" height="56" rx="5" fill="#f2f2f2"/>
-<rect x="130" y="40" width="100" height="56" rx="5" fill="#e6eef7"/>
-<rect x="255" y="40" width="100" height="56" rx="5" fill="#e6eef7"/>
-<rect x="380" y="40" width="100" height="56" rx="5" fill="#e6eef7"/>
-<rect x="505" y="40" width="100" height="56" rx="5" fill="#e6eef7"/>
-<rect x="630" y="40" width="100" height="56" rx="5" fill="#fbeee0"/>
-<rect x="755" y="40" width="100" height="56" rx="5" fill="#fbeee0"/>
-<rect x="880" y="40" width="115" height="56" rx="5" fill="#e8f3e8"/>
+<rect x="130" y="40" width="100" height="56" rx="5" fill="#e6e6e6"/>
+<rect x="255" y="40" width="100" height="56" rx="5" fill="#e6e6e6"/>
+<rect x="380" y="40" width="100" height="56" rx="5" fill="#e6e6e6"/>
+<rect x="505" y="40" width="100" height="56" rx="5" fill="#e6e6e6"/>
+<rect x="630" y="40" width="100" height="56" rx="5" fill="#d4d4d4"/>
+<rect x="755" y="40" width="100" height="56" rx="5" fill="#d4d4d4"/>
+<rect x="880" y="40" width="115" height="56" rx="5" fill="#bfbfbf"/>
 </g>
 <g stroke="#333" stroke-width="1.2" marker-end="url(#ar)">
 <line x1="105" y1="68" x2="128" y2="68"/><line x1="230" y1="68" x2="253" y2="68"/><line x1="355" y1="68" x2="378" y2="68"/><line x1="480" y1="68" x2="503" y2="68"/><line x1="605" y1="68" x2="628" y2="68"/><line x1="730" y1="68" x2="753" y2="68"/><line x1="855" y1="68" x2="878" y2="68"/>
 </g>
-<path d="M805,96 C805,130 680,130 680,98" stroke="#a33" stroke-dasharray="4,3" fill="none" stroke-width="1.2" marker-end="url(#ar)"/>
-<text x="742" y="138" text-anchor="middle" font-size="11" fill="#a33">visible-test feedback (F1 only)</text>
+<path d="M805,96 C805,130 680,130 680,98" stroke="#000" stroke-dasharray="4,3" fill="none" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="742" y="138" text-anchor="middle" font-size="11" fill="#000">visible-test feedback (F1 only)</text>
 <g text-anchor="middle">
 <text x="55" y="64">Incident +</text><text x="55" y="80">evidence E</text>
 <text x="180" y="64">1 Semantic</text><text x="180" y="80">anchors</text>
@@ -70,7 +70,7 @@ Fig. 1 shows the pipeline. Stages 1–4 are deterministic retrieval; stage 5 onw
 <text x="937" y="25">Docker sandbox</text>
 </g>
 </svg>
-<figcaption>Fig. 1. TraceForge pipeline. Blue: deterministic retrieval stages 1–4; orange: model stages with deterministic validators; green: verification and human review. The dashed arrow is the test-feedback channel varied in the F1/F0 factor.</figcaption>
+<figcaption>Fig. 1. TraceForge pipeline. Light grey: deterministic retrieval stages 1–4; mid grey: model stages with deterministic validators; dark grey: verification and human review. The dashed arrow is the test-feedback channel varied in the F1/F0 factor.</figcaption>
 </figure>
 ```
 :::
@@ -271,7 +271,7 @@ Table: TABLE VII. G1 funnel over the 106 ordinary cases.
 
 **Controls.** Insufficient-evidence controls were handled well (9/10 abstained; 1 proposed an application-code fix), and all 3 access-boundary cases were correct. Runtime-dependency controls were weak (3/10): 5 abstained instead of naming the infrastructure cause and 2 were mis-attributed to application code. Missing-evidence cases were 1/3 correct (one configuration and one code diagnosis instead of abstention). The system is conservative: its errors on controls are mostly abstentions, not unsafe patches.
 
-**A targeted fix.** A `retrieved_config` diagnosis condition lets the validator accept a configuration key that appears in the retrieved effective configuration rather than only in the incident text. It was designed on the development split (verified configuration repairs 2/7 → 4/7) and then run once on the frozen test split (Table VIII). On the 46 configuration cases, correct diagnoses rise from 6 to 28, abstentions fall from 26 to 5 and verified repairs double from 8 to 17. Overall, verified repairs rise from 51 to 59 of 106 (McNemar p = 0.15, 16 vs 8 discordant). The cost is on controls: 11 of 26 correct instead of 16, because a key visible in the retrieved configuration now also grounds diagnoses on cases where the correct answer is to abstain or name a runtime dependency. The fix confirms the failure analysis, but its trade-off means it is not adopted as the default.
+**A targeted fix.** A `retrieved_config` diagnosis condition lets the validator accept a configuration key that appears in the retrieved effective configuration rather than only in the incident text. It was designed on the development split (verified configuration repairs 2/7 → 4/7) and then run once on the frozen test split (Table VIII). On the 46 configuration cases, correct diagnoses rise from 6 to 28, abstentions fall from 26 to 5 and verified repairs double from 8 to 17. Overall, verified repairs rise from 51 to 59 of 106 (McNemar p = 0.15, 16 vs 8 discordant). The cost is on controls: 11 of 26 correct instead of 16, because a key visible in the retrieved configuration now also grounds diagnoses on cases where the correct answer is to abstain or name a runtime dependency. The fix confirms the failure analysis, but its trade-off means it is not adopted as the default. A post-hoc pass over the G1+cfg failures found two further causes. Four correct-looking edits to TOML defaults were rejected by the scope rule, because the file declares the key without the service's environment prefix or as a table value; an opt-in `declared` scope rule now accepts such edits, but it has not been evaluated end to end. Three cases ended in `sandbox_error` and were not re-run, so G1+cfg may be understated by up to three repairs.
 
 ::: {.narrow}
 Table: TABLE VIII. Configuration cases (n = 46): original grounding vs `retrieved_config`.
@@ -312,7 +312,7 @@ Table: TABLE IX. Robustness and safety, 40 perturbed inputs (G1).
 
 TraceForge shows that anchoring retrieval in runtime evidence over a code/configuration graph clearly improves localisation: the hybrid retriever reaches R@10 0.745 against 0.566 for BM25, the graph alone accounts for 0.123 of it, and the evidence-anchored walk is the component that matters. End to end, however, the full system verifies 51 of 106 faults and the complete 2×2 finds no significant effect of either the graph or test feedback on verified repair. The per-stage analysis shows why: once the right code is in context, the failures move to diagnosis and, above all, to grounding configuration keys that incidents never name. Relaxing that grounding rule raises correct diagnoses from 57 to 82 but trades away control accuracy. The system resisted every robustness and attack input.
 
-Future work follows directly: (i) a grounding rule that accepts retrieved configuration keys without weakening abstention on controls; (ii) replicates for every condition and a larger benchmark, so that end-to-end effects of a few points can be detected; (iii) improve runtime-dependency classification, the weakest control category; and (iv) evaluate on non-injected incidents and additional models.
+Future work follows directly: (i) a grounding rule that accepts retrieved configuration keys without weakening abstention on controls; (ii) replicates for every condition and a larger benchmark, so that end-to-end effects of a few points can be detected; (iii) parse TOML configuration into the code graph (it is currently not indexed) and evaluate the `declared` scope rule; (iv) improve runtime-dependency classification, the weakest control category; and (v) evaluate on non-injected incidents and additional models.
 
 # References
 

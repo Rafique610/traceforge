@@ -1,7 +1,7 @@
 import { Dashboard } from './dashboard/Dashboard'
 import { FactorialView } from './evaluation/FactorialView'
 import { RunDetail } from './evaluation/RunDetail'
-import { RunList } from './evaluation/RunList'
+import { GuidedDemo } from './demo/GuidedDemo'
 import { IncidentDetail } from './incidents/IncidentDetail'
 import { IncidentList } from './incidents/IncidentList'
 import { NewIncidentPage } from './incidents/NewIncident'
@@ -9,11 +9,13 @@ import { Shell } from './layout/Shell'
 import { ErrorBoundary, NotFound } from './shared/ErrorBoundary'
 import { useRoute } from './shared/router'
 import { ToastProvider } from './shared/toast'
-import { DeploymentsPage, RepositoryPage, SettingsPage } from './system/Pages'
+import { ExperimentsPage } from './insights/ExperimentsPage'
+import { DeploymentsPage, SettingsPage } from './system/Pages'
+import { RepositoryPage } from './system/RepositoryPage'
 
 export default function App() {
   const route = useRoute()
-  const key = route.name + ('id' in route ? route.id : '') + ('runs' in route ? route.runs.join(',') : '')
+  const key = route.name + ('id' in route ? route.id : '') + ('caseId' in route ? (route.caseId ?? '') : '') + ('runs' in route ? route.runs.join(',') : '')
   return (
     <ToastProvider>
     <Shell>
@@ -22,12 +24,13 @@ export default function App() {
         {route.name === 'list' && <IncidentList key={window.location.hash} />}
         {route.name === 'new' && <NewIncidentPage />}
         {route.name === 'detail' && <IncidentDetail key={route.id} id={route.id} />}
-        {route.name === 'eval-list' && <RunList />}
+        {route.name === 'eval-list' && <ExperimentsPage />}
         {route.name === 'eval-detail' && <RunDetail key={route.id} id={route.id} />}
         {route.name === 'eval-compare' && <FactorialView runIds={route.runs} />}
         {route.name === 'repository' && <RepositoryPage />}
         {route.name === 'deployments' && <DeploymentsPage />}
         {route.name === 'settings' && <SettingsPage />}
+        {route.name === 'demo' && <GuidedDemo caseId={route.caseId} step={route.step} />}
         {route.name === 'not-found' && <NotFound />}
       </ErrorBoundary>
     </Shell>

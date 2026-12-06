@@ -80,7 +80,8 @@ def replay(db: Session, fx: dict) -> Incident:
     svc = ev["items"][0]["service"]
     # Stable id per recorded run, so links work across instances that each seed their own database.
     key = f"traceforge-showcase/{fx['case_id']}/{fx['source_tag']}"
-    data = IncidentCreate(case_id=fx["case_id"], service=svc, source="lab_case")
+    issue = next((i["content"] for i in ev["items"] if i.get("kind") == "issue"), None)
+    data = IncidentCreate(case_id=fx["case_id"], service=svc, symptom=issue, source="lab_case")
     inc = service.create_incident(db, data, incident_id=uuid.uuid5(uuid.NAMESPACE_URL, key))
     run = fx["run"]
     repository.add_event(db, _event(inc, "recorded_run", {"source_tag": fx["source_tag"],

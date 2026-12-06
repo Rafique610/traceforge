@@ -35,3 +35,13 @@ export function verificationOf(i: Pick<Incident, 'state'>): Derived {
       return { label: 'Not run', tone: 'none' }
   }
 }
+
+/** Sandbox test result from the report (validation runs), falling back to state. */
+export function testsTag(r: { validation_runs: { failed: number; outcome: string }[] }, state: string): Derived {
+  const last = r.validation_runs[r.validation_runs.length - 1]
+  if (state === 'VALIDATING') return { label: 'Running', tone: 'info' }
+  if (last) return last.failed > 0 || /fail|error/i.test(last.outcome) ? { label: 'Failed', tone: 'bad' } : { label: 'Passed', tone: 'ok' }
+  if (state === 'VERIFIED') return { label: 'Passed', tone: 'ok' }
+  if (state === 'UNVERIFIED') return { label: 'Failed', tone: 'bad' }
+  return { label: 'Not run', tone: 'none' }
+}

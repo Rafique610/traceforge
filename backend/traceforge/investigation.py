@@ -235,7 +235,14 @@ class InvestigationFactory:
         repo_dir = SCRATCH / "repos" / f"inv-{incident.id}"
         rm_tree(repo_dir)
         repo, head = build_repo(case, datasets, repo_dir)
-        src = select_retrieval(real_sources(manifest, settings.evidence_dir, repo), repo)
+        from traceforge.agent import config_grounding
+        from traceforge.repair import config_scope
+
+        config_scope.apply()  # opt-in TRACEFORGE_CONFIG_SCOPE=declared; default frozen rule
+        # opt-in TRACEFORGE_CFG_GROUNDING=retrieved; default unchanged
+        src = config_grounding.apply(
+            select_retrieval(real_sources(manifest, settings.evidence_dir, repo), repo)
+        )
         guard = HiddenLeakGuard(
             datasets / "hidden_tests",
             [case.case_id],

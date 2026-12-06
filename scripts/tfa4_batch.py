@@ -82,6 +82,7 @@ def main() -> None:
     ap.add_argument("--retrieval", choices=["hybrid", "legacy"], default="hybrid")
     ap.add_argument("--condition", default="G1")
     ap.add_argument("--no-semantic-anchors", action="store_true", help="single-component ablation: Semantic Anchor Discovery off")
+    ap.add_argument("--config-scope", choices=["frozen", "declared"], default="frozen", help="declared: layered-config scope rule (repair/config_scope.py)")
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--limit", type=int)
     ap.add_argument("--case-ids", nargs="+")
@@ -92,7 +93,7 @@ def main() -> None:
     a.model = a.model or p["model"]
     split, man, evd = SPLIT[a.workload]
     graph = "off" if (a.retrieval == "hybrid" and a.condition.startswith("L")) else "on"  # revised design: L arm = Graph OFF ablation
-    rlabel = a.retrieval + ("_graphoff" if graph == "off" else "") + ("_noanchors" if a.no_semantic_anchors else "")
+    rlabel = a.retrieval + ("_graphoff" if graph == "off" else "") + ("_noanchors" if a.no_semantic_anchors else "") + ("_declscope" if a.config_scope == "declared" else "")
     cond = f"{a.condition}-{rlabel}-v5-{a.grounding}-{a.provider}-{a.model.replace('/', '_').replace(':', '_')}"
     # the frozen test split runs only in --final-rc1 mode; robustness (perturbed copies of test cases)
     # runs there too, in its own tree and with its own evidence dir, so it never mixes with ordinary results
@@ -109,7 +110,8 @@ def main() -> None:
     workers = max(1, min(a.workers, p["max_workers"]))
     env = {**os.environ, "TRACEFORGE_RETRIEVAL": a.retrieval, "TRACEFORGE_LLM_REASONING_EFFORT": "low",
            "TRACEFORGE_CFG_GROUNDING": "retrieved" if a.grounding == "retrieved" else "", "TRACEFORGE_HYBRID_GRAPH": graph,
-           "TRACEFORGE_HYBRID_ANCHORS": "off" if a.no_semantic_anchors else "on"}
+           "TRACEFORGE_HYBRID_ANCHORS": "off" if a.no_semantic_anchors else "on",
+           "TRACEFORGE_CONFIG_SCOPE": a.config_scope}
     logs = ROOT / "runs" / "tfa4_batch"
     logs.mkdir(parents=True, exist_ok=True)
     stop = {"flag": False}

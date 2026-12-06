@@ -1,13 +1,26 @@
 import { useEffect, useMemo, useState } from 'react'
+import { firstLine } from '../dashboard/Dashboard'
+import type { SystemInfo } from '../insights/data'
 import { apiGet, errorMessage } from '../shared/api'
 import { shortId } from '../shared/format'
 import { incidentHref } from '../shared/router'
 import { StateBadge } from '../shared/StateBadge'
-import { ALL_STATES, type IncidentPage, type IncidentState } from '../shared/types'
-import { Empty, ErrorBox, Loading, PageHeader, Time } from '../shared/ui'
-import { diagnosisOf, verificationOf, type Derived } from './derive'
+import { ALL_STATES, type IncidentPage, type IncidentState, type Report } from '../shared/types'
+import { Empty, ErrorBox, Icon, Loading, Time } from '../shared/ui'
+import { diagnosisOf, testsTag, type Derived } from './derive'
+import { reviewBadge } from './parts'
 
 const PAGE_SIZE = 20
+/** Status tabs shown as pills; every other state stays reachable through the State select. */
+const TABS: { state: IncidentState | ''; label: string }[] = [
+  { state: '', label: 'All' },
+  { state: 'REVIEW_PENDING', label: 'Review pending' },
+  { state: 'VERIFIED', label: 'Verified' },
+  { state: 'UNVERIFIED', label: 'Unverified' },
+  { state: 'INCONCLUSIVE', label: 'Inconclusive' },
+  { state: 'REVIEWED', label: 'Reviewed' },
+  { state: 'CREATED', label: 'Created' },
+]
 
 function stateFromHash(): IncidentState | '' {
   const m = /[?&]state=([A-Z_]+)/.exec(window.location.hash)
@@ -28,6 +41,8 @@ export function IncidentList() {
   const [page, setPage] = useState<IncidentPage | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [reloadKey, setReloadKey] = useState(0)
+  const [counts, setCounts] = useState<Record<string, number> | null>(null)
+  const [reports, setReports] = useState<Record<string, Report | null>>({})
   const [search, setSearch] = useState(() => {
     const m = /[?&]q=([^&]*)/.exec(window.location.hash)
     return m ? decodeURIComponent(m[1]) : ''
@@ -56,46 +71,77 @@ export function IncidentList() {
     }
   }, [state, offset, reloadKey])
 
+  useEffect(() => {
+    let live = true
+    apiGet<SystemInfo>('/insights/system')
+      .then((s) => live && setCounts({ '': s.incidents_total, ...s.incidents_by_state }))
+      .catch(() => live && setCounts(null))
+    return () => {
+      live = false
+    }
+  }, [reloadKey])
+
+  // Diagnosis target, tests and review come from each visible row's report (at most PAGE_SIZE requests).
+  useEffect(() => {
+    if (!page) return
+    let live = true
+    for (const i of page.items) {
+      apiGet<Report>(`/incidents/${i.id}/report`)
+        .then((r) => live && setReports((m) => ({ ...m, [i.id]: r })))
+        .catch(() => live && setReports((m) => ({ ...m, [i.id]: null })))
+    }
+    return () => {
+      live = false
+    }
+  }, [page])
+
+  const pick = (s: IncidentState | '') => {
+    setState(s)
+    setOffset(0)
+  }
+
   const visible = useMemo(() => {
     if (!page) return []
     const q = search.trim().toLowerCase()
     if (!q) return page.items
     return page.items.filter((i) =>
-      [i.symptom, i.service, i.id, i.cause_class, i.case_id].some((v) => v?.toLowerCase().includes(q)),
+      [i.symptom, i.service, i.id, i.cause_class, i.case_id, reports[i.id]?.root_cause.target].some((v) => v?.toLowerCase().includes(q)),
     )
-  }, [page, search])
+  }, [page, search, reports])
 
   return (
     <>
-      <PageHeader
-        title="Investigations"
-        sub="Every incident the pipeline has seen, newest first."
-        actions={
-          <a className="btn btn-primary" href="#/incidents/new">
-            New incident
-          </a>
-        }
-      />
+      <div className="pg-hero">
+        <div className="titles">
+          <h1>Investigations</h1>
+          <div className="sub">Browse every incident the pipeline has handled, newest first. Open one for its full workspace.</div>
+        </div>
+        <a className="btn btn-primary" href="#/incidents/new">
+          <Icon name="plus" /> New investigation
+        </a>
+      </div>
+      <div className="pg-tabs" role="tablist" aria-label="Status">
+        {TABS.filter((t) => t.state === '' || !counts || (counts[t.state] ?? 0) > 0 || state === t.state).map((t) => (
+          <button key={t.label} role="tab" aria-selected={state === t.state} onClick={() => pick(t.state)}>
+            {t.label}
+            {counts && <span className="count">{counts[t.state] ?? 0}</span>}
+          </button>
+        ))}
+      </div>
       <section className="card" aria-label="Incident list">
-        <div className="toolbar">
-          <label className="grow">
+        <div className="pg-toolbar">
+          <label style={{ flex: 1 }}>
             <span className="sr-only">Search symptoms</span>
             <input
               type="search"
-              placeholder="Search this page by symptom, service, id or category"
+              placeholder="Search this page by symptom, service, case id, category or diagnosed target"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
           </label>
           <label>
             State
-            <select
-              value={state}
-              onChange={(e) => {
-                setState(e.target.value as IncidentState | '')
-                setOffset(0)
-              }}
-            >
+            <select value={state} onChange={(e) => pick(e.target.value as IncidentState | '')}>
               <option value="">All states</option>
               {ALL_STATES.map((s) => (
                 <option key={s} value={s}>
@@ -130,52 +176,60 @@ export function IncidentList() {
               <Empty title="No incidents on this page match your search." compact />
             ) : (
               <div className="table-wrap">
-                <table>
+                <table className="pg-table">
                   <thead>
                     <tr>
-                      <th>Incident</th>
-                      <th>Symptom</th>
-                      <th className="hide-sm">Source</th>
-                      <th className="hide-sm">Category</th>
+                      <th>Case</th>
+                      <th>Title</th>
+                      <th className="hide-sm">Repository</th>
+                      <th className="hide-sm">Fault type</th>
                       <th>Status</th>
-                      <th className="hide-sm">Diagnosis</th>
-                      <th className="hide-sm">Verification</th>
-                      <th className="hide-sm">Created</th>
+                      <th>Diagnosis</th>
+                      <th className="hide-sm">Tests</th>
+                      <th className="hide-sm">Review</th>
+                      <th className="hide-sm">Updated</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {visible.map((i) => (
-                      <tr key={i.id}>
-                        <td>
-                          <a className="mono" href={incidentHref(i.id)}>
-                            {shortId(i.id)}
-                          </a>
-                          <div className="cell-sub">{i.service ?? '—'}</div>
-                        </td>
-                        <td>
-                          <a className="cell-title" href={incidentHref(i.id)} title={i.symptom ?? undefined}>
-                            {i.symptom ? i.symptom.slice(0, 140) : '(no symptom)'}
-                          </a>
-                          {i.case_id && <div className="cell-sub mono">{i.case_id}</div>}
-                        </td>
-                        <td className="hide-sm">
-                          <span className="tag">{i.source}</span>
-                        </td>
-                        <td className="hide-sm">{i.cause_class ? <code>{i.cause_class}</code> : <span className="muted">—</span>}</td>
-                        <td>
-                          <StateBadge state={i.state} />
-                        </td>
-                        <td className="hide-sm">
-                          <DerivedTag d={diagnosisOf(i)} />
-                        </td>
-                        <td className="hide-sm">
-                          <DerivedTag d={verificationOf(i)} />
-                        </td>
-                        <td className="hide-sm">
-                          <Time iso={i.created_at} />
-                        </td>
-                      </tr>
-                    ))}
+                    {visible.map((i) => {
+                      const r = reports[i.id]
+                      const d = diagnosisOf(i)
+                      return (
+                        <tr key={i.id}>
+                          <td>
+                            <a className="mono" href={incidentHref(i.id)}>
+                              {i.case_id ?? shortId(i.id)}
+                            </a>
+                            <div className="cell-sub">{i.source}</div>
+                          </td>
+                          <td>
+                            <a className="title" href={incidentHref(i.id)} title={i.symptom ?? undefined}>
+                              {firstLine(i.symptom) ?? '(no symptom)'}
+                            </a>
+                          </td>
+                          <td className="hide-sm">
+                            <span className="mono">lab/{i.service ?? '—'}</span>
+                          </td>
+                          <td className="hide-sm">{i.cause_class ? <code>{i.cause_class}</code> : <span className="muted">—</span>}</td>
+                          <td>
+                            <StateBadge state={i.state} />
+                          </td>
+                          <td>
+                            <DerivedTag d={d} />
+                            {r?.root_cause.target && (
+                              <div className="cell-sub mono" title={r.root_cause.target}>
+                                {r.root_cause.target.length > 48 ? `…${r.root_cause.target.slice(-47)}` : r.root_cause.target}
+                              </div>
+                            )}
+                          </td>
+                          <td className="hide-sm">{r ? <DerivedTag d={testsTag(r, i.state)} /> : <span className="muted">…</span>}</td>
+                          <td className="hide-sm">{r ? <DerivedTag d={reviewBadge(r, i.state)} /> : <span className="muted">…</span>}</td>
+                          <td className="hide-sm">
+                            <Time iso={i.updated_at} />
+                          </td>
+                        </tr>
+                      )
+                    })}
                   </tbody>
                 </table>
               </div>

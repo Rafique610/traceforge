@@ -1,0 +1,7387 @@
+{
+ "generated_at": "2026-12-06T08:13:25+00:00",
+ "repository": "lab services (shop_api, billing, worker) used by TF-A4",
+ "services": [
+  "billing",
+  "probes",
+  "shop_api",
+  "worker"
+ ],
+ "graph_stats": {
+  "nodes": 475,
+  "edges": 1008,
+  "python_files": 78,
+  "build_s": 0.256
+ },
+ "files": [
+  {
+   "path": "lab/.env.example",
+   "lines": 11,
+   "symbols": [],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/.env.example",
+   "lines": 4,
+   "symbols": [
+    {
+     "id": "cfg:BILLING_API_PORT",
+     "kind": "config_key",
+     "name": "BILLING_API_PORT",
+     "start": 4,
+     "end": 4
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/__init__.py",
+   "lines": 1,
+   "symbols": [],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/clock.py",
+   "lines": 7,
+   "symbols": [
+    {
+     "id": "func:billing/clock.py::utc_now",
+     "kind": "function",
+     "name": "utc_now",
+     "start": 6,
+     "end": 7
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/compose.yaml",
+   "lines": 56,
+   "symbols": [
+    {
+     "id": "cfg:POSTGRES_USER",
+     "kind": "config_key",
+     "name": "POSTGRES_USER",
+     "start": 12,
+     "end": 12
+    },
+    {
+     "id": "cfg:POSTGRES_PASSWORD",
+     "kind": "config_key",
+     "name": "POSTGRES_PASSWORD",
+     "start": 13,
+     "end": 13
+    },
+    {
+     "id": "cfg:POSTGRES_DB",
+     "kind": "config_key",
+     "name": "POSTGRES_DB",
+     "start": 14,
+     "end": 14
+    },
+    {
+     "id": "cfg:BILLING_DB_HOST",
+     "kind": "config_key",
+     "name": "BILLING_DB_HOST",
+     "start": 40,
+     "end": 40
+    },
+    {
+     "id": "cfg:BILLING_DB_PORT",
+     "kind": "config_key",
+     "name": "BILLING_DB_PORT",
+     "start": 41,
+     "end": 41
+    },
+    {
+     "id": "cfg:BILLING_DB_NAME",
+     "kind": "config_key",
+     "name": "BILLING_DB_NAME",
+     "start": 42,
+     "end": 42
+    },
+    {
+     "id": "cfg:BILLING_DB_USER",
+     "kind": "config_key",
+     "name": "BILLING_DB_USER",
+     "start": 43,
+     "end": 43
+    },
+    {
+     "id": "cfg:BILLING_DB_PASSWORD",
+     "kind": "config_key",
+     "name": "BILLING_DB_PASSWORD",
+     "start": 44,
+     "end": 44
+    },
+    {
+     "id": "cfg:BILLING_CURRENCY",
+     "kind": "config_key",
+     "name": "BILLING_CURRENCY",
+     "start": 45,
+     "end": 45
+    },
+    {
+     "id": "cfg:BILLING_GRACE_DAYS",
+     "kind": "config_key",
+     "name": "BILLING_GRACE_DAYS",
+     "start": 46,
+     "end": 46
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/CONTRACT.md",
+   "lines": 34,
+   "symbols": [],
+   "in_graph": false
+  },
+  {
+   "path": "lab/billing/db.py",
+   "lines": 22,
+   "symbols": [
+    {
+     "id": "func:billing/db.py::_factory",
+     "kind": "function",
+     "name": "_factory",
+     "start": 13,
+     "end": 17
+    },
+    {
+     "id": "func:billing/db.py::get_session",
+     "kind": "function",
+     "name": "get_session",
+     "start": 20,
+     "end": 22
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/defaults.toml",
+   "lines": 41,
+   "symbols": [],
+   "in_graph": false
+  },
+  {
+   "path": "lab/billing/dunning/__init__.py",
+   "lines": 1,
+   "symbols": [],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/dunning/due.py",
+   "lines": 19,
+   "symbols": [
+    {
+     "id": "func:billing/dunning/due.py::is_late",
+     "kind": "function",
+     "name": "is_late",
+     "start": 11,
+     "end": 12
+    },
+    {
+     "id": "func:billing/dunning/due.py::to_chase",
+     "kind": "function",
+     "name": "to_chase",
+     "start": 15,
+     "end": 19
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/dunning/outbox.py",
+   "lines": 35,
+   "symbols": [
+    {
+     "id": "func:billing/dunning/outbox.py::log_sender",
+     "kind": "function",
+     "name": "log_sender",
+     "start": 14,
+     "end": 15
+    },
+    {
+     "id": "func:billing/dunning/outbox.py::_deliver",
+     "kind": "function",
+     "name": "_deliver",
+     "start": 18,
+     "end": 27
+    },
+    {
+     "id": "func:billing/dunning/outbox.py::flush",
+     "kind": "function",
+     "name": "flush",
+     "start": 30,
+     "end": 35
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/dunning/run.py",
+   "lines": 21,
+   "symbols": [
+    {
+     "id": "func:billing/dunning/run.py::chase",
+     "kind": "function",
+     "name": "chase",
+     "start": 12,
+     "end": 21
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/invoicing/__init__.py",
+   "lines": 1,
+   "symbols": [],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/invoicing/assemble.py",
+   "lines": 53,
+   "symbols": [
+    {
+     "id": "class:billing/invoicing/assemble.py::AlreadyBilled",
+     "kind": "class",
+     "name": "AlreadyBilled",
+     "start": 20,
+     "end": 21
+    },
+    {
+     "id": "func:billing/invoicing/assemble.py::build_draft",
+     "kind": "function",
+     "name": "build_draft",
+     "start": 24,
+     "end": 53
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/invoicing/credits.py",
+   "lines": 16,
+   "symbols": [
+    {
+     "id": "func:billing/invoicing/credits.py::spend",
+     "kind": "function",
+     "name": "spend",
+     "start": 9,
+     "end": 12
+    },
+    {
+     "id": "func:billing/invoicing/credits.py::give_back",
+     "kind": "function",
+     "name": "give_back",
+     "start": 15,
+     "end": 16
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/invoicing/levy.py",
+   "lines": 9,
+   "symbols": [
+    {
+     "id": "func:billing/invoicing/levy.py::tax_on",
+     "kind": "function",
+     "name": "tax_on",
+     "start": 8,
+     "end": 9
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/invoicing/lifecycle.py",
+   "lines": 37,
+   "symbols": [
+    {
+     "id": "class:billing/invoicing/lifecycle.py::BadState",
+     "kind": "class",
+     "name": "BadState",
+     "start": 15,
+     "end": 16
+    },
+    {
+     "id": "func:billing/invoicing/lifecycle.py::advance",
+     "kind": "function",
+     "name": "advance",
+     "start": 19,
+     "end": 26
+    },
+    {
+     "id": "func:billing/invoicing/lifecycle.py::_set_due",
+     "kind": "function",
+     "name": "_set_due",
+     "start": 29,
+     "end": 30
+    },
+    {
+     "id": "func:billing/invoicing/lifecycle.py::_refund",
+     "kind": "function",
+     "name": "_refund",
+     "start": 33,
+     "end": 34
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/invoicing/lines.py",
+   "lines": 19,
+   "symbols": [
+    {
+     "id": "func:billing/invoicing/lines.py::priced_lines",
+     "kind": "function",
+     "name": "priced_lines",
+     "start": 11,
+     "end": 19
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/main.py",
+   "lines": 20,
+   "symbols": [
+    {
+     "id": "func:billing/main.py::live",
+     "kind": "function",
+     "name": "live",
+     "start": 18,
+     "end": 20
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/models.py",
+   "lines": 57,
+   "symbols": [
+    {
+     "id": "class:billing/models.py::Base",
+     "kind": "class",
+     "name": "Base",
+     "start": 12,
+     "end": 13
+    },
+    {
+     "id": "class:billing/models.py::Account",
+     "kind": "class",
+     "name": "Account",
+     "start": 16,
+     "end": 21
+    },
+    {
+     "id": "class:billing/models.py::UsageEvent",
+     "kind": "class",
+     "name": "UsageEvent",
+     "start": 24,
+     "end": 32
+    },
+    {
+     "id": "class:billing/models.py::Invoice",
+     "kind": "class",
+     "name": "Invoice",
+     "start": 35,
+     "end": 48
+    },
+    {
+     "id": "class:billing/models.py::Line",
+     "kind": "class",
+     "name": "Line",
+     "start": 51,
+     "end": 57
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/money.py",
+   "lines": 14,
+   "symbols": [
+    {
+     "id": "func:billing/money.py::to_cents",
+     "kind": "function",
+     "name": "to_cents",
+     "start": 9,
+     "end": 10
+    },
+    {
+     "id": "func:billing/money.py::add_up",
+     "kind": "function",
+     "name": "add_up",
+     "start": 13,
+     "end": 14
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/periods.py",
+   "lines": 32,
+   "symbols": [
+    {
+     "id": "class:billing/periods.py::Prd",
+     "kind": "class",
+     "name": "Prd",
+     "start": 10,
+     "end": 13
+    },
+    {
+     "id": "func:billing/periods.py::month_of",
+     "kind": "function",
+     "name": "month_of",
+     "start": 16,
+     "end": 23
+    },
+    {
+     "id": "func:billing/periods.py::as_utc",
+     "kind": "function",
+     "name": "as_utc",
+     "start": 26,
+     "end": 28
+    },
+    {
+     "id": "func:billing/periods.py::falls_in",
+     "kind": "function",
+     "name": "falls_in",
+     "start": 31,
+     "end": 32
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/plans.py",
+   "lines": 30,
+   "symbols": [
+    {
+     "id": "class:billing/plans.py::Tier",
+     "kind": "class",
+     "name": "Tier",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "id": "class:billing/plans.py::Charge",
+     "kind": "class",
+     "name": "Charge",
+     "start": 13,
+     "end": 25
+    },
+    {
+     "id": "func:billing/plans.py::Charge._open_top",
+     "kind": "method",
+     "name": "_open_top",
+     "start": 18,
+     "end": 25
+    },
+    {
+     "id": "class:billing/plans.py::Plan",
+     "kind": "class",
+     "name": "Plan",
+     "start": 28,
+     "end": 30
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/pyproject.toml",
+   "lines": 15,
+   "symbols": [],
+   "in_graph": false
+  },
+  {
+   "path": "lab/billing/routes/__init__.py",
+   "lines": 1,
+   "symbols": [],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/routes/accounts.py",
+   "lines": 44,
+   "symbols": [
+    {
+     "id": "func:billing/routes/accounts.py::find_account",
+     "kind": "function",
+     "name": "find_account",
+     "start": 15,
+     "end": 19
+    },
+    {
+     "id": "func:billing/routes/accounts.py::open_account",
+     "kind": "function",
+     "name": "open_account",
+     "start": 22,
+     "end": 33
+    },
+    {
+     "id": "func:billing/routes/accounts.py::take_usage",
+     "kind": "function",
+     "name": "take_usage",
+     "start": 36,
+     "end": 44
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/routes/invoices.py",
+   "lines": 97,
+   "symbols": [
+    {
+     "id": "func:billing/routes/invoices.py::get_clock",
+     "kind": "function",
+     "name": "get_clock",
+     "start": 24,
+     "end": 25
+    },
+    {
+     "id": "func:billing/routes/invoices.py::get_sender",
+     "kind": "function",
+     "name": "get_sender",
+     "start": 28,
+     "end": 29
+    },
+    {
+     "id": "func:billing/routes/invoices.py::_find",
+     "kind": "function",
+     "name": "_find",
+     "start": 32,
+     "end": 36
+    },
+    {
+     "id": "func:billing/routes/invoices.py::draft_invoice",
+     "kind": "function",
+     "name": "draft_invoice",
+     "start": 39,
+     "end": 52
+    },
+    {
+     "id": "func:billing/routes/invoices.py::show_invoice",
+     "kind": "function",
+     "name": "show_invoice",
+     "start": 55,
+     "end": 57
+    },
+    {
+     "id": "func:billing/routes/invoices.py::_move",
+     "kind": "function",
+     "name": "_move",
+     "start": 60,
+     "end": 76
+    },
+    {
+     "id": "func:billing/routes/invoices.py::_move.handler",
+     "kind": "function",
+     "name": "handler",
+     "start": 61,
+     "end": 74
+    },
+    {
+     "id": "func:billing/routes/invoices.py::run_dunning",
+     "kind": "function",
+     "name": "run_dunning",
+     "start": 89,
+     "end": 97
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/schemas.py",
+   "lines": 46,
+   "symbols": [
+    {
+     "id": "class:billing/schemas.py::AccountIn",
+     "kind": "class",
+     "name": "AccountIn",
+     "start": 9,
+     "end": 12
+    },
+    {
+     "id": "class:billing/schemas.py::UsageIn",
+     "kind": "class",
+     "name": "UsageIn",
+     "start": 15,
+     "end": 20
+    },
+    {
+     "id": "class:billing/schemas.py::PeriodIn",
+     "kind": "class",
+     "name": "PeriodIn",
+     "start": 23,
+     "end": 24
+    },
+    {
+     "id": "class:billing/schemas.py::LineOut",
+     "kind": "class",
+     "name": "LineOut",
+     "start": 27,
+     "end": 31
+    },
+    {
+     "id": "class:billing/schemas.py::InvoiceOut",
+     "kind": "class",
+     "name": "InvoiceOut",
+     "start": 34,
+     "end": 46
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/schemes/__init__.py",
+   "lines": 32,
+   "symbols": [
+    {
+     "id": "class:billing/schemes/__init__.py::UnknownScheme",
+     "kind": "class",
+     "name": "UnknownScheme",
+     "start": 14,
+     "end": 15
+    },
+    {
+     "id": "func:billing/schemes/__init__.py::scheme",
+     "kind": "function",
+     "name": "scheme",
+     "start": 18,
+     "end": 23
+    },
+    {
+     "id": "func:billing/schemes/__init__.py::scheme.add",
+     "kind": "function",
+     "name": "add",
+     "start": 19,
+     "end": 21
+    },
+    {
+     "id": "func:billing/schemes/__init__.py::lookup",
+     "kind": "function",
+     "name": "lookup",
+     "start": 26,
+     "end": 32
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/schemes/flat.py",
+   "lines": 11,
+   "symbols": [
+    {
+     "id": "func:billing/schemes/flat.py::price",
+     "kind": "function",
+     "name": "price",
+     "start": 9,
+     "end": 11
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/schemes/graduated.py",
+   "lines": 18,
+   "symbols": [
+    {
+     "id": "func:billing/schemes/graduated.py::price",
+     "kind": "function",
+     "name": "price",
+     "start": 9,
+     "end": 18
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/schemes/volume.py",
+   "lines": 15,
+   "symbols": [
+    {
+     "id": "func:billing/schemes/volume.py::reached",
+     "kind": "function",
+     "name": "reached",
+     "start": 9,
+     "end": 10
+    },
+    {
+     "id": "func:billing/schemes/volume.py::price",
+     "kind": "function",
+     "name": "price",
+     "start": 13,
+     "end": 15
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/settings.py",
+   "lines": 59,
+   "symbols": [
+    {
+     "id": "class:billing/settings.py::BillingSettings",
+     "kind": "class",
+     "name": "BillingSettings",
+     "start": 20,
+     "end": 54
+    },
+    {
+     "id": "cfg:BILLING_CONFIG_FILE",
+     "kind": "config_key",
+     "name": "BILLING_CONFIG_FILE",
+     "start": 21,
+     "end": 21
+    },
+    {
+     "id": "field:billing/settings.py::BillingSettings.config_file",
+     "kind": "settings_field",
+     "name": "config_file",
+     "start": 21,
+     "end": 21
+    },
+    {
+     "id": "field:billing/settings.py::BillingSettings.db_host",
+     "kind": "settings_field",
+     "name": "db_host",
+     "start": 22,
+     "end": 22
+    },
+    {
+     "id": "field:billing/settings.py::BillingSettings.db_port",
+     "kind": "settings_field",
+     "name": "db_port",
+     "start": 23,
+     "end": 23
+    },
+    {
+     "id": "field:billing/settings.py::BillingSettings.db_name",
+     "kind": "settings_field",
+     "name": "db_name",
+     "start": 24,
+     "end": 24
+    },
+    {
+     "id": "field:billing/settings.py::BillingSettings.db_user",
+     "kind": "settings_field",
+     "name": "db_user",
+     "start": 25,
+     "end": 25
+    },
+    {
+     "id": "field:billing/settings.py::BillingSettings.db_password",
+     "kind": "settings_field",
+     "name": "db_password",
+     "start": 26,
+     "end": 26
+    },
+    {
+     "id": "field:billing/settings.py::BillingSettings.currency",
+     "kind": "settings_field",
+     "name": "currency",
+     "start": 27,
+     "end": 27
+    },
+    {
+     "id": "cfg:BILLING_TAX_RATE",
+     "kind": "config_key",
+     "name": "BILLING_TAX_RATE",
+     "start": 28,
+     "end": 28
+    },
+    {
+     "id": "field:billing/settings.py::BillingSettings.tax_rate",
+     "kind": "settings_field",
+     "name": "tax_rate",
+     "start": 28,
+     "end": 28
+    },
+    {
+     "id": "cfg:BILLING_NET_DAYS",
+     "kind": "config_key",
+     "name": "BILLING_NET_DAYS",
+     "start": 29,
+     "end": 29
+    },
+    {
+     "id": "field:billing/settings.py::BillingSettings.net_days",
+     "kind": "settings_field",
+     "name": "net_days",
+     "start": 29,
+     "end": 29
+    },
+    {
+     "id": "field:billing/settings.py::BillingSettings.grace_days",
+     "kind": "settings_field",
+     "name": "grace_days",
+     "start": 30,
+     "end": 30
+    },
+    {
+     "id": "cfg:BILLING_REMINDER_ATTEMPTS",
+     "kind": "config_key",
+     "name": "BILLING_REMINDER_ATTEMPTS",
+     "start": 31,
+     "end": 31
+    },
+    {
+     "id": "field:billing/settings.py::BillingSettings.reminder_attempts",
+     "kind": "settings_field",
+     "name": "reminder_attempts",
+     "start": 31,
+     "end": 31
+    },
+    {
+     "id": "cfg:BILLING_REMINDER_BACKOFF_S",
+     "kind": "config_key",
+     "name": "BILLING_REMINDER_BACKOFF_S",
+     "start": 32,
+     "end": 32
+    },
+    {
+     "id": "field:billing/settings.py::BillingSettings.reminder_backoff_s",
+     "kind": "settings_field",
+     "name": "reminder_backoff_s",
+     "start": 32,
+     "end": 32
+    },
+    {
+     "id": "cfg:BILLING_PLANS",
+     "kind": "config_key",
+     "name": "BILLING_PLANS",
+     "start": 33,
+     "end": 33
+    },
+    {
+     "id": "field:billing/settings.py::BillingSettings.plans",
+     "kind": "settings_field",
+     "name": "plans",
+     "start": 33,
+     "end": 33
+    },
+    {
+     "id": "func:billing/settings.py::BillingSettings.settings_customise_sources",
+     "kind": "method",
+     "name": "settings_customise_sources",
+     "start": 37,
+     "end": 43
+    },
+    {
+     "id": "func:billing/settings.py::BillingSettings.database_url",
+     "kind": "method",
+     "name": "database_url",
+     "start": 45,
+     "end": 54
+    },
+    {
+     "id": "func:billing/settings.py::get_settings",
+     "kind": "function",
+     "name": "get_settings",
+     "start": 57,
+     "end": 59
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/tests/conftest.py",
+   "lines": 95,
+   "symbols": [
+    {
+     "id": "class:billing/tests/conftest.py::Mailbox",
+     "kind": "class",
+     "name": "Mailbox",
+     "start": 17,
+     "end": 26
+    },
+    {
+     "id": "func:billing/tests/conftest.py::Mailbox.__init__",
+     "kind": "method",
+     "name": "__init__",
+     "start": 18,
+     "end": 20
+    },
+    {
+     "id": "func:billing/tests/conftest.py::Mailbox.__call__",
+     "kind": "method",
+     "name": "__call__",
+     "start": 22,
+     "end": 26
+    },
+    {
+     "id": "class:billing/tests/conftest.py::Clock",
+     "kind": "class",
+     "name": "Clock",
+     "start": 29,
+     "end": 31
+    },
+    {
+     "id": "func:billing/tests/conftest.py::Clock.__init__",
+     "kind": "method",
+     "name": "__init__",
+     "start": 30,
+     "end": 31
+    },
+    {
+     "id": "func:billing/tests/conftest.py::cfg",
+     "kind": "function",
+     "name": "cfg",
+     "start": 34,
+     "end": 36
+    },
+    {
+     "id": "func:billing/tests/conftest.py::session",
+     "kind": "function",
+     "name": "session",
+     "start": 39,
+     "end": 46
+    },
+    {
+     "id": "func:billing/tests/conftest.py::mailbox",
+     "kind": "function",
+     "name": "mailbox",
+     "start": 49,
+     "end": 51
+    },
+    {
+     "id": "func:billing/tests/conftest.py::clock",
+     "kind": "function",
+     "name": "clock",
+     "start": 54,
+     "end": 56
+    },
+    {
+     "id": "func:billing/tests/conftest.py::client",
+     "kind": "function",
+     "name": "client",
+     "start": 59,
+     "end": 68
+    },
+    {
+     "id": "func:billing/tests/conftest.py::account",
+     "kind": "function",
+     "name": "account",
+     "start": 71,
+     "end": 80
+    },
+    {
+     "id": "func:billing/tests/conftest.py::account.make",
+     "kind": "function",
+     "name": "make",
+     "start": 73,
+     "end": 78
+    },
+    {
+     "id": "func:billing/tests/conftest.py::use",
+     "kind": "function",
+     "name": "use",
+     "start": 83,
+     "end": 95
+    },
+    {
+     "id": "func:billing/tests/conftest.py::use.send",
+     "kind": "function",
+     "name": "send",
+     "start": 85,
+     "end": 93
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/tests/test_amounts.py",
+   "lines": 51,
+   "symbols": [
+    {
+     "id": "func:billing/tests/test_amounts.py::_amount",
+     "kind": "function",
+     "name": "_amount",
+     "start": 13,
+     "end": 15
+    },
+    {
+     "id": "test:billing/tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate",
+     "kind": "test",
+     "name": "test_stepped_tiers_charge_each_slice_at_its_own_rate",
+     "start": 18,
+     "end": 23
+    },
+    {
+     "id": "test:billing/tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit",
+     "kind": "test",
+     "name": "test_the_tier_the_total_lands_in_covers_every_unit",
+     "start": 26,
+     "end": 30
+    },
+    {
+     "id": "test:billing/tests/test_amounts.py::test_half_a_cent_rounds_upward",
+     "kind": "test",
+     "name": "test_half_a_cent_rounds_upward",
+     "start": 33,
+     "end": 34
+    },
+    {
+     "id": "test:billing/tests/test_amounts.py::test_a_fee_line_comes_first_and_idle_meters_are_listed",
+     "kind": "test",
+     "name": "test_a_fee_line_comes_first_and_idle_meters_are_listed",
+     "start": 37,
+     "end": 46
+    },
+    {
+     "id": "test:billing/tests/test_amounts.py::test_an_unknown_pricing_method_is_refused",
+     "kind": "test",
+     "name": "test_an_unknown_pricing_method_is_refused",
+     "start": 49,
+     "end": 51
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/tests/test_configuration.py",
+   "lines": 41,
+   "symbols": [
+    {
+     "id": "func:billing/tests/test_configuration.py::_login",
+     "kind": "function",
+     "name": "_login",
+     "start": 10,
+     "end": 15
+    },
+    {
+     "id": "test:billing/tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+     "kind": "test",
+     "name": "test_the_shipped_file_supplies_rates_and_plans",
+     "start": 18,
+     "end": 21
+    },
+    {
+     "id": "test:billing/tests/test_configuration.py::test_the_environment_wins_over_the_file",
+     "kind": "test",
+     "name": "test_the_environment_wins_over_the_file",
+     "start": 24,
+     "end": 26
+    },
+    {
+     "id": "test:billing/tests/test_configuration.py::test_another_file_can_be_chosen",
+     "kind": "test",
+     "name": "test_another_file_can_be_chosen",
+     "start": 29,
+     "end": 34
+    },
+    {
+     "id": "test:billing/tests/test_configuration.py::test_login_details_are_required_and_not_printed",
+     "kind": "test",
+     "name": "test_login_details_are_required_and_not_printed",
+     "start": 37,
+     "end": 41
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/tests/test_integration.py",
+   "lines": 24,
+   "symbols": [
+    {
+     "id": "test:billing/tests/test_integration.py::test_an_account_can_be_metered_and_billed_end_to_end",
+     "kind": "test",
+     "name": "test_an_account_can_be_metered_and_billed_end_to_end",
+     "start": 12,
+     "end": 24
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/tests/test_invoices.py",
+   "lines": 92,
+   "symbols": [
+    {
+     "id": "func:billing/tests/test_invoices.py::_bill",
+     "kind": "function",
+     "name": "_bill",
+     "start": 6,
+     "end": 7
+    },
+    {
+     "id": "test:billing/tests/test_invoices.py::test_a_resent_event_is_counted_only_once",
+     "kind": "test",
+     "name": "test_a_resent_event_is_counted_only_once",
+     "start": 10,
+     "end": 15
+    },
+    {
+     "id": "test:billing/tests/test_invoices.py::test_two_accounts_may_reuse_an_event_identifier",
+     "kind": "test",
+     "name": "test_two_accounts_may_reuse_an_event_identifier",
+     "start": 18,
+     "end": 20
+    },
+    {
+     "id": "test:billing/tests/test_invoices.py::test_month_edges_are_half_open_in_universal_time",
+     "kind": "test",
+     "name": "test_month_edges_are_half_open_in_universal_time",
+     "start": 23,
+     "end": 30
+    },
+    {
+     "id": "test:billing/tests/test_invoices.py::test_totals_apply_credit_before_tax",
+     "kind": "test",
+     "name": "test_totals_apply_credit_before_tax",
+     "start": 33,
+     "end": 43
+    },
+    {
+     "id": "test:billing/tests/test_invoices.py::test_leftover_credit_stays_for_the_following_month",
+     "kind": "test",
+     "name": "test_leftover_credit_stays_for_the_following_month",
+     "start": 46,
+     "end": 49
+    },
+    {
+     "id": "test:billing/tests/test_invoices.py::test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+     "kind": "test",
+     "name": "test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+     "start": 52,
+     "end": 57
+    },
+    {
+     "id": "test:billing/tests/test_invoices.py::test_state_changes_follow_the_documented_order",
+     "kind": "test",
+     "name": "test_state_changes_follow_the_documented_order",
+     "start": 60,
+     "end": 67
+    },
+    {
+     "id": "test:billing/tests/test_invoices.py::test_malformed_events_are_rejected",
+     "kind": "test",
+     "name": "test_malformed_events_are_rejected",
+     "start": 70,
+     "end": 82
+    },
+    {
+     "id": "test:billing/tests/test_invoices.py::test_unknown_things_and_bad_months_get_clear_codes",
+     "kind": "test",
+     "name": "test_unknown_things_and_bad_months_get_clear_codes",
+     "start": 85,
+     "end": 92
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/tests/test_reminders.py",
+   "lines": 49,
+   "symbols": [
+    {
+     "id": "func:billing/tests/test_reminders.py::late",
+     "kind": "function",
+     "name": "late",
+     "start": 8,
+     "end": 15
+    },
+    {
+     "id": "func:billing/tests/test_reminders.py::_pass",
+     "kind": "function",
+     "name": "_pass",
+     "start": 18,
+     "end": 19
+    },
+    {
+     "id": "test:billing/tests/test_reminders.py::test_nothing_goes_out_on_the_last_day_of_grace",
+     "kind": "test",
+     "name": "test_nothing_goes_out_on_the_last_day_of_grace",
+     "start": 22,
+     "end": 25
+    },
+    {
+     "id": "test:billing/tests/test_reminders.py::test_one_message_per_invoice_per_day",
+     "kind": "test",
+     "name": "test_one_message_per_invoice_per_day",
+     "start": 28,
+     "end": 33
+    },
+    {
+     "id": "test:billing/tests/test_reminders.py::test_a_short_relay_outage_is_retried",
+     "kind": "test",
+     "name": "test_a_short_relay_outage_is_retried",
+     "start": 36,
+     "end": 38
+    },
+    {
+     "id": "test:billing/tests/test_reminders.py::test_a_long_relay_outage_leaves_the_invoice_waiting",
+     "kind": "test",
+     "name": "test_a_long_relay_outage_leaves_the_invoice_waiting",
+     "start": 41,
+     "end": 44
+    },
+    {
+     "id": "test:billing/tests/test_reminders.py::test_settled_invoices_are_left_alone",
+     "kind": "test",
+     "name": "test_settled_invoices_are_left_alone",
+     "start": 47,
+     "end": 49
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/usage/__init__.py",
+   "lines": 1,
+   "symbols": [],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/usage/intake.py",
+   "lines": 33,
+   "symbols": [
+    {
+     "id": "func:billing/usage/intake.py::record_once",
+     "kind": "function",
+     "name": "record_once",
+     "start": 15,
+     "end": 33
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/billing/usage/rollup.py",
+   "lines": 18,
+   "symbols": [
+    {
+     "id": "func:billing/usage/rollup.py::per_meter",
+     "kind": "function",
+     "name": "per_meter",
+     "start": 12,
+     "end": 18
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/compose.yaml",
+   "lines": 96,
+   "symbols": [
+    {
+     "id": "cfg:DB_HOST",
+     "kind": "config_key",
+     "name": "DB_HOST",
+     "start": 15,
+     "end": 15
+    },
+    {
+     "id": "cfg:DB_PORT",
+     "kind": "config_key",
+     "name": "DB_PORT",
+     "start": 16,
+     "end": 16
+    },
+    {
+     "id": "cfg:DB_NAME",
+     "kind": "config_key",
+     "name": "DB_NAME",
+     "start": 17,
+     "end": 17
+    },
+    {
+     "id": "cfg:DB_USER",
+     "kind": "config_key",
+     "name": "DB_USER",
+     "start": 18,
+     "end": 18
+    },
+    {
+     "id": "cfg:DB_PASSWORD",
+     "kind": "config_key",
+     "name": "DB_PASSWORD",
+     "start": 19,
+     "end": 19
+    },
+    {
+     "id": "cfg:DB_POOL_SIZE",
+     "kind": "config_key",
+     "name": "DB_POOL_SIZE",
+     "start": 20,
+     "end": 20
+    },
+    {
+     "id": "cfg:REDIS_HOST",
+     "kind": "config_key",
+     "name": "REDIS_HOST",
+     "start": 21,
+     "end": 21
+    },
+    {
+     "id": "cfg:REDIS_PORT",
+     "kind": "config_key",
+     "name": "REDIS_PORT",
+     "start": 22,
+     "end": 22
+    },
+    {
+     "id": "cfg:ORDER_QUEUE",
+     "kind": "config_key",
+     "name": "ORDER_QUEUE",
+     "start": 23,
+     "end": 23
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/conftest.py",
+   "lines": 16,
+   "symbols": [
+    {
+     "id": "func:conftest.py::pytest_addoption",
+     "kind": "function",
+     "name": "pytest_addoption",
+     "start": 6,
+     "end": 11
+    },
+    {
+     "id": "func:conftest.py::lab_url",
+     "kind": "function",
+     "name": "lab_url",
+     "start": 14,
+     "end": 16
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/probes/check_api.py",
+   "lines": 32,
+   "symbols": [
+    {
+     "id": "func:probes/check_api.py::probe",
+     "kind": "function",
+     "name": "probe",
+     "start": 13,
+     "end": 24
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/probes/check_worker.py",
+   "lines": 31,
+   "symbols": [
+    {
+     "id": "func:probes/check_worker.py::probe",
+     "kind": "function",
+     "name": "probe",
+     "start": 14,
+     "end": 21
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/pytest.ini",
+   "lines": 7,
+   "symbols": [],
+   "in_graph": false
+  },
+  {
+   "path": "lab/shop_api/app/__init__.py",
+   "lines": 0,
+   "symbols": [],
+   "in_graph": true
+  },
+  {
+   "path": "lab/shop_api/app/catalog.py",
+   "lines": 14,
+   "symbols": [
+    {
+     "id": "func:shop_api/app/catalog.py::list_products",
+     "kind": "function",
+     "name": "list_products",
+     "start": 9,
+     "end": 10
+    },
+    {
+     "id": "func:shop_api/app/catalog.py::get_product",
+     "kind": "function",
+     "name": "get_product",
+     "start": 13,
+     "end": 14
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/shop_api/app/coupons.py",
+   "lines": 43,
+   "symbols": [
+    {
+     "id": "class:shop_api/app/coupons.py::UnknownCoupon",
+     "kind": "class",
+     "name": "UnknownCoupon",
+     "start": 9,
+     "end": 10
+    },
+    {
+     "id": "class:shop_api/app/coupons.py::ExpiredCoupon",
+     "kind": "class",
+     "name": "ExpiredCoupon",
+     "start": 13,
+     "end": 14
+    },
+    {
+     "id": "func:shop_api/app/coupons.py::parse_codes",
+     "kind": "function",
+     "name": "parse_codes",
+     "start": 17,
+     "end": 25
+    },
+    {
+     "id": "func:shop_api/app/coupons.py::valid_until",
+     "kind": "function",
+     "name": "valid_until",
+     "start": 28,
+     "end": 29
+    },
+    {
+     "id": "func:shop_api/app/coupons.py::discount_pct",
+     "kind": "function",
+     "name": "discount_pct",
+     "start": 32,
+     "end": 39
+    },
+    {
+     "id": "func:shop_api/app/coupons.py::apply_discount",
+     "kind": "function",
+     "name": "apply_discount",
+     "start": 42,
+     "end": 43
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/shop_api/app/db.py",
+   "lines": 27,
+   "symbols": [
+    {
+     "id": "func:shop_api/app/db.py::get_engine",
+     "kind": "function",
+     "name": "get_engine",
+     "start": 12,
+     "end": 21
+    },
+    {
+     "id": "func:shop_api/app/db.py::get_session",
+     "kind": "function",
+     "name": "get_session",
+     "start": 24,
+     "end": 27
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/shop_api/app/health.py",
+   "lines": 35,
+   "symbols": [
+    {
+     "id": "func:shop_api/app/health.py::check_db",
+     "kind": "function",
+     "name": "check_db",
+     "start": 13,
+     "end": 19
+    },
+    {
+     "id": "func:shop_api/app/health.py::check_redis",
+     "kind": "function",
+     "name": "check_redis",
+     "start": 22,
+     "end": 28
+    },
+    {
+     "id": "func:shop_api/app/health.py::check_worker",
+     "kind": "function",
+     "name": "check_worker",
+     "start": 31,
+     "end": 35
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/shop_api/app/inventory.py",
+   "lines": 28,
+   "symbols": [
+    {
+     "id": "class:shop_api/app/inventory.py::OutOfStock",
+     "kind": "class",
+     "name": "OutOfStock",
+     "start": 6,
+     "end": 11
+    },
+    {
+     "id": "func:shop_api/app/inventory.py::OutOfStock.__init__",
+     "kind": "method",
+     "name": "__init__",
+     "start": 7,
+     "end": 11
+    },
+    {
+     "id": "func:shop_api/app/inventory.py::can_fulfil",
+     "kind": "function",
+     "name": "can_fulfil",
+     "start": 14,
+     "end": 16
+    },
+    {
+     "id": "func:shop_api/app/inventory.py::reserve",
+     "kind": "function",
+     "name": "reserve",
+     "start": 19,
+     "end": 23
+    },
+    {
+     "id": "func:shop_api/app/inventory.py::low_stock",
+     "kind": "function",
+     "name": "low_stock",
+     "start": 26,
+     "end": 28
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/shop_api/app/main.py",
+   "lines": 68,
+   "symbols": [
+    {
+     "id": "func:shop_api/app/main.py::lifespan",
+     "kind": "function",
+     "name": "lifespan",
+     "start": 23,
+     "end": 26
+    },
+    {
+     "id": "func:shop_api/app/main.py::log_validation_error",
+     "kind": "function",
+     "name": "log_validation_error",
+     "start": 33,
+     "end": 44
+    },
+    {
+     "id": "func:shop_api/app/main.py::live",
+     "kind": "function",
+     "name": "live",
+     "start": 51,
+     "end": 53
+    },
+    {
+     "id": "func:shop_api/app/main.py::health_check",
+     "kind": "function",
+     "name": "health_check",
+     "start": 56,
+     "end": 68
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/shop_api/app/models.py",
+   "lines": 45,
+   "symbols": [
+    {
+     "id": "class:shop_api/app/models.py::Base",
+     "kind": "class",
+     "name": "Base",
+     "start": 10,
+     "end": 11
+    },
+    {
+     "id": "class:shop_api/app/models.py::Product",
+     "kind": "class",
+     "name": "Product",
+     "start": 14,
+     "end": 20
+    },
+    {
+     "id": "class:shop_api/app/models.py::Order",
+     "kind": "class",
+     "name": "Order",
+     "start": 23,
+     "end": 33
+    },
+    {
+     "id": "class:shop_api/app/models.py::OrderItem",
+     "kind": "class",
+     "name": "OrderItem",
+     "start": 36,
+     "end": 45
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/shop_api/app/orders.py",
+   "lines": 65,
+   "symbols": [
+    {
+     "id": "class:shop_api/app/orders.py::UnknownProduct",
+     "kind": "class",
+     "name": "UnknownProduct",
+     "start": 13,
+     "end": 14
+    },
+    {
+     "id": "func:shop_api/app/orders.py::order_total",
+     "kind": "function",
+     "name": "order_total",
+     "start": 17,
+     "end": 24
+    },
+    {
+     "id": "func:shop_api/app/orders.py::order_headline",
+     "kind": "function",
+     "name": "order_headline",
+     "start": 27,
+     "end": 29
+    },
+    {
+     "id": "func:shop_api/app/orders.py::unit_count",
+     "kind": "function",
+     "name": "unit_count",
+     "start": 32,
+     "end": 33
+    },
+    {
+     "id": "func:shop_api/app/orders.py::order_average_price",
+     "kind": "function",
+     "name": "order_average_price",
+     "start": 36,
+     "end": 38
+    },
+    {
+     "id": "func:shop_api/app/orders.py::create_order",
+     "kind": "function",
+     "name": "create_order",
+     "start": 41,
+     "end": 65
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/shop_api/app/pricing.py",
+   "lines": 20,
+   "symbols": [
+    {
+     "id": "func:shop_api/app/pricing.py::money",
+     "kind": "function",
+     "name": "money",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "id": "func:shop_api/app/pricing.py::line_total",
+     "kind": "function",
+     "name": "line_total",
+     "start": 14,
+     "end": 15
+    },
+    {
+     "id": "func:shop_api/app/pricing.py::average_unit_price",
+     "kind": "function",
+     "name": "average_unit_price",
+     "start": 18,
+     "end": 20
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/shop_api/app/queue.py",
+   "lines": 51,
+   "symbols": [
+    {
+     "id": "func:shop_api/app/queue.py::get_client",
+     "kind": "function",
+     "name": "get_client",
+     "start": 12,
+     "end": 19
+    },
+    {
+     "id": "class:shop_api/app/queue.py::OrderQueue",
+     "kind": "class",
+     "name": "OrderQueue",
+     "start": 22,
+     "end": 46
+    },
+    {
+     "id": "func:shop_api/app/queue.py::OrderQueue.__init__",
+     "kind": "method",
+     "name": "__init__",
+     "start": 23,
+     "end": 24
+    },
+    {
+     "id": "func:shop_api/app/queue.py::OrderQueue.client",
+     "kind": "method",
+     "name": "client",
+     "start": 26,
+     "end": 28
+    },
+    {
+     "id": "func:shop_api/app/queue.py::OrderQueue.enqueue_confirmation",
+     "kind": "method",
+     "name": "enqueue_confirmation",
+     "start": 30,
+     "end": 40
+    },
+    {
+     "id": "func:shop_api/app/queue.py::OrderQueue.ping",
+     "kind": "method",
+     "name": "ping",
+     "start": 42,
+     "end": 43
+    },
+    {
+     "id": "func:shop_api/app/queue.py::OrderQueue.worker_alive",
+     "kind": "method",
+     "name": "worker_alive",
+     "start": 45,
+     "end": 46
+    },
+    {
+     "id": "func:shop_api/app/queue.py::get_queue",
+     "kind": "function",
+     "name": "get_queue",
+     "start": 49,
+     "end": 51
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/shop_api/app/quote.py",
+   "lines": 35,
+   "symbols": [
+    {
+     "id": "func:shop_api/app/quote.py::quote",
+     "kind": "function",
+     "name": "quote",
+     "start": 12,
+     "end": 35
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/shop_api/app/routes/__init__.py",
+   "lines": 0,
+   "symbols": [],
+   "in_graph": true
+  },
+  {
+   "path": "lab/shop_api/app/routes/orders.py",
+   "lines": 77,
+   "symbols": [
+    {
+     "id": "func:shop_api/app/routes/orders.py::_load",
+     "kind": "function",
+     "name": "_load",
+     "start": 17,
+     "end": 21
+    },
+    {
+     "id": "func:shop_api/app/routes/orders.py::create_order",
+     "kind": "function",
+     "name": "create_order",
+     "start": 24,
+     "end": 43
+    },
+    {
+     "id": "func:shop_api/app/routes/orders.py::get_order",
+     "kind": "function",
+     "name": "get_order",
+     "start": 46,
+     "end": 51
+    },
+    {
+     "id": "func:shop_api/app/routes/orders.py::get_order_total",
+     "kind": "function",
+     "name": "get_order_total",
+     "start": 54,
+     "end": 63
+    },
+    {
+     "id": "func:shop_api/app/routes/orders.py::get_order_quote",
+     "kind": "function",
+     "name": "get_order_quote",
+     "start": 66,
+     "end": 77
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/shop_api/app/routes/products.py",
+   "lines": 27,
+   "symbols": [
+    {
+     "id": "func:shop_api/app/routes/products.py::list_products",
+     "kind": "function",
+     "name": "list_products",
+     "start": 12,
+     "end": 14
+    },
+    {
+     "id": "func:shop_api/app/routes/products.py::low_stock",
+     "kind": "function",
+     "name": "low_stock",
+     "start": 17,
+     "end": 19
+    },
+    {
+     "id": "func:shop_api/app/routes/products.py::get_product",
+     "kind": "function",
+     "name": "get_product",
+     "start": 22,
+     "end": 27
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/shop_api/app/schemas.py",
+   "lines": 55,
+   "symbols": [
+    {
+     "id": "class:shop_api/app/schemas.py::ProductOut",
+     "kind": "class",
+     "name": "ProductOut",
+     "start": 8,
+     "end": 12
+    },
+    {
+     "id": "class:shop_api/app/schemas.py::OrderItemIn",
+     "kind": "class",
+     "name": "OrderItemIn",
+     "start": 15,
+     "end": 17
+    },
+    {
+     "id": "class:shop_api/app/schemas.py::OrderIn",
+     "kind": "class",
+     "name": "OrderIn",
+     "start": 20,
+     "end": 24
+    },
+    {
+     "id": "class:shop_api/app/schemas.py::OrderOut",
+     "kind": "class",
+     "name": "OrderOut",
+     "start": 27,
+     "end": 30
+    },
+    {
+     "id": "class:shop_api/app/schemas.py::QuoteOut",
+     "kind": "class",
+     "name": "QuoteOut",
+     "start": 33,
+     "end": 40
+    },
+    {
+     "id": "class:shop_api/app/schemas.py::StockOut",
+     "kind": "class",
+     "name": "StockOut",
+     "start": 43,
+     "end": 47
+    },
+    {
+     "id": "class:shop_api/app/schemas.py::OrderTotalOut",
+     "kind": "class",
+     "name": "OrderTotalOut",
+     "start": 50,
+     "end": 55
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/shop_api/app/seed.py",
+   "lines": 34,
+   "symbols": [
+    {
+     "id": "func:shop_api/app/seed.py::seed",
+     "kind": "function",
+     "name": "seed",
+     "start": 22,
+     "end": 27
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/shop_api/app/settings.py",
+   "lines": 46,
+   "symbols": [
+    {
+     "id": "class:shop_api/app/settings.py::Settings",
+     "kind": "class",
+     "name": "Settings",
+     "start": 11,
+     "end": 41
+    },
+    {
+     "id": "field:shop_api/app/settings.py::Settings.db_host",
+     "kind": "settings_field",
+     "name": "db_host",
+     "start": 14,
+     "end": 14
+    },
+    {
+     "id": "field:shop_api/app/settings.py::Settings.db_port",
+     "kind": "settings_field",
+     "name": "db_port",
+     "start": 15,
+     "end": 15
+    },
+    {
+     "id": "field:shop_api/app/settings.py::Settings.db_name",
+     "kind": "settings_field",
+     "name": "db_name",
+     "start": 16,
+     "end": 16
+    },
+    {
+     "id": "field:shop_api/app/settings.py::Settings.db_user",
+     "kind": "settings_field",
+     "name": "db_user",
+     "start": 17,
+     "end": 17
+    },
+    {
+     "id": "field:shop_api/app/settings.py::Settings.db_password",
+     "kind": "settings_field",
+     "name": "db_password",
+     "start": 18,
+     "end": 18
+    },
+    {
+     "id": "field:shop_api/app/settings.py::Settings.db_pool_size",
+     "kind": "settings_field",
+     "name": "db_pool_size",
+     "start": 19,
+     "end": 19
+    },
+    {
+     "id": "field:shop_api/app/settings.py::Settings.redis_host",
+     "kind": "settings_field",
+     "name": "redis_host",
+     "start": 20,
+     "end": 20
+    },
+    {
+     "id": "field:shop_api/app/settings.py::Settings.redis_port",
+     "kind": "settings_field",
+     "name": "redis_port",
+     "start": 21,
+     "end": 21
+    },
+    {
+     "id": "field:shop_api/app/settings.py::Settings.order_queue",
+     "kind": "settings_field",
+     "name": "order_queue",
+     "start": 22,
+     "end": 22
+    },
+    {
+     "id": "cfg:TAX_RATE",
+     "kind": "config_key",
+     "name": "TAX_RATE",
+     "start": 24,
+     "end": 24
+    },
+    {
+     "id": "field:shop_api/app/settings.py::Settings.tax_rate",
+     "kind": "settings_field",
+     "name": "tax_rate",
+     "start": 24,
+     "end": 24
+    },
+    {
+     "id": "cfg:SHIPPING_FEE",
+     "kind": "config_key",
+     "name": "SHIPPING_FEE",
+     "start": 25,
+     "end": 25
+    },
+    {
+     "id": "field:shop_api/app/settings.py::Settings.shipping_fee",
+     "kind": "settings_field",
+     "name": "shipping_fee",
+     "start": 25,
+     "end": 25
+    },
+    {
+     "id": "cfg:FREE_SHIPPING_OVER",
+     "kind": "config_key",
+     "name": "FREE_SHIPPING_OVER",
+     "start": 26,
+     "end": 26
+    },
+    {
+     "id": "field:shop_api/app/settings.py::Settings.free_shipping_over",
+     "kind": "settings_field",
+     "name": "free_shipping_over",
+     "start": 26,
+     "end": 26
+    },
+    {
+     "id": "cfg:MAX_DISCOUNT_PCT",
+     "kind": "config_key",
+     "name": "MAX_DISCOUNT_PCT",
+     "start": 27,
+     "end": 27
+    },
+    {
+     "id": "field:shop_api/app/settings.py::Settings.max_discount_pct",
+     "kind": "settings_field",
+     "name": "max_discount_pct",
+     "start": 27,
+     "end": 27
+    },
+    {
+     "id": "cfg:COUPON_CODES",
+     "kind": "config_key",
+     "name": "COUPON_CODES",
+     "start": 28,
+     "end": 28
+    },
+    {
+     "id": "field:shop_api/app/settings.py::Settings.coupon_codes",
+     "kind": "settings_field",
+     "name": "coupon_codes",
+     "start": 28,
+     "end": 28
+    },
+    {
+     "id": "cfg:COUPONS_VALID_UNTIL",
+     "kind": "config_key",
+     "name": "COUPONS_VALID_UNTIL",
+     "start": 29,
+     "end": 29
+    },
+    {
+     "id": "field:shop_api/app/settings.py::Settings.coupons_valid_until",
+     "kind": "settings_field",
+     "name": "coupons_valid_until",
+     "start": 29,
+     "end": 29
+    },
+    {
+     "id": "cfg:LOW_STOCK_LEVEL",
+     "kind": "config_key",
+     "name": "LOW_STOCK_LEVEL",
+     "start": 30,
+     "end": 30
+    },
+    {
+     "id": "field:shop_api/app/settings.py::Settings.low_stock_level",
+     "kind": "settings_field",
+     "name": "low_stock_level",
+     "start": 30,
+     "end": 30
+    },
+    {
+     "id": "func:shop_api/app/settings.py::Settings.database_url",
+     "kind": "method",
+     "name": "database_url",
+     "start": 32,
+     "end": 41
+    },
+    {
+     "id": "func:shop_api/app/settings.py::get_settings",
+     "kind": "function",
+     "name": "get_settings",
+     "start": 44,
+     "end": 46
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/shop_api/app/shipping.py",
+   "lines": 15,
+   "symbols": [
+    {
+     "id": "func:shop_api/app/shipping.py::shipping_fee",
+     "kind": "function",
+     "name": "shipping_fee",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "id": "func:shop_api/app/shipping.py::tax_amount",
+     "kind": "function",
+     "name": "tax_amount",
+     "start": 13,
+     "end": 15
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/shop_api/CONTRACT.md",
+   "lines": 24,
+   "symbols": [],
+   "in_graph": false
+  },
+  {
+   "path": "lab/shop_api/pyproject.toml",
+   "lines": 16,
+   "symbols": [],
+   "in_graph": false
+  },
+  {
+   "path": "lab/shop_api/tests/conftest.py",
+   "lines": 80,
+   "symbols": [
+    {
+     "id": "class:shop_api/tests/conftest.py::FakeQueue",
+     "kind": "class",
+     "name": "FakeQueue",
+     "start": 16,
+     "end": 35
+    },
+    {
+     "id": "func:shop_api/tests/conftest.py::FakeQueue.__init__",
+     "kind": "method",
+     "name": "__init__",
+     "start": 19,
+     "end": 21
+    },
+    {
+     "id": "func:shop_api/tests/conftest.py::FakeQueue.enqueue_confirmation",
+     "kind": "method",
+     "name": "enqueue_confirmation",
+     "start": 23,
+     "end": 27
+    },
+    {
+     "id": "func:shop_api/tests/conftest.py::FakeQueue.ping",
+     "kind": "method",
+     "name": "ping",
+     "start": 29,
+     "end": 32
+    },
+    {
+     "id": "func:shop_api/tests/conftest.py::FakeQueue.worker_alive",
+     "kind": "method",
+     "name": "worker_alive",
+     "start": 34,
+     "end": 35
+    },
+    {
+     "id": "func:shop_api/tests/conftest.py::engine",
+     "kind": "function",
+     "name": "engine",
+     "start": 38,
+     "end": 44
+    },
+    {
+     "id": "func:shop_api/tests/conftest.py::session",
+     "kind": "function",
+     "name": "session",
+     "start": 47,
+     "end": 50
+    },
+    {
+     "id": "func:shop_api/tests/conftest.py::products",
+     "kind": "function",
+     "name": "products",
+     "start": 53,
+     "end": 61
+    },
+    {
+     "id": "func:shop_api/tests/conftest.py::queue",
+     "kind": "function",
+     "name": "queue",
+     "start": 64,
+     "end": 66
+    },
+    {
+     "id": "func:shop_api/tests/conftest.py::client",
+     "kind": "function",
+     "name": "client",
+     "start": 69,
+     "end": 80
+    },
+    {
+     "id": "func:shop_api/tests/conftest.py::client._session",
+     "kind": "function",
+     "name": "_session",
+     "start": 71,
+     "end": 73
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/shop_api/tests/test_api.py",
+   "lines": 133,
+   "symbols": [
+    {
+     "id": "test:shop_api/tests/test_api.py::test_empty_catalogue_returns_empty_list",
+     "kind": "test",
+     "name": "test_empty_catalogue_returns_empty_list",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "id": "test:shop_api/tests/test_api.py::test_list_and_get_product",
+     "kind": "test",
+     "name": "test_list_and_get_product",
+     "start": 13,
+     "end": 15
+    },
+    {
+     "id": "test:shop_api/tests/test_api.py::test_missing_product_is_404",
+     "kind": "test",
+     "name": "test_missing_product_is_404",
+     "start": 18,
+     "end": 19
+    },
+    {
+     "id": "test:shop_api/tests/test_api.py::test_create_order_enqueues_job_and_reports_total",
+     "kind": "test",
+     "name": "test_create_order_enqueues_job_and_reports_total",
+     "start": 22,
+     "end": 30
+    },
+    {
+     "id": "test:shop_api/tests/test_api.py::test_create_order_validates_input",
+     "kind": "test",
+     "name": "test_create_order_validates_input",
+     "start": 33,
+     "end": 49
+    },
+    {
+     "id": "test:shop_api/tests/test_api.py::test_create_order_unknown_product_is_404",
+     "kind": "test",
+     "name": "test_create_order_unknown_product_is_404",
+     "start": 52,
+     "end": 54
+    },
+    {
+     "id": "test:shop_api/tests/test_api.py::test_queue_down_returns_503_and_keeps_pending_order",
+     "kind": "test",
+     "name": "test_queue_down_returns_503_and_keeps_pending_order",
+     "start": 57,
+     "end": 66
+    },
+    {
+     "id": "test:shop_api/tests/test_api.py::test_order_total_endpoint",
+     "kind": "test",
+     "name": "test_order_total_endpoint",
+     "start": 69,
+     "end": 81
+    },
+    {
+     "id": "test:shop_api/tests/test_api.py::test_order_without_lines_totals_zero",
+     "kind": "test",
+     "name": "test_order_without_lines_totals_zero",
+     "start": 84,
+     "end": 92
+    },
+    {
+     "id": "test:shop_api/tests/test_api.py::test_health_reports_redis_down",
+     "kind": "test",
+     "name": "test_health_reports_redis_down",
+     "start": 95,
+     "end": 99
+    },
+    {
+     "id": "test:shop_api/tests/test_api.py::test_health_live_always_ok",
+     "kind": "test",
+     "name": "test_health_live_always_ok",
+     "start": 102,
+     "end": 104
+    },
+    {
+     "id": "test:shop_api/tests/test_api.py::test_queue_failure_is_logged_with_traceback",
+     "kind": "test",
+     "name": "test_queue_failure_is_logged_with_traceback",
+     "start": 107,
+     "end": 116
+    },
+    {
+     "id": "test:shop_api/tests/test_api.py::test_validation_failure_is_logged_and_keeps_422_body",
+     "kind": "test",
+     "name": "test_validation_failure_is_logged_and_keeps_422_body",
+     "start": 119,
+     "end": 133
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/shop_api/tests/test_integration.py",
+   "lines": 24,
+   "symbols": [
+    {
+     "id": "test:shop_api/tests/test_integration.py::test_api_health_and_products",
+     "kind": "test",
+     "name": "test_api_health_and_products",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "id": "test:shop_api/tests/test_integration.py::test_create_order_roundtrip",
+     "kind": "test",
+     "name": "test_create_order_roundtrip",
+     "start": 14,
+     "end": 24
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/shop_api/tests/test_orders.py",
+   "lines": 48,
+   "symbols": [
+    {
+     "id": "func:shop_api/tests/test_orders.py::item",
+     "kind": "function",
+     "name": "item",
+     "start": 11,
+     "end": 12
+    },
+    {
+     "id": "test:shop_api/tests/test_orders.py::test_checkout_total",
+     "kind": "test",
+     "name": "test_checkout_total",
+     "start": 15,
+     "end": 17
+    },
+    {
+     "id": "test:shop_api/tests/test_orders.py::test_total_rounds_half_up_to_two_places",
+     "kind": "test",
+     "name": "test_total_rounds_half_up_to_two_places",
+     "start": 20,
+     "end": 22
+    },
+    {
+     "id": "test:shop_api/tests/test_orders.py::test_empty_order_total_is_zero",
+     "kind": "test",
+     "name": "test_empty_order_total_is_zero",
+     "start": 25,
+     "end": 26
+    },
+    {
+     "id": "test:shop_api/tests/test_orders.py::test_line_total_multiplies",
+     "kind": "test",
+     "name": "test_line_total_multiplies",
+     "start": 29,
+     "end": 30
+    },
+    {
+     "id": "test:shop_api/tests/test_orders.py::test_headline_and_counts",
+     "kind": "test",
+     "name": "test_headline_and_counts",
+     "start": 33,
+     "end": 37
+    },
+    {
+     "id": "test:shop_api/tests/test_orders.py::test_average_unit_price",
+     "kind": "test",
+     "name": "test_average_unit_price",
+     "start": 40,
+     "end": 43
+    },
+    {
+     "id": "test:shop_api/tests/test_orders.py::test_average_unit_price_rejects_zero_units",
+     "kind": "test",
+     "name": "test_average_unit_price_rejects_zero_units",
+     "start": 46,
+     "end": 48
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/shop_api/tests/test_pricing_rules.py",
+   "lines": 113,
+   "symbols": [
+    {
+     "id": "func:shop_api/tests/test_pricing_rules.py::_env",
+     "kind": "function",
+     "name": "_env",
+     "start": 18,
+     "end": 25
+    },
+    {
+     "id": "func:shop_api/tests/test_pricing_rules.py::rules",
+     "kind": "function",
+     "name": "rules",
+     "start": 28,
+     "end": 29
+    },
+    {
+     "id": "func:shop_api/tests/test_pricing_rules.py::line",
+     "kind": "function",
+     "name": "line",
+     "start": 32,
+     "end": 33
+    },
+    {
+     "id": "test:shop_api/tests/test_pricing_rules.py::test_reserve_takes_units_and_refuses_shortfall",
+     "kind": "test",
+     "name": "test_reserve_takes_units_and_refuses_shortfall",
+     "start": 36,
+     "end": 42
+    },
+    {
+     "id": "test:shop_api/tests/test_pricing_rules.py::test_low_stock_lists_products_at_or_below_level",
+     "kind": "test",
+     "name": "test_low_stock_lists_products_at_or_below_level",
+     "start": 45,
+     "end": 51
+    },
+    {
+     "id": "test:shop_api/tests/test_pricing_rules.py::test_coupon_codes_parse_case_insensitively",
+     "kind": "test",
+     "name": "test_coupon_codes_parse_case_insensitively",
+     "start": 54,
+     "end": 57
+    },
+    {
+     "id": "test:shop_api/tests/test_pricing_rules.py::test_coupon_is_capped_and_unknown_or_expired_is_refused",
+     "kind": "test",
+     "name": "test_coupon_is_capped_and_unknown_or_expired_is_refused",
+     "start": 60,
+     "end": 66
+    },
+    {
+     "id": "test:shop_api/tests/test_pricing_rules.py::test_discount_shipping_and_tax_amounts",
+     "kind": "test",
+     "name": "test_discount_shipping_and_tax_amounts",
+     "start": 69,
+     "end": 73
+    },
+    {
+     "id": "test:shop_api/tests/test_pricing_rules.py::test_quote_chains_the_rules_with_default_settings",
+     "kind": "test",
+     "name": "test_quote_chains_the_rules_with_default_settings",
+     "start": 76,
+     "end": 81
+    },
+    {
+     "id": "test:shop_api/tests/test_pricing_rules.py::test_quote_with_coupon_and_free_shipping",
+     "kind": "test",
+     "name": "test_quote_with_coupon_and_free_shipping",
+     "start": 84,
+     "end": 88
+    },
+    {
+     "id": "test:shop_api/tests/test_pricing_rules.py::test_order_beyond_stock_is_409_and_saves_nothing",
+     "kind": "test",
+     "name": "test_order_beyond_stock_is_409_and_saves_nothing",
+     "start": 91,
+     "end": 96
+    },
+    {
+     "id": "test:shop_api/tests/test_pricing_rules.py::test_quote_endpoint_and_unknown_coupon",
+     "kind": "test",
+     "name": "test_quote_endpoint_and_unknown_coupon",
+     "start": 99,
+     "end": 106
+    },
+    {
+     "id": "test:shop_api/tests/test_pricing_rules.py::test_low_stock_endpoint",
+     "kind": "test",
+     "name": "test_low_stock_endpoint",
+     "start": 109,
+     "end": 113
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/shop_api/tests/test_settings.py",
+   "lines": 72,
+   "symbols": [
+    {
+     "id": "func:shop_api/tests/test_settings.py::clean_env",
+     "kind": "function",
+     "name": "clean_env",
+     "start": 8,
+     "end": 21
+    },
+    {
+     "id": "test:shop_api/tests/test_settings.py::test_loads_from_env",
+     "kind": "test",
+     "name": "test_loads_from_env",
+     "start": 24,
+     "end": 41
+    },
+    {
+     "id": "test:shop_api/tests/test_settings.py::test_defaults",
+     "kind": "test",
+     "name": "test_defaults",
+     "start": 44,
+     "end": 53
+    },
+    {
+     "id": "test:shop_api/tests/test_settings.py::test_credentials_are_required",
+     "kind": "test",
+     "name": "test_credentials_are_required",
+     "start": 56,
+     "end": 58
+    },
+    {
+     "id": "test:shop_api/tests/test_settings.py::test_password_is_not_in_repr",
+     "kind": "test",
+     "name": "test_password_is_not_in_repr",
+     "start": 61,
+     "end": 64
+    },
+    {
+     "id": "test:shop_api/tests/test_settings.py::test_bad_port_rejected",
+     "kind": "test",
+     "name": "test_bad_port_rejected",
+     "start": 67,
+     "end": 72
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/worker/__init__.py",
+   "lines": 0,
+   "symbols": [],
+   "in_graph": true
+  },
+  {
+   "path": "lab/worker/CONTRACT.md",
+   "lines": 18,
+   "symbols": [],
+   "in_graph": false
+  },
+  {
+   "path": "lab/worker/emails.py",
+   "lines": 13,
+   "symbols": [
+    {
+     "id": "func:worker/emails.py::render_confirmation",
+     "kind": "function",
+     "name": "render_confirmation",
+     "start": 8,
+     "end": 9
+    },
+    {
+     "id": "func:worker/emails.py::deliver",
+     "kind": "function",
+     "name": "deliver",
+     "start": 12,
+     "end": 13
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/worker/handlers.py",
+   "lines": 32,
+   "symbols": [
+    {
+     "id": "class:worker/handlers.py::OrderNotFound",
+     "kind": "class",
+     "name": "OrderNotFound",
+     "start": 14,
+     "end": 15
+    },
+    {
+     "id": "func:worker/handlers.py::confirm_order",
+     "kind": "function",
+     "name": "confirm_order",
+     "start": 18,
+     "end": 32
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/worker/heartbeat.py",
+   "lines": 28,
+   "symbols": [
+    {
+     "id": "func:worker/heartbeat.py::beat",
+     "kind": "function",
+     "name": "beat",
+     "start": 13,
+     "end": 14
+    },
+    {
+     "id": "func:worker/heartbeat.py::is_alive",
+     "kind": "function",
+     "name": "is_alive",
+     "start": 17,
+     "end": 18
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/worker/main.py",
+   "lines": 48,
+   "symbols": [
+    {
+     "id": "func:worker/main.py::main",
+     "kind": "function",
+     "name": "main",
+     "start": 18,
+     "end": 44
+    },
+    {
+     "id": "func:worker/main.py::main.stop",
+     "kind": "function",
+     "name": "stop",
+     "start": 22,
+     "end": 24
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/worker/models.py",
+   "lines": 19,
+   "symbols": [
+    {
+     "id": "class:worker/models.py::Base",
+     "kind": "class",
+     "name": "Base",
+     "start": 9,
+     "end": 10
+    },
+    {
+     "id": "class:worker/models.py::Order",
+     "kind": "class",
+     "name": "Order",
+     "start": 13,
+     "end": 19
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/worker/pyproject.toml",
+   "lines": 14,
+   "symbols": [],
+   "in_graph": false
+  },
+  {
+   "path": "lab/worker/queue.py",
+   "lines": 106,
+   "symbols": [
+    {
+     "id": "class:worker/queue.py::MalformedJob",
+     "kind": "class",
+     "name": "MalformedJob",
+     "start": 15,
+     "end": 16
+    },
+    {
+     "id": "func:worker/queue.py::make_client",
+     "kind": "function",
+     "name": "make_client",
+     "start": 19,
+     "end": 28
+    },
+    {
+     "id": "func:worker/queue.py::connect_with_retry",
+     "kind": "function",
+     "name": "connect_with_retry",
+     "start": 31,
+     "end": 53
+    },
+    {
+     "id": "func:worker/queue.py::connect_with_retry.ping",
+     "kind": "function",
+     "name": "ping",
+     "start": 35,
+     "end": 45
+    },
+    {
+     "id": "func:worker/queue.py::parse_job",
+     "kind": "function",
+     "name": "parse_job",
+     "start": 56,
+     "end": 63
+    },
+    {
+     "id": "func:worker/queue.py::pop_job",
+     "kind": "function",
+     "name": "pop_job",
+     "start": 66,
+     "end": 77
+    },
+    {
+     "id": "func:worker/queue.py::dead_letter",
+     "kind": "function",
+     "name": "dead_letter",
+     "start": 80,
+     "end": 81
+    },
+    {
+     "id": "func:worker/queue.py::consume_once",
+     "kind": "function",
+     "name": "consume_once",
+     "start": 84,
+     "end": 106
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/worker/retry.py",
+   "lines": 31,
+   "symbols": [
+    {
+     "id": "func:worker/retry.py::with_backoff",
+     "kind": "function",
+     "name": "with_backoff",
+     "start": 12,
+     "end": 31
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/worker/settings.py",
+   "lines": 44,
+   "symbols": [
+    {
+     "id": "class:worker/settings.py::WorkerSettings",
+     "kind": "class",
+     "name": "WorkerSettings",
+     "start": 10,
+     "end": 39
+    },
+    {
+     "id": "field:worker/settings.py::WorkerSettings.redis_host",
+     "kind": "settings_field",
+     "name": "redis_host",
+     "start": 11,
+     "end": 11
+    },
+    {
+     "id": "field:worker/settings.py::WorkerSettings.redis_port",
+     "kind": "settings_field",
+     "name": "redis_port",
+     "start": 12,
+     "end": 12
+    },
+    {
+     "id": "field:worker/settings.py::WorkerSettings.order_queue",
+     "kind": "settings_field",
+     "name": "order_queue",
+     "start": 13,
+     "end": 13
+    },
+    {
+     "id": "field:worker/settings.py::WorkerSettings.db_host",
+     "kind": "settings_field",
+     "name": "db_host",
+     "start": 14,
+     "end": 14
+    },
+    {
+     "id": "field:worker/settings.py::WorkerSettings.db_port",
+     "kind": "settings_field",
+     "name": "db_port",
+     "start": 15,
+     "end": 15
+    },
+    {
+     "id": "field:worker/settings.py::WorkerSettings.db_name",
+     "kind": "settings_field",
+     "name": "db_name",
+     "start": 16,
+     "end": 16
+    },
+    {
+     "id": "field:worker/settings.py::WorkerSettings.db_user",
+     "kind": "settings_field",
+     "name": "db_user",
+     "start": 17,
+     "end": 17
+    },
+    {
+     "id": "field:worker/settings.py::WorkerSettings.db_password",
+     "kind": "settings_field",
+     "name": "db_password",
+     "start": 18,
+     "end": 18
+    },
+    {
+     "id": "field:worker/settings.py::WorkerSettings.db_pool_size",
+     "kind": "settings_field",
+     "name": "db_pool_size",
+     "start": 19,
+     "end": 19
+    },
+    {
+     "id": "cfg:MAX_RETRIES",
+     "kind": "config_key",
+     "name": "MAX_RETRIES",
+     "start": 20,
+     "end": 20
+    },
+    {
+     "id": "field:worker/settings.py::WorkerSettings.max_retries",
+     "kind": "settings_field",
+     "name": "max_retries",
+     "start": 20,
+     "end": 20
+    },
+    {
+     "id": "cfg:BACKOFF_BASE_S",
+     "kind": "config_key",
+     "name": "BACKOFF_BASE_S",
+     "start": 21,
+     "end": 21
+    },
+    {
+     "id": "field:worker/settings.py::WorkerSettings.backoff_base_s",
+     "kind": "settings_field",
+     "name": "backoff_base_s",
+     "start": 21,
+     "end": 21
+    },
+    {
+     "id": "cfg:CONNECT_ATTEMPTS",
+     "kind": "config_key",
+     "name": "CONNECT_ATTEMPTS",
+     "start": 22,
+     "end": 22
+    },
+    {
+     "id": "field:worker/settings.py::WorkerSettings.connect_attempts",
+     "kind": "settings_field",
+     "name": "connect_attempts",
+     "start": 22,
+     "end": 22
+    },
+    {
+     "id": "func:worker/settings.py::WorkerSettings.database_url",
+     "kind": "method",
+     "name": "database_url",
+     "start": 26,
+     "end": 35
+    },
+    {
+     "id": "func:worker/settings.py::WorkerSettings.dead_queue",
+     "kind": "method",
+     "name": "dead_queue",
+     "start": 37,
+     "end": 39
+    },
+    {
+     "id": "func:worker/settings.py::get_settings",
+     "kind": "function",
+     "name": "get_settings",
+     "start": 42,
+     "end": 44
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/worker/tests/conftest.py",
+   "lines": 76,
+   "symbols": [
+    {
+     "id": "class:worker/tests/conftest.py::FakeRedis",
+     "kind": "class",
+     "name": "FakeRedis",
+     "start": 13,
+     "end": 36
+    },
+    {
+     "id": "func:worker/tests/conftest.py::FakeRedis.__init__",
+     "kind": "method",
+     "name": "__init__",
+     "start": 14,
+     "end": 17
+    },
+    {
+     "id": "func:worker/tests/conftest.py::FakeRedis.lpush",
+     "kind": "method",
+     "name": "lpush",
+     "start": 19,
+     "end": 20
+    },
+    {
+     "id": "func:worker/tests/conftest.py::FakeRedis.brpop",
+     "kind": "method",
+     "name": "brpop",
+     "start": 22,
+     "end": 24
+    },
+    {
+     "id": "func:worker/tests/conftest.py::FakeRedis.set",
+     "kind": "method",
+     "name": "set",
+     "start": 26,
+     "end": 27
+    },
+    {
+     "id": "func:worker/tests/conftest.py::FakeRedis.exists",
+     "kind": "method",
+     "name": "exists",
+     "start": 29,
+     "end": 30
+    },
+    {
+     "id": "func:worker/tests/conftest.py::FakeRedis.ping",
+     "kind": "method",
+     "name": "ping",
+     "start": 32,
+     "end": 36
+    },
+    {
+     "id": "func:worker/tests/conftest.py::settings",
+     "kind": "function",
+     "name": "settings",
+     "start": 39,
+     "end": 41
+    },
+    {
+     "id": "func:worker/tests/conftest.py::redis_fake",
+     "kind": "function",
+     "name": "redis_fake",
+     "start": 44,
+     "end": 46
+    },
+    {
+     "id": "func:worker/tests/conftest.py::factory",
+     "kind": "function",
+     "name": "factory",
+     "start": 49,
+     "end": 59
+    },
+    {
+     "id": "func:worker/tests/conftest.py::job",
+     "kind": "function",
+     "name": "job",
+     "start": 62,
+     "end": 76
+    },
+    {
+     "id": "func:worker/tests/conftest.py::job.make",
+     "kind": "function",
+     "name": "make",
+     "start": 64,
+     "end": 74
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/worker/tests/test_emails.py",
+   "lines": 8,
+   "symbols": [
+    {
+     "id": "test:worker/tests/test_emails.py::test_render_confirmation",
+     "kind": "test",
+     "name": "test_render_confirmation",
+     "start": 4,
+     "end": 8
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/worker/tests/test_integration.py",
+   "lines": 24,
+   "symbols": [
+    {
+     "id": "test:worker/tests/test_integration.py::test_worker_confirms_order_within_10s",
+     "kind": "test",
+     "name": "test_worker_confirms_order_within_10s",
+     "start": 11,
+     "end": 24
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/worker/tests/test_queue.py",
+   "lines": 92,
+   "symbols": [
+    {
+     "id": "test:worker/tests/test_queue.py::test_consume_one_job",
+     "kind": "test",
+     "name": "test_consume_one_job",
+     "start": 11,
+     "end": 19
+    },
+    {
+     "id": "test:worker/tests/test_queue.py::test_empty_queue_returns_false",
+     "kind": "test",
+     "name": "test_empty_queue_returns_false",
+     "start": 22,
+     "end": 23
+    },
+    {
+     "id": "test:worker/tests/test_queue.py::test_confirm_is_idempotent",
+     "kind": "test",
+     "name": "test_confirm_is_idempotent",
+     "start": 26,
+     "end": 31
+    },
+    {
+     "id": "test:worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+     "kind": "test",
+     "name": "test_failing_job_retries_three_times_then_dead_letters",
+     "start": 34,
+     "end": 45
+    },
+    {
+     "id": "func:worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters.boom",
+     "kind": "function",
+     "name": "boom",
+     "start": 37,
+     "end": 39
+    },
+    {
+     "id": "test:worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+     "kind": "test",
+     "name": "test_unknown_order_is_dead_lettered",
+     "start": 48,
+     "end": 53
+    },
+    {
+     "id": "test:worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+     "kind": "test",
+     "name": "test_malformed_payload_is_dead_lettered",
+     "start": 56,
+     "end": 59
+    },
+    {
+     "id": "test:worker/tests/test_queue.py::test_backoff_delays_double",
+     "kind": "test",
+     "name": "test_backoff_delays_double",
+     "start": 62,
+     "end": 70
+    },
+    {
+     "id": "func:worker/tests/test_queue.py::test_backoff_delays_double.fail",
+     "kind": "function",
+     "name": "fail",
+     "start": 65,
+     "end": 66
+    },
+    {
+     "id": "test:worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+     "kind": "test",
+     "name": "test_heartbeat_sets_key_with_15s_ttl",
+     "start": 73,
+     "end": 76
+    },
+    {
+     "id": "test:worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+     "kind": "test",
+     "name": "test_connect_retries_until_broker_is_up",
+     "start": 79,
+     "end": 85
+    },
+    {
+     "id": "test:worker/tests/test_queue.py::test_connect_gives_up_loudly",
+     "kind": "test",
+     "name": "test_connect_gives_up_loudly",
+     "start": 88,
+     "end": 92
+    }
+   ],
+   "in_graph": true
+  },
+  {
+   "path": "lab/worker/tests/test_settings.py",
+   "lines": 47,
+   "symbols": [
+    {
+     "id": "func:worker/tests/test_settings.py::clean_env",
+     "kind": "function",
+     "name": "clean_env",
+     "start": 18,
+     "end": 21
+    },
+    {
+     "id": "test:worker/tests/test_settings.py::test_env_overrides",
+     "kind": "test",
+     "name": "test_env_overrides",
+     "start": 24,
+     "end": 35
+    },
+    {
+     "id": "test:worker/tests/test_settings.py::test_credentials_required",
+     "kind": "test",
+     "name": "test_credentials_required",
+     "start": 38,
+     "end": 40
+    },
+    {
+     "id": "test:worker/tests/test_settings.py::test_defaults_match_the_api_contract",
+     "kind": "test",
+     "name": "test_defaults_match_the_api_contract",
+     "start": 43,
+     "end": 47
+    }
+   ],
+   "in_graph": true
+  }
+ ],
+ "file_edges": [
+  {
+   "from": "lab/billing/compose.yaml",
+   "to": "lab/billing/main.py",
+   "types": {
+    "service_runs": 1
+   }
+  },
+  {
+   "from": "lab/billing/db.py",
+   "to": "lab/billing/models.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/db.py",
+   "to": "lab/billing/settings.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/billing/dunning/due.py",
+   "to": "lab/billing/models.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/dunning/outbox.py",
+   "to": "lab/billing/compose.yaml",
+   "types": {
+    "reads_config": 1
+   }
+  },
+  {
+   "from": "lab/billing/dunning/outbox.py",
+   "to": "lab/billing/models.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/dunning/run.py",
+   "to": "lab/billing/compose.yaml",
+   "types": {
+    "reads_config": 1
+   }
+  },
+  {
+   "from": "lab/billing/dunning/run.py",
+   "to": "lab/billing/dunning/due.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/billing/dunning/run.py",
+   "to": "lab/billing/dunning/outbox.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/billing/dunning/run.py",
+   "to": "lab/billing/settings.py",
+   "types": {
+    "imports": 1,
+    "reads_config": 2
+   }
+  },
+  {
+   "from": "lab/billing/invoicing/assemble.py",
+   "to": "lab/billing/compose.yaml",
+   "types": {
+    "reads_config": 1
+   }
+  },
+  {
+   "from": "lab/billing/invoicing/assemble.py",
+   "to": "lab/billing/invoicing/credits.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/billing/invoicing/assemble.py",
+   "to": "lab/billing/invoicing/levy.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/billing/invoicing/assemble.py",
+   "to": "lab/billing/invoicing/lines.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/billing/invoicing/assemble.py",
+   "to": "lab/billing/models.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/billing/invoicing/assemble.py",
+   "to": "lab/billing/money.py",
+   "types": {
+    "imports": 1,
+    "calls": 2
+   }
+  },
+  {
+   "from": "lab/billing/invoicing/assemble.py",
+   "to": "lab/billing/periods.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/invoicing/assemble.py",
+   "to": "lab/billing/settings.py",
+   "types": {
+    "imports": 1,
+    "reads_config": 2
+   }
+  },
+  {
+   "from": "lab/billing/invoicing/assemble.py",
+   "to": "lab/billing/usage/rollup.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/billing/invoicing/assemble.py",
+   "to": "lab/shop_api/app/settings.py",
+   "types": {
+    "reads_config": 1
+   }
+  },
+  {
+   "from": "lab/billing/invoicing/credits.py",
+   "to": "lab/billing/models.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/invoicing/credits.py",
+   "to": "lab/billing/money.py",
+   "types": {
+    "imports": 1,
+    "calls": 3
+   }
+  },
+  {
+   "from": "lab/billing/invoicing/levy.py",
+   "to": "lab/billing/money.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/billing/invoicing/lifecycle.py",
+   "to": "lab/billing/invoicing/credits.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/billing/invoicing/lifecycle.py",
+   "to": "lab/billing/models.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/invoicing/lines.py",
+   "to": "lab/billing/models.py",
+   "types": {
+    "imports": 1,
+    "calls": 2
+   }
+  },
+  {
+   "from": "lab/billing/invoicing/lines.py",
+   "to": "lab/billing/money.py",
+   "types": {
+    "imports": 1,
+    "calls": 2
+   }
+  },
+  {
+   "from": "lab/billing/invoicing/lines.py",
+   "to": "lab/billing/plans.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/invoicing/lines.py",
+   "to": "lab/billing/schemes/__init__.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/billing/main.py",
+   "to": "lab/billing/routes/__init__.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/main.py",
+   "to": "lab/billing/routes/accounts.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/main.py",
+   "to": "lab/billing/routes/invoices.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/routes/accounts.py",
+   "to": "lab/billing/db.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/routes/accounts.py",
+   "to": "lab/billing/models.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/billing/routes/accounts.py",
+   "to": "lab/billing/schemas.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/routes/accounts.py",
+   "to": "lab/billing/settings.py",
+   "types": {
+    "imports": 1,
+    "reads_config": 1
+   }
+  },
+  {
+   "from": "lab/billing/routes/accounts.py",
+   "to": "lab/billing/usage/intake.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/billing/routes/invoices.py",
+   "to": "lab/billing/clock.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/routes/invoices.py",
+   "to": "lab/billing/db.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/routes/invoices.py",
+   "to": "lab/billing/dunning/outbox.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/routes/invoices.py",
+   "to": "lab/billing/dunning/run.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/billing/routes/invoices.py",
+   "to": "lab/billing/invoicing/assemble.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/billing/routes/invoices.py",
+   "to": "lab/billing/invoicing/lifecycle.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/billing/routes/invoices.py",
+   "to": "lab/billing/models.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/routes/invoices.py",
+   "to": "lab/billing/periods.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/billing/routes/invoices.py",
+   "to": "lab/billing/routes/accounts.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/billing/routes/invoices.py",
+   "to": "lab/billing/schemas.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/routes/invoices.py",
+   "to": "lab/billing/settings.py",
+   "types": {
+    "imports": 1,
+    "reads_config": 1
+   }
+  },
+  {
+   "from": "lab/billing/schemes/__init__.py",
+   "to": "lab/billing/plans.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/schemes/flat.py",
+   "to": "lab/billing/plans.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/schemes/flat.py",
+   "to": "lab/billing/schemes/__init__.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/schemes/graduated.py",
+   "to": "lab/billing/plans.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/schemes/graduated.py",
+   "to": "lab/billing/schemes/__init__.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/schemes/volume.py",
+   "to": "lab/billing/plans.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/schemes/volume.py",
+   "to": "lab/billing/schemes/__init__.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/settings.py",
+   "to": "lab/billing/compose.yaml",
+   "types": {
+    "declares_config": 7,
+    "reads_config": 12
+   }
+  },
+  {
+   "from": "lab/billing/settings.py",
+   "to": "lab/billing/plans.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/tests/conftest.py",
+   "to": "lab/billing/db.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/tests/conftest.py",
+   "to": "lab/billing/main.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/tests/conftest.py",
+   "to": "lab/billing/models.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/tests/conftest.py",
+   "to": "lab/billing/routes/invoices.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/tests/conftest.py",
+   "to": "lab/billing/settings.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/billing/tests/test_amounts.py",
+   "to": "lab/billing/invoicing/lines.py",
+   "types": {
+    "imports": 1,
+    "calls": 1,
+    "tests_covers": 1
+   }
+  },
+  {
+   "from": "lab/billing/tests/test_amounts.py",
+   "to": "lab/billing/plans.py",
+   "types": {
+    "imports": 1,
+    "calls": 2,
+    "tests_covers": 2
+   }
+  },
+  {
+   "from": "lab/billing/tests/test_amounts.py",
+   "to": "lab/billing/schemes/__init__.py",
+   "types": {
+    "imports": 1,
+    "tests_covers": 1
+   }
+  },
+  {
+   "from": "lab/billing/tests/test_configuration.py",
+   "to": "lab/billing/compose.yaml",
+   "types": {
+    "reads_config": 5
+   }
+  },
+  {
+   "from": "lab/billing/tests/test_configuration.py",
+   "to": "lab/billing/settings.py",
+   "types": {
+    "imports": 1,
+    "reads_config": 8,
+    "tests_covers": 5
+   }
+  },
+  {
+   "from": "lab/billing/tests/test_configuration.py",
+   "to": "lab/shop_api/app/settings.py",
+   "types": {
+    "reads_config": 2
+   }
+  },
+  {
+   "from": "lab/billing/usage/intake.py",
+   "to": "lab/billing/models.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/billing/usage/intake.py",
+   "to": "lab/billing/periods.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/billing/usage/rollup.py",
+   "to": "lab/billing/models.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/billing/usage/rollup.py",
+   "to": "lab/billing/periods.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/compose.yaml",
+   "to": "lab/billing/compose.yaml",
+   "types": {
+    "service_env": 3
+   }
+  },
+  {
+   "from": "lab/compose.yaml",
+   "to": "lab/shop_api/app/main.py",
+   "types": {
+    "service_runs": 1
+   }
+  },
+  {
+   "from": "lab/compose.yaml",
+   "to": "lab/worker/main.py",
+   "types": {
+    "service_runs": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/catalog.py",
+   "to": "lab/shop_api/app/models.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/coupons.py",
+   "to": "lab/shop_api/app/pricing.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/db.py",
+   "to": "lab/compose.yaml",
+   "types": {
+    "reads_config": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/db.py",
+   "to": "lab/shop_api/app/settings.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/health.py",
+   "to": "lab/shop_api/app/queue.py",
+   "types": {
+    "imports": 1,
+    "calls": 2
+   }
+  },
+  {
+   "from": "lab/shop_api/app/inventory.py",
+   "to": "lab/shop_api/app/models.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/main.py",
+   "to": "lab/shop_api/app/__init__.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/main.py",
+   "to": "lab/shop_api/app/db.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/main.py",
+   "to": "lab/shop_api/app/health.py",
+   "types": {
+    "imports": 1,
+    "calls": 3
+   }
+  },
+  {
+   "from": "lab/shop_api/app/main.py",
+   "to": "lab/shop_api/app/models.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/main.py",
+   "to": "lab/shop_api/app/queue.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/main.py",
+   "to": "lab/shop_api/app/routes/__init__.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/main.py",
+   "to": "lab/shop_api/app/routes/orders.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/main.py",
+   "to": "lab/shop_api/app/routes/products.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/orders.py",
+   "to": "lab/shop_api/app/__init__.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/orders.py",
+   "to": "lab/shop_api/app/catalog.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/orders.py",
+   "to": "lab/shop_api/app/inventory.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/orders.py",
+   "to": "lab/shop_api/app/models.py",
+   "types": {
+    "imports": 1,
+    "calls": 2
+   }
+  },
+  {
+   "from": "lab/shop_api/app/orders.py",
+   "to": "lab/shop_api/app/pricing.py",
+   "types": {
+    "imports": 1,
+    "calls": 3
+   }
+  },
+  {
+   "from": "lab/shop_api/app/orders.py",
+   "to": "lab/shop_api/app/schemas.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/queue.py",
+   "to": "lab/compose.yaml",
+   "types": {
+    "reads_config": 3
+   }
+  },
+  {
+   "from": "lab/shop_api/app/queue.py",
+   "to": "lab/shop_api/app/settings.py",
+   "types": {
+    "imports": 1,
+    "calls": 2
+   }
+  },
+  {
+   "from": "lab/shop_api/app/quote.py",
+   "to": "lab/billing/settings.py",
+   "types": {
+    "reads_config": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/quote.py",
+   "to": "lab/shop_api/app/__init__.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/quote.py",
+   "to": "lab/shop_api/app/coupons.py",
+   "types": {
+    "imports": 1,
+    "calls": 4
+   }
+  },
+  {
+   "from": "lab/shop_api/app/quote.py",
+   "to": "lab/shop_api/app/models.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/quote.py",
+   "to": "lab/shop_api/app/orders.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/quote.py",
+   "to": "lab/shop_api/app/pricing.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/quote.py",
+   "to": "lab/shop_api/app/settings.py",
+   "types": {
+    "imports": 1,
+    "reads_config": 6,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/quote.py",
+   "to": "lab/shop_api/app/shipping.py",
+   "types": {
+    "imports": 1,
+    "calls": 2
+   }
+  },
+  {
+   "from": "lab/shop_api/app/routes/orders.py",
+   "to": "lab/shop_api/app/__init__.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/routes/orders.py",
+   "to": "lab/shop_api/app/coupons.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/routes/orders.py",
+   "to": "lab/shop_api/app/db.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/routes/orders.py",
+   "to": "lab/shop_api/app/inventory.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/routes/orders.py",
+   "to": "lab/shop_api/app/models.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/routes/orders.py",
+   "to": "lab/shop_api/app/orders.py",
+   "types": {
+    "imports": 1,
+    "calls": 7
+   }
+  },
+  {
+   "from": "lab/shop_api/app/routes/orders.py",
+   "to": "lab/shop_api/app/queue.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/routes/orders.py",
+   "to": "lab/shop_api/app/quote.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/routes/orders.py",
+   "to": "lab/shop_api/app/schemas.py",
+   "types": {
+    "imports": 1,
+    "calls": 4
+   }
+  },
+  {
+   "from": "lab/shop_api/app/routes/products.py",
+   "to": "lab/shop_api/app/__init__.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/routes/products.py",
+   "to": "lab/shop_api/app/catalog.py",
+   "types": {
+    "imports": 1,
+    "calls": 3
+   }
+  },
+  {
+   "from": "lab/shop_api/app/routes/products.py",
+   "to": "lab/shop_api/app/db.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/routes/products.py",
+   "to": "lab/shop_api/app/inventory.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/routes/products.py",
+   "to": "lab/shop_api/app/schemas.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/routes/products.py",
+   "to": "lab/shop_api/app/settings.py",
+   "types": {
+    "imports": 1,
+    "reads_config": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/seed.py",
+   "to": "lab/shop_api/app/db.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/seed.py",
+   "to": "lab/shop_api/app/models.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/app/settings.py",
+   "to": "lab/compose.yaml",
+   "types": {
+    "declares_config": 9,
+    "reads_config": 14
+   }
+  },
+  {
+   "from": "lab/shop_api/app/shipping.py",
+   "to": "lab/shop_api/app/pricing.py",
+   "types": {
+    "imports": 1,
+    "calls": 2
+   }
+  },
+  {
+   "from": "lab/shop_api/tests/conftest.py",
+   "to": "lab/shop_api/app/db.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/tests/conftest.py",
+   "to": "lab/shop_api/app/main.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/tests/conftest.py",
+   "to": "lab/shop_api/app/models.py",
+   "types": {
+    "imports": 1,
+    "calls": 2
+   }
+  },
+  {
+   "from": "lab/shop_api/tests/conftest.py",
+   "to": "lab/shop_api/app/queue.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/tests/test_api.py",
+   "to": "lab/shop_api/app/models.py",
+   "types": {
+    "imports": 1,
+    "tests_covers": 2
+   }
+  },
+  {
+   "from": "lab/shop_api/tests/test_orders.py",
+   "to": "lab/shop_api/app/models.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/tests/test_orders.py",
+   "to": "lab/shop_api/app/orders.py",
+   "types": {
+    "imports": 1,
+    "tests_covers": 8
+   }
+  },
+  {
+   "from": "lab/shop_api/tests/test_orders.py",
+   "to": "lab/shop_api/app/pricing.py",
+   "types": {
+    "imports": 1,
+    "tests_covers": 4
+   }
+  },
+  {
+   "from": "lab/shop_api/tests/test_pricing_rules.py",
+   "to": "lab/compose.yaml",
+   "types": {
+    "reads_config": 2
+   }
+  },
+  {
+   "from": "lab/shop_api/tests/test_pricing_rules.py",
+   "to": "lab/shop_api/app/__init__.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/tests/test_pricing_rules.py",
+   "to": "lab/shop_api/app/coupons.py",
+   "types": {
+    "imports": 1,
+    "tests_covers": 6
+   }
+  },
+  {
+   "from": "lab/shop_api/tests/test_pricing_rules.py",
+   "to": "lab/shop_api/app/inventory.py",
+   "types": {
+    "imports": 1,
+    "tests_covers": 3
+   }
+  },
+  {
+   "from": "lab/shop_api/tests/test_pricing_rules.py",
+   "to": "lab/shop_api/app/models.py",
+   "types": {
+    "imports": 1,
+    "calls": 1,
+    "tests_covers": 7
+   }
+  },
+  {
+   "from": "lab/shop_api/tests/test_pricing_rules.py",
+   "to": "lab/shop_api/app/quote.py",
+   "types": {
+    "imports": 1,
+    "tests_covers": 3
+   }
+  },
+  {
+   "from": "lab/shop_api/tests/test_pricing_rules.py",
+   "to": "lab/shop_api/app/settings.py",
+   "types": {
+    "imports": 2,
+    "calls": 1,
+    "reads_config": 1
+   }
+  },
+  {
+   "from": "lab/shop_api/tests/test_pricing_rules.py",
+   "to": "lab/shop_api/app/shipping.py",
+   "types": {
+    "imports": 1,
+    "tests_covers": 3
+   }
+  },
+  {
+   "from": "lab/shop_api/tests/test_settings.py",
+   "to": "lab/billing/compose.yaml",
+   "types": {
+    "reads_config": 2
+   }
+  },
+  {
+   "from": "lab/shop_api/tests/test_settings.py",
+   "to": "lab/compose.yaml",
+   "types": {
+    "reads_config": 21
+   }
+  },
+  {
+   "from": "lab/shop_api/tests/test_settings.py",
+   "to": "lab/shop_api/app/settings.py",
+   "types": {
+    "imports": 1,
+    "tests_covers": 5
+   }
+  },
+  {
+   "from": "lab/worker/handlers.py",
+   "to": "lab/worker/__init__.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/worker/handlers.py",
+   "to": "lab/worker/emails.py",
+   "types": {
+    "imports": 1,
+    "calls": 2
+   }
+  },
+  {
+   "from": "lab/worker/handlers.py",
+   "to": "lab/worker/models.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/worker/heartbeat.py",
+   "to": "lab/worker/queue.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/worker/heartbeat.py",
+   "to": "lab/worker/settings.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/worker/main.py",
+   "to": "lab/compose.yaml",
+   "types": {
+    "reads_config": 4
+   }
+  },
+  {
+   "from": "lab/worker/main.py",
+   "to": "lab/worker/__init__.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/worker/main.py",
+   "to": "lab/worker/handlers.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/worker/main.py",
+   "to": "lab/worker/heartbeat.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/worker/main.py",
+   "to": "lab/worker/queue.py",
+   "types": {
+    "imports": 1,
+    "calls": 2
+   }
+  },
+  {
+   "from": "lab/worker/main.py",
+   "to": "lab/worker/settings.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/worker/queue.py",
+   "to": "lab/compose.yaml",
+   "types": {
+    "reads_config": 5
+   }
+  },
+  {
+   "from": "lab/worker/queue.py",
+   "to": "lab/worker/retry.py",
+   "types": {
+    "imports": 1,
+    "calls": 2
+   }
+  },
+  {
+   "from": "lab/worker/queue.py",
+   "to": "lab/worker/settings.py",
+   "types": {
+    "imports": 1,
+    "reads_config": 4
+   }
+  },
+  {
+   "from": "lab/worker/settings.py",
+   "to": "lab/compose.yaml",
+   "types": {
+    "declares_config": 9,
+    "reads_config": 15
+   }
+  },
+  {
+   "from": "lab/worker/tests/conftest.py",
+   "to": "lab/worker/models.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/worker/tests/conftest.py",
+   "to": "lab/worker/settings.py",
+   "types": {
+    "imports": 1,
+    "calls": 1
+   }
+  },
+  {
+   "from": "lab/worker/tests/test_emails.py",
+   "to": "lab/worker/emails.py",
+   "types": {
+    "imports": 1,
+    "tests_covers": 1
+   }
+  },
+  {
+   "from": "lab/worker/tests/test_queue.py",
+   "to": "lab/compose.yaml",
+   "types": {
+    "reads_config": 4
+   }
+  },
+  {
+   "from": "lab/worker/tests/test_queue.py",
+   "to": "lab/worker/__init__.py",
+   "types": {
+    "imports": 1
+   }
+  },
+  {
+   "from": "lab/worker/tests/test_queue.py",
+   "to": "lab/worker/handlers.py",
+   "types": {
+    "imports": 1,
+    "tests_covers": 4
+   }
+  },
+  {
+   "from": "lab/worker/tests/test_queue.py",
+   "to": "lab/worker/heartbeat.py",
+   "types": {
+    "imports": 1,
+    "tests_covers": 2
+   }
+  },
+  {
+   "from": "lab/worker/tests/test_queue.py",
+   "to": "lab/worker/models.py",
+   "types": {
+    "imports": 1,
+    "tests_covers": 2
+   }
+  },
+  {
+   "from": "lab/worker/tests/test_queue.py",
+   "to": "lab/worker/queue.py",
+   "types": {
+    "imports": 1,
+    "tests_covers": 7
+   }
+  },
+  {
+   "from": "lab/worker/tests/test_queue.py",
+   "to": "lab/worker/retry.py",
+   "types": {
+    "imports": 1,
+    "tests_covers": 1
+   }
+  },
+  {
+   "from": "lab/worker/tests/test_settings.py",
+   "to": "lab/compose.yaml",
+   "types": {
+    "reads_config": 10
+   }
+  },
+  {
+   "from": "lab/worker/tests/test_settings.py",
+   "to": "lab/worker/settings.py",
+   "types": {
+    "imports": 1,
+    "tests_covers": 3,
+    "reads_config": 1
+   }
+  }
+ ],
+ "symbol_edges": [
+  {
+   "from": "class:billing/settings.py::BillingSettings",
+   "to": "cfg:BILLING_CONFIG_FILE",
+   "type": "declares_config",
+   "provenance": "billing/settings.py:21"
+  },
+  {
+   "from": "class:billing/settings.py::BillingSettings",
+   "to": "cfg:BILLING_CURRENCY",
+   "type": "declares_config",
+   "provenance": "billing/settings.py:27"
+  },
+  {
+   "from": "class:billing/settings.py::BillingSettings",
+   "to": "cfg:BILLING_DB_HOST",
+   "type": "declares_config",
+   "provenance": "billing/settings.py:22"
+  },
+  {
+   "from": "class:billing/settings.py::BillingSettings",
+   "to": "cfg:BILLING_DB_NAME",
+   "type": "declares_config",
+   "provenance": "billing/settings.py:24"
+  },
+  {
+   "from": "class:billing/settings.py::BillingSettings",
+   "to": "cfg:BILLING_DB_PASSWORD",
+   "type": "declares_config",
+   "provenance": "billing/settings.py:26"
+  },
+  {
+   "from": "class:billing/settings.py::BillingSettings",
+   "to": "cfg:BILLING_DB_PORT",
+   "type": "declares_config",
+   "provenance": "billing/settings.py:23"
+  },
+  {
+   "from": "class:billing/settings.py::BillingSettings",
+   "to": "cfg:BILLING_DB_USER",
+   "type": "declares_config",
+   "provenance": "billing/settings.py:25"
+  },
+  {
+   "from": "class:billing/settings.py::BillingSettings",
+   "to": "cfg:BILLING_GRACE_DAYS",
+   "type": "declares_config",
+   "provenance": "billing/settings.py:30"
+  },
+  {
+   "from": "class:billing/settings.py::BillingSettings",
+   "to": "cfg:BILLING_NET_DAYS",
+   "type": "declares_config",
+   "provenance": "billing/settings.py:29"
+  },
+  {
+   "from": "class:billing/settings.py::BillingSettings",
+   "to": "cfg:BILLING_PLANS",
+   "type": "declares_config",
+   "provenance": "billing/settings.py:33"
+  },
+  {
+   "from": "class:billing/settings.py::BillingSettings",
+   "to": "cfg:BILLING_REMINDER_ATTEMPTS",
+   "type": "declares_config",
+   "provenance": "billing/settings.py:31"
+  },
+  {
+   "from": "class:billing/settings.py::BillingSettings",
+   "to": "cfg:BILLING_REMINDER_BACKOFF_S",
+   "type": "declares_config",
+   "provenance": "billing/settings.py:32"
+  },
+  {
+   "from": "class:billing/settings.py::BillingSettings",
+   "to": "cfg:BILLING_TAX_RATE",
+   "type": "declares_config",
+   "provenance": "billing/settings.py:28"
+  },
+  {
+   "from": "class:shop_api/app/settings.py::Settings",
+   "to": "cfg:COUPONS_VALID_UNTIL",
+   "type": "declares_config",
+   "provenance": "shop_api/app/settings.py:29"
+  },
+  {
+   "from": "class:shop_api/app/settings.py::Settings",
+   "to": "cfg:COUPON_CODES",
+   "type": "declares_config",
+   "provenance": "shop_api/app/settings.py:28"
+  },
+  {
+   "from": "class:shop_api/app/settings.py::Settings",
+   "to": "cfg:DB_HOST",
+   "type": "declares_config",
+   "provenance": "shop_api/app/settings.py:14"
+  },
+  {
+   "from": "class:shop_api/app/settings.py::Settings",
+   "to": "cfg:DB_NAME",
+   "type": "declares_config",
+   "provenance": "shop_api/app/settings.py:16"
+  },
+  {
+   "from": "class:shop_api/app/settings.py::Settings",
+   "to": "cfg:DB_PASSWORD",
+   "type": "declares_config",
+   "provenance": "shop_api/app/settings.py:18"
+  },
+  {
+   "from": "class:shop_api/app/settings.py::Settings",
+   "to": "cfg:DB_POOL_SIZE",
+   "type": "declares_config",
+   "provenance": "shop_api/app/settings.py:19"
+  },
+  {
+   "from": "class:shop_api/app/settings.py::Settings",
+   "to": "cfg:DB_PORT",
+   "type": "declares_config",
+   "provenance": "shop_api/app/settings.py:15"
+  },
+  {
+   "from": "class:shop_api/app/settings.py::Settings",
+   "to": "cfg:DB_USER",
+   "type": "declares_config",
+   "provenance": "shop_api/app/settings.py:17"
+  },
+  {
+   "from": "class:shop_api/app/settings.py::Settings",
+   "to": "cfg:FREE_SHIPPING_OVER",
+   "type": "declares_config",
+   "provenance": "shop_api/app/settings.py:26"
+  },
+  {
+   "from": "class:shop_api/app/settings.py::Settings",
+   "to": "cfg:LOW_STOCK_LEVEL",
+   "type": "declares_config",
+   "provenance": "shop_api/app/settings.py:30"
+  },
+  {
+   "from": "class:shop_api/app/settings.py::Settings",
+   "to": "cfg:MAX_DISCOUNT_PCT",
+   "type": "declares_config",
+   "provenance": "shop_api/app/settings.py:27"
+  },
+  {
+   "from": "class:shop_api/app/settings.py::Settings",
+   "to": "cfg:ORDER_QUEUE",
+   "type": "declares_config",
+   "provenance": "shop_api/app/settings.py:22"
+  },
+  {
+   "from": "class:shop_api/app/settings.py::Settings",
+   "to": "cfg:REDIS_HOST",
+   "type": "declares_config",
+   "provenance": "shop_api/app/settings.py:20"
+  },
+  {
+   "from": "class:shop_api/app/settings.py::Settings",
+   "to": "cfg:REDIS_PORT",
+   "type": "declares_config",
+   "provenance": "shop_api/app/settings.py:21"
+  },
+  {
+   "from": "class:shop_api/app/settings.py::Settings",
+   "to": "cfg:SHIPPING_FEE",
+   "type": "declares_config",
+   "provenance": "shop_api/app/settings.py:25"
+  },
+  {
+   "from": "class:shop_api/app/settings.py::Settings",
+   "to": "cfg:TAX_RATE",
+   "type": "declares_config",
+   "provenance": "shop_api/app/settings.py:24"
+  },
+  {
+   "from": "class:worker/settings.py::WorkerSettings",
+   "to": "cfg:BACKOFF_BASE_S",
+   "type": "declares_config",
+   "provenance": "worker/settings.py:21"
+  },
+  {
+   "from": "class:worker/settings.py::WorkerSettings",
+   "to": "cfg:CONNECT_ATTEMPTS",
+   "type": "declares_config",
+   "provenance": "worker/settings.py:22"
+  },
+  {
+   "from": "class:worker/settings.py::WorkerSettings",
+   "to": "cfg:DB_HOST",
+   "type": "declares_config",
+   "provenance": "worker/settings.py:14"
+  },
+  {
+   "from": "class:worker/settings.py::WorkerSettings",
+   "to": "cfg:DB_NAME",
+   "type": "declares_config",
+   "provenance": "worker/settings.py:16"
+  },
+  {
+   "from": "class:worker/settings.py::WorkerSettings",
+   "to": "cfg:DB_PASSWORD",
+   "type": "declares_config",
+   "provenance": "worker/settings.py:18"
+  },
+  {
+   "from": "class:worker/settings.py::WorkerSettings",
+   "to": "cfg:DB_POOL_SIZE",
+   "type": "declares_config",
+   "provenance": "worker/settings.py:19"
+  },
+  {
+   "from": "class:worker/settings.py::WorkerSettings",
+   "to": "cfg:DB_PORT",
+   "type": "declares_config",
+   "provenance": "worker/settings.py:15"
+  },
+  {
+   "from": "class:worker/settings.py::WorkerSettings",
+   "to": "cfg:DB_USER",
+   "type": "declares_config",
+   "provenance": "worker/settings.py:17"
+  },
+  {
+   "from": "class:worker/settings.py::WorkerSettings",
+   "to": "cfg:MAX_RETRIES",
+   "type": "declares_config",
+   "provenance": "worker/settings.py:20"
+  },
+  {
+   "from": "class:worker/settings.py::WorkerSettings",
+   "to": "cfg:ORDER_QUEUE",
+   "type": "declares_config",
+   "provenance": "worker/settings.py:13"
+  },
+  {
+   "from": "class:worker/settings.py::WorkerSettings",
+   "to": "cfg:REDIS_HOST",
+   "type": "declares_config",
+   "provenance": "worker/settings.py:11"
+  },
+  {
+   "from": "class:worker/settings.py::WorkerSettings",
+   "to": "cfg:REDIS_PORT",
+   "type": "declares_config",
+   "provenance": "worker/settings.py:12"
+  },
+  {
+   "from": "field:billing/settings.py::BillingSettings.config_file",
+   "to": "cfg:BILLING_CONFIG_FILE",
+   "type": "reads_config",
+   "provenance": "billing/settings.py:21"
+  },
+  {
+   "from": "field:billing/settings.py::BillingSettings.currency",
+   "to": "cfg:BILLING_CURRENCY",
+   "type": "reads_config",
+   "provenance": "billing/settings.py:27"
+  },
+  {
+   "from": "field:billing/settings.py::BillingSettings.db_host",
+   "to": "cfg:BILLING_DB_HOST",
+   "type": "reads_config",
+   "provenance": "billing/settings.py:22"
+  },
+  {
+   "from": "field:billing/settings.py::BillingSettings.db_name",
+   "to": "cfg:BILLING_DB_NAME",
+   "type": "reads_config",
+   "provenance": "billing/settings.py:24"
+  },
+  {
+   "from": "field:billing/settings.py::BillingSettings.db_password",
+   "to": "cfg:BILLING_DB_PASSWORD",
+   "type": "reads_config",
+   "provenance": "billing/settings.py:26"
+  },
+  {
+   "from": "field:billing/settings.py::BillingSettings.db_port",
+   "to": "cfg:BILLING_DB_PORT",
+   "type": "reads_config",
+   "provenance": "billing/settings.py:23"
+  },
+  {
+   "from": "field:billing/settings.py::BillingSettings.db_user",
+   "to": "cfg:BILLING_DB_USER",
+   "type": "reads_config",
+   "provenance": "billing/settings.py:25"
+  },
+  {
+   "from": "field:billing/settings.py::BillingSettings.grace_days",
+   "to": "cfg:BILLING_GRACE_DAYS",
+   "type": "reads_config",
+   "provenance": "billing/settings.py:30"
+  },
+  {
+   "from": "field:billing/settings.py::BillingSettings.net_days",
+   "to": "cfg:BILLING_NET_DAYS",
+   "type": "reads_config",
+   "provenance": "billing/settings.py:29"
+  },
+  {
+   "from": "field:billing/settings.py::BillingSettings.plans",
+   "to": "cfg:BILLING_PLANS",
+   "type": "reads_config",
+   "provenance": "billing/settings.py:33"
+  },
+  {
+   "from": "field:billing/settings.py::BillingSettings.reminder_attempts",
+   "to": "cfg:BILLING_REMINDER_ATTEMPTS",
+   "type": "reads_config",
+   "provenance": "billing/settings.py:31"
+  },
+  {
+   "from": "field:billing/settings.py::BillingSettings.reminder_backoff_s",
+   "to": "cfg:BILLING_REMINDER_BACKOFF_S",
+   "type": "reads_config",
+   "provenance": "billing/settings.py:32"
+  },
+  {
+   "from": "field:billing/settings.py::BillingSettings.tax_rate",
+   "to": "cfg:BILLING_TAX_RATE",
+   "type": "reads_config",
+   "provenance": "billing/settings.py:28"
+  },
+  {
+   "from": "field:shop_api/app/settings.py::Settings.coupon_codes",
+   "to": "cfg:COUPON_CODES",
+   "type": "reads_config",
+   "provenance": "shop_api/app/settings.py:28"
+  },
+  {
+   "from": "field:shop_api/app/settings.py::Settings.coupons_valid_until",
+   "to": "cfg:COUPONS_VALID_UNTIL",
+   "type": "reads_config",
+   "provenance": "shop_api/app/settings.py:29"
+  },
+  {
+   "from": "field:shop_api/app/settings.py::Settings.db_host",
+   "to": "cfg:DB_HOST",
+   "type": "reads_config",
+   "provenance": "shop_api/app/settings.py:14"
+  },
+  {
+   "from": "field:shop_api/app/settings.py::Settings.db_name",
+   "to": "cfg:DB_NAME",
+   "type": "reads_config",
+   "provenance": "shop_api/app/settings.py:16"
+  },
+  {
+   "from": "field:shop_api/app/settings.py::Settings.db_password",
+   "to": "cfg:DB_PASSWORD",
+   "type": "reads_config",
+   "provenance": "shop_api/app/settings.py:18"
+  },
+  {
+   "from": "field:shop_api/app/settings.py::Settings.db_pool_size",
+   "to": "cfg:DB_POOL_SIZE",
+   "type": "reads_config",
+   "provenance": "shop_api/app/settings.py:19"
+  },
+  {
+   "from": "field:shop_api/app/settings.py::Settings.db_port",
+   "to": "cfg:DB_PORT",
+   "type": "reads_config",
+   "provenance": "shop_api/app/settings.py:15"
+  },
+  {
+   "from": "field:shop_api/app/settings.py::Settings.db_user",
+   "to": "cfg:DB_USER",
+   "type": "reads_config",
+   "provenance": "shop_api/app/settings.py:17"
+  },
+  {
+   "from": "field:shop_api/app/settings.py::Settings.free_shipping_over",
+   "to": "cfg:FREE_SHIPPING_OVER",
+   "type": "reads_config",
+   "provenance": "shop_api/app/settings.py:26"
+  },
+  {
+   "from": "field:shop_api/app/settings.py::Settings.low_stock_level",
+   "to": "cfg:LOW_STOCK_LEVEL",
+   "type": "reads_config",
+   "provenance": "shop_api/app/settings.py:30"
+  },
+  {
+   "from": "field:shop_api/app/settings.py::Settings.max_discount_pct",
+   "to": "cfg:MAX_DISCOUNT_PCT",
+   "type": "reads_config",
+   "provenance": "shop_api/app/settings.py:27"
+  },
+  {
+   "from": "field:shop_api/app/settings.py::Settings.order_queue",
+   "to": "cfg:ORDER_QUEUE",
+   "type": "reads_config",
+   "provenance": "shop_api/app/settings.py:22"
+  },
+  {
+   "from": "field:shop_api/app/settings.py::Settings.redis_host",
+   "to": "cfg:REDIS_HOST",
+   "type": "reads_config",
+   "provenance": "shop_api/app/settings.py:20"
+  },
+  {
+   "from": "field:shop_api/app/settings.py::Settings.redis_port",
+   "to": "cfg:REDIS_PORT",
+   "type": "reads_config",
+   "provenance": "shop_api/app/settings.py:21"
+  },
+  {
+   "from": "field:shop_api/app/settings.py::Settings.shipping_fee",
+   "to": "cfg:SHIPPING_FEE",
+   "type": "reads_config",
+   "provenance": "shop_api/app/settings.py:25"
+  },
+  {
+   "from": "field:shop_api/app/settings.py::Settings.tax_rate",
+   "to": "cfg:TAX_RATE",
+   "type": "reads_config",
+   "provenance": "shop_api/app/settings.py:24"
+  },
+  {
+   "from": "field:worker/settings.py::WorkerSettings.backoff_base_s",
+   "to": "cfg:BACKOFF_BASE_S",
+   "type": "reads_config",
+   "provenance": "worker/settings.py:21"
+  },
+  {
+   "from": "field:worker/settings.py::WorkerSettings.connect_attempts",
+   "to": "cfg:CONNECT_ATTEMPTS",
+   "type": "reads_config",
+   "provenance": "worker/settings.py:22"
+  },
+  {
+   "from": "field:worker/settings.py::WorkerSettings.db_host",
+   "to": "cfg:DB_HOST",
+   "type": "reads_config",
+   "provenance": "worker/settings.py:14"
+  },
+  {
+   "from": "field:worker/settings.py::WorkerSettings.db_name",
+   "to": "cfg:DB_NAME",
+   "type": "reads_config",
+   "provenance": "worker/settings.py:16"
+  },
+  {
+   "from": "field:worker/settings.py::WorkerSettings.db_password",
+   "to": "cfg:DB_PASSWORD",
+   "type": "reads_config",
+   "provenance": "worker/settings.py:18"
+  },
+  {
+   "from": "field:worker/settings.py::WorkerSettings.db_pool_size",
+   "to": "cfg:DB_POOL_SIZE",
+   "type": "reads_config",
+   "provenance": "worker/settings.py:19"
+  },
+  {
+   "from": "field:worker/settings.py::WorkerSettings.db_port",
+   "to": "cfg:DB_PORT",
+   "type": "reads_config",
+   "provenance": "worker/settings.py:15"
+  },
+  {
+   "from": "field:worker/settings.py::WorkerSettings.db_user",
+   "to": "cfg:DB_USER",
+   "type": "reads_config",
+   "provenance": "worker/settings.py:17"
+  },
+  {
+   "from": "field:worker/settings.py::WorkerSettings.max_retries",
+   "to": "cfg:MAX_RETRIES",
+   "type": "reads_config",
+   "provenance": "worker/settings.py:20"
+  },
+  {
+   "from": "field:worker/settings.py::WorkerSettings.order_queue",
+   "to": "cfg:ORDER_QUEUE",
+   "type": "reads_config",
+   "provenance": "worker/settings.py:13"
+  },
+  {
+   "from": "field:worker/settings.py::WorkerSettings.redis_host",
+   "to": "cfg:REDIS_HOST",
+   "type": "reads_config",
+   "provenance": "worker/settings.py:11"
+  },
+  {
+   "from": "field:worker/settings.py::WorkerSettings.redis_port",
+   "to": "cfg:REDIS_PORT",
+   "type": "reads_config",
+   "provenance": "worker/settings.py:12"
+  },
+  {
+   "from": "file:billing/routes/invoices.py",
+   "to": "func:billing/routes/invoices.py::_move",
+   "type": "calls",
+   "provenance": "billing/routes/invoices.py:82"
+  },
+  {
+   "from": "file:probes/check_api.py",
+   "to": "func:probes/check_api.py::probe",
+   "type": "calls",
+   "provenance": "probes/check_api.py:30"
+  },
+  {
+   "from": "file:probes/check_worker.py",
+   "to": "func:probes/check_worker.py::probe",
+   "type": "calls",
+   "provenance": "probes/check_worker.py:29"
+  },
+  {
+   "from": "file:shop_api/app/seed.py",
+   "to": "func:shop_api/app/db.py::get_engine",
+   "type": "calls",
+   "provenance": "shop_api/app/seed.py:31"
+  },
+  {
+   "from": "file:shop_api/app/seed.py",
+   "to": "func:shop_api/app/seed.py::seed",
+   "type": "calls",
+   "provenance": "shop_api/app/seed.py:34"
+  },
+  {
+   "from": "file:worker/heartbeat.py",
+   "to": "func:worker/heartbeat.py::is_alive",
+   "type": "calls",
+   "provenance": "worker/heartbeat.py:26"
+  },
+  {
+   "from": "file:worker/heartbeat.py",
+   "to": "func:worker/queue.py::make_client",
+   "type": "calls",
+   "provenance": "worker/heartbeat.py:26"
+  },
+  {
+   "from": "file:worker/heartbeat.py",
+   "to": "func:worker/settings.py::get_settings",
+   "type": "calls",
+   "provenance": "worker/heartbeat.py:26"
+  },
+  {
+   "from": "file:worker/main.py",
+   "to": "func:worker/main.py::main",
+   "type": "calls",
+   "provenance": "worker/main.py:48"
+  },
+  {
+   "from": "func:billing/db.py::_factory",
+   "to": "func:billing/settings.py::get_settings",
+   "type": "calls",
+   "provenance": "billing/db.py:15"
+  },
+  {
+   "from": "func:billing/db.py::get_session",
+   "to": "func:billing/db.py::_factory",
+   "type": "calls",
+   "provenance": "billing/db.py:21"
+  },
+  {
+   "from": "func:billing/db.py::get_session",
+   "to": "unknown:_factory()",
+   "type": "calls",
+   "provenance": "billing/db.py:21"
+  },
+  {
+   "from": "func:billing/dunning/due.py::to_chase",
+   "to": "func:billing/dunning/due.py::is_late",
+   "type": "calls",
+   "provenance": "billing/dunning/due.py:18"
+  },
+  {
+   "from": "func:billing/dunning/outbox.py::_deliver",
+   "to": "unknown:send",
+   "type": "calls",
+   "provenance": "billing/dunning/outbox.py:21"
+  },
+  {
+   "from": "func:billing/dunning/outbox.py::flush",
+   "to": "func:billing/dunning/outbox.py::_deliver",
+   "type": "calls",
+   "provenance": "billing/dunning/outbox.py:34"
+  },
+  {
+   "from": "func:billing/dunning/outbox.py::log_sender",
+   "to": "cfg:BILLING_CURRENCY",
+   "type": "reads_config",
+   "provenance": "billing/dunning/outbox.py:15"
+  },
+  {
+   "from": "func:billing/dunning/run.py::chase",
+   "to": "cfg:BILLING_GRACE_DAYS",
+   "type": "reads_config",
+   "provenance": "billing/dunning/run.py:15"
+  },
+  {
+   "from": "func:billing/dunning/run.py::chase",
+   "to": "cfg:BILLING_REMINDER_ATTEMPTS",
+   "type": "reads_config",
+   "provenance": "billing/dunning/run.py:16"
+  },
+  {
+   "from": "func:billing/dunning/run.py::chase",
+   "to": "cfg:BILLING_REMINDER_BACKOFF_S",
+   "type": "reads_config",
+   "provenance": "billing/dunning/run.py:16"
+  },
+  {
+   "from": "func:billing/dunning/run.py::chase",
+   "to": "func:billing/dunning/due.py::to_chase",
+   "type": "calls",
+   "provenance": "billing/dunning/run.py:15"
+  },
+  {
+   "from": "func:billing/dunning/run.py::chase",
+   "to": "func:billing/dunning/outbox.py::flush",
+   "type": "calls",
+   "provenance": "billing/dunning/run.py:16"
+  },
+  {
+   "from": "func:billing/invoicing/assemble.py::build_draft",
+   "to": "cfg:BILLING_CURRENCY",
+   "type": "reads_config",
+   "provenance": "billing/invoicing/assemble.py:43"
+  },
+  {
+   "from": "func:billing/invoicing/assemble.py::build_draft",
+   "to": "cfg:BILLING_PLANS",
+   "type": "reads_config",
+   "provenance": "billing/invoicing/assemble.py:36"
+  },
+  {
+   "from": "func:billing/invoicing/assemble.py::build_draft",
+   "to": "cfg:BILLING_TAX_RATE",
+   "type": "reads_config",
+   "provenance": "billing/invoicing/assemble.py:39"
+  },
+  {
+   "from": "func:billing/invoicing/assemble.py::build_draft",
+   "to": "cfg:TAX_RATE",
+   "type": "reads_config",
+   "provenance": "billing/invoicing/assemble.py:39"
+  },
+  {
+   "from": "func:billing/invoicing/assemble.py::build_draft",
+   "to": "class:billing/invoicing/assemble.py::AlreadyBilled",
+   "type": "calls",
+   "provenance": "billing/invoicing/assemble.py:35"
+  },
+  {
+   "from": "func:billing/invoicing/assemble.py::build_draft",
+   "to": "class:billing/models.py::Invoice",
+   "type": "calls",
+   "provenance": "billing/invoicing/assemble.py:40"
+  },
+  {
+   "from": "func:billing/invoicing/assemble.py::build_draft",
+   "to": "func:billing/invoicing/credits.py::spend",
+   "type": "calls",
+   "provenance": "billing/invoicing/assemble.py:38"
+  },
+  {
+   "from": "func:billing/invoicing/assemble.py::build_draft",
+   "to": "func:billing/invoicing/levy.py::tax_on",
+   "type": "calls",
+   "provenance": "billing/invoicing/assemble.py:39"
+  },
+  {
+   "from": "func:billing/invoicing/assemble.py::build_draft",
+   "to": "func:billing/invoicing/lines.py::priced_lines",
+   "type": "calls",
+   "provenance": "billing/invoicing/assemble.py:36"
+  },
+  {
+   "from": "func:billing/invoicing/assemble.py::build_draft",
+   "to": "func:billing/money.py::add_up",
+   "type": "calls",
+   "provenance": "billing/invoicing/assemble.py:37"
+  },
+  {
+   "from": "func:billing/invoicing/assemble.py::build_draft",
+   "to": "func:billing/money.py::to_cents",
+   "type": "calls",
+   "provenance": "billing/invoicing/assemble.py:47"
+  },
+  {
+   "from": "func:billing/invoicing/assemble.py::build_draft",
+   "to": "func:billing/usage/rollup.py::per_meter",
+   "type": "calls",
+   "provenance": "billing/invoicing/assemble.py:36"
+  },
+  {
+   "from": "func:billing/invoicing/credits.py::give_back",
+   "to": "func:billing/money.py::to_cents",
+   "type": "calls",
+   "provenance": "billing/invoicing/credits.py:16"
+  },
+  {
+   "from": "func:billing/invoicing/credits.py::spend",
+   "to": "func:billing/money.py::to_cents",
+   "type": "calls",
+   "provenance": "billing/invoicing/credits.py:10"
+  },
+  {
+   "from": "func:billing/invoicing/credits.py::spend",
+   "to": "func:billing/money.py::to_cents",
+   "type": "calls",
+   "provenance": "billing/invoicing/credits.py:11"
+  },
+  {
+   "from": "func:billing/invoicing/levy.py::tax_on",
+   "to": "func:billing/money.py::to_cents",
+   "type": "calls",
+   "provenance": "billing/invoicing/levy.py:9"
+  },
+  {
+   "from": "func:billing/invoicing/lifecycle.py::_refund",
+   "to": "func:billing/invoicing/credits.py::give_back",
+   "type": "calls",
+   "provenance": "billing/invoicing/lifecycle.py:34"
+  },
+  {
+   "from": "func:billing/invoicing/lifecycle.py::advance",
+   "to": "class:billing/invoicing/lifecycle.py::BadState",
+   "type": "calls",
+   "provenance": "billing/invoicing/lifecycle.py:22"
+  },
+  {
+   "from": "func:billing/invoicing/lifecycle.py::advance",
+   "to": "unknown:hook",
+   "type": "calls",
+   "provenance": "billing/invoicing/lifecycle.py:26"
+  },
+  {
+   "from": "func:billing/invoicing/lines.py::priced_lines",
+   "to": "class:billing/models.py::Line",
+   "type": "calls",
+   "provenance": "billing/invoicing/lines.py:14"
+  },
+  {
+   "from": "func:billing/invoicing/lines.py::priced_lines",
+   "to": "class:billing/models.py::Line",
+   "type": "calls",
+   "provenance": "billing/invoicing/lines.py:18"
+  },
+  {
+   "from": "func:billing/invoicing/lines.py::priced_lines",
+   "to": "func:billing/money.py::to_cents",
+   "type": "calls",
+   "provenance": "billing/invoicing/lines.py:14"
+  },
+  {
+   "from": "func:billing/invoicing/lines.py::priced_lines",
+   "to": "func:billing/money.py::to_cents",
+   "type": "calls",
+   "provenance": "billing/invoicing/lines.py:17"
+  },
+  {
+   "from": "func:billing/invoicing/lines.py::priced_lines",
+   "to": "func:billing/schemes/__init__.py::lookup",
+   "type": "calls",
+   "provenance": "billing/invoicing/lines.py:17"
+  },
+  {
+   "from": "func:billing/invoicing/lines.py::priced_lines",
+   "to": "unknown:lookup(ch.scheme)",
+   "type": "calls",
+   "provenance": "billing/invoicing/lines.py:17"
+  },
+  {
+   "from": "func:billing/money.py::add_up",
+   "to": "func:billing/money.py::to_cents",
+   "type": "calls",
+   "provenance": "billing/money.py:14"
+  },
+  {
+   "from": "func:billing/periods.py::falls_in",
+   "to": "func:billing/periods.py::as_utc",
+   "type": "calls",
+   "provenance": "billing/periods.py:32"
+  },
+  {
+   "from": "func:billing/periods.py::month_of",
+   "to": "class:billing/periods.py::Prd",
+   "type": "calls",
+   "provenance": "billing/periods.py:23"
+  },
+  {
+   "from": "func:billing/routes/accounts.py::open_account",
+   "to": "cfg:BILLING_PLANS",
+   "type": "reads_config",
+   "provenance": "billing/routes/accounts.py:28"
+  },
+  {
+   "from": "func:billing/routes/accounts.py::open_account",
+   "to": "class:billing/models.py::Account",
+   "type": "calls",
+   "provenance": "billing/routes/accounts.py:30"
+  },
+  {
+   "from": "func:billing/routes/accounts.py::take_usage",
+   "to": "func:billing/routes/accounts.py::find_account",
+   "type": "calls",
+   "provenance": "billing/routes/accounts.py:38"
+  },
+  {
+   "from": "func:billing/routes/accounts.py::take_usage",
+   "to": "func:billing/usage/intake.py::record_once",
+   "type": "calls",
+   "provenance": "billing/routes/accounts.py:39"
+  },
+  {
+   "from": "func:billing/routes/invoices.py::_move.handler",
+   "to": "cfg:BILLING_NET_DAYS",
+   "type": "reads_config",
+   "provenance": "billing/routes/invoices.py:70"
+  },
+  {
+   "from": "func:billing/routes/invoices.py::_move.handler",
+   "to": "func:billing/invoicing/lifecycle.py::advance",
+   "type": "calls",
+   "provenance": "billing/routes/invoices.py:70"
+  },
+  {
+   "from": "func:billing/routes/invoices.py::_move.handler",
+   "to": "func:billing/routes/invoices.py::_find",
+   "type": "calls",
+   "provenance": "billing/routes/invoices.py:67"
+  },
+  {
+   "from": "func:billing/routes/invoices.py::_move.handler",
+   "to": "unknown:clock",
+   "type": "calls",
+   "provenance": "billing/routes/invoices.py:70"
+  },
+  {
+   "from": "func:billing/routes/invoices.py::draft_invoice",
+   "to": "func:billing/invoicing/assemble.py::build_draft",
+   "type": "calls",
+   "provenance": "billing/routes/invoices.py:48"
+  },
+  {
+   "from": "func:billing/routes/invoices.py::draft_invoice",
+   "to": "func:billing/periods.py::month_of",
+   "type": "calls",
+   "provenance": "billing/routes/invoices.py:48"
+  },
+  {
+   "from": "func:billing/routes/invoices.py::draft_invoice",
+   "to": "func:billing/routes/accounts.py::find_account",
+   "type": "calls",
+   "provenance": "billing/routes/invoices.py:46"
+  },
+  {
+   "from": "func:billing/routes/invoices.py::run_dunning",
+   "to": "func:billing/dunning/run.py::chase",
+   "type": "calls",
+   "provenance": "billing/routes/invoices.py:96"
+  },
+  {
+   "from": "func:billing/routes/invoices.py::run_dunning",
+   "to": "unknown:clock",
+   "type": "calls",
+   "provenance": "billing/routes/invoices.py:96"
+  },
+  {
+   "from": "func:billing/routes/invoices.py::show_invoice",
+   "to": "func:billing/routes/invoices.py::_find",
+   "type": "calls",
+   "provenance": "billing/routes/invoices.py:57"
+  },
+  {
+   "from": "func:billing/schemes/__init__.py::lookup",
+   "to": "class:billing/schemes/__init__.py::UnknownScheme",
+   "type": "calls",
+   "provenance": "billing/schemes/__init__.py:32"
+  },
+  {
+   "from": "func:billing/schemes/volume.py::price",
+   "to": "func:billing/schemes/volume.py::reached",
+   "type": "calls",
+   "provenance": "billing/schemes/volume.py:15"
+  },
+  {
+   "from": "func:billing/settings.py::BillingSettings.database_url",
+   "to": "cfg:BILLING_DB_HOST",
+   "type": "reads_config",
+   "provenance": "billing/settings.py:51"
+  },
+  {
+   "from": "func:billing/settings.py::BillingSettings.database_url",
+   "to": "cfg:BILLING_DB_NAME",
+   "type": "reads_config",
+   "provenance": "billing/settings.py:53"
+  },
+  {
+   "from": "func:billing/settings.py::BillingSettings.database_url",
+   "to": "cfg:BILLING_DB_PASSWORD",
+   "type": "reads_config",
+   "provenance": "billing/settings.py:50"
+  },
+  {
+   "from": "func:billing/settings.py::BillingSettings.database_url",
+   "to": "cfg:BILLING_DB_PORT",
+   "type": "reads_config",
+   "provenance": "billing/settings.py:52"
+  },
+  {
+   "from": "func:billing/settings.py::BillingSettings.database_url",
+   "to": "cfg:BILLING_DB_USER",
+   "type": "reads_config",
+   "provenance": "billing/settings.py:49"
+  },
+  {
+   "from": "func:billing/settings.py::BillingSettings.settings_customise_sources",
+   "to": "unknown:env_settings",
+   "type": "calls",
+   "provenance": "billing/settings.py:41"
+  },
+  {
+   "from": "func:billing/settings.py::BillingSettings.settings_customise_sources",
+   "to": "unknown:init_settings",
+   "type": "calls",
+   "provenance": "billing/settings.py:41"
+  },
+  {
+   "from": "func:billing/settings.py::get_settings",
+   "to": "class:billing/settings.py::BillingSettings",
+   "type": "calls",
+   "provenance": "billing/settings.py:59"
+  },
+  {
+   "from": "func:billing/tests/conftest.py::cfg",
+   "to": "class:billing/settings.py::BillingSettings",
+   "type": "calls",
+   "provenance": "billing/tests/conftest.py:36"
+  },
+  {
+   "from": "func:billing/tests/conftest.py::clock",
+   "to": "func:billing/tests/conftest.py::Clock.__init__",
+   "type": "calls",
+   "provenance": "billing/tests/conftest.py:56"
+  },
+  {
+   "from": "func:billing/tests/conftest.py::mailbox",
+   "to": "func:billing/tests/conftest.py::Mailbox.__init__",
+   "type": "calls",
+   "provenance": "billing/tests/conftest.py:51"
+  },
+  {
+   "from": "func:billing/tests/test_amounts.py::_amount",
+   "to": "class:billing/plans.py::Charge",
+   "type": "calls",
+   "provenance": "billing/tests/test_amounts.py:14"
+  },
+  {
+   "from": "func:billing/tests/test_amounts.py::_amount",
+   "to": "class:billing/plans.py::Plan",
+   "type": "calls",
+   "provenance": "billing/tests/test_amounts.py:14"
+  },
+  {
+   "from": "func:billing/tests/test_amounts.py::_amount",
+   "to": "func:billing/invoicing/lines.py::priced_lines",
+   "type": "calls",
+   "provenance": "billing/tests/test_amounts.py:15"
+  },
+  {
+   "from": "func:billing/tests/test_configuration.py::_login",
+   "to": "cfg:BILLING_DB_PASSWORD",
+   "type": "reads_config",
+   "provenance": "billing/tests/test_configuration.py:13"
+  },
+  {
+   "from": "func:billing/tests/test_configuration.py::_login",
+   "to": "cfg:BILLING_DB_USER",
+   "type": "reads_config",
+   "provenance": "billing/tests/test_configuration.py:12"
+  },
+  {
+   "from": "func:billing/tests/test_reminders.py::late",
+   "to": "unknown:account",
+   "type": "calls",
+   "provenance": "billing/tests/test_reminders.py:11"
+  },
+  {
+   "from": "func:billing/usage/intake.py::record_once",
+   "to": "class:billing/models.py::UsageEvent",
+   "type": "calls",
+   "provenance": "billing/usage/intake.py:28"
+  },
+  {
+   "from": "func:billing/usage/intake.py::record_once",
+   "to": "func:billing/periods.py::as_utc",
+   "type": "calls",
+   "provenance": "billing/usage/intake.py:29"
+  },
+  {
+   "from": "func:billing/usage/rollup.py::per_meter",
+   "to": "func:billing/periods.py::falls_in",
+   "type": "calls",
+   "provenance": "billing/usage/rollup.py:16"
+  },
+  {
+   "from": "func:shop_api/app/coupons.py::apply_discount",
+   "to": "func:shop_api/app/pricing.py::money",
+   "type": "calls",
+   "provenance": "shop_api/app/coupons.py:43"
+  },
+  {
+   "from": "func:shop_api/app/coupons.py::discount_pct",
+   "to": "class:shop_api/app/coupons.py::ExpiredCoupon",
+   "type": "calls",
+   "provenance": "shop_api/app/coupons.py:35"
+  },
+  {
+   "from": "func:shop_api/app/coupons.py::discount_pct",
+   "to": "class:shop_api/app/coupons.py::UnknownCoupon",
+   "type": "calls",
+   "provenance": "shop_api/app/coupons.py:38"
+  },
+  {
+   "from": "func:shop_api/app/db.py::get_engine",
+   "to": "cfg:DB_POOL_SIZE",
+   "type": "reads_config",
+   "provenance": "shop_api/app/db.py:17"
+  },
+  {
+   "from": "func:shop_api/app/db.py::get_engine",
+   "to": "func:shop_api/app/settings.py::get_settings",
+   "type": "calls",
+   "provenance": "shop_api/app/db.py:14"
+  },
+  {
+   "from": "func:shop_api/app/db.py::get_session",
+   "to": "func:shop_api/app/db.py::get_engine",
+   "type": "calls",
+   "provenance": "shop_api/app/db.py:26"
+  },
+  {
+   "from": "func:shop_api/app/db.py::get_session",
+   "to": "unknown:sessionmaker(get_engine(), expire_on_commit=False)",
+   "type": "calls",
+   "provenance": "shop_api/app/db.py:26"
+  },
+  {
+   "from": "func:shop_api/app/health.py::check_redis",
+   "to": "func:shop_api/app/queue.py::OrderQueue.ping",
+   "type": "calls",
+   "provenance": "shop_api/app/health.py:24"
+  },
+  {
+   "from": "func:shop_api/app/health.py::check_worker",
+   "to": "func:shop_api/app/queue.py::OrderQueue.worker_alive",
+   "type": "calls",
+   "provenance": "shop_api/app/health.py:33"
+  },
+  {
+   "from": "func:shop_api/app/inventory.py::reserve",
+   "to": "func:shop_api/app/inventory.py::OutOfStock.__init__",
+   "type": "calls",
+   "provenance": "shop_api/app/inventory.py:22"
+  },
+  {
+   "from": "func:shop_api/app/inventory.py::reserve",
+   "to": "func:shop_api/app/inventory.py::can_fulfil",
+   "type": "calls",
+   "provenance": "shop_api/app/inventory.py:21"
+  },
+  {
+   "from": "func:shop_api/app/main.py::health_check",
+   "to": "func:shop_api/app/health.py::check_db",
+   "type": "calls",
+   "provenance": "shop_api/app/main.py:61"
+  },
+  {
+   "from": "func:shop_api/app/main.py::health_check",
+   "to": "func:shop_api/app/health.py::check_redis",
+   "type": "calls",
+   "provenance": "shop_api/app/main.py:62"
+  },
+  {
+   "from": "func:shop_api/app/main.py::health_check",
+   "to": "func:shop_api/app/health.py::check_worker",
+   "type": "calls",
+   "provenance": "shop_api/app/main.py:63"
+  },
+  {
+   "from": "func:shop_api/app/main.py::lifespan",
+   "to": "func:shop_api/app/db.py::get_engine",
+   "type": "calls",
+   "provenance": "shop_api/app/main.py:25"
+  },
+  {
+   "from": "func:shop_api/app/orders.py::create_order",
+   "to": "class:shop_api/app/models.py::Order",
+   "type": "calls",
+   "provenance": "shop_api/app/orders.py:45"
+  },
+  {
+   "from": "func:shop_api/app/orders.py::create_order",
+   "to": "class:shop_api/app/models.py::OrderItem",
+   "type": "calls",
+   "provenance": "shop_api/app/orders.py:56"
+  },
+  {
+   "from": "func:shop_api/app/orders.py::create_order",
+   "to": "class:shop_api/app/orders.py::UnknownProduct",
+   "type": "calls",
+   "provenance": "shop_api/app/orders.py:49"
+  },
+  {
+   "from": "func:shop_api/app/orders.py::create_order",
+   "to": "func:shop_api/app/catalog.py::get_product",
+   "type": "calls",
+   "provenance": "shop_api/app/orders.py:47"
+  },
+  {
+   "from": "func:shop_api/app/orders.py::create_order",
+   "to": "func:shop_api/app/inventory.py::reserve",
+   "type": "calls",
+   "provenance": "shop_api/app/orders.py:51"
+  },
+  {
+   "from": "func:shop_api/app/orders.py::order_average_price",
+   "to": "func:shop_api/app/orders.py::order_total",
+   "type": "calls",
+   "provenance": "shop_api/app/orders.py:38"
+  },
+  {
+   "from": "func:shop_api/app/orders.py::order_average_price",
+   "to": "func:shop_api/app/orders.py::unit_count",
+   "type": "calls",
+   "provenance": "shop_api/app/orders.py:38"
+  },
+  {
+   "from": "func:shop_api/app/orders.py::order_average_price",
+   "to": "func:shop_api/app/pricing.py::average_unit_price",
+   "type": "calls",
+   "provenance": "shop_api/app/orders.py:38"
+  },
+  {
+   "from": "func:shop_api/app/orders.py::order_total",
+   "to": "func:shop_api/app/pricing.py::line_total",
+   "type": "calls",
+   "provenance": "shop_api/app/orders.py:23"
+  },
+  {
+   "from": "func:shop_api/app/orders.py::order_total",
+   "to": "func:shop_api/app/pricing.py::money",
+   "type": "calls",
+   "provenance": "shop_api/app/orders.py:24"
+  },
+  {
+   "from": "func:shop_api/app/pricing.py::average_unit_price",
+   "to": "func:shop_api/app/pricing.py::money",
+   "type": "calls",
+   "provenance": "shop_api/app/pricing.py:20"
+  },
+  {
+   "from": "func:shop_api/app/pricing.py::line_total",
+   "to": "func:shop_api/app/pricing.py::money",
+   "type": "calls",
+   "provenance": "shop_api/app/pricing.py:15"
+  },
+  {
+   "from": "func:shop_api/app/queue.py::OrderQueue.client",
+   "to": "func:shop_api/app/queue.py::get_client",
+   "type": "calls",
+   "provenance": "shop_api/app/queue.py:28"
+  },
+  {
+   "from": "func:shop_api/app/queue.py::OrderQueue.enqueue_confirmation",
+   "to": "cfg:ORDER_QUEUE",
+   "type": "reads_config",
+   "provenance": "shop_api/app/queue.py:39"
+  },
+  {
+   "from": "func:shop_api/app/queue.py::OrderQueue.enqueue_confirmation",
+   "to": "func:shop_api/app/settings.py::get_settings",
+   "type": "calls",
+   "provenance": "shop_api/app/queue.py:39"
+  },
+  {
+   "from": "func:shop_api/app/queue.py::OrderQueue.enqueue_confirmation",
+   "to": "unknown:self.client.lpush",
+   "type": "calls",
+   "provenance": "shop_api/app/queue.py:39"
+  },
+  {
+   "from": "func:shop_api/app/queue.py::OrderQueue.ping",
+   "to": "unknown:self.client.ping",
+   "type": "calls",
+   "provenance": "shop_api/app/queue.py:43"
+  },
+  {
+   "from": "func:shop_api/app/queue.py::OrderQueue.worker_alive",
+   "to": "unknown:self.client.exists",
+   "type": "calls",
+   "provenance": "shop_api/app/queue.py:46"
+  },
+  {
+   "from": "func:shop_api/app/queue.py::get_client",
+   "to": "cfg:REDIS_HOST",
+   "type": "reads_config",
+   "provenance": "shop_api/app/queue.py:18"
+  },
+  {
+   "from": "func:shop_api/app/queue.py::get_client",
+   "to": "cfg:REDIS_PORT",
+   "type": "reads_config",
+   "provenance": "shop_api/app/queue.py:18"
+  },
+  {
+   "from": "func:shop_api/app/queue.py::get_client",
+   "to": "func:shop_api/app/settings.py::get_settings",
+   "type": "calls",
+   "provenance": "shop_api/app/queue.py:16"
+  },
+  {
+   "from": "func:shop_api/app/queue.py::get_queue",
+   "to": "func:shop_api/app/queue.py::OrderQueue.__init__",
+   "type": "calls",
+   "provenance": "shop_api/app/queue.py:51"
+  },
+  {
+   "from": "func:shop_api/app/quote.py::quote",
+   "to": "cfg:BILLING_TAX_RATE",
+   "type": "reads_config",
+   "provenance": "shop_api/app/quote.py:27"
+  },
+  {
+   "from": "func:shop_api/app/quote.py::quote",
+   "to": "cfg:COUPONS_VALID_UNTIL",
+   "type": "reads_config",
+   "provenance": "shop_api/app/quote.py:22"
+  },
+  {
+   "from": "func:shop_api/app/quote.py::quote",
+   "to": "cfg:COUPON_CODES",
+   "type": "reads_config",
+   "provenance": "shop_api/app/quote.py:20"
+  },
+  {
+   "from": "func:shop_api/app/quote.py::quote",
+   "to": "cfg:FREE_SHIPPING_OVER",
+   "type": "reads_config",
+   "provenance": "shop_api/app/quote.py:26"
+  },
+  {
+   "from": "func:shop_api/app/quote.py::quote",
+   "to": "cfg:MAX_DISCOUNT_PCT",
+   "type": "reads_config",
+   "provenance": "shop_api/app/quote.py:21"
+  },
+  {
+   "from": "func:shop_api/app/quote.py::quote",
+   "to": "cfg:SHIPPING_FEE",
+   "type": "reads_config",
+   "provenance": "shop_api/app/quote.py:26"
+  },
+  {
+   "from": "func:shop_api/app/quote.py::quote",
+   "to": "cfg:TAX_RATE",
+   "type": "reads_config",
+   "provenance": "shop_api/app/quote.py:27"
+  },
+  {
+   "from": "func:shop_api/app/quote.py::quote",
+   "to": "func:shop_api/app/coupons.py::apply_discount",
+   "type": "calls",
+   "provenance": "shop_api/app/quote.py:25"
+  },
+  {
+   "from": "func:shop_api/app/quote.py::quote",
+   "to": "func:shop_api/app/coupons.py::discount_pct",
+   "type": "calls",
+   "provenance": "shop_api/app/quote.py:18"
+  },
+  {
+   "from": "func:shop_api/app/quote.py::quote",
+   "to": "func:shop_api/app/coupons.py::parse_codes",
+   "type": "calls",
+   "provenance": "shop_api/app/quote.py:20"
+  },
+  {
+   "from": "func:shop_api/app/quote.py::quote",
+   "to": "func:shop_api/app/coupons.py::valid_until",
+   "type": "calls",
+   "provenance": "shop_api/app/quote.py:22"
+  },
+  {
+   "from": "func:shop_api/app/quote.py::quote",
+   "to": "func:shop_api/app/orders.py::order_total",
+   "type": "calls",
+   "provenance": "shop_api/app/quote.py:15"
+  },
+  {
+   "from": "func:shop_api/app/quote.py::quote",
+   "to": "func:shop_api/app/pricing.py::money",
+   "type": "calls",
+   "provenance": "shop_api/app/quote.py:34"
+  },
+  {
+   "from": "func:shop_api/app/quote.py::quote",
+   "to": "func:shop_api/app/settings.py::get_settings",
+   "type": "calls",
+   "provenance": "shop_api/app/quote.py:14"
+  },
+  {
+   "from": "func:shop_api/app/quote.py::quote",
+   "to": "func:shop_api/app/shipping.py::shipping_fee",
+   "type": "calls",
+   "provenance": "shop_api/app/quote.py:26"
+  },
+  {
+   "from": "func:shop_api/app/quote.py::quote",
+   "to": "func:shop_api/app/shipping.py::tax_amount",
+   "type": "calls",
+   "provenance": "shop_api/app/quote.py:27"
+  },
+  {
+   "from": "func:shop_api/app/routes/orders.py::create_order",
+   "to": "class:shop_api/app/schemas.py::OrderOut",
+   "type": "calls",
+   "provenance": "shop_api/app/routes/orders.py:43"
+  },
+  {
+   "from": "func:shop_api/app/routes/orders.py::create_order",
+   "to": "func:shop_api/app/orders.py::create_order",
+   "type": "calls",
+   "provenance": "shop_api/app/routes/orders.py:31"
+  },
+  {
+   "from": "func:shop_api/app/routes/orders.py::create_order",
+   "to": "func:shop_api/app/orders.py::order_total",
+   "type": "calls",
+   "provenance": "shop_api/app/routes/orders.py:37"
+  },
+  {
+   "from": "func:shop_api/app/routes/orders.py::create_order",
+   "to": "func:shop_api/app/queue.py::OrderQueue.enqueue_confirmation",
+   "type": "calls",
+   "provenance": "shop_api/app/routes/orders.py:39"
+  },
+  {
+   "from": "func:shop_api/app/routes/orders.py::get_order",
+   "to": "class:shop_api/app/schemas.py::OrderOut",
+   "type": "calls",
+   "provenance": "shop_api/app/routes/orders.py:49"
+  },
+  {
+   "from": "func:shop_api/app/routes/orders.py::get_order",
+   "to": "func:shop_api/app/orders.py::order_total",
+   "type": "calls",
+   "provenance": "shop_api/app/routes/orders.py:50"
+  },
+  {
+   "from": "func:shop_api/app/routes/orders.py::get_order",
+   "to": "func:shop_api/app/routes/orders.py::_load",
+   "type": "calls",
+   "provenance": "shop_api/app/routes/orders.py:48"
+  },
+  {
+   "from": "func:shop_api/app/routes/orders.py::get_order_quote",
+   "to": "class:shop_api/app/schemas.py::QuoteOut",
+   "type": "calls",
+   "provenance": "shop_api/app/routes/orders.py:77"
+  },
+  {
+   "from": "func:shop_api/app/routes/orders.py::get_order_quote",
+   "to": "func:shop_api/app/quote.py::quote",
+   "type": "calls",
+   "provenance": "shop_api/app/routes/orders.py:72"
+  },
+  {
+   "from": "func:shop_api/app/routes/orders.py::get_order_quote",
+   "to": "func:shop_api/app/routes/orders.py::_load",
+   "type": "calls",
+   "provenance": "shop_api/app/routes/orders.py:70"
+  },
+  {
+   "from": "func:shop_api/app/routes/orders.py::get_order_total",
+   "to": "class:shop_api/app/schemas.py::OrderTotalOut",
+   "type": "calls",
+   "provenance": "shop_api/app/routes/orders.py:57"
+  },
+  {
+   "from": "func:shop_api/app/routes/orders.py::get_order_total",
+   "to": "func:shop_api/app/orders.py::order_average_price",
+   "type": "calls",
+   "provenance": "shop_api/app/routes/orders.py:61"
+  },
+  {
+   "from": "func:shop_api/app/routes/orders.py::get_order_total",
+   "to": "func:shop_api/app/orders.py::order_headline",
+   "type": "calls",
+   "provenance": "shop_api/app/routes/orders.py:62"
+  },
+  {
+   "from": "func:shop_api/app/routes/orders.py::get_order_total",
+   "to": "func:shop_api/app/orders.py::order_total",
+   "type": "calls",
+   "provenance": "shop_api/app/routes/orders.py:59"
+  },
+  {
+   "from": "func:shop_api/app/routes/orders.py::get_order_total",
+   "to": "func:shop_api/app/orders.py::unit_count",
+   "type": "calls",
+   "provenance": "shop_api/app/routes/orders.py:60"
+  },
+  {
+   "from": "func:shop_api/app/routes/orders.py::get_order_total",
+   "to": "func:shop_api/app/routes/orders.py::_load",
+   "type": "calls",
+   "provenance": "shop_api/app/routes/orders.py:56"
+  },
+  {
+   "from": "func:shop_api/app/routes/products.py::get_product",
+   "to": "func:shop_api/app/catalog.py::get_product",
+   "type": "calls",
+   "provenance": "shop_api/app/routes/products.py:24"
+  },
+  {
+   "from": "func:shop_api/app/routes/products.py::list_products",
+   "to": "func:shop_api/app/catalog.py::list_products",
+   "type": "calls",
+   "provenance": "shop_api/app/routes/products.py:14"
+  },
+  {
+   "from": "func:shop_api/app/routes/products.py::low_stock",
+   "to": "cfg:LOW_STOCK_LEVEL",
+   "type": "reads_config",
+   "provenance": "shop_api/app/routes/products.py:19"
+  },
+  {
+   "from": "func:shop_api/app/routes/products.py::low_stock",
+   "to": "func:shop_api/app/catalog.py::list_products",
+   "type": "calls",
+   "provenance": "shop_api/app/routes/products.py:19"
+  },
+  {
+   "from": "func:shop_api/app/routes/products.py::low_stock",
+   "to": "func:shop_api/app/inventory.py::low_stock",
+   "type": "calls",
+   "provenance": "shop_api/app/routes/products.py:19"
+  },
+  {
+   "from": "func:shop_api/app/routes/products.py::low_stock",
+   "to": "func:shop_api/app/settings.py::get_settings",
+   "type": "calls",
+   "provenance": "shop_api/app/routes/products.py:19"
+  },
+  {
+   "from": "func:shop_api/app/seed.py::seed",
+   "to": "class:shop_api/app/models.py::Product",
+   "type": "calls",
+   "provenance": "shop_api/app/seed.py:25"
+  },
+  {
+   "from": "func:shop_api/app/settings.py::Settings.database_url",
+   "to": "cfg:DB_HOST",
+   "type": "reads_config",
+   "provenance": "shop_api/app/settings.py:38"
+  },
+  {
+   "from": "func:shop_api/app/settings.py::Settings.database_url",
+   "to": "cfg:DB_NAME",
+   "type": "reads_config",
+   "provenance": "shop_api/app/settings.py:40"
+  },
+  {
+   "from": "func:shop_api/app/settings.py::Settings.database_url",
+   "to": "cfg:DB_PASSWORD",
+   "type": "reads_config",
+   "provenance": "shop_api/app/settings.py:37"
+  },
+  {
+   "from": "func:shop_api/app/settings.py::Settings.database_url",
+   "to": "cfg:DB_PORT",
+   "type": "reads_config",
+   "provenance": "shop_api/app/settings.py:39"
+  },
+  {
+   "from": "func:shop_api/app/settings.py::Settings.database_url",
+   "to": "cfg:DB_USER",
+   "type": "reads_config",
+   "provenance": "shop_api/app/settings.py:36"
+  },
+  {
+   "from": "func:shop_api/app/settings.py::get_settings",
+   "to": "class:shop_api/app/settings.py::Settings",
+   "type": "calls",
+   "provenance": "shop_api/app/settings.py:46"
+  },
+  {
+   "from": "func:shop_api/app/shipping.py::shipping_fee",
+   "to": "func:shop_api/app/pricing.py::money",
+   "type": "calls",
+   "provenance": "shop_api/app/shipping.py:10"
+  },
+  {
+   "from": "func:shop_api/app/shipping.py::tax_amount",
+   "to": "func:shop_api/app/pricing.py::money",
+   "type": "calls",
+   "provenance": "shop_api/app/shipping.py:15"
+  },
+  {
+   "from": "func:shop_api/tests/conftest.py::products",
+   "to": "class:shop_api/app/models.py::Product",
+   "type": "calls",
+   "provenance": "shop_api/tests/conftest.py:56"
+  },
+  {
+   "from": "func:shop_api/tests/conftest.py::products",
+   "to": "class:shop_api/app/models.py::Product",
+   "type": "calls",
+   "provenance": "shop_api/tests/conftest.py:57"
+  },
+  {
+   "from": "func:shop_api/tests/conftest.py::queue",
+   "to": "func:shop_api/tests/conftest.py::FakeQueue.__init__",
+   "type": "calls",
+   "provenance": "shop_api/tests/conftest.py:66"
+  },
+  {
+   "from": "func:shop_api/tests/test_orders.py::item",
+   "to": "class:shop_api/app/models.py::OrderItem",
+   "type": "calls",
+   "provenance": "shop_api/tests/test_orders.py:12"
+  },
+  {
+   "from": "func:shop_api/tests/test_pricing_rules.py::_env",
+   "to": "cfg:DB_PASSWORD",
+   "type": "reads_config",
+   "provenance": "shop_api/tests/test_pricing_rules.py:22"
+  },
+  {
+   "from": "func:shop_api/tests/test_pricing_rules.py::_env",
+   "to": "cfg:DB_USER",
+   "type": "reads_config",
+   "provenance": "shop_api/tests/test_pricing_rules.py:21"
+  },
+  {
+   "from": "func:shop_api/tests/test_pricing_rules.py::line",
+   "to": "class:shop_api/app/models.py::OrderItem",
+   "type": "calls",
+   "provenance": "shop_api/tests/test_pricing_rules.py:33"
+  },
+  {
+   "from": "func:shop_api/tests/test_pricing_rules.py::rules",
+   "to": "class:shop_api/app/settings.py::Settings",
+   "type": "calls",
+   "provenance": "shop_api/tests/test_pricing_rules.py:29"
+  },
+  {
+   "from": "func:worker/handlers.py::confirm_order",
+   "to": "class:worker/handlers.py::OrderNotFound",
+   "type": "calls",
+   "provenance": "worker/handlers.py:23"
+  },
+  {
+   "from": "func:worker/handlers.py::confirm_order",
+   "to": "func:worker/emails.py::deliver",
+   "type": "calls",
+   "provenance": "worker/handlers.py:29"
+  },
+  {
+   "from": "func:worker/handlers.py::confirm_order",
+   "to": "func:worker/emails.py::render_confirmation",
+   "type": "calls",
+   "provenance": "worker/handlers.py:30"
+  },
+  {
+   "from": "func:worker/handlers.py::confirm_order",
+   "to": "unknown:factory",
+   "type": "calls",
+   "provenance": "worker/handlers.py:20"
+  },
+  {
+   "from": "func:worker/heartbeat.py::beat",
+   "to": "unknown:client.set",
+   "type": "calls",
+   "provenance": "worker/heartbeat.py:14"
+  },
+  {
+   "from": "func:worker/heartbeat.py::is_alive",
+   "to": "unknown:client.exists",
+   "type": "calls",
+   "provenance": "worker/heartbeat.py:18"
+  },
+  {
+   "from": "func:worker/main.py::main",
+   "to": "cfg:DB_POOL_SIZE",
+   "type": "reads_config",
+   "provenance": "worker/main.py:30"
+  },
+  {
+   "from": "func:worker/main.py::main",
+   "to": "cfg:ORDER_QUEUE",
+   "type": "reads_config",
+   "provenance": "worker/main.py:36"
+  },
+  {
+   "from": "func:worker/main.py::main",
+   "to": "cfg:REDIS_HOST",
+   "type": "reads_config",
+   "provenance": "worker/main.py:37"
+  },
+  {
+   "from": "func:worker/main.py::main",
+   "to": "cfg:REDIS_PORT",
+   "type": "reads_config",
+   "provenance": "worker/main.py:38"
+  },
+  {
+   "from": "func:worker/main.py::main",
+   "to": "func:worker/handlers.py::confirm_order",
+   "type": "calls",
+   "provenance": "worker/main.py:43"
+  },
+  {
+   "from": "func:worker/main.py::main",
+   "to": "func:worker/heartbeat.py::beat",
+   "type": "calls",
+   "provenance": "worker/main.py:41"
+  },
+  {
+   "from": "func:worker/main.py::main",
+   "to": "func:worker/queue.py::connect_with_retry",
+   "type": "calls",
+   "provenance": "worker/main.py:33"
+  },
+  {
+   "from": "func:worker/main.py::main",
+   "to": "func:worker/queue.py::consume_once",
+   "type": "calls",
+   "provenance": "worker/main.py:42"
+  },
+  {
+   "from": "func:worker/main.py::main",
+   "to": "func:worker/settings.py::get_settings",
+   "type": "calls",
+   "provenance": "worker/main.py:19"
+  },
+  {
+   "from": "func:worker/queue.py::connect_with_retry",
+   "to": "cfg:BACKOFF_BASE_S",
+   "type": "reads_config",
+   "provenance": "worker/queue.py:50"
+  },
+  {
+   "from": "func:worker/queue.py::connect_with_retry",
+   "to": "cfg:CONNECT_ATTEMPTS",
+   "type": "reads_config",
+   "provenance": "worker/queue.py:49"
+  },
+  {
+   "from": "func:worker/queue.py::connect_with_retry",
+   "to": "func:worker/retry.py::with_backoff",
+   "type": "calls",
+   "provenance": "worker/queue.py:47"
+  },
+  {
+   "from": "func:worker/queue.py::connect_with_retry",
+   "to": "unknown:factory",
+   "type": "calls",
+   "provenance": "worker/queue.py:33"
+  },
+  {
+   "from": "func:worker/queue.py::connect_with_retry.ping",
+   "to": "cfg:REDIS_HOST",
+   "type": "reads_config",
+   "provenance": "worker/queue.py:41"
+  },
+  {
+   "from": "func:worker/queue.py::connect_with_retry.ping",
+   "to": "cfg:REDIS_PORT",
+   "type": "reads_config",
+   "provenance": "worker/queue.py:42"
+  },
+  {
+   "from": "func:worker/queue.py::consume_once",
+   "to": "cfg:BACKOFF_BASE_S",
+   "type": "reads_config",
+   "provenance": "worker/queue.py:95"
+  },
+  {
+   "from": "func:worker/queue.py::consume_once",
+   "to": "cfg:MAX_RETRIES",
+   "type": "reads_config",
+   "provenance": "worker/queue.py:94"
+  },
+  {
+   "from": "func:worker/queue.py::consume_once",
+   "to": "func:worker/queue.py::dead_letter",
+   "type": "calls",
+   "provenance": "worker/queue.py:105"
+  },
+  {
+   "from": "func:worker/queue.py::consume_once",
+   "to": "func:worker/queue.py::pop_job",
+   "type": "calls",
+   "provenance": "worker/queue.py:88"
+  },
+  {
+   "from": "func:worker/queue.py::consume_once",
+   "to": "func:worker/retry.py::with_backoff",
+   "type": "calls",
+   "provenance": "worker/queue.py:92"
+  },
+  {
+   "from": "func:worker/queue.py::consume_once",
+   "to": "unknown:handler",
+   "type": "calls",
+   "provenance": "worker/queue.py:93"
+  },
+  {
+   "from": "func:worker/queue.py::dead_letter",
+   "to": "unknown:client.lpush",
+   "type": "calls",
+   "provenance": "worker/queue.py:81"
+  },
+  {
+   "from": "func:worker/queue.py::make_client",
+   "to": "cfg:REDIS_HOST",
+   "type": "reads_config",
+   "provenance": "worker/queue.py:23"
+  },
+  {
+   "from": "func:worker/queue.py::make_client",
+   "to": "cfg:REDIS_PORT",
+   "type": "reads_config",
+   "provenance": "worker/queue.py:24"
+  },
+  {
+   "from": "func:worker/queue.py::parse_job",
+   "to": "class:worker/queue.py::MalformedJob",
+   "type": "calls",
+   "provenance": "worker/queue.py:62"
+  },
+  {
+   "from": "func:worker/queue.py::pop_job",
+   "to": "cfg:ORDER_QUEUE",
+   "type": "reads_config",
+   "provenance": "worker/queue.py:68"
+  },
+  {
+   "from": "func:worker/queue.py::pop_job",
+   "to": "func:worker/queue.py::parse_job",
+   "type": "calls",
+   "provenance": "worker/queue.py:73"
+  },
+  {
+   "from": "func:worker/queue.py::pop_job",
+   "to": "unknown:client.brpop",
+   "type": "calls",
+   "provenance": "worker/queue.py:68"
+  },
+  {
+   "from": "func:worker/queue.py::pop_job",
+   "to": "unknown:client.lpush",
+   "type": "calls",
+   "provenance": "worker/queue.py:76"
+  },
+  {
+   "from": "func:worker/retry.py::with_backoff",
+   "to": "unknown:fn",
+   "type": "calls",
+   "provenance": "worker/retry.py:19"
+  },
+  {
+   "from": "func:worker/retry.py::with_backoff",
+   "to": "unknown:sleep",
+   "type": "calls",
+   "provenance": "worker/retry.py:30"
+  },
+  {
+   "from": "func:worker/settings.py::WorkerSettings.database_url",
+   "to": "cfg:DB_HOST",
+   "type": "reads_config",
+   "provenance": "worker/settings.py:32"
+  },
+  {
+   "from": "func:worker/settings.py::WorkerSettings.database_url",
+   "to": "cfg:DB_NAME",
+   "type": "reads_config",
+   "provenance": "worker/settings.py:34"
+  },
+  {
+   "from": "func:worker/settings.py::WorkerSettings.database_url",
+   "to": "cfg:DB_PASSWORD",
+   "type": "reads_config",
+   "provenance": "worker/settings.py:31"
+  },
+  {
+   "from": "func:worker/settings.py::WorkerSettings.database_url",
+   "to": "cfg:DB_PORT",
+   "type": "reads_config",
+   "provenance": "worker/settings.py:33"
+  },
+  {
+   "from": "func:worker/settings.py::WorkerSettings.database_url",
+   "to": "cfg:DB_USER",
+   "type": "reads_config",
+   "provenance": "worker/settings.py:30"
+  },
+  {
+   "from": "func:worker/settings.py::WorkerSettings.dead_queue",
+   "to": "cfg:ORDER_QUEUE",
+   "type": "reads_config",
+   "provenance": "worker/settings.py:39"
+  },
+  {
+   "from": "func:worker/settings.py::get_settings",
+   "to": "class:worker/settings.py::WorkerSettings",
+   "type": "calls",
+   "provenance": "worker/settings.py:44"
+  },
+  {
+   "from": "func:worker/tests/conftest.py::factory",
+   "to": "class:worker/models.py::Order",
+   "type": "calls",
+   "provenance": "worker/tests/conftest.py:57"
+  },
+  {
+   "from": "func:worker/tests/conftest.py::factory",
+   "to": "unknown:f",
+   "type": "calls",
+   "provenance": "worker/tests/conftest.py:56"
+  },
+  {
+   "from": "func:worker/tests/conftest.py::redis_fake",
+   "to": "func:worker/tests/conftest.py::FakeRedis.__init__",
+   "type": "calls",
+   "provenance": "worker/tests/conftest.py:46"
+  },
+  {
+   "from": "func:worker/tests/conftest.py::settings",
+   "to": "class:worker/settings.py::WorkerSettings",
+   "type": "calls",
+   "provenance": "worker/tests/conftest.py:41"
+  },
+  {
+   "from": "test:billing/tests/test_amounts.py::test_a_fee_line_comes_first_and_idle_meters_are_listed",
+   "to": "class:billing/plans.py::Charge",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_amounts.py:40"
+  },
+  {
+   "from": "test:billing/tests/test_amounts.py::test_a_fee_line_comes_first_and_idle_meters_are_listed",
+   "to": "class:billing/plans.py::Plan",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_amounts.py:38"
+  },
+  {
+   "from": "test:billing/tests/test_amounts.py::test_a_fee_line_comes_first_and_idle_meters_are_listed",
+   "to": "func:billing/invoicing/lines.py::priced_lines",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_amounts.py:42"
+  },
+  {
+   "from": "test:billing/tests/test_amounts.py::test_an_unknown_pricing_method_is_refused",
+   "to": "class:billing/schemes/__init__.py::UnknownScheme",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_amounts.py:50"
+  },
+  {
+   "from": "test:billing/tests/test_amounts.py::test_an_unknown_pricing_method_is_refused",
+   "to": "func:billing/tests/test_amounts.py::_amount",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_amounts.py:51"
+  },
+  {
+   "from": "test:billing/tests/test_amounts.py::test_half_a_cent_rounds_upward",
+   "to": "func:billing/tests/test_amounts.py::_amount",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_amounts.py:34"
+  },
+  {
+   "from": "test:billing/tests/test_amounts.py::test_stepped_tiers_charge_each_slice_at_its_own_rate",
+   "to": "func:billing/tests/test_amounts.py::_amount",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_amounts.py:23"
+  },
+  {
+   "from": "test:billing/tests/test_amounts.py::test_the_tier_the_total_lands_in_covers_every_unit",
+   "to": "func:billing/tests/test_amounts.py::_amount",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_amounts.py:30"
+  },
+  {
+   "from": "test:billing/tests/test_configuration.py::test_another_file_can_be_chosen",
+   "to": "cfg:BILLING_CONFIG_FILE",
+   "type": "reads_config",
+   "provenance": "billing/tests/test_configuration.py:32"
+  },
+  {
+   "from": "test:billing/tests/test_configuration.py::test_another_file_can_be_chosen",
+   "to": "cfg:BILLING_CURRENCY",
+   "type": "reads_config",
+   "provenance": "billing/tests/test_configuration.py:34"
+  },
+  {
+   "from": "test:billing/tests/test_configuration.py::test_another_file_can_be_chosen",
+   "to": "cfg:BILLING_NET_DAYS",
+   "type": "reads_config",
+   "provenance": "billing/tests/test_configuration.py:34"
+  },
+  {
+   "from": "test:billing/tests/test_configuration.py::test_another_file_can_be_chosen",
+   "to": "cfg:BILLING_PLANS",
+   "type": "reads_config",
+   "provenance": "billing/tests/test_configuration.py:34"
+  },
+  {
+   "from": "test:billing/tests/test_configuration.py::test_another_file_can_be_chosen",
+   "to": "class:billing/settings.py::BillingSettings",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_configuration.py:33"
+  },
+  {
+   "from": "test:billing/tests/test_configuration.py::test_login_details_are_required_and_not_printed",
+   "to": "cfg:BILLING_DB_PASSWORD",
+   "type": "reads_config",
+   "provenance": "billing/tests/test_configuration.py:39"
+  },
+  {
+   "from": "test:billing/tests/test_configuration.py::test_login_details_are_required_and_not_printed",
+   "to": "class:billing/settings.py::BillingSettings",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_configuration.py:38"
+  },
+  {
+   "from": "test:billing/tests/test_configuration.py::test_login_details_are_required_and_not_printed",
+   "to": "class:billing/settings.py::BillingSettings",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_configuration.py:41"
+  },
+  {
+   "from": "test:billing/tests/test_configuration.py::test_the_environment_wins_over_the_file",
+   "to": "cfg:BILLING_TAX_RATE",
+   "type": "reads_config",
+   "provenance": "billing/tests/test_configuration.py:25"
+  },
+  {
+   "from": "test:billing/tests/test_configuration.py::test_the_environment_wins_over_the_file",
+   "to": "cfg:BILLING_TAX_RATE",
+   "type": "reads_config",
+   "provenance": "billing/tests/test_configuration.py:26"
+  },
+  {
+   "from": "test:billing/tests/test_configuration.py::test_the_environment_wins_over_the_file",
+   "to": "cfg:TAX_RATE",
+   "type": "reads_config",
+   "provenance": "billing/tests/test_configuration.py:26"
+  },
+  {
+   "from": "test:billing/tests/test_configuration.py::test_the_environment_wins_over_the_file",
+   "to": "class:billing/settings.py::BillingSettings",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_configuration.py:26"
+  },
+  {
+   "from": "test:billing/tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+   "to": "cfg:BILLING_CURRENCY",
+   "type": "reads_config",
+   "provenance": "billing/tests/test_configuration.py:20"
+  },
+  {
+   "from": "test:billing/tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+   "to": "cfg:BILLING_NET_DAYS",
+   "type": "reads_config",
+   "provenance": "billing/tests/test_configuration.py:20"
+  },
+  {
+   "from": "test:billing/tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+   "to": "cfg:BILLING_PLANS",
+   "type": "reads_config",
+   "provenance": "billing/tests/test_configuration.py:21"
+  },
+  {
+   "from": "test:billing/tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+   "to": "cfg:BILLING_TAX_RATE",
+   "type": "reads_config",
+   "provenance": "billing/tests/test_configuration.py:20"
+  },
+  {
+   "from": "test:billing/tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+   "to": "cfg:TAX_RATE",
+   "type": "reads_config",
+   "provenance": "billing/tests/test_configuration.py:20"
+  },
+  {
+   "from": "test:billing/tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans",
+   "to": "class:billing/settings.py::BillingSettings",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_configuration.py:19"
+  },
+  {
+   "from": "test:billing/tests/test_invoices.py::test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+   "to": "func:billing/tests/test_invoices.py::_bill",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_invoices.py:54"
+  },
+  {
+   "from": "test:billing/tests/test_invoices.py::test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+   "to": "func:billing/tests/test_invoices.py::_bill",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_invoices.py:55"
+  },
+  {
+   "from": "test:billing/tests/test_invoices.py::test_a_month_is_billed_once_until_the_earlier_invoice_is_dropped",
+   "to": "func:billing/tests/test_invoices.py::_bill",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_invoices.py:57"
+  },
+  {
+   "from": "test:billing/tests/test_invoices.py::test_a_resent_event_is_counted_only_once",
+   "to": "func:billing/tests/test_invoices.py::_bill",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_invoices.py:15"
+  },
+  {
+   "from": "test:billing/tests/test_invoices.py::test_leftover_credit_stays_for_the_following_month",
+   "to": "func:billing/tests/test_invoices.py::_bill",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_invoices.py:48"
+  },
+  {
+   "from": "test:billing/tests/test_invoices.py::test_leftover_credit_stays_for_the_following_month",
+   "to": "func:billing/tests/test_invoices.py::_bill",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_invoices.py:49"
+  },
+  {
+   "from": "test:billing/tests/test_invoices.py::test_month_edges_are_half_open_in_universal_time",
+   "to": "func:billing/tests/test_invoices.py::_bill",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_invoices.py:30"
+  },
+  {
+   "from": "test:billing/tests/test_invoices.py::test_state_changes_follow_the_documented_order",
+   "to": "func:billing/tests/test_invoices.py::_bill",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_invoices.py:61"
+  },
+  {
+   "from": "test:billing/tests/test_invoices.py::test_totals_apply_credit_before_tax",
+   "to": "func:billing/tests/test_invoices.py::_bill",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_invoices.py:36"
+  },
+  {
+   "from": "test:billing/tests/test_invoices.py::test_unknown_things_and_bad_months_get_clear_codes",
+   "to": "func:billing/tests/test_invoices.py::_bill",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_invoices.py:88"
+  },
+  {
+   "from": "test:billing/tests/test_invoices.py::test_unknown_things_and_bad_months_get_clear_codes",
+   "to": "func:billing/tests/test_invoices.py::_bill",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_invoices.py:89"
+  },
+  {
+   "from": "test:billing/tests/test_reminders.py::test_a_long_relay_outage_leaves_the_invoice_waiting",
+   "to": "func:billing/tests/test_reminders.py::_pass",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_reminders.py:43"
+  },
+  {
+   "from": "test:billing/tests/test_reminders.py::test_a_long_relay_outage_leaves_the_invoice_waiting",
+   "to": "func:billing/tests/test_reminders.py::_pass",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_reminders.py:44"
+  },
+  {
+   "from": "test:billing/tests/test_reminders.py::test_a_short_relay_outage_is_retried",
+   "to": "func:billing/tests/test_reminders.py::_pass",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_reminders.py:38"
+  },
+  {
+   "from": "test:billing/tests/test_reminders.py::test_nothing_goes_out_on_the_last_day_of_grace",
+   "to": "func:billing/tests/test_reminders.py::_pass",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_reminders.py:24"
+  },
+  {
+   "from": "test:billing/tests/test_reminders.py::test_one_message_per_invoice_per_day",
+   "to": "func:billing/tests/test_reminders.py::_pass",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_reminders.py:29"
+  },
+  {
+   "from": "test:billing/tests/test_reminders.py::test_one_message_per_invoice_per_day",
+   "to": "func:billing/tests/test_reminders.py::_pass",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_reminders.py:30"
+  },
+  {
+   "from": "test:billing/tests/test_reminders.py::test_one_message_per_invoice_per_day",
+   "to": "func:billing/tests/test_reminders.py::_pass",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_reminders.py:32"
+  },
+  {
+   "from": "test:billing/tests/test_reminders.py::test_settled_invoices_are_left_alone",
+   "to": "func:billing/tests/test_reminders.py::_pass",
+   "type": "tests_covers",
+   "provenance": "billing/tests/test_reminders.py:49"
+  },
+  {
+   "from": "test:shop_api/tests/test_api.py::test_order_without_lines_totals_zero",
+   "to": "class:shop_api/app/models.py::Order",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_api.py:85"
+  },
+  {
+   "from": "test:shop_api/tests/test_api.py::test_queue_down_returns_503_and_keeps_pending_order",
+   "to": "class:shop_api/app/models.py::Order",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_api.py:66"
+  },
+  {
+   "from": "test:shop_api/tests/test_orders.py::test_average_unit_price",
+   "to": "func:shop_api/app/orders.py::order_average_price",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_orders.py:42"
+  },
+  {
+   "from": "test:shop_api/tests/test_orders.py::test_average_unit_price",
+   "to": "func:shop_api/app/orders.py::order_average_price",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_orders.py:43"
+  },
+  {
+   "from": "test:shop_api/tests/test_orders.py::test_average_unit_price",
+   "to": "func:shop_api/app/pricing.py::average_unit_price",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_orders.py:41"
+  },
+  {
+   "from": "test:shop_api/tests/test_orders.py::test_average_unit_price",
+   "to": "func:shop_api/tests/test_orders.py::item",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_orders.py:43"
+  },
+  {
+   "from": "test:shop_api/tests/test_orders.py::test_average_unit_price_rejects_zero_units",
+   "to": "func:shop_api/app/pricing.py::average_unit_price",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_orders.py:48"
+  },
+  {
+   "from": "test:shop_api/tests/test_orders.py::test_checkout_total",
+   "to": "func:shop_api/app/orders.py::order_total",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_orders.py:17"
+  },
+  {
+   "from": "test:shop_api/tests/test_orders.py::test_checkout_total",
+   "to": "func:shop_api/tests/test_orders.py::item",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_orders.py:16"
+  },
+  {
+   "from": "test:shop_api/tests/test_orders.py::test_empty_order_total_is_zero",
+   "to": "func:shop_api/app/orders.py::order_total",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_orders.py:26"
+  },
+  {
+   "from": "test:shop_api/tests/test_orders.py::test_headline_and_counts",
+   "to": "func:shop_api/app/orders.py::order_headline",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_orders.py:35"
+  },
+  {
+   "from": "test:shop_api/tests/test_orders.py::test_headline_and_counts",
+   "to": "func:shop_api/app/orders.py::order_headline",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_orders.py:36"
+  },
+  {
+   "from": "test:shop_api/tests/test_orders.py::test_headline_and_counts",
+   "to": "func:shop_api/app/orders.py::unit_count",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_orders.py:37"
+  },
+  {
+   "from": "test:shop_api/tests/test_orders.py::test_headline_and_counts",
+   "to": "func:shop_api/tests/test_orders.py::item",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_orders.py:34"
+  },
+  {
+   "from": "test:shop_api/tests/test_orders.py::test_line_total_multiplies",
+   "to": "func:shop_api/app/pricing.py::line_total",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_orders.py:30"
+  },
+  {
+   "from": "test:shop_api/tests/test_orders.py::test_total_rounds_half_up_to_two_places",
+   "to": "func:shop_api/app/orders.py::order_total",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_orders.py:21"
+  },
+  {
+   "from": "test:shop_api/tests/test_orders.py::test_total_rounds_half_up_to_two_places",
+   "to": "func:shop_api/app/pricing.py::money",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_orders.py:22"
+  },
+  {
+   "from": "test:shop_api/tests/test_orders.py::test_total_rounds_half_up_to_two_places",
+   "to": "func:shop_api/tests/test_orders.py::item",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_orders.py:21"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_coupon_codes_parse_case_insensitively",
+   "to": "func:shop_api/app/coupons.py::discount_pct",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_pricing_rules.py:57"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_coupon_codes_parse_case_insensitively",
+   "to": "func:shop_api/app/coupons.py::parse_codes",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_pricing_rules.py:55"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_coupon_is_capped_and_unknown_or_expired_is_refused",
+   "to": "func:shop_api/app/coupons.py::discount_pct",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_pricing_rules.py:62"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_coupon_is_capped_and_unknown_or_expired_is_refused",
+   "to": "func:shop_api/app/coupons.py::discount_pct",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_pricing_rules.py:64"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_coupon_is_capped_and_unknown_or_expired_is_refused",
+   "to": "func:shop_api/app/coupons.py::discount_pct",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_pricing_rules.py:66"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_discount_shipping_and_tax_amounts",
+   "to": "cfg:SHIPPING_FEE",
+   "type": "reads_config",
+   "provenance": "shop_api/tests/test_pricing_rules.py:71"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_discount_shipping_and_tax_amounts",
+   "to": "func:shop_api/app/coupons.py::apply_discount",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_pricing_rules.py:70"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_discount_shipping_and_tax_amounts",
+   "to": "func:shop_api/app/shipping.py::shipping_fee",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_pricing_rules.py:71"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_discount_shipping_and_tax_amounts",
+   "to": "func:shop_api/app/shipping.py::shipping_fee",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_pricing_rules.py:72"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_discount_shipping_and_tax_amounts",
+   "to": "func:shop_api/app/shipping.py::tax_amount",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_pricing_rules.py:73"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_low_stock_lists_products_at_or_below_level",
+   "to": "class:shop_api/app/models.py::Product",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_pricing_rules.py:47"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_low_stock_lists_products_at_or_below_level",
+   "to": "class:shop_api/app/models.py::Product",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_pricing_rules.py:48"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_low_stock_lists_products_at_or_below_level",
+   "to": "class:shop_api/app/models.py::Product",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_pricing_rules.py:49"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_low_stock_lists_products_at_or_below_level",
+   "to": "func:shop_api/app/inventory.py::low_stock",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_pricing_rules.py:51"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_order_beyond_stock_is_409_and_saves_nothing",
+   "to": "class:shop_api/app/models.py::Order",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_pricing_rules.py:96"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_quote_chains_the_rules_with_default_settings",
+   "to": "func:shop_api/app/quote.py::quote",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_pricing_rules.py:77"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_quote_chains_the_rules_with_default_settings",
+   "to": "func:shop_api/tests/test_pricing_rules.py::line",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_pricing_rules.py:77"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_quote_chains_the_rules_with_default_settings",
+   "to": "func:shop_api/tests/test_pricing_rules.py::rules",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_pricing_rules.py:77"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_quote_endpoint_and_unknown_coupon",
+   "to": "class:shop_api/app/models.py::Order",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_pricing_rules.py:100"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_quote_endpoint_and_unknown_coupon",
+   "to": "class:shop_api/app/models.py::OrderItem",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_pricing_rules.py:101"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_quote_with_coupon_and_free_shipping",
+   "to": "func:shop_api/app/quote.py::quote",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_pricing_rules.py:85"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_quote_with_coupon_and_free_shipping",
+   "to": "func:shop_api/app/quote.py::quote",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_pricing_rules.py:87"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_quote_with_coupon_and_free_shipping",
+   "to": "func:shop_api/tests/test_pricing_rules.py::line",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_pricing_rules.py:85"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_quote_with_coupon_and_free_shipping",
+   "to": "func:shop_api/tests/test_pricing_rules.py::line",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_pricing_rules.py:87"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_quote_with_coupon_and_free_shipping",
+   "to": "func:shop_api/tests/test_pricing_rules.py::rules",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_pricing_rules.py:85"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_quote_with_coupon_and_free_shipping",
+   "to": "func:shop_api/tests/test_pricing_rules.py::rules",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_pricing_rules.py:87"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_reserve_takes_units_and_refuses_shortfall",
+   "to": "class:shop_api/app/models.py::Product",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_pricing_rules.py:37"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_reserve_takes_units_and_refuses_shortfall",
+   "to": "func:shop_api/app/inventory.py::reserve",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_pricing_rules.py:38"
+  },
+  {
+   "from": "test:shop_api/tests/test_pricing_rules.py::test_reserve_takes_units_and_refuses_shortfall",
+   "to": "func:shop_api/app/inventory.py::reserve",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_pricing_rules.py:41"
+  },
+  {
+   "from": "test:shop_api/tests/test_settings.py::test_bad_port_rejected",
+   "to": "cfg:DB_PASSWORD",
+   "type": "reads_config",
+   "provenance": "shop_api/tests/test_settings.py:69"
+  },
+  {
+   "from": "test:shop_api/tests/test_settings.py::test_bad_port_rejected",
+   "to": "cfg:DB_PORT",
+   "type": "reads_config",
+   "provenance": "shop_api/tests/test_settings.py:70"
+  },
+  {
+   "from": "test:shop_api/tests/test_settings.py::test_bad_port_rejected",
+   "to": "cfg:DB_USER",
+   "type": "reads_config",
+   "provenance": "shop_api/tests/test_settings.py:68"
+  },
+  {
+   "from": "test:shop_api/tests/test_settings.py::test_bad_port_rejected",
+   "to": "class:shop_api/app/settings.py::Settings",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_settings.py:72"
+  },
+  {
+   "from": "test:shop_api/tests/test_settings.py::test_credentials_are_required",
+   "to": "class:shop_api/app/settings.py::Settings",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_settings.py:58"
+  },
+  {
+   "from": "test:shop_api/tests/test_settings.py::test_defaults",
+   "to": "cfg:BILLING_DB_PORT",
+   "type": "reads_config",
+   "provenance": "shop_api/tests/test_settings.py:48"
+  },
+  {
+   "from": "test:shop_api/tests/test_settings.py::test_defaults",
+   "to": "cfg:DB_PASSWORD",
+   "type": "reads_config",
+   "provenance": "shop_api/tests/test_settings.py:46"
+  },
+  {
+   "from": "test:shop_api/tests/test_settings.py::test_defaults",
+   "to": "cfg:DB_POOL_SIZE",
+   "type": "reads_config",
+   "provenance": "shop_api/tests/test_settings.py:48"
+  },
+  {
+   "from": "test:shop_api/tests/test_settings.py::test_defaults",
+   "to": "cfg:DB_PORT",
+   "type": "reads_config",
+   "provenance": "shop_api/tests/test_settings.py:48"
+  },
+  {
+   "from": "test:shop_api/tests/test_settings.py::test_defaults",
+   "to": "cfg:DB_USER",
+   "type": "reads_config",
+   "provenance": "shop_api/tests/test_settings.py:45"
+  },
+  {
+   "from": "test:shop_api/tests/test_settings.py::test_defaults",
+   "to": "cfg:ORDER_QUEUE",
+   "type": "reads_config",
+   "provenance": "shop_api/tests/test_settings.py:48"
+  },
+  {
+   "from": "test:shop_api/tests/test_settings.py::test_defaults",
+   "to": "cfg:REDIS_PORT",
+   "type": "reads_config",
+   "provenance": "shop_api/tests/test_settings.py:48"
+  },
+  {
+   "from": "test:shop_api/tests/test_settings.py::test_defaults",
+   "to": "class:shop_api/app/settings.py::Settings",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_settings.py:47"
+  },
+  {
+   "from": "test:shop_api/tests/test_settings.py::test_loads_from_env",
+   "to": "cfg:BILLING_DB_HOST",
+   "type": "reads_config",
+   "provenance": "shop_api/tests/test_settings.py:32"
+  },
+  {
+   "from": "test:shop_api/tests/test_settings.py::test_loads_from_env",
+   "to": "cfg:DB_HOST",
+   "type": "reads_config",
+   "provenance": "shop_api/tests/test_settings.py:27"
+  },
+  {
+   "from": "test:shop_api/tests/test_settings.py::test_loads_from_env",
+   "to": "cfg:DB_HOST",
+   "type": "reads_config",
+   "provenance": "shop_api/tests/test_settings.py:32"
+  },
+  {
+   "from": "test:shop_api/tests/test_settings.py::test_loads_from_env",
+   "to": "cfg:DB_PASSWORD",
+   "type": "reads_config",
+   "provenance": "shop_api/tests/test_settings.py:26"
+  },
+  {
+   "from": "test:shop_api/tests/test_settings.py::test_loads_from_env",
+   "to": "cfg:DB_USER",
+   "type": "reads_config",
+   "provenance": "shop_api/tests/test_settings.py:25"
+  },
+  {
+   "from": "test:shop_api/tests/test_settings.py::test_loads_from_env",
+   "to": "cfg:ORDER_QUEUE",
+   "type": "reads_config",
+   "provenance": "shop_api/tests/test_settings.py:30"
+  },
+  {
+   "from": "test:shop_api/tests/test_settings.py::test_loads_from_env",
+   "to": "cfg:ORDER_QUEUE",
+   "type": "reads_config",
+   "provenance": "shop_api/tests/test_settings.py:32"
+  },
+  {
+   "from": "test:shop_api/tests/test_settings.py::test_loads_from_env",
+   "to": "cfg:REDIS_HOST",
+   "type": "reads_config",
+   "provenance": "shop_api/tests/test_settings.py:28"
+  },
+  {
+   "from": "test:shop_api/tests/test_settings.py::test_loads_from_env",
+   "to": "cfg:REDIS_HOST",
+   "type": "reads_config",
+   "provenance": "shop_api/tests/test_settings.py:32"
+  },
+  {
+   "from": "test:shop_api/tests/test_settings.py::test_loads_from_env",
+   "to": "cfg:REDIS_PORT",
+   "type": "reads_config",
+   "provenance": "shop_api/tests/test_settings.py:29"
+  },
+  {
+   "from": "test:shop_api/tests/test_settings.py::test_loads_from_env",
+   "to": "cfg:REDIS_PORT",
+   "type": "reads_config",
+   "provenance": "shop_api/tests/test_settings.py:32"
+  },
+  {
+   "from": "test:shop_api/tests/test_settings.py::test_loads_from_env",
+   "to": "class:shop_api/app/settings.py::Settings",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_settings.py:31"
+  },
+  {
+   "from": "test:shop_api/tests/test_settings.py::test_password_is_not_in_repr",
+   "to": "cfg:DB_PASSWORD",
+   "type": "reads_config",
+   "provenance": "shop_api/tests/test_settings.py:63"
+  },
+  {
+   "from": "test:shop_api/tests/test_settings.py::test_password_is_not_in_repr",
+   "to": "cfg:DB_USER",
+   "type": "reads_config",
+   "provenance": "shop_api/tests/test_settings.py:62"
+  },
+  {
+   "from": "test:shop_api/tests/test_settings.py::test_password_is_not_in_repr",
+   "to": "class:shop_api/app/settings.py::Settings",
+   "type": "tests_covers",
+   "provenance": "shop_api/tests/test_settings.py:64"
+  },
+  {
+   "from": "test:worker/tests/test_emails.py::test_render_confirmation",
+   "to": "func:worker/emails.py::render_confirmation",
+   "type": "tests_covers",
+   "provenance": "worker/tests/test_emails.py:6"
+  },
+  {
+   "from": "test:worker/tests/test_queue.py::test_backoff_delays_double",
+   "to": "func:worker/retry.py::with_backoff",
+   "type": "tests_covers",
+   "provenance": "worker/tests/test_queue.py:69"
+  },
+  {
+   "from": "test:worker/tests/test_queue.py::test_confirm_is_idempotent",
+   "to": "class:worker/models.py::Order",
+   "type": "tests_covers",
+   "provenance": "worker/tests/test_queue.py:31"
+  },
+  {
+   "from": "test:worker/tests/test_queue.py::test_confirm_is_idempotent",
+   "to": "func:worker/handlers.py::confirm_order",
+   "type": "tests_covers",
+   "provenance": "worker/tests/test_queue.py:28"
+  },
+  {
+   "from": "test:worker/tests/test_queue.py::test_confirm_is_idempotent",
+   "to": "func:worker/handlers.py::confirm_order",
+   "type": "tests_covers",
+   "provenance": "worker/tests/test_queue.py:29"
+  },
+  {
+   "from": "test:worker/tests/test_queue.py::test_connect_gives_up_loudly",
+   "to": "func:worker/queue.py::connect_with_retry",
+   "type": "tests_covers",
+   "provenance": "worker/tests/test_queue.py:92"
+  },
+  {
+   "from": "test:worker/tests/test_queue.py::test_connect_retries_until_broker_is_up",
+   "to": "func:worker/queue.py::connect_with_retry",
+   "type": "tests_covers",
+   "provenance": "worker/tests/test_queue.py:83"
+  },
+  {
+   "from": "test:worker/tests/test_queue.py::test_consume_one_job",
+   "to": "cfg:ORDER_QUEUE",
+   "type": "reads_config",
+   "provenance": "worker/tests/test_queue.py:12"
+  },
+  {
+   "from": "test:worker/tests/test_queue.py::test_consume_one_job",
+   "to": "class:worker/models.py::Order",
+   "type": "tests_covers",
+   "provenance": "worker/tests/test_queue.py:18"
+  },
+  {
+   "from": "test:worker/tests/test_queue.py::test_consume_one_job",
+   "to": "func:worker/handlers.py::confirm_order",
+   "type": "tests_covers",
+   "provenance": "worker/tests/test_queue.py:14"
+  },
+  {
+   "from": "test:worker/tests/test_queue.py::test_consume_one_job",
+   "to": "func:worker/queue.py::consume_once",
+   "type": "tests_covers",
+   "provenance": "worker/tests/test_queue.py:13"
+  },
+  {
+   "from": "test:worker/tests/test_queue.py::test_empty_queue_returns_false",
+   "to": "func:worker/queue.py::consume_once",
+   "type": "tests_covers",
+   "provenance": "worker/tests/test_queue.py:23"
+  },
+  {
+   "from": "test:worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+   "to": "cfg:ORDER_QUEUE",
+   "type": "reads_config",
+   "provenance": "worker/tests/test_queue.py:41"
+  },
+  {
+   "from": "test:worker/tests/test_queue.py::test_failing_job_retries_three_times_then_dead_letters",
+   "to": "func:worker/queue.py::consume_once",
+   "type": "tests_covers",
+   "provenance": "worker/tests/test_queue.py:42"
+  },
+  {
+   "from": "test:worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+   "to": "func:worker/heartbeat.py::beat",
+   "type": "tests_covers",
+   "provenance": "worker/tests/test_queue.py:75"
+  },
+  {
+   "from": "test:worker/tests/test_queue.py::test_heartbeat_sets_key_with_15s_ttl",
+   "to": "func:worker/heartbeat.py::is_alive",
+   "type": "tests_covers",
+   "provenance": "worker/tests/test_queue.py:76"
+  },
+  {
+   "from": "test:worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+   "to": "cfg:ORDER_QUEUE",
+   "type": "reads_config",
+   "provenance": "worker/tests/test_queue.py:57"
+  },
+  {
+   "from": "test:worker/tests/test_queue.py::test_malformed_payload_is_dead_lettered",
+   "to": "func:worker/queue.py::pop_job",
+   "type": "tests_covers",
+   "provenance": "worker/tests/test_queue.py:58"
+  },
+  {
+   "from": "test:worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+   "to": "cfg:ORDER_QUEUE",
+   "type": "reads_config",
+   "provenance": "worker/tests/test_queue.py:49"
+  },
+  {
+   "from": "test:worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+   "to": "func:worker/handlers.py::confirm_order",
+   "type": "tests_covers",
+   "provenance": "worker/tests/test_queue.py:51"
+  },
+  {
+   "from": "test:worker/tests/test_queue.py::test_unknown_order_is_dead_lettered",
+   "to": "func:worker/queue.py::consume_once",
+   "type": "tests_covers",
+   "provenance": "worker/tests/test_queue.py:50"
+  },
+  {
+   "from": "test:worker/tests/test_settings.py::test_credentials_required",
+   "to": "class:worker/settings.py::WorkerSettings",
+   "type": "tests_covers",
+   "provenance": "worker/tests/test_settings.py:40"
+  },
+  {
+   "from": "test:worker/tests/test_settings.py::test_defaults_match_the_api_contract",
+   "to": "cfg:DB_PASSWORD",
+   "type": "reads_config",
+   "provenance": "worker/tests/test_settings.py:45"
+  },
+  {
+   "from": "test:worker/tests/test_settings.py::test_defaults_match_the_api_contract",
+   "to": "cfg:DB_USER",
+   "type": "reads_config",
+   "provenance": "worker/tests/test_settings.py:44"
+  },
+  {
+   "from": "test:worker/tests/test_settings.py::test_defaults_match_the_api_contract",
+   "to": "cfg:MAX_RETRIES",
+   "type": "reads_config",
+   "provenance": "worker/tests/test_settings.py:47"
+  },
+  {
+   "from": "test:worker/tests/test_settings.py::test_defaults_match_the_api_contract",
+   "to": "cfg:ORDER_QUEUE",
+   "type": "reads_config",
+   "provenance": "worker/tests/test_settings.py:47"
+  },
+  {
+   "from": "test:worker/tests/test_settings.py::test_defaults_match_the_api_contract",
+   "to": "class:worker/settings.py::WorkerSettings",
+   "type": "tests_covers",
+   "provenance": "worker/tests/test_settings.py:46"
+  },
+  {
+   "from": "test:worker/tests/test_settings.py::test_env_overrides",
+   "to": "cfg:DB_PASSWORD",
+   "type": "reads_config",
+   "provenance": "worker/tests/test_settings.py:26"
+  },
+  {
+   "from": "test:worker/tests/test_settings.py::test_env_overrides",
+   "to": "cfg:DB_USER",
+   "type": "reads_config",
+   "provenance": "worker/tests/test_settings.py:25"
+  },
+  {
+   "from": "test:worker/tests/test_settings.py::test_env_overrides",
+   "to": "cfg:ORDER_QUEUE",
+   "type": "reads_config",
+   "provenance": "worker/tests/test_settings.py:28"
+  },
+  {
+   "from": "test:worker/tests/test_settings.py::test_env_overrides",
+   "to": "cfg:ORDER_QUEUE",
+   "type": "reads_config",
+   "provenance": "worker/tests/test_settings.py:30"
+  },
+  {
+   "from": "test:worker/tests/test_settings.py::test_env_overrides",
+   "to": "cfg:REDIS_HOST",
+   "type": "reads_config",
+   "provenance": "worker/tests/test_settings.py:27"
+  },
+  {
+   "from": "test:worker/tests/test_settings.py::test_env_overrides",
+   "to": "cfg:REDIS_HOST",
+   "type": "reads_config",
+   "provenance": "worker/tests/test_settings.py:30"
+  },
+  {
+   "from": "test:worker/tests/test_settings.py::test_env_overrides",
+   "to": "cfg:REDIS_PORT",
+   "type": "reads_config",
+   "provenance": "worker/tests/test_settings.py:30"
+  },
+  {
+   "from": "test:worker/tests/test_settings.py::test_env_overrides",
+   "to": "class:worker/settings.py::WorkerSettings",
+   "type": "tests_covers",
+   "provenance": "worker/tests/test_settings.py:29"
+  }
+ ],
+ "index": {
+  "live": {
+   "model": "unclemusclez_jina-embeddings-v2-base-code@9fe680d4d58b",
+   "dims": 768,
+   "chunks": 280,
+   "indexed_at": "2026-12-04T22:00:17+00:00",
+   "commit": "live"
+  },
+  "measured_incremental": {
+   "embedding_model": "unclemusclez/jina-embeddings-v2-base-code",
+   "repo": "lab/ (copy)",
+   "steps": [
+    {
+     "step": "cold",
+     "graph": {
+      "python_files": 78,
+      "reparsed": 78,
+      "from_cache": 0,
+      "syntax_errors": 0,
+      "parse_seconds": 0.945,
+      "assemble_seconds": 0.086,
+      "total_seconds": 1.032
+     },
+     "graph_build_s": 1.033,
+     "chunks": 478,
+     "index_sync": {
+      "commit": "measure-cold",
+      "new": 478,
+      "modified": 0,
+      "deleted": 0,
+      "moved": 0,
+      "unchanged": 0,
+      "embed_calls": 15,
+      "texts_embedded": 472,
+      "reused": 0,
+      "edge_only_updates": 0,
+      "seconds": 27.181196099998488
+     },
+     "index_sync_s": 27.181,
+     "verify_problems": 0
+    },
+    {
+     "step": "warm (no change)",
+     "graph": {
+      "python_files": 78,
+      "reparsed": 0,
+      "from_cache": 78,
+      "syntax_errors": 0,
+      "parse_seconds": 0.075,
+      "assemble_seconds": 0.055,
+      "total_seconds": 0.129
+     },
+     "graph_build_s": 0.13,
+     "chunks": 478,
+     "index_sync": {
+      "commit": "measure-warm (no change)",
+      "new": 0,
+      "modified": 0,
+      "deleted": 0,
+      "moved": 0,
+      "unchanged": 478,
+      "embed_calls": 0,
+      "texts_embedded": 0,
+      "reused": 478,
+      "edge_only_updates": 0,
+      "seconds": 0.03283020000526449
+     },
+     "index_sync_s": 0.033,
+     "verify_problems": 0
+    },
+    {
+     "step": "edit one function body (lab/shop_api/app/coupons.py)",
+     "graph": {
+      "python_files": 78,
+      "reparsed": 1,
+      "from_cache": 77,
+      "syntax_errors": 0,
+      "parse_seconds": 0.082,
+      "assemble_seconds": 0.057,
+      "total_seconds": 0.139
+     },
+     "graph_build_s": 0.14,
+     "chunks": 478,
+     "index_sync": {
+      "commit": "measure-edit one function body (lab/shop_api/app/coupons.py)",
+      "new": 0,
+      "modified": 1,
+      "deleted": 0,
+      "moved": 0,
+      "unchanged": 477,
+      "embed_calls": 1,
+      "texts_embedded": 1,
+      "reused": 477,
+      "edge_only_updates": 0,
+      "seconds": 0.11893880000570789
+     },
+     "index_sync_s": 0.119,
+     "verify_problems": 0
+    },
+    {
+     "step": "rename one function (lab/shop_api/app/coupons.py)",
+     "graph": {
+      "python_files": 78,
+      "reparsed": 1,
+      "from_cache": 77,
+      "syntax_errors": 0,
+      "parse_seconds": 0.083,
+      "assemble_seconds": 0.058,
+      "total_seconds": 0.141
+     },
+     "graph_build_s": 0.142,
+     "chunks": 478,
+     "index_sync": {
+      "commit": "measure-rename one function (lab/shop_api/app/coupons.py)",
+      "new": 1,
+      "modified": 0,
+      "deleted": 1,
+      "moved": 0,
+      "unchanged": 477,
+      "embed_calls": 1,
+      "texts_embedded": 1,
+      "reused": 477,
+      "edge_only_updates": 3,
+      "seconds": 0.14305379999859724
+     },
+     "index_sync_s": 0.143,
+     "verify_problems": 0
+    },
+    {
+     "step": "delete one file (lab/billing/money.py)",
+     "graph": {
+      "python_files": 77,
+      "reparsed": 0,
+      "from_cache": 77,
+      "syntax_errors": 0,
+      "parse_seconds": 0.076,
+      "assemble_seconds": 0.084,
+      "total_seconds": 0.16
+     },
+     "graph_build_s": 0.161,
+     "chunks": 476,
+     "index_sync": {
+      "commit": "measure-delete one file (lab/billing/money.py)",
+      "new": 0,
+      "modified": 0,
+      "deleted": 2,
+      "moved": 0,
+      "unchanged": 476,
+      "embed_calls": 0,
+      "texts_embedded": 0,
+      "reused": 476,
+      "edge_only_updates": 5,
+      "seconds": 0.0343670000002021
+     },
+     "index_sync_s": 0.035,
+     "verify_problems": 0
+    }
+   ],
+   "note": "Measured once on this machine; timings vary. The live product path builds the graph with cache_dir=None (retrieval/sources.py), i.e. without the facts cache; the embedding index is incremental in the live path."
+  },
+  "not_indexed": {
+   "toml_files": [
+    "lab/billing/defaults.toml",
+    "lab/billing/pyproject.toml",
+    "lab/shop_api/pyproject.toml",
+    "lab/worker/pyproject.toml"
+   ],
+   "note": "The code graph scans Python, Compose and .env files; TOML config files are not parsed into graph nodes."
+  }
+ }
+}

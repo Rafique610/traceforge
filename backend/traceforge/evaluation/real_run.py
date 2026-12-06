@@ -27,6 +27,7 @@ from traceforge.contracts.agent_run import AgentRunRecord
 from traceforge.contracts.case_manifest import CaseManifest
 from traceforge.evaluation.errors import StopRun
 from traceforge.evaluation.fingerprint import code_fingerprint
+from traceforge.repair import config_scope
 from traceforge.repair.diffstats import diff_stats
 from traceforge.repair.loop import sha256_text
 
@@ -227,6 +228,7 @@ def make_real_run_fn(
         try:
             t_start = time.monotonic()
             repo, head = build_repo(case, datasets, repo_dir)
+            config_scope.apply()
             src = config_grounding.apply(
                 select_retrieval(real_sources(manifest, evidence_dir, repo), repo)
             )
@@ -384,6 +386,7 @@ def _save_artifacts(run_dir, case, replicate, rec, art, guard, tier, provider, m
         "patch_source": art.get("patch_source"),
         "pipeline_version": rec.pipeline_version, "retrieval": retrieval_mode(),
         "evidence_grounding": config_grounding.grounding_mode(),
+        "config_scope": config_scope.scope_mode(),
         "hybrid_graph": _live_mode("graph_mode") if retrieval_mode() == "hybrid" else None,
         "hybrid_anchors": _live_mode("anchors_mode") if retrieval_mode() == "hybrid" else None,
         "code_fingerprint": code_fingerprint() if rec.pipeline_version == "v5" else None,

@@ -24,7 +24,7 @@ describe('IncidentList', () => {
     mockRoutes({ 'GET /incidents?limit=20&offset=0': { items: [inc(1), inc(2)], total: 2, limit: 20, offset: 0 } })
     render(<IncidentList />)
     expect(await screen.findByText('symptom 1')).toBeInTheDocument()
-    expect(screen.getByText('svc-2')).toBeInTheDocument()
+    expect(screen.getByText('lab/svc-2')).toBeInTheDocument()
     expect(screen.getByText('1–2 of 2')).toBeInTheDocument()
   })
 
