@@ -211,3 +211,15 @@ Target 85/106 verified: **NOT REACHED**. Source: `results/a4_ledger/revised/fina
 | Recovery events | {'rejection_feedback': 20, 'truncation_retry': 10} in 19 ordinary cases; 4 of those verified now, 0 in the previous best run |
 | API usage, this run | 590 requests (4 failed or retried), 2,859,746 input / 373,997 output tokens, $0.5454; case latency p50 88.5 s, p95 251.1 s |
 | Budget | total spent $4.5665 of the $5.00 credit; remaining $0.4335 |
+
+## T14. RC2 targeted evaluation (6 Dec 2026; one run per case; NOT a full benchmark)
+
+Condition: G1 + retrieved config + declared scope + TOML graph + permission policy approve_safe + `agent/repair_v2.py`. Source: `results/a4_ledger/revised/rc2_targeted.json`.
+
+| Subset | Cases | Final run | RC2 |
+|---|---|---|---|
+| Ordinary cases the final run left unverified (phase A) | 39 | 0 verified | 21 verified |
+| Sample of previously verified ordinary cases (phase B) | 24 | 24 verified | 23 verified |
+| Controls (evenly spaced subset) | 17 | 11 correct | 12 correct |
+
+The 39 were selected because they failed once: about 7 would verify by chance (7 of 40 flipped between the previous best and the final run). Projection, not measurement: about 78 to 85 of 106 (range 74 to 88). Fixes not ablated.

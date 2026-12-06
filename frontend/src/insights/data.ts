@@ -54,7 +54,20 @@ export interface Experiments {
     strata: Record<string, string>
   }
   cost: { requests: number; failure_rate: number; p50_s: number; p95_s: number; total_usd: number; per_request_usd: number; fallback: number }
+  rc2_targeted?: Rc2Targeted
   limitations: string[]
+}
+
+export interface Rc2Targeted {
+  condition: string
+  note: string
+  phase_a: { cases: number; after_verified: number; gained: string[]; gained_also_verified_in_an_earlier_condition: string[]; gained_never_verified_before: string[]; still_unverified: Record<string, string> }
+  phase_b_verified_sample: { cases: number; after_verified: number; lost: string[] }
+  phase_b_controls: { cases: number; correct_before: number; correct_after: number }
+  paired_ordinary: { cases: number; gained: number; lost: number }
+  noise_reference: { gained: number; lost: number; flip_rate_unverified_to_verified: number | null }
+  projection_not_measured?: { point: number; noise_adjusted_point: number; range_using_95ci_of_loss_rate: [number, number]; note: string }
+  cost: { cases_run: number; requests: number; list_price_usd: number }
 }
 
 export interface RepoSymbol {

@@ -123,6 +123,11 @@ def main() -> None:
         action="store_true",
         help="one retry after a truncated patch reply; rejection reasons fed to the next attempt (agent/attempt_recovery.py)",
     )
+    ap.add_argument(
+        "--repair-v2",
+        action="store_true",
+        help="RC2 diagnosis-to-repair improvements (agent/repair_v2.py); supersedes --attempt-recovery",
+    )
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--limit", type=int)
     ap.add_argument("--case-ids", nargs="+")
@@ -149,6 +154,7 @@ def main() -> None:
         + ("_toml" if a.toml_graph else "")
         + (f"_perm-{a.permissions}" if a.permissions != "off" else "")
         + ("_recov" if a.attempt_recovery else "")
+        + ("_rc2" if a.repair_v2 else "")
     )
     cond = f"{a.condition}-{rlabel}-v5-{a.grounding}-{a.provider}-{a.model.replace('/', '_').replace(':', '_')}"
     # the frozen test split runs only in --final-rc1 mode; robustness (perturbed copies of test cases)
@@ -188,6 +194,7 @@ def main() -> None:
         "TRACEFORGE_TOML_GRAPH": "on" if a.toml_graph else "",
         "TRACEFORGE_PERMISSIONS": f"policy:{a.permissions}" if a.permissions != "off" else "",
         "TRACEFORGE_ATTEMPT_RECOVERY": "on" if a.attempt_recovery else "",
+        "TRACEFORGE_REPAIR_V2": "on" if a.repair_v2 else "",
     }
     logs = ROOT / "runs" / "tfa4_batch"
     logs.mkdir(parents=True, exist_ok=True)

@@ -68,12 +68,23 @@ def experiments() -> dict:
                           "mrr": round(a["mrr"]["mean"], 3)})  # fmt: skip
     ablations = [{"arm": k, **v} for k, v in abl.items() if "|" in k]
     rq = cost["requests"]
+    rc2 = None
+    rc2_file = ROOT / "results/a4_ledger/revised/rc2_targeted.json"
+    if rc2_file.exists():  # RC2 targeted evaluation (docs/d4/REPAIR_FORENSICS.md section 5)
+        r = json.loads(rc2_file.read_text(encoding="utf-8"))
+        rc2 = {k: r[k] for k in ("phase_a", "phase_b_verified_sample", "phase_b_controls", "paired_ordinary", "cost") if k in r}
+        rc2["condition"] = r["condition_rc2"]
+        rc2["noise_reference"] = r["noise_reference_prev_best_vs_final"]
+        if "projection_not_measured" in r:
+            rc2["projection_not_measured"] = r["projection_not_measured"]
+        rc2["note"] = "Targeted: the 39 cases the final run left unverified, plus a regression sample; one run per case. The 39 were selected because they failed once, so part of the gain is expected to be run-to-run variation. Not a full benchmark; the frozen final run (67/106) is unchanged."
+        rc2["phase_a"] = {k: v for k, v in rc2["phase_a"].items() if k in ("cases", "after_verified", "gained", "gained_also_verified_in_an_earlier_condition", "gained_never_verified_before", "still_unverified")}
     return {
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "sources": ["results/a4_ledger/revised/comparison.json", "results/d4/cost_latency.json", "results/a4_retrieval/v1.1/summary.json",
                     "results/a4_retrieval/v1.1/component_ablation_single.json", "results/a4_ledger/failure_analysis/baseten_g1/taxonomy.json"],
         "model": "zai-org/GLM-5.3-Flash (Baseten), temperature 0", "dataset": "TF-A4 v1.1 test: 106 repairable faults + 26 control/edge cases",
-        "conditions": conds, "paired": paired, "interaction": cmp_["interaction_(G1-G0)-(L1-L0)"],
+        "rc2_targeted": rc2, "conditions": conds, "paired": paired, "interaction": cmp_["interaction_(G1-G0)-(L1-L0)"],
         "config_cases": cmp_["config_cases_G1_vs_G1+cfg"], "replicates": cmp_["replicates"], "robustness": cmp_["robustness"],
         "retrieval": retrieval, "ablations": ablations,
         "taxonomy": {"categories": tax["categories"], "funnel": tax["funnel_ordinary"], "strata": tax["verified_by_stratum"]},

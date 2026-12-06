@@ -162,12 +162,48 @@ function Results({ d }: { d: Experiments }) {
   )
 }
 
+function Rc2Card({ d }: { d: Experiments }) {
+  const r = d.rc2_targeted
+  if (!r) return null
+  const a = r.phase_a
+  const b = r.phase_b_verified_sample
+  const c = r.phase_b_controls
+  return (
+    <section className="card" aria-labelledby="c-rc2">
+      <header>
+        <h2 id="c-rc2">RC2 targeted evaluation (diagnosis-to-repair fixes)</h2>
+        <span className="meta">one run per case, not a full benchmark</span>
+      </header>
+      <ul className="pg-takeaway">
+        <li>
+          The {a.cases} cases the final run left unverified: <b>{a.after_verified}</b> verified under RC2 (
+          {a.gained_never_verified_before.length} of them had never verified in any earlier condition).
+        </li>
+        <li>
+          Regression sample of {b.cases} previously verified cases: <b>{b.after_verified}</b> still verified
+          {b.lost.length ? ` (lost: ${b.lost.join(', ')})` : ''}. Controls: {c.correct_after}/{c.cases} correct (before {c.correct_before}/{c.cases}).
+        </li>
+        <li>
+          Across the {r.paired_ordinary.cases} ordinary cases run: {r.paired_ordinary.gained} gained, {r.paired_ordinary.lost} lost (descriptive: the 39 were selected because they had failed).
+        </li>
+        {r.projection_not_measured && (
+          <li>
+            Projection, not a measurement: about {r.projection_not_measured.point}/106 before and {r.projection_not_measured.noise_adjusted_point}/106 after allowing for run-to-run variation (range {r.projection_not_measured.range_using_95ci_of_loss_rate.join(' to ')}).
+          </li>
+        )}
+        <li className="muted">{r.note}</li>
+      </ul>
+    </section>
+  )
+}
+
 function Comparisons({ d }: { d: Experiments }) {
   const it = d.interaction
   const cfg = d.config_cases
   const rep = d.replicates
   return (
     <div className="pg-col">
+      <Rc2Card d={d} />
       <section className="card" aria-labelledby="c-pair">
         <header>
           <h2 id="c-pair">Paired comparisons (same 106 cases)</h2>

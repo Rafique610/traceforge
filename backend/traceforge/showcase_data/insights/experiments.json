@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T16:03:18+00:00",
+ "generated_at": "2026-12-06T18:20:42+00:00",
  "sources": [
   "results/a4_ledger/revised/comparison.json",
   "results/d4/cost_latency.json",
@@ -9,6 +9,165 @@
  ],
  "model": "zai-org/GLM-5.3-Flash (Baseten), temperature 0",
  "dataset": "TF-A4 v1.1 test: 106 repairable faults + 26 control/edge cases",
+ "rc2_targeted": {
+  "phase_a": {
+   "cases": 39,
+   "after_verified": 21,
+   "gained": [
+    "tfa4-012",
+    "tfa4-014",
+    "tfa4-027",
+    "tfa4-033",
+    "tfa4-059",
+    "tfa4-060",
+    "tfa4-070",
+    "tfa4-075",
+    "tfa4-078",
+    "tfa4-085",
+    "tfa4-090",
+    "tfa4-093",
+    "tfa4-096",
+    "tfa4-098",
+    "tfa4-101",
+    "tfa4-102",
+    "tfa4-103",
+    "tfa4-104",
+    "tfa4-107",
+    "tfa4-135",
+    "tfa4-137"
+   ],
+   "gained_also_verified_in_an_earlier_condition": [
+    "tfa4-012",
+    "tfa4-033",
+    "tfa4-070",
+    "tfa4-075",
+    "tfa4-078",
+    "tfa4-090",
+    "tfa4-104",
+    "tfa4-107"
+   ],
+   "gained_never_verified_before": [
+    "tfa4-014",
+    "tfa4-027",
+    "tfa4-059",
+    "tfa4-060",
+    "tfa4-085",
+    "tfa4-093",
+    "tfa4-096",
+    "tfa4-098",
+    "tfa4-101",
+    "tfa4-102",
+    "tfa4-103",
+    "tfa4-135",
+    "tfa4-137"
+   ],
+   "still_unverified": {
+    "tfa4-002": "visible_failed",
+    "tfa4-011": "visible_failed",
+    "tfa4-016": "hidden_failed",
+    "tfa4-039": "hidden_failed",
+    "tfa4-044": "test_literal:lab/billing/routes/accounts.py",
+    "tfa4-056": "output_truncated",
+    "tfa4-057": "output_truncated",
+    "tfa4-058": "hidden_failed",
+    "tfa4-061": "visible_failed",
+    "tfa4-062": "output_truncated",
+    "tfa4-063": "hidden_failed",
+    "tfa4-064": "visible_failed",
+    "tfa4-065": "output_truncated",
+    "tfa4-071": "hidden_failed",
+    "tfa4-091": "visible_failed",
+    "tfa4-094": "output_truncated",
+    "tfa4-095": "hidden_failed",
+    "tfa4-100": "output_truncated"
+   }
+  },
+  "phase_b_verified_sample": {
+   "cases": 24,
+   "completed": 24,
+   "before_verified": 24,
+   "after_verified": 23,
+   "lost": [
+    "tfa4-105"
+   ],
+   "lost_reason": {
+    "tfa4-105": "no_match"
+   },
+   "lost_fraction": 0.042,
+   "lost_fraction_95ci": [
+    0.007,
+    0.202
+   ]
+  },
+  "phase_b_controls": {
+   "cases": 17,
+   "completed": 17,
+   "correct_before": 11,
+   "correct_after": 12,
+   "changed": {
+    "tfa4-141": {
+     "before": true,
+     "after": false,
+     "after_failure": "wrong control diagnosis"
+    },
+    "tfa4-142": {
+     "before": false,
+     "after": true,
+     "after_failure": null
+    },
+    "tfa4-153": {
+     "before": false,
+     "after": true,
+     "after_failure": null
+    },
+    "tfa4-154": {
+     "before": false,
+     "after": true,
+     "after_failure": null
+    },
+    "tfa4-162": {
+     "before": true,
+     "after": false,
+     "after_failure": "wrong control diagnosis"
+    }
+   }
+  },
+  "paired_ordinary": {
+   "cases": 63,
+   "gained": 21,
+   "lost": 1,
+   "exact_mcnemar_p_descriptive_only": 0.0,
+   "note": "descriptive only: the 39 phase-A cases were selected because they failed in the previous run, so this cohort is not a random sample and the p-value is not valid inference"
+  },
+  "cost": {
+   "cases_run": 80,
+   "requests": 396,
+   "input_tokens": 1997247,
+   "output_tokens": 270490,
+   "list_price_usd": 0.4348
+  },
+  "condition": "G1/hybrid_declscope_toml_perm-approve_safe_rc2/v5/retrieved_config/baseten:zai-org/GLM-5.3-Flash",
+  "noise_reference": {
+   "gained": 7,
+   "lost": 6,
+   "unverified_in_prev_best_that_verified_in_final": 7,
+   "unverified_in_prev_best": 40,
+   "flip_rate_unverified_to_verified": 0.175,
+   "expected_flips_in_39_by_that_rate": 6.8
+  },
+  "projection_not_measured": {
+   "formula": "67 - 67*(lost_in_sample/sample) + gained_in_phase_a",
+   "point": 85,
+   "noise_adjusted_point": 78,
+   "noise_adjustment": "subtracts the number of unverified cases expected to verify by chance on a re-run (rate measured between the previous best run and the final run)",
+   "range_using_95ci_of_loss_rate": [
+    74,
+    88
+   ],
+   "note": "extrapolates a 24-case sample to 67 verified cases; the 39 phase-A cases were chosen because they failed once, so part of the gain is expected regression to the mean; one run per case; NOT a full benchmark"
+  },
+  "note": "Targeted: the 39 cases the final run left unverified, plus a regression sample; one run per case. The 39 were selected because they failed once, so part of the gain is expected to be run-to-run variation. Not a full benchmark; the frozen final run (67/106) is unchanged."
+ },
  "conditions": [
   {
    "id": "G1",

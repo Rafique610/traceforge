@@ -1,6 +1,6 @@
 # Why correct diagnoses do not become verified repairs: forensic report and engineering plan
 
-Date: 6 Dec 2026. Status: analysis only. No code was changed, no model was called, no benchmark was run, no frozen or historical result was touched. Every count below is produced by `python scripts/tfa4_repair_forensics.py` (output: `results/a4_ledger/revised/repair_forensics.json`) from the saved final run (G1 + retrieved config + declared scope + attempt recovery: 67/106 verified, 86/106 correct diagnoses). Gold labels are used only to describe failures after the fact.
+Date: 6 Dec 2026. Status: the analysis in sections 1 to 4 was written before any change (no code changed, no model called, no frozen or historical result touched); section 5 records the implementation and the targeted evaluation that followed. Every count below is produced by `python scripts/tfa4_repair_forensics.py` (output: `results/a4_ledger/revised/repair_forensics.json`) from the saved final run (G1 + retrieved config + declared scope + attempt recovery: 67/106 verified, 86/106 correct diagnoses). Gold labels are used only to describe failures after the fact.
 
 **Data limit that shapes the findings.** The run directories keep, per attempt, the rejection *reason codes*, the tested diffs, the visible-test feedback and the token counts, but **not the rejected model replies or the exact patch prompts** (only a SHA-256 of each prompt). Where a root cause below depends on text that was not saved, it is marked HYPOTHESIS and the first plan item makes it checkable at zero cost.
 
@@ -122,3 +122,23 @@ All items touch fingerprinted RC1 files (`handoff.py`, `patch.py`, `loop.py`, `p
 | Frozen data and historical results | untouched (new files only: this report, `scripts/tfa4_repair_forensics.py`, `results/a4_ledger/revised/repair_forensics.json`) |
 | Hidden-test isolation, control handling | untouched |
 | API calls, benchmark | none |
+
+## 5. Implementation and targeted evaluation (added after the analysis, 6 Dec 2026)
+
+**Implemented** (opt-in, `backend/traceforge/agent/repair_v2.py`, flag `TRACEFORGE_REPAIR_V2=on`, batch flag `--repair-v2`; RC1 fingerprint ee3d8d87... unchanged, RC2 has its own fingerprint recorded in `run_meta.json`): plan items 0 to 8 as one module, with the mapping: (0) prompts and raw replies persisted per attempt (`prompts.jsonl`, `repair_v2.json`); (1) config-target validator; (2) truthful retry loop with attempt history and no identical request; (3) D31 domain-vocabulary literals; (4) import-line scope; (5) one corrective diagnose retry; (6) plan-on-failure with value source (a value with no source is flagged for review, never auto-approved); (7) secondary-target candidate through the existing permission workflow (`file_write` request, 2-file limit kept); (8) configuration-origin block in the patch prompt, with the TOML graph enabled in the evaluation condition. Not implemented as designed: a value with no stated source does not raise a permission request, it is only flagged in `repair_v2.json` (the product's review UI has no request kind for it, and none fired in the evaluation).
+
+**Tests (offline, no model):** `backend/tests/agent/test_repair_v2.py` (25 unit tests) and `test_repair_v2_e2e.py` (scripted end-to-end run: malformed diagnosis, corrective retry, failed first attempt, plan, truthful second prompt, persisted prompts), plus the affected suites (agent, repair, evaluation: 616 passed).
+
+**Measured** (one run per case, targeted subset, `results/a4_ledger/revised/rc2_targeted.json`, `scripts/tfa4_rc2_report.py`):
+
+| Subset | Cases | Before (final run) | After (RC2) |
+|---|---|---|---|
+| Ordinary cases unverified in the final run | 39 | 0 verified | **21 verified** (13 never verified before, 8 verified in an earlier condition) |
+| Previously verified sample (regression check) | 24 | 24 | **23** (tfa4-105 lost, `no_match`) |
+| Controls (evenly spaced subset) | 17 | 11 correct | **12 correct** (3 gained, 2 lost) |
+
+Per forensic category, what happened to the 39 phase-A cases (exact, from the saved records): of the 8 abstentions, 6 now verify (075 090 102 103 104 107), 094 reaches the patch stage and truncates, 095 patches and fails the hidden suite; of the 5 rejected before any test, 2 verify (012 after the import-line fix, 027 after the domain-literal fix), 016 now passes the literal check but fails the hidden suite, 002 now fails the visible tests and 044 is still rejected for a test literal; of the 4 output-truncated, 014 and 101 verify, 062 truncates again and 091 now fails the visible tests; of the 12 multi-file cases, 4 verify (059 060 135 137); the 18 still unverified are 6 output-truncated at the patch stage (056 057 062 065 094 100, now the largest group), 5 visible tests failed (002 011 061 064 091), 6 hidden tests failed (016 039 058 063 071 095) and 1 test literal (044). The guessed-constant cases (039, 071) are unchanged because their first patch passed the visible tests, so no plan or value-source step followed.
+
+**Interpretation limits (unchanged by the result):** the 39 were selected on failure (about 7 expected to verify on any re-run); changes were run together with the TOML graph and the approve-safe policy and not ablated; no full-benchmark RC2 number exists; the projection (about 78 to 85 of 106, range 74 to 88) is a projection. Controls: two regressed (141, 162, "wrong control diagnosis"), so unchanged control handling is not demonstrated beyond this 17-case subset. Hidden-test isolation: 0 fragment hits in 80 runs. Patch limits: in the 80 RC2 runs every saved diff has at most 14 changed lines and at most 2 files, and none edits a test file. Credit: RC2 used $0.386 (ledger) of the remaining $0.4335; $0.048 left.
+
+**Next (not done, no credit left):** a full-benchmark RC2 run with replicates; ablation of the nine fixes; the patch-stage truncation (plan-then-edit in two requests, or a hard answer-only instruction on the first retry).

@@ -121,6 +121,26 @@ One live run (cache disabled, temperature 0) of the frozen 106 ordinary cases pl
 - **Cost of this run:** 590 provider requests (4 failed or retried and re-issued by the gateway), 2,859,746 input and 373,997 output tokens, $0.5454 at list price; median case wall time 88.5 s, 95th percentile 251.1 s. Statistics beyond the paired tests above were not computed: with 7 gained and 6 lost cases an interval would add nothing.
 - **Human evaluation was not conducted** for this run or any other (§6).
 
+### 2.4 RC2 diagnosis-to-repair fixes: targeted evaluation (6 Dec 2026)
+
+After the forensic report (`docs/d4/REPAIR_FORENSICS.md`) nine fixes were implemented as an opt-in module (`agent/repair_v2.py`, condition label `..._rc2`; the frozen RC1 files and all earlier results are unchanged). They were measured **once, on a targeted subset, not on the full 106-case benchmark** (the remaining Baseten credit could not fund a full run): condition `G1 + retrieved config + declared scope + TOML graph + permission policy approve_safe + RC2`, one run per case, same frozen split, hidden tests and patch limits (60 lines, 2 files, no test edits). Data: `results/a4_ledger/revised/rc2_targeted.json` (script `scripts/tfa4_rc2_report.py`).
+
+| Subset | Cases | Final run (before) | RC2 (after) |
+|---|---|---|---|
+| Phase A: ordinary cases the final run left unverified (selected before the RC2 run) | 39 | 0 verified (by construction) | **21 verified** |
+| Phase B: evenly spaced sample of previously verified ordinary cases (regression check) | 24 | 24 verified | **23 verified** (lost: tfa4-105, `no_match`) |
+| Phase B: evenly spaced subset of the controls | 17 | 11 correct | **12 correct** (3 gained: 142, 153, 154; 2 lost: 141, 162, both "wrong control diagnosis") |
+
+What the numbers do and do not show:
+
+- **Measured.** 21 of the 39 cases verified, 13 of them (014 027 059 060 085 093 096 098 101 102 103 135 137) had never verified in any earlier condition and 8 (012 033 070 075 078 090 104 107) had verified in an earlier condition. The regression sample lost 1 of 24 (4.2%, 95% CI 0.7% to 20%). Correct diagnoses among the 39 rose from 22 to 26. Hidden-test isolation was intact (0 hidden-fragment hits in all 80 runs) and every patch stayed within the limits.
+- **Not a full-benchmark result.** The 39 cases were chosen because they failed once. The previous best run and the final run, which differ only slightly, already show that 7 of 40 unverified cases verify on a different run (17.5%), so about 7 of the 39 would be expected to verify by chance; the paired p-value on this mixed cohort is descriptive only. A projection that applies the sampled loss rate to the 67 verified cases and adds the 21 gains gives **about 85/106, or about 78/106 after subtracting the expected chance flips (range 74 to 88)**. This is a projection, **not a measurement**; the 85/106 target has not been demonstrated.
+- **Controls.** 12/17 against 11/17 correct; two controls regressed, so control handling is not shown to be unaffected, only not systematically worse on this subset. Four diagnose retries fired (two on controls) and all four produced a valid diagnosis.
+- **Mechanisms that fired** (cases): repair plan 26, rejection reasons carried to the next attempt 10, truncation retry 7, TOML/config-target validation 3, domain-vocabulary literal allowed 3, import line allowed 2, diagnose corrective retry 4, secondary-target candidate 1 (tfa4-135, verified; the edit to a second file went through a permission request decided by the declared evaluation policy). Value-source flags for review: none raised.
+- **Still unverified in phase A (18):** output truncated at the patch stage 056 057 062 065 094 100 (still the largest group), visible tests failed 002 011 061 064 091, hidden tests failed 016 039 058 063 071 095 (the guessed-constant cases 039 and 071 were not fixed: the value-source flag needs a plan, which only follows a failed attempt, and both patches passed the visible tests on attempt 1), test-literal 044.
+- **Attribution is not separable.** The changes ran together with the TOML graph and the approve-safe permission policy; there was no budget for ablations, so no single fix can be credited with a share of the gain.
+- **Cost.** 80 runs, 396 requests, 1,997,247 input and 270,490 output tokens, $0.4348 at list price (ledger spend $0.386). Total credit used $4.9524 of the $5.00; $0.048 remains.
+
 **Replicates (T3).** G1, three runs × 20 stratified cases: verified 14, 16, 15 → **0.750 ± 0.050 (SD)**.
 Agreement across the three runs: retrieved top 10 identical 20/20, final status 16/20, diagnosis class 16/20,
 diagnosis target 14/20, diagnosis correctness 18/20, patch hash 15/20. Variation comes from the model, not

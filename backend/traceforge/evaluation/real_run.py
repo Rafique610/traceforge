@@ -15,7 +15,14 @@ from datetime import UTC, datetime
 from functools import partial
 from pathlib import Path
 
-from traceforge.agent import attempt_recovery, config_grounding, gateway, multi_target, permissions
+from traceforge.agent import (
+    attempt_recovery,
+    config_grounding,
+    gateway,
+    multi_target,
+    permissions,
+    repair_v2,
+)
 from traceforge.agent.e2e import allowlist, build_repo, rm_tree, slug, visible_sources
 from traceforge.agent.lab_collect import SCRATCH
 from traceforge.agent.persist import RunLog
@@ -230,6 +237,8 @@ def make_real_run_fn(
             t_start = time.monotonic()
             repo, head = build_repo(case, datasets, repo_dir)
             config_scope.apply()
+            repair_v2.apply()  # opt-in TRACEFORGE_REPAIR_V2=on (RC2); innermost wrapper
+            repair_v2.begin()
             multi_target.apply()  # opt-in TRACEFORGE_MULTI_TARGET=on; wraps the scope rule above
             permissions.apply()  # opt-in TRACEFORGE_PERMISSIONS=policy:*; outermost wrapper
             attempt_recovery.apply()  # opt-in TRACEFORGE_ATTEMPT_RECOVERY=on
@@ -294,6 +303,12 @@ def make_real_run_fn(
             )  # fmt: skip
             art["patch_source"], art["baseline_visible"] = patch_source, baseline_visible
             art["recovery"] = attempt_recovery.events()
+            if repair_v2.enabled():
+                art["repair_v2"] = {
+                    "events": repair_v2.events(),
+                    "review_flags": repair_v2.review_flags(),
+                }
+                art["prompts"] = repair_v2.records()
             if (pst := permissions.end()) is not None:
                 art["permissions"] = {"mode": permissions.mode(), "log": pst.log,
                                       "denied": pst.denied}  # fmt: skip
@@ -343,6 +358,12 @@ def _save_artifacts(run_dir, case, replicate, rec, art, guard, tier, provider, m
     )
     (d / "diagnosis.json").write_text(sub.model_dump_json(indent=2) if sub else "null", "utf-8")
     (d / "trace.json").write_text(json.dumps(art.get("trace"), indent=2), "utf-8")
+    if art.get("prompts"):  # RC2: exact messages and raw replies of every request, per attempt
+        (d / "prompts.jsonl").write_text(
+            "".join(json.dumps(r) + "\n" for r in art["prompts"]), "utf-8"
+        )
+    if art.get("repair_v2") is not None:
+        (d / "repair_v2.json").write_text(json.dumps(art["repair_v2"], indent=2), "utf-8")
     if art.get("recovery"):  # truncation retries and rejection feedback actually issued
         (d / "recovery.json").write_text(json.dumps(art["recovery"], indent=2), "utf-8")
     if art.get("permissions") is not None:  # every request, decision and blocked attempt
@@ -411,6 +432,8 @@ def _save_artifacts(run_dir, case, replicate, rec, art, guard, tier, provider, m
         "toml_graph": "on" if toml_config.enabled() else "off",
         "permissions": permissions.mode(),
         "attempt_recovery": "on" if attempt_recovery.enabled() else "off",
+        "repair_v2": "on" if repair_v2.enabled() else "off",
+        "repair_v2_fingerprint": repair_v2.fingerprint()["sha256"] if repair_v2.enabled() else None,
         "hybrid_graph": _live_mode("graph_mode") if retrieval_mode() == "hybrid" else None,
         "hybrid_anchors": _live_mode("anchors_mode") if retrieval_mode() == "hybrid" else None,
         "code_fingerprint": code_fingerprint() if rec.pipeline_version == "v5" else None,
