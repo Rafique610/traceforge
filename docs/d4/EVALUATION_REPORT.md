@@ -1,6 +1,6 @@
 # TraceForge: extensive AI evaluation (A4 §4, rubric D1–D7)
 
-Status: 6 Dec 2026, final. Written from saved artifacts only; every number below is copied from the file
+Status: 6 Dec 2026, final (includes the final attempt-recovery benchmark, §2.3). Written from saved artifacts only; every number below is copied from the file
 cited next to it, and every table regenerates with `python scripts/reproduce_main_tables.py`.
 
 **Coverage**
@@ -9,6 +9,7 @@ cited next to it, and every table regenerates with `python scripts/reproduce_mai
 |---|---|
 | End-to-end 2×2 (G1, G0, L1, L0) | **Complete**: 132/132 case-runs per cell (106 ordinary + 26 controls) |
 | G1 + `retrieved_config` on test | **Complete**: 132/132 |
+| **Final run (6 Dec 2026): G1 + retrieved config + declared scope + attempt recovery** | **Complete**: 132/132 (106 ordinary + 26 controls), one run; result 67/106, target 85/106 **not reached** (§2.3) |
 | G1 without semantic anchors on test | **Complete**: 106/106 ordinary cases |
 | Replicates (20 stratified cases × r1/r2; r0 = main G1 run) | **Complete**: 40/40 |
 | Robustness suite (40 inputs) | **Complete**: 40/40 |
@@ -19,7 +20,7 @@ Re-runs: runs interrupted before any model request by infrastructure (a power fa
 embedding-service timeouts while four streams ran in parallel, all $0) were re-run unchanged. No case was
 re-run because of its outcome.
 
-Budget: Baseten spend **$4.0211 of the $4.50 cap** (`results/d4/cost_latency.json`); no paid fallback.
+Budget: Baseten spend **$4.5665 (list price) of the $5.00 credit** (`results/d4/cost_latency.json`): $4.0211 through the permission run and $0.5454 for the final run, which the owner authorised on 6 Dec 2026 (ceiling raised from $4.50 to the full $5.00 credit). Remaining $0.4335. No paid fallback.
 
 ---
 
@@ -91,9 +92,34 @@ Pure graph needs a lexical anchor from test output; with only incident + logs (B
 | G1+cfg (`retrieved_config` grounding; 3 sandbox errors re-run) | 61/106 (0.575) | 81/106 (0.764) | 79/106 (0.745) | 0.336 | 8 | 11/26 | 580 |
 | G1+cfg+declscope (+ declared config scope) | 66/106 (0.623) | 85/106 (0.802) | 79/106 (0.745) | 0.336 | 3 | 14/26 | 586 |
 | **G1+perm** (permission requests, approve-safe policy, declared scope, multi-target, TOML) | 62/106 (0.585) | 76/106 (0.717) | 85/106 (0.802) | 0.350 | 15 | 17/26 | 591 |
+| **G1+cfg+declscope+recov (FINAL RUN)** (+ attempt recovery) | **67/106 (0.632)** | 86/106 (0.811) | 79/106 (0.745) | 0.336 | 5 | 16/26 | 590 |
 | G1 − semantic anchors | 50/106 (0.472) | 59/106 (0.557) | 82/106 (0.774) | 0.328 | 24 | not run (ordinary only) | 543 |
 
 **Permission requests and declared scope (6 Dec 2026).** `retrieved_config` grounding with sandbox errors re-run: 61/106 verified (p = 0.053 vs G1), controls 11/26. Adding the declared config scope: 66/106 (p = 0.0015 vs G1; 18 gained, 3 lost; p = 0.30 vs G1+cfg), controls 14/26; only tfa4-097 and -104 were directly rescued by the rule, the rest is model variance. Permission requests (ADR 0005), decided by a declared approve-safe policy with no human: 62/106 verified (+11 over G1, +10.4 points, +21.6% relative, 20 gained / 9 lost, p = 0.061, **not significant**), controls 17/26, multi-file 3/13 (G1 1/13), TOML-only 4/18 (G1 2/18). 33 requests in 31 cases, 17 attempts blocked (key not retrieved), 16 of 27 ordinary requests verified, 4 requests on control cases. The permission condition does not beat automatic grounding on verified repairs (62 vs 66); it keeps the engineer in control. It bundles four changes and attributes the gain to none. See [`REPAIR_ACCURACY_ANALYSIS.md`](REPAIR_ACCURACY_ANALYSIS.md) §5 and tables T10–T12.
+
+### 2.3 Final run (6 Dec 2026): attempt recovery on the best configuration
+
+One live run (cache disabled, temperature 0) of the frozen 106 ordinary cases plus the 26 controls with `G1 + retrieved_config + declared config scope + --attempt-recovery`. Frozen split, gold labels, hidden tests, patch limits (60 changed lines, 2 files, no test edits) and verification unchanged; RC1 fingerprint `ee3d8d87…` verified equal before the run. One case (tfa4-035) hit an infrastructure failure with no model tokens and was re-run alone from its checkpoint; nothing was re-run because of its outcome. Source: `results/a4_ledger/revised/final_run.json` (`scripts/tfa4_final_report.py`), table T13 in [`RESULTS_TABLES.md`](RESULTS_TABLES.md).
+
+| Measure | Previous best (G1+cfg+declscope) | Final run | Change |
+|---|---|---|---|
+| **Verified repairs** | 66/106 (62.3%) | **67/106 (63.2%)** | **+1 case, +0.9 percentage points** |
+| Correct diagnoses (separate from repair) | 85/106 | 86/106 | +1 |
+| Patches generated / hidden tests passed | 84 / 67 | 92 / 70 | +8 / +3 |
+| Abstained (ordinary) | 3 | 5 | +2 |
+| Controls and edge cases correct | 14/26 | 16/26 | +2 |
+
+**The 85/106 (80%) target was not reached.** The final run verified 67/106, 18 short of 85. The gain over the previous best is one case and is not statistically distinguishable from zero (exact McNemar: 7 cases gained, 6 lost, p = 1.0). Against the original G1 (51/106) the gain is 16 repairs (20 gained, 4 lost, p = 0.0015), as it already was for the previous best.
+
+- **Verified repair vs diagnosis.** 86 diagnoses were correct but only 67 repairs verified: 19 correct diagnoses did not become a verified repair, and 20 of 106 diagnoses were wrong or abstained. All 92 generated patches stayed within the limits (largest 5 changed lines, one file, none touching a test).
+- **Where the 39 unverified cases failed:** 17 visible tests failed, 8 abstained or were refused, 5 hidden tests failed, 4 output truncated even after the retry, 3 test-literal rejections, 2 edits outside the diagnosed target.
+- **By fault class:** application code 45/60 (previous 45/60), configuration 22/46 (previous 21/46). Configuration faults remain the weakest group.
+- **By service:** shop_api 23/33, worker 17/22, billing 27/51.
+- **By challenge tag (verified/n):** hidden_multi_file 0/12, multiple_faults 0/10, dynamic_relationship 3/9, graph_misleads 5/10, misleading_comment 3/6, semantic_similarity 6/12, config_precedence 10/24; decoy_function 19/25, indirect_dependency 19/27, vocabulary_mismatch 11/12.
+- **Controls and abstention (reported separately; not part of the 106).** 16/26 correct: insufficient-evidence 9/10, runtime-dependency 6/10, missing-evidence 1/3, access-boundary 0/3. 13 abstentions, precision 0.69, recall 0.90; patches were produced on two controls (tfa4-145, tfa4-146).
+- **What the recovery did.** 30 recovery events fired in the run (20 rejection-feedback re-prompts, 10 truncation retries); 25 of them in 19 ordinary cases, the other 5 on controls. Rejection feedback reached 11 ordinary cases and 4 of them verified (tfa4-092, -105, -109, -112), none of which verified in the previous best run. The truncation retry reached 9 ordinary cases and converted none (all 9 stayed unverified). Meanwhile six previously verified cases were lost (tfa4-011, -070, -075, -090, -104, -107), and none of those six had a recovery event, so they are run-to-run variation of the same model at temperature 0, not an effect of the recovery. The net +1 therefore cannot be attributed to the recovery. **Measured claim: the combined run reached 67/106. Not claimed: that attempt recovery causes the +1.**
+- **Cost of this run:** 590 provider requests (4 failed or retried and re-issued by the gateway), 2,859,746 input and 373,997 output tokens, $0.5454 at list price; median case wall time 88.5 s, 95th percentile 251.1 s. Statistics beyond the paired tests above were not computed: with 7 gained and 6 lost cases an interval would add nothing.
+- **Human evaluation was not conducted** for this run or any other (§6).
 
 **Replicates (T3).** G1, three runs × 20 stratified cases: verified 14, 16, 15 → **0.750 ± 0.050 (SD)**.
 Agreement across the three runs: retrieved top 10 identical 20/20, final status 16/20, diagnosis class 16/20,
@@ -266,16 +292,16 @@ edge cases) and §5 (grounding-validator rejections). No LLM-as-judge is used.
 
 ## 7. Performance and cost (D7)
 
-All 4,151 Baseten requests of the A4 evaluation (`results/d4/cost_latency.json`, `requests` block):
+All 6,018 Baseten requests of the A4 evaluation, including the final run, (`results/d4/cost_latency.json`, `requests` block):
 
 | Metric | Value |
 |---|---|
-| Latency per request, p50 / p95 | 3.19 s / 19.86 s |
-| Failed or retried requests | 28 of 4,151 (rate 0.0067; HTTP 429/5xx/connection, retried by the gateway) |
+| Latency per request, p50 / p95 | 2.73 s / 17.14 s |
+| Failed or retried requests | 35 of 6,018 (rate 0.0058; HTTP 429/5xx/connection, retried by the gateway) |
 | Fallback provider used | 0 (none exists; Baseten only) |
-| Tokens in / cached in / out | 19,014,866 / 4,378,368 / 1,460,755 |
-| Mean cost per request | $0.000737 (list price) |
-| Total | $4.0211 of the $4.50 cap |
+| Tokens in / cached in / out | 27,864,705 / 6,429,696 / 2,310,149 |
+| Mean cost per request | $0.000759 (list price) |
+| Total | $4.5665 (list price) of the $5.00 credit; $0.4335 remaining |
 
 Per case (T8, test split):
 
@@ -287,6 +313,7 @@ Per case (T8, test split):
 | L0 | 132 | 304.92 | 858.13 | 5.10 | 0.00352 |
 | G1+cfg | 132 | 275.97 | 836.54 | 4.36 | 0.00371 |
 | G1−anchors | 106 | 364.62 | 726.38 | 5.12 | 0.0039 |
+| G1+cfg+declscope+recov (final run) | 132 | 93.66 | 255.55 | 4.44 | 0.00413 |
 
 Wall time per case includes sandbox test runs, not only model calls. L0, L1, G1+cfg and G1−anchors ran
 while up to four streams shared one machine and a 14 RPM limit, so their wall times are inflated and not
@@ -300,5 +327,6 @@ showcase that serves recorded runs and makes no model calls, so it has no infere
 
 1. Human evaluation (D6) not conducted (owner decision).
 2. Replicates cover G1 only (20 cases); other conditions are single runs.
-3. Runtime-dependency controls remain weak (3/10 in G1); deterministic `final.decide()` routing is planned, not built.
+3. Runtime-dependency controls remain weak (3/10 in G1, 6/10 in the final run); deterministic `final.decide()` routing is planned, not built.
+5. The 85/106 target was not reached (67/106 in the final run). The remaining failures are mostly patches that compile but fail the visible tests (17), abstentions (8), wrong diagnoses (20 of 106), and multi-file and multiple-fault cases (0/12 and 0/10). The credit is spent ($0.43 left), so no further full run is planned; the final run was a single run, so its +1 over the previous best is within model run-to-run variation.
 4. No inference latency on the public link (read-only showcase; model and sandbox run only in the local deployment).

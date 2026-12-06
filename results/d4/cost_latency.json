@@ -1,15 +1,15 @@
 {
  "requests": {
-  "total": 5428,
-  "failed_or_retried": 31,
-  "failure_rate": 0.0057,
-  "latency_s_p50": 2.83,
-  "latency_s_p95": 16.67,
-  "input_tokens": 25004959,
-  "cached_input_tokens": 5841408,
-  "output_tokens": 1936152,
-  "cost_usd_total_list_price": 4.0211,
-  "cost_usd_per_request_mean": 0.000741,
+  "total": 6018,
+  "failed_or_retried": 35,
+  "failure_rate": 0.0058,
+  "latency_s_p50": 2.73,
+  "latency_s_p95": 17.14,
+  "input_tokens": 27864705,
+  "cached_input_tokens": 6429696,
+  "output_tokens": 2310149,
+  "cost_usd_total_list_price": 4.5665,
+  "cost_usd_per_request_mean": 0.000759,
   "fallback_provider_used": 0,
   "note": "no fallback provider exists (Baseten only); failures = HTTP 429/5xx/connection, retried by the gateway"
  },
@@ -133,6 +133,16 @@
    "tokens_out_mean": 1304,
    "cost_usd_per_case_mean": 0.00293,
    "cost_usd_total": 0.3863
+  },
+  "test | G1/hybrid_declscope_recov/v5/retrieved_config/baseten:zai-org/GLM-5.3-Flash": {
+   "cases": 132,
+   "wall_s_p50": 93.66,
+   "wall_s_p95": 255.55,
+   "requests_mean": 4.44,
+   "tokens_in_mean": 21665,
+   "tokens_out_mean": 2833,
+   "cost_usd_per_case_mean": 0.00413,
+   "cost_usd_total": 0.5454
   },
   "test | G1/hybrid_noanchors/v5/incident_only/baseten:zai-org/GLM-5.3-Flash": {
    "cases": 106,

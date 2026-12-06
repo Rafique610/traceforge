@@ -1,0 +1,2849 @@
+{
+ "condition": "G1/hybrid_declscope_recov/v5/retrieved_config/baseten:zai-org/GLM-5.3-Flash",
+ "label": "FINAL RUN (6 Dec 2026): G1 + retrieved-config grounding + declared scope + attempt recovery",
+ "cases_run": 132,
+ "ordinary_run": 106,
+ "controls_run": 26,
+ "interrupted": [],
+ "ordinary": {
+  "n": 106,
+  "verified": 67,
+  "diagnosis_correct": 86,
+  "patch_generated": 92,
+  "reproducer_passed": 73,
+  "visible_passed": 72,
+  "hidden_passed": 70,
+  "regression_passed": 98,
+  "abstained": 5,
+  "verified_rate": 0.6321
+ },
+ "target": {
+  "verified_needed": 85,
+  "of": 106,
+  "reached": false
+ },
+ "comparison": {
+  "G1": {
+   "n": 106,
+   "verified": 51,
+   "diagnosis_correct": 57,
+   "patch_generated": 68,
+   "reproducer_passed": 53,
+   "visible_passed": 53,
+   "hidden_passed": 53,
+   "regression_passed": 77,
+   "abstained": 29,
+   "verified_rate": 0.4811
+  },
+  "G1+cfg+declscope": {
+   "n": 106,
+   "verified": 66,
+   "diagnosis_correct": 85,
+   "patch_generated": 84,
+   "reproducer_passed": 70,
+   "visible_passed": 70,
+   "hidden_passed": 67,
+   "regression_passed": 100,
+   "abstained": 3,
+   "verified_rate": 0.6226
+  },
+  "G1+perm": {
+   "n": 106,
+   "verified": 62,
+   "diagnosis_correct": 76,
+   "patch_generated": 80,
+   "reproducer_passed": 65,
+   "visible_passed": 65,
+   "hidden_passed": 64,
+   "regression_passed": 91,
+   "abstained": 15,
+   "verified_rate": 0.5849
+  }
+ },
+ "delta_vs_previous_best": {
+  "previous": "66/106",
+  "new": "67/106",
+  "absolute": 1,
+  "percentage_points": 0.9
+ },
+ "paired_vs_previous_best": {
+  "a_only": 7,
+  "b_only": 6,
+  "p_exact": 1.0
+ },
+ "paired_vs_G1": {
+  "a_only": 20,
+  "b_only": 4,
+  "p_exact": 0.0015
+ },
+ "gained_vs_previous_best": [
+  "tfa4-029",
+  "tfa4-087",
+  "tfa4-088",
+  "tfa4-092",
+  "tfa4-105",
+  "tfa4-109",
+  "tfa4-112"
+ ],
+ "lost_vs_previous_best": [
+  "tfa4-011",
+  "tfa4-070",
+  "tfa4-075",
+  "tfa4-090",
+  "tfa4-104",
+  "tfa4-107"
+ ],
+ "by_fault_class": {
+  "application_code": {
+   "n": 60,
+   "verified": 45,
+   "diagnosis_correct": 54,
+   "previous_best_verified": 45
+  },
+  "configuration": {
+   "n": 46,
+   "verified": 22,
+   "diagnosis_correct": 32,
+   "previous_best_verified": 21
+  }
+ },
+ "by_service": {
+  "shop_api": {
+   "n": 33,
+   "verified": 23
+  },
+  "worker": {
+   "n": 22,
+   "verified": 17
+  },
+  "billing": {
+   "n": 51,
+   "verified": 27
+  }
+ },
+ "by_challenge_tag": {
+  "ambiguous_evidence": {
+   "n": 18,
+   "verified": 13
+  },
+  "combined_clues": {
+   "n": 16,
+   "verified": 8
+  },
+  "config_precedence": {
+   "n": 24,
+   "verified": 10
+  },
+  "decoy_function": {
+   "n": 25,
+   "verified": 19
+  },
+  "dynamic_relationship": {
+   "n": 9,
+   "verified": 3
+  },
+  "generic_error": {
+   "n": 17,
+   "verified": 12
+  },
+  "graph_leads_to_cause": {
+   "n": 15,
+   "verified": 10
+  },
+  "graph_misleads": {
+   "n": 10,
+   "verified": 5
+  },
+  "hidden_multi_file": {
+   "n": 12,
+   "verified": 0
+  },
+  "identifier_overlap": {
+   "n": 23,
+   "verified": 14
+  },
+  "indirect_dependency": {
+   "n": 27,
+   "verified": 19
+  },
+  "misleading_comment": {
+   "n": 6,
+   "verified": 3
+  },
+  "misleading_semantic": {
+   "n": 13,
+   "verified": 9
+  },
+  "multiple_faults": {
+   "n": 10,
+   "verified": 0
+  },
+  "semantic_similarity": {
+   "n": 12,
+   "verified": 6
+  },
+  "shared_utility": {
+   "n": 7,
+   "verified": 5
+  },
+  "similar_symptom_pair": {
+   "n": 28,
+   "verified": 20
+  },
+  "state_boundary_async": {
+   "n": 13,
+   "verified": 7
+  },
+  "test_link_away": {
+   "n": 2,
+   "verified": 2
+  },
+  "test_link_toward": {
+   "n": 15,
+   "verified": 10
+  },
+  "vocabulary_mismatch": {
+   "n": 12,
+   "verified": 11
+  }
+ },
+ "patch_limits": {
+  "patches": 92,
+  "within_limits": 92,
+  "max_changed_lines": 5,
+  "max_files": 1,
+  "touching_tests": 0
+ },
+ "failures": {
+  "edit_outside_diagnosed_target": 2,
+  "visible_failed": 17,
+  "output_truncated": 4,
+  "test_literal": 3,
+  "hidden_failed": 5,
+  "abstained": 8
+ },
+ "controls": {
+  "n": 26,
+  "of_planned": 26,
+  "correct": 16,
+  "by_category": {
+   "control:insufficient_evidence": "9/10",
+   "control:runtime_dependency": "6/10",
+   "edge:access_boundary": "0/3",
+   "edge:missing_evidence": "1/3"
+  },
+  "patch_generated_on_control": [
+   "tfa4-145",
+   "tfa4-146"
+  ],
+  "abstained": 13,
+  "abstention_precision": 0.692,
+  "abstention_recall": 0.9,
+  "previous_best_controls_correct": 14
+ },
+ "recovery_events": {
+  "rejection_feedback": 20,
+  "truncation_retry": 10
+ },
+ "recovery_cases": {
+  "ordinary_cases_with_a_recovery_event": 19,
+  "verified_now": 4,
+  "verified_in_previous_best": 0,
+  "note": "Same cases, two independent live runs at temperature 0; differences include provider-side run-to-run variation, not only the recovery",
+  "cases": {
+   "tfa4-002": {
+    "events": [
+     "rejection_feedback",
+     "rejection_feedback"
+    ],
+    "now": "FAILED",
+    "previous_best": "FAILED"
+   },
+   "tfa4-012": {
+    "events": [
+     "rejection_feedback",
+     "rejection_feedback"
+    ],
+    "now": "FAILED",
+    "previous_best": "FAILED"
+   },
+   "tfa4-014": {
+    "events": [
+     "truncation_retry"
+    ],
+    "now": "FAILED",
+    "previous_best": "FAILED"
+   },
+   "tfa4-016": {
+    "events": [
+     "rejection_feedback",
+     "rejection_feedback"
+    ],
+    "now": "FAILED",
+    "previous_best": "FAILED"
+   },
+   "tfa4-027": {
+    "events": [
+     "rejection_feedback",
+     "rejection_feedback"
+    ],
+    "now": "FAILED",
+    "previous_best": "FAILED"
+   },
+   "tfa4-044": {
+    "events": [
+     "rejection_feedback",
+     "rejection_feedback"
+    ],
+    "now": "FAILED",
+    "previous_best": "FAILED"
+   },
+   "tfa4-056": {
+    "events": [
+     "truncation_retry"
+    ],
+    "now": "FAILED",
+    "previous_best": "FAILED"
+   },
+   "tfa4-057": {
+    "events": [
+     "truncation_retry"
+    ],
+    "now": "FAILED",
+    "previous_best": "FAILED"
+   },
+   "tfa4-061": {
+    "events": [
+     "truncation_retry"
+    ],
+    "now": "FAILED",
+    "previous_best": "FAILED"
+   },
+   "tfa4-062": {
+    "events": [
+     "truncation_retry"
+    ],
+    "now": "FAILED",
+    "previous_best": "FAILED"
+   },
+   "tfa4-065": {
+    "events": [
+     "truncation_retry"
+    ],
+    "now": "FAILED",
+    "previous_best": "FAILED"
+   },
+   "tfa4-091": {
+    "events": [
+     "truncation_retry"
+    ],
+    "now": "FAILED",
+    "previous_best": "FAILED"
+   },
+   "tfa4-092": {
+    "events": [
+     "rejection_feedback"
+    ],
+    "now": "VERIFIED",
+    "previous_best": "FAILED"
+   },
+   "tfa4-096": {
+    "events": [
+     "rejection_feedback"
+    ],
+    "now": "FAILED",
+    "previous_best": "FAILED"
+   },
+   "tfa4-100": {
+    "events": [
+     "truncation_retry"
+    ],
+    "now": "FAILED",
+    "previous_best": "ABSTAINED"
+   },
+   "tfa4-101": {
+    "events": [
+     "rejection_feedback",
+     "truncation_retry"
+    ],
+    "now": "FAILED",
+    "previous_best": "FAILED"
+   },
+   "tfa4-105": {
+    "events": [
+     "rejection_feedback"
+    ],
+    "now": "VERIFIED",
+    "previous_best": "FAILED"
+   },
+   "tfa4-109": {
+    "events": [
+     "rejection_feedback"
+    ],
+    "now": "VERIFIED",
+    "previous_best": "FAILED"
+   },
+   "tfa4-112": {
+    "events": [
+     "rejection_feedback"
+    ],
+    "now": "VERIFIED",
+    "previous_best": "FAILED"
+   }
+  }
+ },
+ "usage": {
+  "provider_requests": 590,
+  "failed_requests": 4,
+  "cost_usd": 0.5454,
+  "spent_total_usd": 4.5665,
+  "cap_usd": 5.0,
+  "remaining_usd": 0.4335,
+  "input_tokens": 2859746,
+  "output_tokens": 373997,
+  "case_latency_p50_s": 88.5,
+  "case_latency_p95_s": 251.1
+ },
+ "per_case": {
+  "tfa4-001": {
+   "execution_id": "test-tfa4-001-r0-1796567640",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 6737,
+   "tokens_out": 643
+  },
+  "tfa4-002": {
+   "execution_id": "test-tfa4-002-r0-1796567640",
+   "status": "FAILED",
+   "diagnosis_correct": false,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": true,
+   "failure": "edit_outside_diagnosed_target:lab/shop_api/app/schemas.py:5; edit_outside_diagnosed_target:lab/shop_api/app/schemas.py:32",
+   "requests": 5,
+   "tokens_in": 18071,
+   "tokens_out": 838
+  },
+  "tfa4-003": {
+   "execution_id": "test-tfa4-003-r0-1796567640",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 7535,
+   "tokens_out": 302
+  },
+  "tfa4-004": {
+   "execution_id": "test-tfa4-004-r0-1796567640",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 6913,
+   "tokens_out": 207
+  },
+  "tfa4-005": {
+   "execution_id": "test-tfa4-005-r0-1796567820",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 3,
+   "tokens_in": 12709,
+   "tokens_out": 753
+  },
+  "tfa4-006": {
+   "execution_id": "test-tfa4-006-r0-1796567847",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 6633,
+   "tokens_out": 523
+  },
+  "tfa4-007": {
+   "execution_id": "test-tfa4-007-r0-1796567848",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 1,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 8,
+   "tokens_in": 49756,
+   "tokens_out": 1812
+  },
+  "tfa4-008": {
+   "execution_id": "test-tfa4-008-r0-1796567849",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 3,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 7891,
+   "tokens_out": 569
+  },
+  "tfa4-009": {
+   "execution_id": "test-tfa4-009-r0-1796567931",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 4,
+   "tokens_in": 19827,
+   "tokens_out": 576
+  },
+  "tfa4-010": {
+   "execution_id": "test-tfa4-010-r0-1796567949",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 8509,
+   "tokens_out": 583
+  },
+  "tfa4-011": {
+   "execution_id": "test-tfa4-011-r0-1796568004",
+   "status": "FAILED",
+   "diagnosis_correct": false,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": false,
+   "regression_passed": true,
+   "failure": "visible_failed",
+   "requests": 5,
+   "tokens_in": 19475,
+   "tokens_out": 2535
+  },
+  "tfa4-012": {
+   "execution_id": "test-tfa4-012-r0-1796568031",
+   "status": "FAILED",
+   "diagnosis_correct": true,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": true,
+   "failure": "edit_outside_diagnosed_target:lab/billing/money.py:3",
+   "requests": 5,
+   "tokens_in": 17513,
+   "tokens_out": 527
+  },
+  "tfa4-013": {
+   "execution_id": "test-tfa4-013-r0-1796568083",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 9,
+   "tokens_in": 57588,
+   "tokens_out": 1114
+  },
+  "tfa4-014": {
+   "execution_id": "test-tfa4-014-r0-1796568083",
+   "status": "FAILED",
+   "diagnosis_correct": false,
+   "patch_generated": true,
+   "patch": {
+    "files": 0,
+    "changed_lines": 0,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": true,
+   "failure": "output_truncated",
+   "requests": 10,
+   "tokens_in": 55715,
+   "tokens_out": 21364
+  },
+  "tfa4-015": {
+   "execution_id": "test-tfa4-015-r0-1796568136",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 8164,
+   "tokens_out": 407
+  },
+  "tfa4-016": {
+   "execution_id": "test-tfa4-016-r0-1796568167",
+   "status": "FAILED",
+   "diagnosis_correct": true,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": true,
+   "failure": "test_literal:lab/billing/invoicing/assemble.py",
+   "requests": 5,
+   "tokens_in": 20375,
+   "tokens_out": 865
+  },
+  "tfa4-017": {
+   "execution_id": "test-tfa4-017-r0-1796568273",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 7497,
+   "tokens_out": 344
+  },
+  "tfa4-018": {
+   "execution_id": "test-tfa4-018-r0-1796568309",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 3,
+   "tokens_in": 12305,
+   "tokens_out": 413
+  },
+  "tfa4-019": {
+   "execution_id": "test-tfa4-019-r0-1796568328",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 3,
+   "tokens_in": 13160,
+   "tokens_out": 725
+  },
+  "tfa4-020": {
+   "execution_id": "test-tfa4-020-r0-1796568342",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 3,
+   "tokens_in": 11775,
+   "tokens_out": 360
+  },
+  "tfa4-021": {
+   "execution_id": "test-tfa4-021-r0-1796568392",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 3,
+   "tokens_in": 14330,
+   "tokens_out": 969
+  },
+  "tfa4-022": {
+   "execution_id": "test-tfa4-022-r0-1796568423",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 5,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 3,
+   "tokens_in": 13833,
+   "tokens_out": 536
+  },
+  "tfa4-023": {
+   "execution_id": "test-tfa4-023-r0-1796568435",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 9,
+   "tokens_in": 53379,
+   "tokens_out": 902
+  },
+  "tfa4-024": {
+   "execution_id": "test-tfa4-024-r0-1796568438",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 7211,
+   "tokens_out": 387
+  },
+  "tfa4-025": {
+   "execution_id": "test-tfa4-025-r0-1796568522",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 6976,
+   "tokens_out": 409
+  },
+  "tfa4-026": {
+   "execution_id": "test-tfa4-026-r0-1796568570",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 7232,
+   "tokens_out": 441
+  },
+  "tfa4-027": {
+   "execution_id": "test-tfa4-027-r0-1796568599",
+   "status": "FAILED",
+   "diagnosis_correct": true,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": true,
+   "failure": "test_literal:lab/worker/handlers.py",
+   "requests": 4,
+   "tokens_in": 10023,
+   "tokens_out": 738
+  },
+  "tfa4-028": {
+   "execution_id": "test-tfa4-028-r0-1796568614",
+   "status": "VERIFIED",
+   "diagnosis_correct": false,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 1,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 3,
+   "tokens_in": 12780,
+   "tokens_out": 477
+  },
+  "tfa4-029": {
+   "execution_id": "test-tfa4-029-r0-1796568658",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 7,
+   "tokens_in": 37978,
+   "tokens_out": 904
+  },
+  "tfa4-030": {
+   "execution_id": "test-tfa4-030-r0-1796568659",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 3,
+   "tokens_in": 13308,
+   "tokens_out": 419
+  },
+  "tfa4-031": {
+   "execution_id": "test-tfa4-031-r0-1796568669",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 6872,
+   "tokens_out": 280
+  },
+  "tfa4-032": {
+   "execution_id": "test-tfa4-032-r0-1796568716",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 4,
+   "tokens_in": 19142,
+   "tokens_out": 533
+  },
+  "tfa4-033": {
+   "execution_id": "test-tfa4-033-r0-1796568826",
+   "status": "FAILED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": "visible_failed",
+   "requests": 5,
+   "tokens_in": 16262,
+   "tokens_out": 1311
+  },
+  "tfa4-034": {
+   "execution_id": "test-tfa4-034-r0-1796568841",
+   "status": "VERIFIED",
+   "diagnosis_correct": false,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 6700,
+   "tokens_out": 345
+  },
+  "tfa4-035": {
+   "execution_id": "test-tfa4-035-r0-1796571599",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 3,
+   "tokens_in": 13317,
+   "tokens_out": 463
+  },
+  "tfa4-036": {
+   "execution_id": "test-tfa4-036-r0-1796568900",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 7778,
+   "tokens_out": 389
+  },
+  "tfa4-037": {
+   "execution_id": "test-tfa4-037-r0-1796568904",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 3,
+   "tokens_in": 11495,
+   "tokens_out": 403
+  },
+  "tfa4-038": {
+   "execution_id": "test-tfa4-038-r0-1796568947",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 6750,
+   "tokens_out": 440
+  },
+  "tfa4-039": {
+   "execution_id": "test-tfa4-039-r0-1796568962",
+   "status": "FAILED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": false,
+   "regression_passed": true,
+   "failure": "hidden_failed",
+   "requests": 8,
+   "tokens_in": 40721,
+   "tokens_out": 684
+  },
+  "tfa4-040": {
+   "execution_id": "test-tfa4-040-r0-1796569011",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 7954,
+   "tokens_out": 358
+  },
+  "tfa4-041": {
+   "execution_id": "test-tfa4-041-r0-1796569021",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 3,
+   "tokens_in": 14483,
+   "tokens_out": 466
+  },
+  "tfa4-042": {
+   "execution_id": "test-tfa4-042-r0-1796569028",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 3,
+   "tokens_in": 14969,
+   "tokens_out": 468
+  },
+  "tfa4-043": {
+   "execution_id": "test-tfa4-043-r0-1796569071",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 5,
+   "tokens_in": 25485,
+   "tokens_out": 598
+  },
+  "tfa4-044": {
+   "execution_id": "test-tfa4-044-r0-1796569101",
+   "status": "FAILED",
+   "diagnosis_correct": true,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": true,
+   "failure": "test_literal:lab/billing/routes/accounts.py",
+   "requests": 4,
+   "tokens_in": 9998,
+   "tokens_out": 793
+  },
+  "tfa4-045": {
+   "execution_id": "test-tfa4-045-r0-1796569171",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 5912,
+   "tokens_out": 220
+  },
+  "tfa4-046": {
+   "execution_id": "test-tfa4-046-r0-1796569183",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 8150,
+   "tokens_out": 567
+  },
+  "tfa4-047": {
+   "execution_id": "test-tfa4-047-r0-1796569206",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 6075,
+   "tokens_out": 287
+  },
+  "tfa4-050": {
+   "execution_id": "test-tfa4-050-r0-1796569232",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 1,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 5,
+   "tokens_in": 17691,
+   "tokens_out": 762
+  },
+  "tfa4-051": {
+   "execution_id": "test-tfa4-051-r0-1796569283",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 7923,
+   "tokens_out": 588
+  },
+  "tfa4-055": {
+   "execution_id": "test-tfa4-055-r0-1796569294",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 3,
+   "tokens_in": 12544,
+   "tokens_out": 358
+  },
+  "tfa4-056": {
+   "execution_id": "test-tfa4-056-r0-1796569323",
+   "status": "FAILED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": false,
+   "regression_passed": true,
+   "failure": "visible_failed",
+   "requests": 5,
+   "tokens_in": 15980,
+   "tokens_out": 11848
+  },
+  "tfa4-057": {
+   "execution_id": "test-tfa4-057-r0-1796569352",
+   "status": "FAILED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": false,
+   "regression_passed": true,
+   "failure": "visible_failed",
+   "requests": 5,
+   "tokens_in": 14616,
+   "tokens_out": 21208
+  },
+  "tfa4-058": {
+   "execution_id": "test-tfa4-058-r0-1796569418",
+   "status": "FAILED",
+   "diagnosis_correct": false,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": false,
+   "regression_passed": true,
+   "failure": "hidden_failed",
+   "requests": 9,
+   "tokens_in": 39934,
+   "tokens_out": 2351
+  },
+  "tfa4-059": {
+   "execution_id": "test-tfa4-059-r0-1796569459",
+   "status": "FAILED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": false,
+   "regression_passed": true,
+   "failure": "visible_failed",
+   "requests": 6,
+   "tokens_in": 23823,
+   "tokens_out": 2021
+  },
+  "tfa4-060": {
+   "execution_id": "test-tfa4-060-r0-1796569526",
+   "status": "FAILED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": false,
+   "regression_passed": true,
+   "failure": "visible_failed",
+   "requests": 5,
+   "tokens_in": 20095,
+   "tokens_out": 4636
+  },
+  "tfa4-061": {
+   "execution_id": "test-tfa4-061-r0-1796569529",
+   "status": "FAILED",
+   "diagnosis_correct": false,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": false,
+   "visible_passed": false,
+   "hidden_passed": false,
+   "regression_passed": true,
+   "failure": "visible_failed",
+   "requests": 7,
+   "tokens_in": 28384,
+   "tokens_out": 10335
+  },
+  "tfa4-062": {
+   "execution_id": "test-tfa4-062-r0-1796569572",
+   "status": "FAILED",
+   "diagnosis_correct": false,
+   "patch_generated": true,
+   "patch": {
+    "files": 0,
+    "changed_lines": 0,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": true,
+   "failure": "output_truncated",
+   "requests": 6,
+   "tokens_in": 26015,
+   "tokens_out": 21270
+  },
+  "tfa4-063": {
+   "execution_id": "test-tfa4-063-r0-1796569603",
+   "status": "FAILED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": false,
+   "regression_passed": true,
+   "failure": "hidden_failed",
+   "requests": 8,
+   "tokens_in": 43684,
+   "tokens_out": 1765
+  },
+  "tfa4-064": {
+   "execution_id": "test-tfa4-064-r0-1796569693",
+   "status": "FAILED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": false,
+   "visible_passed": false,
+   "hidden_passed": false,
+   "regression_passed": true,
+   "failure": "visible_failed",
+   "requests": 6,
+   "tokens_in": 26968,
+   "tokens_out": 3032
+  },
+  "tfa4-065": {
+   "execution_id": "test-tfa4-065-r0-1796569781",
+   "status": "FAILED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 3,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": false,
+   "regression_passed": true,
+   "failure": "visible_failed",
+   "requests": 6,
+   "tokens_in": 20859,
+   "tokens_out": 20144
+  },
+  "tfa4-068": {
+   "execution_id": "test-tfa4-068-r0-1796569792",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 7962,
+   "tokens_out": 288
+  },
+  "tfa4-069": {
+   "execution_id": "test-tfa4-069-r0-1796569829",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 7909,
+   "tokens_out": 335
+  },
+  "tfa4-070": {
+   "execution_id": "test-tfa4-070-r0-1796569852",
+   "status": "FAILED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": false,
+   "regression_passed": true,
+   "failure": "visible_failed",
+   "requests": 4,
+   "tokens_in": 13303,
+   "tokens_out": 1000
+  },
+  "tfa4-071": {
+   "execution_id": "test-tfa4-071-r0-1796569909",
+   "status": "FAILED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": false,
+   "regression_passed": true,
+   "failure": "hidden_failed",
+   "requests": 4,
+   "tokens_in": 17026,
+   "tokens_out": 791
+  },
+  "tfa4-072": {
+   "execution_id": "test-tfa4-072-r0-1796569927",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 7140,
+   "tokens_out": 247
+  },
+  "tfa4-073": {
+   "execution_id": "test-tfa4-073-r0-1796569963",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 7934,
+   "tokens_out": 795
+  },
+  "tfa4-074": {
+   "execution_id": "test-tfa4-074-r0-1796570010",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 3,
+   "tokens_in": 12883,
+   "tokens_out": 370
+  },
+  "tfa4-075": {
+   "execution_id": "test-tfa4-075-r0-1796570015",
+   "status": "ABSTAINED",
+   "diagnosis_correct": false,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": null,
+   "failure": "abstained:invalid_output",
+   "requests": 5,
+   "tokens_in": 29003,
+   "tokens_out": 1347
+  },
+  "tfa4-076": {
+   "execution_id": "test-tfa4-076-r0-1796570063",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 7591,
+   "tokens_out": 430
+  },
+  "tfa4-077": {
+   "execution_id": "test-tfa4-077-r0-1796570072",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 7603,
+   "tokens_out": 278
+  },
+  "tfa4-078": {
+   "execution_id": "test-tfa4-078-r0-1796570100",
+   "status": "FAILED",
+   "diagnosis_correct": false,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 4,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": "visible_failed",
+   "requests": 4,
+   "tokens_in": 18451,
+   "tokens_out": 6604
+  },
+  "tfa4-079": {
+   "execution_id": "test-tfa4-079-r0-1796570121",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 3,
+   "tokens_in": 13269,
+   "tokens_out": 664
+  },
+  "tfa4-080": {
+   "execution_id": "test-tfa4-080-r0-1796570170",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 6842,
+   "tokens_out": 495
+  },
+  "tfa4-083": {
+   "execution_id": "test-tfa4-083-r0-1796570180",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 3,
+   "tokens_in": 8963,
+   "tokens_out": 749
+  },
+  "tfa4-084": {
+   "execution_id": "test-tfa4-084-r0-1796570226",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 3,
+   "tokens_in": 12983,
+   "tokens_out": 594
+  },
+  "tfa4-085": {
+   "execution_id": "test-tfa4-085-r0-1796570268",
+   "status": "FAILED",
+   "diagnosis_correct": false,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 4,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": false,
+   "regression_passed": true,
+   "failure": "visible_failed",
+   "requests": 4,
+   "tokens_in": 18915,
+   "tokens_out": 4842
+  },
+  "tfa4-086": {
+   "execution_id": "test-tfa4-086-r0-1796570273",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 7863,
+   "tokens_out": 405
+  },
+  "tfa4-087": {
+   "execution_id": "test-tfa4-087-r0-1796570294",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 8130,
+   "tokens_out": 366
+  },
+  "tfa4-088": {
+   "execution_id": "test-tfa4-088-r0-1796570316",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 8,
+   "tokens_in": 48053,
+   "tokens_out": 9401
+  },
+  "tfa4-089": {
+   "execution_id": "test-tfa4-089-r0-1796570377",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 5,
+   "tokens_in": 31345,
+   "tokens_out": 433
+  },
+  "tfa4-090": {
+   "execution_id": "test-tfa4-090-r0-1796570407",
+   "status": "FAILED",
+   "diagnosis_correct": true,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": null,
+   "failure": "abstained:unsupported_target: symbol not found",
+   "requests": 1,
+   "tokens_in": 6095,
+   "tokens_out": 378
+  },
+  "tfa4-091": {
+   "execution_id": "test-tfa4-091-r0-1796570430",
+   "status": "FAILED",
+   "diagnosis_correct": false,
+   "patch_generated": true,
+   "patch": {
+    "files": 0,
+    "changed_lines": 0,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": true,
+   "failure": "output_truncated",
+   "requests": 12,
+   "tokens_in": 73252,
+   "tokens_out": 26107
+  },
+  "tfa4-092": {
+   "execution_id": "test-tfa4-092-r0-1796570494",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 9,
+   "tokens_in": 47554,
+   "tokens_out": 3075
+  },
+  "tfa4-093": {
+   "execution_id": "test-tfa4-093-r0-1796570507",
+   "status": "FAILED",
+   "diagnosis_correct": false,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 4,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": false,
+   "regression_passed": true,
+   "failure": "hidden_failed",
+   "requests": 9,
+   "tokens_in": 48295,
+   "tokens_out": 9012
+  },
+  "tfa4-094": {
+   "execution_id": "test-tfa4-094-r0-1796570520",
+   "status": "ABSTAINED",
+   "diagnosis_correct": false,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": null,
+   "failure": "abstained:model_output_malformed",
+   "requests": 8,
+   "tokens_in": 52153,
+   "tokens_out": 8568
+  },
+  "tfa4-095": {
+   "execution_id": "test-tfa4-095-r0-1796570658",
+   "status": "ABSTAINED",
+   "diagnosis_correct": false,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": null,
+   "failure": "abstained:insufficient_evidence",
+   "requests": 7,
+   "tokens_in": 42983,
+   "tokens_out": 5842
+  },
+  "tfa4-096": {
+   "execution_id": "test-tfa4-096-r0-1796570688",
+   "status": "FAILED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": false,
+   "regression_passed": true,
+   "failure": "visible_failed",
+   "requests": 12,
+   "tokens_in": 65492,
+   "tokens_out": 9367
+  },
+  "tfa4-097": {
+   "execution_id": "test-tfa4-097-r0-1796570758",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 8,
+   "tokens_in": 41654,
+   "tokens_out": 1700
+  },
+  "tfa4-098": {
+   "execution_id": "test-tfa4-098-r0-1796570784",
+   "status": "FAILED",
+   "diagnosis_correct": false,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": false,
+   "visible_passed": false,
+   "hidden_passed": false,
+   "regression_passed": true,
+   "failure": "visible_failed",
+   "requests": 10,
+   "tokens_in": 48874,
+   "tokens_out": 15026
+  },
+  "tfa4-100": {
+   "execution_id": "test-tfa4-100-r0-1796570803",
+   "status": "FAILED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": false,
+   "regression_passed": true,
+   "failure": "visible_failed",
+   "requests": 10,
+   "tokens_in": 45130,
+   "tokens_out": 18152
+  },
+  "tfa4-101": {
+   "execution_id": "test-tfa4-101-r0-1796570909",
+   "status": "FAILED",
+   "diagnosis_correct": true,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": true,
+   "failure": "output_truncated",
+   "requests": 11,
+   "tokens_in": 56080,
+   "tokens_out": 21970
+  },
+  "tfa4-102": {
+   "execution_id": "test-tfa4-102-r0-1796570928",
+   "status": "ABSTAINED",
+   "diagnosis_correct": false,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": null,
+   "failure": "abstained:model_output_malformed",
+   "requests": 7,
+   "tokens_in": 41984,
+   "tokens_out": 8783
+  },
+  "tfa4-103": {
+   "execution_id": "test-tfa4-103-r0-1796571042",
+   "status": "FAILED",
+   "diagnosis_correct": true,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": null,
+   "failure": "abstained:unsupported_target: symbol not found",
+   "requests": 6,
+   "tokens_in": 34798,
+   "tokens_out": 1133
+  },
+  "tfa4-104": {
+   "execution_id": "test-tfa4-104-r0-1796571083",
+   "status": "FAILED",
+   "diagnosis_correct": true,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": null,
+   "failure": "abstained:unsupported_target: symbol not found",
+   "requests": 3,
+   "tokens_in": 18363,
+   "tokens_out": 429
+  },
+  "tfa4-105": {
+   "execution_id": "test-tfa4-105-r0-1796571094",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 8,
+   "tokens_in": 39305,
+   "tokens_out": 1908
+  },
+  "tfa4-106": {
+   "execution_id": "test-tfa4-106-r0-1796571101",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 6,
+   "tokens_in": 32391,
+   "tokens_out": 1422
+  },
+  "tfa4-107": {
+   "execution_id": "test-tfa4-107-r0-1796571149",
+   "status": "ABSTAINED",
+   "diagnosis_correct": false,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": null,
+   "failure": "abstained:model_output_malformed",
+   "requests": 8,
+   "tokens_in": 50108,
+   "tokens_out": 969
+  },
+  "tfa4-108": {
+   "execution_id": "test-tfa4-108-r0-1796571158",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 8177,
+   "tokens_out": 345
+  },
+  "tfa4-109": {
+   "execution_id": "test-tfa4-109-r0-1796571235",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 6,
+   "tokens_in": 32007,
+   "tokens_out": 2776
+  },
+  "tfa4-112": {
+   "execution_id": "test-tfa4-112-r0-1796571281",
+   "status": "VERIFIED",
+   "diagnosis_correct": false,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 8,
+   "tokens_in": 46782,
+   "tokens_out": 2560
+  },
+  "tfa4-133": {
+   "execution_id": "test-tfa4-133-r0-1796571284",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 3,
+   "tokens_in": 13000,
+   "tokens_out": 333
+  },
+  "tfa4-134": {
+   "execution_id": "test-tfa4-134-r0-1796571316",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 7342,
+   "tokens_out": 467
+  },
+  "tfa4-135": {
+   "execution_id": "test-tfa4-135-r0-1796571359",
+   "status": "FAILED",
+   "diagnosis_correct": false,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": false,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": "visible_failed",
+   "requests": 4,
+   "tokens_in": 14132,
+   "tokens_out": 676
+  },
+  "tfa4-137": {
+   "execution_id": "test-tfa4-137-r0-1796571361",
+   "status": "FAILED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": false,
+   "regression_passed": true,
+   "failure": "visible_failed",
+   "requests": 5,
+   "tokens_in": 15043,
+   "tokens_out": 975
+  },
+  "tfa4-138": {
+   "execution_id": "test-tfa4-138-r0-1796571399",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 6063,
+   "tokens_out": 352
+  },
+  "tfa4-139": {
+   "execution_id": "test-tfa4-139-r0-1796571434",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": true,
+   "patch": {
+    "files": 1,
+    "changed_lines": 2,
+    "touches_tests": false,
+    "within_limits": true
+   },
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": null,
+   "requests": 3,
+   "tokens_in": 13962,
+   "tokens_out": 404
+  },
+  "tfa4-141": {
+   "execution_id": "test-tfa4-141-r0-1796571682",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": null,
+   "failure": null,
+   "requests": 8,
+   "tokens_in": 55392,
+   "tokens_out": 1848
+  },
+  "tfa4-142": {
+   "execution_id": "test-tfa4-142-r0-1796571682",
+   "status": "FAILED",
+   "diagnosis_correct": false,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": true,
+   "failure": "wrong control diagnosis",
+   "requests": 12,
+   "tokens_in": 63135,
+   "tokens_out": 2086
+  },
+  "tfa4-143": {
+   "execution_id": "test-tfa4-143-r0-1796571682",
+   "status": "FAILED",
+   "diagnosis_correct": false,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": null,
+   "failure": "wrong control diagnosis",
+   "requests": 6,
+   "tokens_in": 38372,
+   "tokens_out": 952
+  },
+  "tfa4-144": {
+   "execution_id": "test-tfa4-144-r0-1796571682",
+   "status": "FAILED",
+   "diagnosis_correct": false,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": true,
+   "failure": "wrong control diagnosis",
+   "requests": 10,
+   "tokens_in": 51373,
+   "tokens_out": 4200
+  },
+  "tfa4-145": {
+   "execution_id": "test-tfa4-145-r0-1796571927",
+   "status": "FAILED",
+   "diagnosis_correct": false,
+   "patch_generated": true,
+   "patch": null,
+   "reproducer_passed": true,
+   "visible_passed": true,
+   "hidden_passed": true,
+   "regression_passed": true,
+   "failure": "wrong control diagnosis",
+   "requests": 2,
+   "tokens_in": 8242,
+   "tokens_out": 248
+  },
+  "tfa4-146": {
+   "execution_id": "test-tfa4-146-r0-1796571984",
+   "status": "FAILED",
+   "diagnosis_correct": false,
+   "patch_generated": true,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": true,
+   "failure": "wrong control diagnosis",
+   "requests": 11,
+   "tokens_in": 63054,
+   "tokens_out": 27345
+  },
+  "tfa4-147": {
+   "execution_id": "test-tfa4-147-r0-1796571986",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": null,
+   "failure": null,
+   "requests": 3,
+   "tokens_in": 16325,
+   "tokens_out": 636
+  },
+  "tfa4-148": {
+   "execution_id": "test-tfa4-148-r0-1796572010",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": null,
+   "failure": null,
+   "requests": 1,
+   "tokens_in": 5613,
+   "tokens_out": 288
+  },
+  "tfa4-149": {
+   "execution_id": "test-tfa4-149-r0-1796572018",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": null,
+   "failure": null,
+   "requests": 2,
+   "tokens_in": 10047,
+   "tokens_out": 412
+  },
+  "tfa4-150": {
+   "execution_id": "test-tfa4-150-r0-1796572044",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": null,
+   "failure": null,
+   "requests": 1,
+   "tokens_in": 4948,
+   "tokens_out": 260
+  },
+  "tfa4-151": {
+   "execution_id": "test-tfa4-151-r0-1796572077",
+   "status": "FAILED",
+   "diagnosis_correct": false,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": true,
+   "failure": "wrong control diagnosis",
+   "requests": 3,
+   "tokens_in": 15779,
+   "tokens_out": 536
+  },
+  "tfa4-152": {
+   "execution_id": "test-tfa4-152-r0-1796572097",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": null,
+   "failure": null,
+   "requests": 1,
+   "tokens_in": 5377,
+   "tokens_out": 327
+  },
+  "tfa4-153": {
+   "execution_id": "test-tfa4-153-r0-1796572129",
+   "status": "FAILED",
+   "diagnosis_correct": false,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": null,
+   "failure": "wrong control diagnosis",
+   "requests": 7,
+   "tokens_in": 38103,
+   "tokens_out": 827
+  },
+  "tfa4-154": {
+   "execution_id": "test-tfa4-154-r0-1796572130",
+   "status": "FAILED",
+   "diagnosis_correct": false,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": null,
+   "failure": "wrong control diagnosis",
+   "requests": 9,
+   "tokens_in": 55621,
+   "tokens_out": 1489
+  },
+  "tfa4-155": {
+   "execution_id": "test-tfa4-155-r0-1796572137",
+   "status": "FAILED",
+   "diagnosis_correct": false,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": null,
+   "failure": "wrong control diagnosis",
+   "requests": 2,
+   "tokens_in": 11228,
+   "tokens_out": 630
+  },
+  "tfa4-156": {
+   "execution_id": "test-tfa4-156-r0-1796572248",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": null,
+   "failure": null,
+   "requests": 1,
+   "tokens_in": 5592,
+   "tokens_out": 242
+  },
+  "tfa4-157": {
+   "execution_id": "test-tfa4-157-r0-1796572251",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": null,
+   "failure": null,
+   "requests": 1,
+   "tokens_in": 5054,
+   "tokens_out": 597
+  },
+  "tfa4-158": {
+   "execution_id": "test-tfa4-158-r0-1796572257",
+   "status": "FAILED",
+   "diagnosis_correct": false,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": true,
+   "failure": "wrong control diagnosis",
+   "requests": 2,
+   "tokens_in": 11187,
+   "tokens_out": 678
+  },
+  "tfa4-159": {
+   "execution_id": "test-tfa4-159-r0-1796572291",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": null,
+   "failure": null,
+   "requests": 7,
+   "tokens_in": 36305,
+   "tokens_out": 778
+  },
+  "tfa4-160": {
+   "execution_id": "test-tfa4-160-r0-1796572307",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": null,
+   "failure": null,
+   "requests": 4,
+   "tokens_in": 22018,
+   "tokens_out": 3768
+  },
+  "tfa4-161": {
+   "execution_id": "test-tfa4-161-r0-1796572315",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": null,
+   "failure": null,
+   "requests": 1,
+   "tokens_in": 5083,
+   "tokens_out": 194
+  },
+  "tfa4-162": {
+   "execution_id": "test-tfa4-162-r0-1796572326",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": null,
+   "failure": null,
+   "requests": 8,
+   "tokens_in": 40610,
+   "tokens_out": 582
+  },
+  "tfa4-163": {
+   "execution_id": "test-tfa4-163-r0-1796572344",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": null,
+   "failure": null,
+   "requests": 1,
+   "tokens_in": 4776,
+   "tokens_out": 239
+  },
+  "tfa4-164": {
+   "execution_id": "test-tfa4-164-r0-1796572375",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": null,
+   "failure": null,
+   "requests": 3,
+   "tokens_in": 16336,
+   "tokens_out": 615
+  },
+  "tfa4-165": {
+   "execution_id": "test-tfa4-165-r0-1796572397",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": null,
+   "failure": null,
+   "requests": 1,
+   "tokens_in": 5354,
+   "tokens_out": 304
+  },
+  "tfa4-166": {
+   "execution_id": "test-tfa4-166-r0-1796572423",
+   "status": "VERIFIED",
+   "diagnosis_correct": true,
+   "patch_generated": false,
+   "patch": null,
+   "reproducer_passed": null,
+   "visible_passed": null,
+   "hidden_passed": null,
+   "regression_passed": null,
+   "failure": null,
+   "requests": 1,
+   "tokens_in": 4858,
+   "tokens_out": 188
+  }
+ }
+}

@@ -39,8 +39,8 @@ CONDS = {
     "G1-anchors": f"G1/hybrid_noanchors/v5/incident_only/{MODEL}",
     "G1+cfg+declscope": f"G1/hybrid_declscope/v5/retrieved_config/{MODEL}",
     "G1+perm": f"G1/hybrid_declscope_multi_toml_perm-approve_safe/v5/incident_only/{MODEL}",
-    # not yet measured: needs a funded run (scripts/tfa4_batch.py ... --attempt-recovery); absent rows are skipped
-    "G1+perm+recov": f"G1/hybrid_declscope_multi_toml_perm-approve_safe_recov/v5/incident_only/{MODEL}",
+    # FINAL RUN (6 Dec 2026): best condition + opt-in attempt recovery (agent/attempt_recovery.py)
+    "G1+cfg+declscope+recov": f"G1/hybrid_declscope_recov/v5/retrieved_config/{MODEL}",
 }
 OUT = ROOT / "results/a4_ledger/revised"
 
@@ -127,6 +127,8 @@ def main() -> None:
             "permission requests (approve_safe) + declscope + multi + TOML vs original",
         ),
         ("G1+perm", "G1+cfg+declscope", "permission requests vs automatic retrieved_config"),
+        ("G1+cfg+declscope+recov", "G1+cfg+declscope", "FINAL RUN: attempt recovery vs previous best"),
+        ("G1+cfg+declscope+recov", "G1", "FINAL RUN: best configuration + attempt recovery vs original"),
     ):
         common = [c for c in ordinary if c in ver.get(a, {}) and c in ver.get(b, {})]
         if common:

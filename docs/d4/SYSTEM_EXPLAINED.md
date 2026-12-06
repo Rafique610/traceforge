@@ -170,7 +170,7 @@ A TOML edit reaches the index through the settings-field chunk it is bound to, s
 | Token-budgeted packing with a 20% reserve | `retrieval/context_budget.py` | Small ranked context instead of long dumps | Design based on "lost in the middle" [11] (assumed) | Excerpts ≤ 80 lines |
 | Query = incident + logs only | `retrieval_next/live.py::semantic_text` | Test output dilutes the embedding | Measured (0.217 → 0.472 R@10) | — |
 | BM25 weight 0 | Frozen config | Rejected on the dev split | Measured: +0.057 R@10 on test, but frozen before test | Possible small loss |
-| Single agent, deterministic validators | `agent/` | Cheap, auditable | Cost measured: $3.06 for 4,151 requests | Abstains more |
+| Single agent, deterministic validators | `agent/` | Cheap, auditable | Cost measured: $4.57 for 6,018 requests across the whole A4 campaign | Abstains more |
 | Showcase replays | `showcase_seed.py`, `api/index.py` | Public demo with no keys and no cost | Seeded ids are deterministic (uuid5) | Read-only (POST → 403) |
 
 ## 7. Status summary
@@ -183,6 +183,7 @@ A TOML edit reaches the index through the settings-field chunk it is bound to, s
 | TOML config in the graph | Implemented (opt-in), tested, measured offline (R@10 +0.057) |
 | Re-index trigger (`index watch`) | Implemented, tested |
 | Layered-config scope rule (`declared`) | Implemented (opt-in), tested, evaluated end to end (G1+cfg+declscope 66/106, §8) |
+| Attempt recovery (ADR 0006) | Implemented (opt-in), tested; measured once on the frozen split: 67/106 verified (+1 over 66/106, not significant; the 85/106 target was not reached) |
 | Multi-target diagnosis | Implemented (opt-in), tested; end to end in §8 |
 | Permission requests (ADR 0005) | Implemented (opt-in), tested; end to end in §8 |
 | retrieved_config grounding | Implemented (opt-in), evaluated (59/106; controls 11/26), not default |

@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """Build the read-only insight snapshots the UI shows (no model calls, no network).
 
 Writes backend/traceforge/showcase_data/insights/{experiments,repository,demo_cases}.json from
@@ -46,6 +47,7 @@ def experiments() -> dict:
         "G1+cfg": "G1 + retrieved-config grounding",
         "G1-anchors": "G1 without semantic anchors",
         "G1+cfg+declscope": "G1+cfg + declared config scope",
+        "G1+cfg+declscope+recov": "FINAL RUN: G1+cfg+declscope + attempt recovery (retry after truncation, rejection feedback)",
         "G1+perm": "Permission requests (approve-safe policy) + declared scope + multi-target + TOML",
     }
     conds = []
@@ -81,7 +83,8 @@ def experiments() -> dict:
                         "End-to-end differences between G1, G0, L1 and L0 are not statistically significant (exact McNemar p >= 0.22).",
                         "Replicates cover G1 only (3 runs x 20 cases).",
                         "All faults are injected into three lab services; one model was evaluated.",
-                        "Retrieved-config grounding raised repairs but lowered control accuracy; it is not the default."],
+                        "Retrieved-config grounding raised repairs but lowered control accuracy; it is not the default.",
+                        "Final run (6 Dec 2026): 67/106 verified; the 85/106 target was not reached, and the +1 over the previous best 66/106 is not significant (p = 1.0)."],
     }  # fmt: skip
 
 

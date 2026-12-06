@@ -89,7 +89,7 @@ Configuration faults by gold file type (G1):
 
 ## 4. What was built and measured on 6 December
 
-All changes are opt-in and sit outside the RC1 file set (fingerprint `ee3d8d87…` unchanged, test passes). Spend since the earlier D4 total of $3.06: about $0.96 (declscope run $0.55, sandbox re-runs and pilot $0.046, permission test run about $0.43); total $4.0211 of the $4.50 cap.
+All changes are opt-in and sit outside the RC1 file set (fingerprint `ee3d8d87…` unchanged, test passes). Spend since the earlier D4 total of $3.06: about $0.96 (declscope run $0.55, sandbox re-runs and pilot $0.046, permission test run about $0.43); total $4.0211 of the $4.50 cap at that time (the final attempt-recovery run, $0.5454, brought the total to $4.5665 of the $5.00 credit).
 
 | # | Change | Flag | Status |
 |---|---|---|---|
@@ -107,6 +107,7 @@ All changes are opt-in and sit outside the RC1 file set (fingerprint `ee3d8d87�
 | G1 (baseline) | 51 (48.1%) | 57 | 29 | 16 | 8 | 1 | 2 |
 | G1+cfg (automatic retrieved-config grounding, sandbox errors re-run) | 61 (57.5%) | 81 | 8 | 11 | 17 | 2 | 0 |
 | G1+cfg+declscope | 66 (62.3%) | 85 | 3 | 14 | 21 | 1 | 4 |
+| **FINAL RUN: G1+cfg+declscope + attempt recovery** (6 Dec 2026) | **67 (63.2%)** | 86 | 5 | 16 | 22 | 1 | not tallied |
 | **G1+perm** (permission requests, approve-safe policy, declared scope, multi-target, TOML) | **62 (58.5%)** | 76 | 15 | **17** | 20 | **3** | 4 |
 
 - **Verified, G1+perm vs G1:** +11 repairs, +10.4 percentage points, +21.6% relative. 20 cases gained, 9 lost, exact McNemar p = 0.061. **This is not significant at 0.05.**
@@ -147,12 +148,17 @@ Approval alone is never counted: a case is verified only if it passes the reprod
 | G1+cfg | 11/26 | 11 | 0.73 | 0.80 | tfa4-141, -145, -146 |
 | G1+cfg+declscope | 14/26 | 12 | 0.83 | 1.00 | tfa4-141, -142, -145, -146 |
 | G1+perm | 17/26 | 13 | 0.69 | 0.90 | tfa4-141, -145, -146 |
+| FINAL RUN (+ attempt recovery) | 16/26 | 13 | 0.69 | 0.90 | tfa4-145, -146 |
 
 G1+perm still produces a patch on three controls. With a human who rejects the requests on tfa4-145 and -146, those two patches would not exist; no such human rejection was measured.
 
 ### Failures that remain (G1+perm, 44 of 106)
 
 15 abstained, 13 visible tests failed, 5 test-literal rejections, 3 hidden tests failed, 3 output truncated, 3 search/replace did not match, 2 file not allowlisted, and no infrastructure failures.
+
+### Final run (6 Dec 2026): attempt recovery
+
+Attempt recovery (ADR 0006: one retry after a truncated patch reply, and the deterministic rejection reason fed to the next attempt) was measured once on the frozen split on top of G1+cfg+declscope. Result: **67/106 verified (63.2%)**, previous best 66/106, +1 case (+0.9 percentage points), exact McNemar 7 gained / 6 lost, p = 1.0. **The 85/106 target was not reached.** Diagnosis 86/106 (separately reported), 92/92 patches within limits, controls 16/26. Rejection feedback was followed by a verified repair in 4 cases (tfa4-092, -105, -109, -112); the truncation retry converted none of the 9 cases it touched; six previously verified cases were lost without any recovery event, which is model variance. Full breakdown: [`EVALUATION_REPORT.md`](EVALUATION_REPORT.md) §2.3 and RESULTS_TABLES T13. Remaining failures of this run (39 of 106): 17 visible tests failed, 8 abstained, 5 hidden tests failed, 4 truncated, 3 test-literal, 2 edit outside the diagnosed target.
 
 ## 6. Ranked remaining work
 

@@ -165,7 +165,7 @@ def main() -> None:
     ]  # = tfa4_failure_taxonomy
     out["multi_file"] = {
         "n": len(multi),
-        "verified": {k: sum(per[k].get(c, {}).get("status") == "VERIFIED" for c in multi) for k in ("G1", "G1+cfg", "G1+cfg+declscope", "G1+perm") if per.get(k)},
+        "verified": {k: sum(per[k].get(c, {}).get("status") == "VERIFIED" for c in multi) for k in ("G1", "G1+cfg", "G1+cfg+declscope", "G1+perm", "G1+cfg+declscope+recov") if per.get(k)},
         "cases": {c: {"gold_files": cases[c]["gold_files"], "tags": cases[c].get("challenge_tags"), "G1": g1[c]["status"],
                       "G1_failure": g1[c].get("failure"), "G1_diag": g1[c].get("diag_target"), "G1_diag_correct": bool(g1[c]["diagnosis_correct"]),
                       "G1cfg": cfg.get(c, {}).get("status")} for c in multi},
@@ -196,7 +196,7 @@ def main() -> None:
         }  # fmt: skip
 
     out["controls"] = {
-        k: control(k) for k in ("G1", "G1+cfg", "G1+cfg+declscope", "G1+perm") if per.get(k)
+        k: control(k) for k in ("G1", "G1+cfg", "G1+cfg+declscope", "G1+perm", "G1+cfg+declscope+recov") if per.get(k)
     }
 
     # 6. localization per condition (ordinary cases): file, exact symbol/key (= root cause target), verified,
@@ -213,7 +213,7 @@ def main() -> None:
                 "verified_but_target_not_exact": sum(r["status"] == "VERIFIED" and not r["diagnosis_correct"] for r in rs)}  # fmt: skip
 
     out["localization"] = {
-        k: loc(k) for k in ("G1", "G1+cfg", "G1+cfg+declscope", "G1+perm") if per.get(k)
+        k: loc(k) for k in ("G1", "G1+cfg", "G1+cfg+declscope", "G1+perm", "G1+cfg+declscope+recov") if per.get(k)
     }
     p = RC.OUT / "accuracy_audit.json"
     p.write_text(json.dumps(out, indent=1), encoding="utf-8")

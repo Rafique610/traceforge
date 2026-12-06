@@ -12,6 +12,7 @@
 | G1-anchors | 50/106 (0.472) | 59/106 (0.557) | 82/106 (0.774) | 0.328 | 24 | not run (ordinary only) | 2,495,594 | 208,866 | 543 |
 | G1+cfg+declscope | 66/106 (0.623) | 85/106 (0.802) | 79/106 (0.745) | 0.336 | 3 | 14/26 | 2,880,628 | 266,561 | 586 |
 | G1+perm | 62/106 (0.585) | 76/106 (0.717) | 85/106 (0.802) | 0.35 | 15 | 17/26 | 2,657,382 | 172,112 | 591 |
+| G1+cfg+declscope+recov | 67/106 (0.632) | 86/106 (0.811) | 79/106 (0.745) | 0.336 | 5 | 16/26 | 2,859,746 | 373,997 | 586 |
 
 ## T2. Paired comparisons on verified repair (exact McNemar)
 
@@ -27,6 +28,8 @@
 | G1+cfg+declscope vs G1: retrieved_config + declared scope vs original | 106 | 0.623 | 0.481 | 18 | 3 | 0.0015 |
 | G1+perm vs G1: permission requests (approve_safe) + declscope + multi + TOML vs original | 106 | 0.585 | 0.481 | 20 | 9 | 0.0614 |
 | G1+perm vs G1+cfg+declscope: permission requests vs automatic retrieved_config | 106 | 0.585 | 0.623 | 8 | 12 | 0.5034 |
+| G1+cfg+declscope+recov vs G1+cfg+declscope: FINAL RUN: attempt recovery vs previous best | 106 | 0.632 | 0.623 | 7 | 6 | 1.0 |
+| G1+cfg+declscope+recov vs G1: FINAL RUN: best configuration + attempt recovery vs original | 106 | 0.632 | 0.481 | 20 | 4 | 0.0015 |
 
 Interaction (G1-G0)-(L1-L0): mean -0.066, 95% bootstrap CI [-0.142, 0.009], n=106.
 
@@ -124,7 +127,7 @@ Blocked by HiddenLeakGuard before any model request (no tokens spent, counted as
 
 ## T8. Performance and cost (Baseten, all A4 requests)
 
-Requests 5428; failure/retry rate 0.0057; latency per request p50 2.83 s, p95 16.67 s; mean cost per request $0.000741; total $4.0211 (list price, cached input 5,841,408 tokens); fallback provider: none.
+Requests 6018; failure/retry rate 0.0058; latency per request p50 2.73 s, p95 17.14 s; mean cost per request $0.000759; total $4.5665 (list price, cached input 6,429,696 tokens); fallback provider: none.
 
 | Workload / condition | cases | wall p50 s | wall p95 s | requests/case | tokens in/case | tokens out/case | $/case | $ total |
 |---|---|---|---|---|---|---|---|---|
@@ -140,6 +143,7 @@ Requests 5428; failure/retry rate 0.0057; latency per request p50 2.83 s, p95 16
 | test | G1/hybrid/v5/retrieved_config/baseten:zai-org/GLM-5.3-Flash | 135 | 266.18 | 836.54 | 4.34 | 21,370 | 1,923 | 0.00368 | 0.4964 |
 | test | G1/hybrid_declscope/v5/retrieved_config/baseten:zai-org/GLM-5.3-Flash | 132 | 115.91 | 257.17 | 4.44 | 21,823 | 2,019 | 0.00372 | 0.4912 |
 | test | G1/hybrid_declscope_multi_toml_perm-approve_safe/v5/incident_only/baseten:zai-org/GLM-5.3-Flash | 132 | 77.57 | 167.9 | 4.48 | 20,132 | 1,304 | 0.00293 | 0.3863 |
+| test | G1/hybrid_declscope_recov/v5/retrieved_config/baseten:zai-org/GLM-5.3-Flash | 132 | 93.66 | 255.55 | 4.44 | 21,665 | 2,833 | 0.00413 | 0.5454 |
 | test | G1/hybrid_noanchors/v5/incident_only/baseten:zai-org/GLM-5.3-Flash | 106 | 364.62 | 726.38 | 5.12 | 23,543 | 1,970 | 0.0039 | 0.4136 |
 | test | L0/hybrid_graphoff/v5/incident_only/baseten:zai-org/GLM-5.3-Flash | 132 | 304.92 | 858.13 | 5.1 | 23,080 | 1,318 | 0.00352 | 0.4642 |
 | test | L1/hybrid_graphoff/v5/incident_only/baseten:zai-org/GLM-5.3-Flash | 132 | 140.47 | 554.09 | 4.95 | 22,743 | 2,051 | 0.00387 | 0.5103 |
@@ -156,6 +160,7 @@ See `results/a4_retrieval/v1.1/summary.md` (BM25, embedding, pure graph, hybrid;
 | G1+cfg | 91 | 81 | 8 | 61 | 3 |
 | G1+cfg+declscope | 95 | 85 | 3 | 66 | 5 |
 | G1+perm | 85 | 76 | 15 | 62 | 4 |
+| G1+cfg+declscope+recov | 94 | 86 | 5 | 67 | 3 |
 
 ## T11. Controls and abstention
 
@@ -165,8 +170,9 @@ See `results/a4_retrieval/v1.1/summary.md` (BM25, embedding, pure graph, hybrid;
 | G1+cfg | 11 | 11 | 0.727 | 0.8 | tfa4-141, tfa4-145, tfa4-146 |
 | G1+cfg+declscope | 14 | 12 | 0.833 | 1.0 | tfa4-141, tfa4-142, tfa4-145, tfa4-146 |
 | G1+perm | 17 | 13 | 0.692 | 0.9 | tfa4-141, tfa4-145, tfa4-146 |
+| G1+cfg+declscope+recov | 16 | 13 | 0.692 | 0.9 | tfa4-145, tfa4-146 |
 
-Multi-file faults verified (of 13): {'G1': 1, 'G1+cfg': 2, 'G1+cfg+declscope': 1, 'G1+perm': 3}.
+Multi-file faults verified (of 13): {'G1': 1, 'G1+cfg': 2, 'G1+cfg+declscope': 1, 'G1+perm': 3, 'G1+cfg+declscope+recov': 1}.
 
 ## T12. Permission requests (G1+perm, policy approve_safe; ADR 0005)
 
@@ -183,3 +189,25 @@ Multi-file faults verified (of 13): {'G1': 1, 'G1+cfg': 2, 'G1+cfg+declscope': 1
 | Verified, reject_all (computed from the same records, not re-run) | 46 |
 | Verified, informed reviewer (uses the answer key; upper bound, not a policy) | 62 |
 | Paired vs G1 (approve_safe), McNemar | {'a_only': 20, 'b_only': 9, 'p_exact': 0.0614} |
+
+## T13. FINAL RUN (6 Dec 2026): G1 + retrieved-config grounding + declared scope + attempt recovery
+
+Target 85/106 verified: **NOT REACHED**. Source: `results/a4_ledger/revised/final_run.json` (script `scripts/tfa4_final_report.py`); previous measurements are kept unchanged in T1-T12.
+
+| Measure | Value |
+|---|---|
+| Verified repairs (ordinary) | 67/106 (63.2%); previous best 66/106; change +1 case(s), +0.9 percentage points |
+| Correct diagnoses (ordinary), kept separate | 86/106 |
+| Patches generated / reproducer passed / visible passed / hidden passed | 92 / 73 / 72 / 70 (every verified repair also passed the regression gate) |
+| Abstained on ordinary cases | 5 |
+| Patch limits (60 lines, 2 files, no test edits) | 92/92 patches within limits; largest 5 changed lines, 1 file; 0 touched a test |
+| Paired vs previous best, McNemar (exact) | {'a_only': 7, 'b_only': 6, 'p_exact': 1.0} (not significant) |
+| Paired vs G1, McNemar (exact) | {'a_only': 20, 'b_only': 4, 'p_exact': 0.0015} |
+| Gained / lost vs previous best | 7 (tfa4-029, tfa4-087, tfa4-088, tfa4-092, tfa4-105, tfa4-109, tfa4-112) / 6 (tfa4-011, tfa4-070, tfa4-075, tfa4-090, tfa4-104, tfa4-107) |
+| By fault class (verified/n) | application_code 45/60 (previous 45); configuration 22/46 (previous 21) |
+| By service (verified/n) | shop_api 23/33; worker 17/22; billing 27/51 |
+| Failures among unverified ordinary cases | {'edit_outside_diagnosed_target': 2, 'visible_failed': 17, 'output_truncated': 4, 'test_literal': 3, 'hidden_failed': 5, 'abstained': 8} |
+| Controls and edge cases (separate) | 16/26 correct (previous best 14/26); by category {'control:insufficient_evidence': '9/10', 'control:runtime_dependency': '6/10', 'edge:access_boundary': '0/3', 'edge:missing_evidence': '1/3'}; abstained 13, precision 0.692, recall 0.9; patches on controls: tfa4-145, tfa4-146 |
+| Recovery events | {'rejection_feedback': 20, 'truncation_retry': 10} in 19 ordinary cases; 4 of those verified now, 0 in the previous best run |
+| API usage, this run | 590 requests (4 failed or retried), 2,859,746 input / 373,997 output tokens, $0.5454; case latency p50 88.5 s, p95 251.1 s |
+| Budget | total spent $4.5665 of the $5.00 credit; remaining $0.4335 |

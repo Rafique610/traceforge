@@ -225,6 +225,33 @@ def main():
             f"| Verified, informed reviewer (uses the answer key; upper bound, not a policy) | {v['informed_reviewer_bound_uses_gold']} |",
             f"| Paired vs G1 (approve_safe), McNemar | {perm['paired_vs_G1_approve_safe']} |",
         ]
+    fr = j("results/a4_ledger/revised/final_run.json")
+    if fr:
+        o, d, u = fr["ordinary"], fr["delta_vs_previous_best"], fr["usage"]
+        L += [
+            "",
+            "## T13. FINAL RUN (6 Dec 2026): G1 + retrieved-config grounding + declared scope + attempt recovery",
+            "",
+            f"Target 85/106 verified: **{'REACHED' if fr['target']['reached'] else 'NOT REACHED'}**. Source: `results/a4_ledger/revised/final_run.json` (script `scripts/tfa4_final_report.py`); previous measurements are kept unchanged in T1-T12.",
+            "",
+            "| Measure | Value |",
+            "|---|---|",
+            f"| Verified repairs (ordinary) | {o['verified']}/{o['n']} ({o['verified_rate']:.1%}); previous best {d['previous']}; change {d['absolute']:+d} case(s), {d['percentage_points']:+.1f} percentage points |",
+            f"| Correct diagnoses (ordinary), kept separate | {o['diagnosis_correct']}/{o['n']} |",
+            f"| Patches generated / reproducer passed / visible passed / hidden passed | {o['patch_generated']} / {o['reproducer_passed']} / {o['visible_passed']} / {o['hidden_passed']} (every verified repair also passed the regression gate) |",
+            f"| Abstained on ordinary cases | {o['abstained']} |",
+            f"| Patch limits (60 lines, 2 files, no test edits) | {fr['patch_limits']['within_limits']}/{fr['patch_limits']['patches']} patches within limits; largest {fr['patch_limits']['max_changed_lines']} changed lines, {fr['patch_limits']['max_files']} file; {fr['patch_limits']['touching_tests']} touched a test |",
+            f"| Paired vs previous best, McNemar (exact) | {fr['paired_vs_previous_best']} (not significant) |",
+            f"| Paired vs G1, McNemar (exact) | {fr['paired_vs_G1']} |",
+            f"| Gained / lost vs previous best | {len(fr['gained_vs_previous_best'])} ({', '.join(fr['gained_vs_previous_best'])}) / {len(fr['lost_vs_previous_best'])} ({', '.join(fr['lost_vs_previous_best'])}) |",
+            "| By fault class (verified/n) | " + "; ".join(f"{k} {v['verified']}/{v['n']} (previous {v['previous_best_verified']})" for k, v in fr["by_fault_class"].items()) + " |",
+            "| By service (verified/n) | " + "; ".join(f"{k} {v['verified']}/{v['n']}" for k, v in fr["by_service"].items()) + " |",
+            f"| Failures among unverified ordinary cases | {fr['failures']} |",
+            f"| Controls and edge cases (separate) | {fr['controls']['correct']}/{fr['controls']['n']} correct (previous best {fr['controls']['previous_best_controls_correct']}/26); by category {fr['controls']['by_category']}; abstained {fr['controls']['abstained']}, precision {fr['controls']['abstention_precision']}, recall {fr['controls']['abstention_recall']}; patches on controls: {', '.join(fr['controls']['patch_generated_on_control']) or 'none'} |",
+            f"| Recovery events | {fr['recovery_events']} in {fr['recovery_cases']['ordinary_cases_with_a_recovery_event']} ordinary cases; {fr['recovery_cases']['verified_now']} of those verified now, {fr['recovery_cases']['verified_in_previous_best']} in the previous best run |",
+            f"| API usage, this run | {u['provider_requests']} requests ({u['failed_requests']} failed or retried), {u['input_tokens']:,} input / {u['output_tokens']:,} output tokens, ${u['cost_usd']:.4f}; case latency p50 {u['case_latency_p50_s']} s, p95 {u['case_latency_p95_s']} s |",
+            f"| Budget | total spent ${u['spent_total_usd']:.4f} of the ${u['cap_usd']:.2f} credit; remaining ${u['remaining_usd']:.4f} |",
+        ]
     out = ROOT / "docs/d4/RESULTS_TABLES.md"
     out.write_text("\n".join(L) + "\n", encoding="utf-8")
     print(out)

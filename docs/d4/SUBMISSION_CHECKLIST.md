@@ -8,16 +8,16 @@ Status values: **COMPLETE**, **PARTIAL**, **NOT COMPLETE**, **FUTURE** (happens 
 
 | # | Deliverable | File name | Location | Status | Evidence | Remaining action |
 |---|---|---|---|---|---|---|
-| 1 | Research paper, PDF | `TraceForge_Paper.pdf` | `docs/d4/paper/` | COMPLETE | 7 pages, IEEE-style two-column, black and white | Upload to the portal |
+| 1 | Research paper, PDF | `TraceForge_Paper.pdf` | `docs/d4/paper/` | COMPLETE | 8 pages (regenerated 6 Dec 2026 with the final-run results), IEEE-style two-column, black and white | Upload to the portal |
 | 2 | Research paper, source | `paper.md`, `paper.html`, `style.html` | `docs/d4/paper/` | COMPLETE | Markdown and HTML source that renders the PDF | Upload with the PDF |
-| 3 | Reproducibility package | `reproduce_main_tables.py`, `tfa4_d4_tables.py`, `tfa4_revised_compare.py`, `tfa4_accuracy_audit.py`, `tfa4_permission_analysis.py` | `scripts/` | PARTIAL | Scripts regenerate the tables from committed ledgers and case records | Not yet verified from a clean clone |
+| 3 | Reproducibility package | `reproduce_main_tables.py`, `tfa4_d4_tables.py`, `tfa4_revised_compare.py`, `tfa4_accuracy_audit.py`, `tfa4_permission_analysis.py`, `tfa4_final_report.py` | `scripts/` | PARTIAL | Scripts regenerate the tables from committed ledgers and case records | Not yet verified from a clean clone |
 | 4 | README | `README.md` | repo root | COMPLETE | Purpose, setup, Docker, tests, deployment link, status | — |
 | 5 | Architecture document | `ARCHITECTURE.md` | `docs/` | COMPLETE | Diagram, components, data model (line 82), AI vs deterministic | — |
 | 6 | AI card | `AI_CARD.md` | `docs/d4/` | COMPLETE | Models and versions, data, results, limits, safeguards | — |
 | 7 | GitHub repository link with instructor access | https://github.com/Rafique610/traceforge | — | PARTIAL | Repository exists | Confirm the instructor has access (owner: Rafique610) |
 | 8 | Deployed product link | https://traceforge-sable.vercel.app | `docs/d4/DEPLOYMENT.md` | COMPLETE | Read-only showcase of recorded runs | The live workflow (model and sandbox) runs locally only |
 | 9 | Evaluation datasets | TF-A4 v1.1 | `datasets/tf-a4/v1.1/`, `datasets/cases/` | COMPLETE | 132 test and 20 dev cases, frozen manifest | — |
-| 10 | Evaluation results | ledgers and per-case records | `results/a4_ledger/`, `results/a4_retrieval/v1.1/`, `results/d4/`, `results/final/tfa4/` | COMPLETE | `docs/d4/RESULTS_TABLES.md`, `docs/d4/EVALUATION_REPORT.md` | — |
+| 10 | Evaluation results | ledgers and per-case records | `results/a4_ledger/`, `results/a4_retrieval/v1.1/`, `results/d4/`, `results/final/tfa4/` | COMPLETE | `docs/d4/RESULTS_TABLES.md` (T13 = final run), `docs/d4/EVALUATION_REPORT.md` §2.3; final run 67/106 verified (63.2%), target 85/106 not reached | — |
 | 11 | Investor pitch with updated Lean Canvas | `TraceForge_Pitch.pdf` | `docs/d4/pitch/` | COMPLETE | 10 slides plus the Lean Canvas appendix | Rehearse to about 5 minutes |
 | 12 | AI tool declaration | `AI_TOOL_DECLARATION.md` | `docs/d4/` | COMPLETE | Tools and purposes | — |
 

@@ -97,7 +97,7 @@ Related opt-in features (all outside the RC1 file set, off by default): TOML con
 
 ## Attempt recovery, layered hierarchy and reinvestigation (CURRENT, 6 Dec 2026; ADR 0006)
 
-- **Attempt recovery** (`TRACEFORGE_ATTEMPT_RECOVERY=on`, opt-in, outside the RC1 set): one retry after a truncated patch reply, and the deterministic rejection reason is fed to the next attempt. Unit-tested; its accuracy effect is not yet measured.
+- **Attempt recovery** (`TRACEFORGE_ATTEMPT_RECOVERY=on`, opt-in, outside the RC1 set): one retry after a truncated patch reply, and the deterministic rejection reason is fed to the next attempt. Unit-tested and measured once on the frozen split: 67/106 verified against 66/106 without it (+1 case, p = 1.0, not significant; the 85/106 target was not reached); see `docs/d4/EVALUATION_REPORT.md` §2.3.
 - **Layered hierarchy** (`#/hierarchy`): Repository, Service, Package, File, Class, Function, Variable / configuration key, built from the real code graph (`codeintel/hierarchy.py`, snapshot `/insights/hierarchy`). One data set behind a 3D canvas view and an SVG 2D layer view; with `?incident=<id>` a saved investigation is drawn on top.
 - **Reinvestigation** (`executions.py`): a new incident per execution, in its own disposable working copy that can be browsed and deleted; the origin, dataset and frozen results are never modified. Only the confirmed Reinvestigate action calls the model.
 

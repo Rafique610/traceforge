@@ -162,6 +162,27 @@
    "tokens_in": 2657382,
    "tokens_out": 172112,
    "requests": 591
+  },
+  "G1+cfg+declscope+recov": {
+   "cases": 132,
+   "interrupted": 0,
+   "verified_repair_ordinary": "67/106",
+   "diagnosis_correct_ordinary": "86/106",
+   "retrieval_R@10_ordinary": "79/106",
+   "retrieval_MRR_ordinary": 0.336,
+   "abstained_ordinary": 5,
+   "scope_or_safety_rejections": 5,
+   "evidence_grounded": "115/124",
+   "controls_and_edge_correct": "16/26",
+   "by_category_correct": {
+    "control:insufficient_evidence": "9/10",
+    "control:runtime_dependency": "6/10",
+    "edge:access_boundary": "0/3",
+    "edge:missing_evidence": "1/3"
+   },
+   "tokens_in": 2859746,
+   "tokens_out": 373997,
+   "requests": 586
   }
  },
  "paired_verified_repair": {
@@ -244,6 +265,22 @@
    "a_only": 8,
    "b_only": 12,
    "p_exact": 0.5034
+  },
+  "G1+cfg+declscope+recov vs G1+cfg+declscope: FINAL RUN: attempt recovery vs previous best": {
+   "n": 106,
+   "a_rate": 0.632,
+   "b_rate": 0.623,
+   "a_only": 7,
+   "b_only": 6,
+   "p_exact": 1.0
+  },
+  "G1+cfg+declscope+recov vs G1: FINAL RUN: best configuration + attempt recovery vs original": {
+   "n": 106,
+   "a_rate": 0.632,
+   "b_rate": 0.481,
+   "a_only": 20,
+   "b_only": 4,
+   "p_exact": 0.0015
   }
  },
  "interaction_(G1-G0)-(L1-L0)": {
