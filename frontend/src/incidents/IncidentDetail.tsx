@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { GuidancePanel } from '../review/GuidancePanel'
+import { PermissionPanel } from '../review/PermissionPanel'
 import { ReviewPanel } from '../review/ReviewPanel'
 import { ApiError, BASE, SHOWCASE_NOTICE, apiGet, apiPost, errorMessage, isShowcase } from '../shared/api'
 import { DiffView } from '../shared/DiffView'
@@ -290,6 +291,7 @@ export function IncidentDetail({ id }: { id: string }) {
         <IncidentColumn v={v} polling={polling} />
         {/* ---------------- CENTRE: stages, patch, validation, controls ---------------- */}
         <div className="ws-centre">
+          <PermissionPanel incidentId={id} events={events} onChanged={load} />
           <Section
             id="sec-patch"
             title="Proposed patch"

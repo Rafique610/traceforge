@@ -13,6 +13,7 @@ from traceforge.incidents.router import router as incidents_router
 from traceforge.insights.router import router as insights_router
 from traceforge.investigation import lab_cases_router
 from traceforge.investigation import router as investigation_router
+from traceforge.permission_api import router as permissions_router
 from traceforge.ratings.router import router as ratings_router
 from traceforge.reports.router import router as reports_router
 from traceforge.reviews.router import register_handlers as register_review_handlers
@@ -43,5 +44,6 @@ app.include_router(evaluation_router)
 app.include_router(ratings_router)
 app.include_router(evaluation_report_router)
 app.include_router(insights_router)
+app.include_router(permissions_router)
 register_incident_handlers(app)
 register_review_handlers(app)

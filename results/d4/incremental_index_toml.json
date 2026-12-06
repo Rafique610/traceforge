@@ -1,0 +1,248 @@
+{
+ "embedding_model": "unclemusclez/jina-embeddings-v2-base-code",
+ "repo": "lab/ (copy)",
+ "steps": [
+  {
+   "step": "cold",
+   "graph": {
+    "python_files": 78,
+    "reparsed": 78,
+    "from_cache": 0,
+    "syntax_errors": 0,
+    "toml_files": 1,
+    "parse_seconds": 0.31,
+    "assemble_seconds": 0.077,
+    "total_seconds": 0.386
+   },
+   "graph_build_s": 0.387,
+   "chunks": 479,
+   "index_sync": {
+    "commit": "measure-cold",
+    "new": 479,
+    "modified": 0,
+    "deleted": 0,
+    "moved": 0,
+    "unchanged": 0,
+    "embed_calls": 15,
+    "texts_embedded": 473,
+    "reused": 0,
+    "edge_only_updates": 0,
+    "seconds": 25.690419999998994
+   },
+   "index_sync_s": 25.691,
+   "verify_problems": 0
+  },
+  {
+   "step": "warm (no change)",
+   "graph": {
+    "python_files": 78,
+    "reparsed": 0,
+    "from_cache": 78,
+    "syntax_errors": 0,
+    "toml_files": 1,
+    "parse_seconds": 0.065,
+    "assemble_seconds": 0.055,
+    "total_seconds": 0.121
+   },
+   "graph_build_s": 0.121,
+   "chunks": 479,
+   "index_sync": {
+    "commit": "measure-warm (no change)",
+    "new": 0,
+    "modified": 0,
+    "deleted": 0,
+    "moved": 0,
+    "unchanged": 479,
+    "embed_calls": 0,
+    "texts_embedded": 0,
+    "reused": 479,
+    "edge_only_updates": 0,
+    "seconds": 0.030138300004182383
+   },
+   "index_sync_s": 0.03,
+   "verify_problems": 0
+  },
+  {
+   "step": "edit one function body (lab/shop_api/app/coupons.py)",
+   "graph": {
+    "python_files": 78,
+    "reparsed": 1,
+    "from_cache": 77,
+    "syntax_errors": 0,
+    "toml_files": 1,
+    "parse_seconds": 0.071,
+    "assemble_seconds": 0.05,
+    "total_seconds": 0.121
+   },
+   "graph_build_s": 0.122,
+   "chunks": 479,
+   "index_sync": {
+    "commit": "measure-edit one function body (lab/shop_api/app/coupons.py)",
+    "new": 0,
+    "modified": 1,
+    "deleted": 0,
+    "moved": 0,
+    "unchanged": 478,
+    "embed_calls": 1,
+    "texts_embedded": 1,
+    "reused": 478,
+    "edge_only_updates": 0,
+    "seconds": 0.11999930000456516
+   },
+   "index_sync_s": 0.12,
+   "verify_problems": 0
+  },
+  {
+   "step": "rename one function (lab/shop_api/app/coupons.py)",
+   "graph": {
+    "python_files": 78,
+    "reparsed": 1,
+    "from_cache": 77,
+    "syntax_errors": 0,
+    "toml_files": 1,
+    "parse_seconds": 0.074,
+    "assemble_seconds": 0.052,
+    "total_seconds": 0.126
+   },
+   "graph_build_s": 0.126,
+   "chunks": 479,
+   "index_sync": {
+    "commit": "measure-rename one function (lab/shop_api/app/coupons.py)",
+    "new": 1,
+    "modified": 0,
+    "deleted": 1,
+    "moved": 0,
+    "unchanged": 478,
+    "embed_calls": 1,
+    "texts_embedded": 1,
+    "reused": 478,
+    "edge_only_updates": 3,
+    "seconds": 0.1312201000037021
+   },
+   "index_sync_s": 0.131,
+   "verify_problems": 0
+  },
+  {
+   "step": "delete one file (lab/billing/money.py)",
+   "graph": {
+    "python_files": 77,
+    "reparsed": 0,
+    "from_cache": 77,
+    "syntax_errors": 0,
+    "toml_files": 1,
+    "parse_seconds": 0.063,
+    "assemble_seconds": 0.075,
+    "total_seconds": 0.138
+   },
+   "graph_build_s": 0.139,
+   "chunks": 477,
+   "index_sync": {
+    "commit": "measure-delete one file (lab/billing/money.py)",
+    "new": 0,
+    "modified": 0,
+    "deleted": 2,
+    "moved": 0,
+    "unchanged": 477,
+    "embed_calls": 0,
+    "texts_embedded": 0,
+    "reused": 477,
+    "edge_only_updates": 5,
+    "seconds": 0.02951230000326177
+   },
+   "index_sync_s": 0.03,
+   "verify_problems": 0
+  },
+  {
+   "step": "edit one TOML value (lab/billing/defaults.toml)",
+   "graph": {
+    "python_files": 77,
+    "reparsed": 0,
+    "from_cache": 77,
+    "syntax_errors": 0,
+    "toml_files": 1,
+    "parse_seconds": 0.068,
+    "assemble_seconds": 0.051,
+    "total_seconds": 0.119
+   },
+   "graph_build_s": 0.119,
+   "chunks": 477,
+   "index_sync": {
+    "commit": "measure-edit one TOML value (lab/billing/defaults.toml)",
+    "new": 0,
+    "modified": 1,
+    "deleted": 0,
+    "moved": 0,
+    "unchanged": 476,
+    "embed_calls": 1,
+    "texts_embedded": 1,
+    "reused": 476,
+    "edge_only_updates": 0,
+    "seconds": 0.1429991999975755
+   },
+   "index_sync_s": 0.143,
+   "verify_problems": 0
+  },
+  {
+   "step": "rename the TOML file (-> base.toml)",
+   "graph": {
+    "python_files": 77,
+    "reparsed": 0,
+    "from_cache": 77,
+    "syntax_errors": 0,
+    "toml_files": 1,
+    "parse_seconds": 0.066,
+    "assemble_seconds": 0.054,
+    "total_seconds": 0.12
+   },
+   "graph_build_s": 0.121,
+   "chunks": 477,
+   "index_sync": {
+    "commit": "measure-rename the TOML file (-> base.toml)",
+    "new": 1,
+    "modified": 7,
+    "deleted": 1,
+    "moved": 0,
+    "unchanged": 469,
+    "embed_calls": 1,
+    "texts_embedded": 8,
+    "reused": 469,
+    "edge_only_updates": 0,
+    "seconds": 0.8435699000037857
+   },
+   "index_sync_s": 0.844,
+   "verify_problems": 0
+  },
+  {
+   "step": "delete the TOML file",
+   "graph": {
+    "python_files": 77,
+    "reparsed": 0,
+    "from_cache": 77,
+    "syntax_errors": 0,
+    "toml_files": 0,
+    "parse_seconds": 0.062,
+    "assemble_seconds": 0.049,
+    "total_seconds": 0.111
+   },
+   "graph_build_s": 0.112,
+   "chunks": 476,
+   "index_sync": {
+    "commit": "measure-delete the TOML file",
+    "new": 0,
+    "modified": 7,
+    "deleted": 1,
+    "moved": 0,
+    "unchanged": 469,
+    "embed_calls": 1,
+    "texts_embedded": 7,
+    "reused": 469,
+    "edge_only_updates": 0,
+    "seconds": 0.6213883000018541
+   },
+   "index_sync_s": 0.622,
+   "verify_problems": 0
+  }
+ ],
+ "note": "Measured once on this machine; timings vary. The live product path (retrieval/sources.py) passes cache_dir=None; with TRACEFORGE_GRAPH_CACHE=<dir> set, codeintel.build_graph then uses that facts cache (opt-in, off by default). The embedding index is incremental in the live path.",
+ "toml_graph": true
+}

@@ -239,9 +239,17 @@ class InvestigationFactory:
         from traceforge.repair import config_scope
 
         config_scope.apply()  # opt-in TRACEFORGE_CONFIG_SCOPE=declared; default frozen rule
+        from traceforge.agent import multi_target
+
+        multi_target.apply()  # opt-in TRACEFORGE_MULTI_TARGET=on; default single target
+        from traceforge.agent import permissions
+
+        permissions.apply()  # opt-in TRACEFORGE_PERMISSIONS=ui: engineer approves in the UI
         # opt-in TRACEFORGE_CFG_GROUNDING=retrieved; default unchanged
-        src = config_grounding.apply(
-            select_retrieval(real_sources(manifest, settings.evidence_dir, repo), repo)
+        src = permissions.wrap_sources(
+            config_grounding.apply(
+                select_retrieval(real_sources(manifest, settings.evidence_dir, repo), repo)
+            )
         )
         guard = HiddenLeakGuard(
             datasets / "hidden_tests",
@@ -310,6 +318,19 @@ def _fail(sf: sessionmaker, incident_id: uuid.UUID, exc: Exception) -> None:
         log.exception("could not record investigation failure")
 
 
+def _begin_permissions(sf: sessionmaker, incident_id: uuid.UUID) -> None:
+    """With TRACEFORGE_PERMISSIONS=ui, requests go to the engineer through the audit trail and
+    the UI (permission_api.DbBroker); otherwise nothing changes (strict rules, no requests)."""
+    from traceforge.agent import permissions
+
+    if permissions.mode() == "ui":
+        from traceforge.permission_api import DbBroker
+
+        permissions.begin(DbBroker(sf, incident_id))
+    elif (pb := permissions.policy_broker()) is not None:
+        permissions.begin(pb)
+
+
 def investigate(
     sf: sessionmaker, factory: InvestigationFactory, settings: Settings, incident_id: uuid.UUID
 ) -> None:
@@ -331,6 +352,7 @@ def investigate(
                 )
             plan.sources.context = _EngineerGuidanceContext(plan.sources.context, db, incident_id)
             runlog, artifacts = RunLog(_reporting(plan.run_tests, sf, incident_id)), {}
+            _begin_permissions(sf, incident_id)
             rec = run_case_with_repair(
                 inc, plan.condition, plan.sources, repo_path=plan.repo_path,
                 base_sha=plan.base_sha, run_tests=runlog, allowlist=plan.allowlist,
@@ -355,6 +377,9 @@ def investigate(
         log.exception("investigation of %s failed", incident_id)
         _fail(sf, incident_id, exc)
     finally:
+        from traceforge.agent import permissions
+
+        permissions.end()
         if plan is not None and plan.cleanup:
             try:
                 plan.cleanup()

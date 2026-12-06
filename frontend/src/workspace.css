@@ -185,3 +185,26 @@ body { background: var(--bg); font-size: 14px; }
 .ws-centre > *, .ws-left > *, .ws-right > *, .ws-more-col > * { min-width: 0; }
 .ws3 > * { min-width: 0; }
 .patch-card .diff { max-width: 100%; }
+
+/* ---- permission requests (review/PermissionPanel.tsx) ---- */
+.perm-card { border-color: var(--border); }
+.perm-card.perm-open { border-color: color-mix(in srgb, var(--warn) 55%, var(--border)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--warn) 14%, transparent); }
+.perm-card header h2 { display: flex; align-items: center; gap: 8px; }
+.perm-intro { margin: 0; padding: 0 16px 8px; font-size: 13px; }
+.perm-req { margin: 0 16px 16px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); display: grid; gap: 10px; min-width: 0; }
+.perm-req.perm-pending { border-color: color-mix(in srgb, var(--warn) 45%, var(--border)); }
+.perm-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.perm-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.perm-targets { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.perm-req h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-2); margin: 6px 0 4px; }
+.perm-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.perm-grid > * { min-width: 0; }
+.perm-ev, .perm-list { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13px; }
+.perm-ev li { overflow-wrap: anywhere; }
+.perm-change { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); font-size: 13px; }
+.perm-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 16px; align-items: end; border-top: 1px solid var(--border); padding-top: 12px; }
+.perm-buttons { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; }
+.perm-outcome { margin: 0; border-top: 1px solid var(--border); padding-top: 10px; }
+@media (max-width: 760px) { .perm-grid, .perm-actions { grid-template-columns: minmax(0, 1fr); } }
+.notif-btn { position: relative; }
+.notif-dot { position: absolute; top: 2px; right: 2px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; background: var(--warn); color: #fff; font-size: 10px; font-weight: 700; line-height: 16px; text-align: center; }

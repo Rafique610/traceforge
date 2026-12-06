@@ -1,0 +1,341 @@
+{
+ "case_id": "tfa4-097",
+ "source_tag": "recorded TF-A4 run tfa4-097",
+ "why": "verified TOML fix after permission requests (approve-safe policy, no human)",
+ "run": {
+  "provider": "baseten",
+  "model": "zai-org/GLM-5.3-Flash",
+  "condition": "G1",
+  "pipeline_version": "v5",
+  "retrieval": "hybrid",
+  "evidence_grounding": "incident_only",
+  "started_at": "2026-12-06T11:28:06.491783+00:00",
+  "finished_at": "2026-12-06T11:30:31.510719+00:00",
+  "tokens_in": 36214,
+  "tokens_out": 1572,
+  "latency_ms": 142983,
+  "failure_category": "none",
+  "patch_sha256": "f60ec863eb5eb308fe161c207a21f31184fd836663e554aef3c814e46188e872",
+  "code_fingerprint": "ee3d8d873a6e939451650d031a919799138e621859f79bdd91994af3f6456b51",
+  "run_dir": "results/final/tfa4/test/G1-hybrid_declscope_multi_toml_perm-approve_safe-v5-incident_only-baseten-zai-org_GLM-5.3-Flash/test-tfa4-097-r0-1796556473/cases/tfa4-097.r0"
+ },
+ "evidence": {
+  "incident_id": "inc-tfa4-097",
+  "base_sha": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+  "compose_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "items": [
+   {
+    "id": "EV-0001",
+    "kind": "issue",
+    "service": "billing",
+    "content": "Team invoices charge a monthly fee of 4.90; the price list says 49.00.",
+    "sha256": "c9a8834dd684622c5fe0cf3e89645b87dbe6662334b034fcab4332a54fa93034",
+    "path": null,
+    "line": null,
+    "ts": null,
+    "scope": null,
+    "basis": null,
+    "origin": null
+   },
+   {
+    "id": "EV-0002",
+    "kind": "issue",
+    "service": "billing",
+    "content": "SYMPTOM summary of the base commit's visible test runs: reproducer: 1 failed, 0 passed; visible: 0 failed, 32 passed",
+    "sha256": "49f4a9c3a71836e4b44ce84614cb2c63a704ad6833c2bf31b57372c593a7533b",
+    "path": null,
+    "line": null,
+    "ts": null,
+    "scope": "runtime",
+    "basis": "observed",
+    "origin": "visible test run on the base commit (sandbox)"
+   },
+   {
+    "id": "EV-0003",
+    "kind": "issue",
+    "service": "billing",
+    "content": "SYMPTOM failing test in the visible reproducer: test_symptom.py::test_an_idle_team_month_owes_the_listed_fee\nrequest made by the test: POST /accounts; POST /accounts/1/invoices\ncheck: assert desk.invoice(desk.account(\"team\"))[\"subtotal\"] == \"49.00\"\ncompared: left='4.90' right='49.00' (left = produced by the code under test, right = required by the test)\ndetail: - 49.00\ndetail: + 4.90",
+    "sha256": "1557417a955c79e74379f81fd76a02bcd4602219b33f818dbdcb8a0bd3095637",
+    "path": "/reproducer/test_symptom.py",
+    "line": 4,
+    "ts": null,
+    "scope": "runtime",
+    "basis": "observed",
+    "origin": "visible test run on the base commit (sandbox)"
+   }
+  ]
+ },
+ "permissions": {
+  "mode": "policy:approve_safe",
+  "log": [
+   {
+    "request": {
+     "kind": "config_key",
+     "action": "write",
+     "service": "billing",
+     "files": [
+      "lab/billing/settings.py",
+      "lab/billing/defaults.toml"
+     ],
+     "config_key": "billing.BILLING_PLANS",
+     "reason": "build_draft computes subtotal via priced_lines, whose base-fee line is to_cents(plan.base_fee); money.py (to_cents/add_up) only rounds and sums, so the code cannot turn 49.00 into 4.90. The running service therefore loaded plans.team.base_fee = 4.90 from configuration (defaults.toml [plans.team], env-overridable via BILLING_PLANS), while the price list says 49.00.",
+     "evidence": [
+      {
+       "id": "EV-0002",
+       "kind": "issue",
+       "excerpt": "SYMPTOM summary of the base commit's visible test runs: reproducer: 1 failed, 0 passed; visible: 0 failed, 32 passed"
+      },
+      {
+       "id": "EV-0003",
+       "kind": "issue",
+       "excerpt": "SYMPTOM failing test in the visible reproducer: test_symptom.py::test_an_idle_team_month_owes_the_listed_fee\nrequest made by the test: POST /accounts; POST /accounts/1/invoices\ncheck: assert desk.invoice(desk.account(\"team\"))[\"subtotal\"] == \"49.00\"\ncompared: left='4.90' right='49.00' (left = produce"
+      },
+      {
+       "id": "EV-0001",
+       "kind": "issue",
+       "excerpt": "Team invoices charge a monthly fee of 4.90; the price list says 49.00."
+      }
+     ],
+     "intended_change": "Edit the value or declaration of billing.BILLING_PLANS in lab/billing/settings.py, lab/billing/defaults.toml; no other file.",
+     "dependencies": [
+      "settings_field plans",
+      "function build_draft",
+      "function open_account",
+      "test test_another_file_can_be_chosen",
+      "test test_the_shipped_file_supplies_rates_and_plans"
+     ],
+     "safety": [
+      "The key is not named in the incident; it was found by retrieval in lab/billing/settings.py.",
+      "Approval covers this key's declaring files only; the patch is still limited to 2 files and 60 changed lines and must pass the reproducer, the verification tests.",
+      "Code that reads this setting: settings_field plans, function build_draft, function open_account, test test_another_file_can_be_chosen, test test_the_shipped_file_supplies_rates_and_plans"
+     ],
+     "binding": {
+      "config_key": "billing.BILLING_PLANS",
+      "files": {
+       "lab/billing/settings.py": "995fbfa6315470f053d9d9f03200379b204798201ff188956ea2c1772d980cfa",
+       "lab/billing/defaults.toml": "9e15dc6de465d274301584dac838fcfbfb70d73316ccb05a8a3d4d73aa59ef62"
+      }
+     },
+     "id": "94df2727-288a-44d7-a323-9f3fa714da67"
+    },
+    "request_sha256": "70c63dd9f4a4d9e54d7b05670fd6b806e0ecc173e77d9708cc6466d068f10afb",
+    "decision": {
+     "approved": true,
+     "by": "policy:approve_safe",
+     "note": ""
+    }
+   }
+  ],
+  "denied": false
+ },
+ "symptom": {
+  "status": "ok",
+  "counts": {
+   "reproducer": {
+    "passed": 0,
+    "failed": 1
+   },
+   "visible": {
+    "passed": 32,
+    "failed": 0
+   }
+  }
+ },
+ "context": {
+  "n_retrieved": 21,
+  "hits": [
+   {
+    "id": "sym:lab/billing/tests/test_invoices.py::_bill",
+    "path": "lab/billing/tests/test_invoices.py",
+    "lines": [
+     6,
+     7
+    ],
+    "score": 0.8607,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.658",
+     "hybrid:semantic_graph=0.995 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/billing/plans.py::Plan",
+    "path": "lab/billing/plans.py",
+    "lines": [
+     28,
+     30
+    ],
+    "score": 0.8498,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.579",
+     "hybrid:semantic_graph=1.380 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/billing/invoicing/credits.py::give_back",
+    "path": "lab/billing/invoicing/credits.py",
+    "lines": [
+     15,
+     16
+    ],
+    "score": 0.6342,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.587",
+     "hybrid:evidence_graph=0.492 hops=3",
+     "hybrid:semantic_graph=0.587 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/billing/invoicing/lines.py::priced_lines",
+    "path": "lab/billing/invoicing/lines.py",
+    "lines": [
+     11,
+     19
+    ],
+    "score": 0.6238,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.559",
+     "hybrid:evidence_graph=0.848 hops=2",
+     "hybrid:semantic_graph=0.589 hops=1"
+    ]
+   },
+   {
+    "id": "sym:lab/billing/tests/test_amounts.py::_amount",
+    "path": "lab/billing/tests/test_amounts.py",
+    "lines": [
+     13,
+     15
+    ],
+    "score": 0.5591,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.551",
+     "hybrid:evidence_graph=0.492 hops=3",
+     "hybrid:semantic_graph=0.571 hops=1"
+    ]
+   },
+   {
+    "id": "sym:lab/shop_api/app/shipping.py::shipping_fee",
+    "path": "lab/shop_api/app/shipping.py",
+    "lines": [
+     8,
+     10
+    ],
+    "score": 0.508,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.613",
+     "hybrid:evidence_graph=0.182 hops=2",
+     "hybrid:semantic_graph=0.750 hops=0"
+    ]
+   },
+   {
+    "id": "cfg:billing.BILLING_PLANS",
+    "path": "lab/billing/settings.py",
+    "lines": [
+     33,
+     33
+    ],
+    "score": 0.5,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.000",
+     "hybrid:evidence_graph=4.279 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/shop_api/app/pricing.py::line_total",
+    "path": "lab/shop_api/app/pricing.py",
+    "lines": [
+     14,
+     15
+    ],
+    "score": 0.4543,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.591",
+     "hybrid:evidence_graph=0.140 hops=3",
+     "hybrid:semantic_graph=0.733 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/billing/invoicing/assemble.py::build_draft",
+    "path": "lab/billing/invoicing/assemble.py",
+    "lines": [
+     24,
+     53
+    ],
+    "score": 0.4509,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.499",
+     "hybrid:evidence_graph=1.415 hops=1",
+     "hybrid:semantic_graph=0.247 hops=2"
+    ]
+   },
+   {
+    "id": "sym:lab/billing/plans.py::Plan.base_fee",
+    "path": "lab/billing/plans.py",
+    "lines": [
+     29,
+     29
+    ],
+    "score": 0.4363,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.625"
+    ]
+   }
+  ]
+ },
+ "diagnosis": {
+  "cause_class": "configuration",
+  "config_key": "billing.BILLING_PLANS",
+  "path": null,
+  "qualname": null,
+  "supporting_evidence_ids": [
+   "EV-0002",
+   "EV-0003",
+   "EV-0001"
+  ],
+  "contradicting_evidence_ids": [],
+  "rationale": "build_draft computes subtotal via priced_lines, whose base-fee line is to_cents(plan.base_fee); money.py (to_cents/add_up) only rounds and sums, so the code cannot turn 49.00 into 4.90. The running service therefore loaded plans.team.base_fee = 4.90 from configuration (defaults.toml [plans.team], env-overridable via BILLING_PLANS), while the price list says 49.00.",
+  "observed_symptom": "Team invoice subtotal is 4.90 instead of the listed 49.00 monthly fee (reproducer test fails).",
+  "reconciliation": "The visible configuration tests pass because they only assert that the three plan names exist, not the team fee amount, so they do not contradict the wrong base_fee value.",
+  "confidence": "medium",
+  "sufficient_evidence": true,
+  "secondary_targets": []
+ },
+ "patch_diff": "diff --git a/lab/billing/defaults.toml b/lab/billing/defaults.toml\n--- a/lab/billing/defaults.toml\n+++ b/lab/billing/defaults.toml\n@@ -17,7 +17,7 @@\n ]\n \n [plans.team]\n-base_fee = \"4.90\"\n+base_fee = \"49.00\"\n charges = [\n   { meter = \"seats\", scheme = \"flat\", tiers = [{ unit = \"12.00\" }] },\n   { meter = \"storage_gb\", scheme = \"volume\", tiers = [\n",
+ "repair": {
+  "outcome": "TEST_VERIFIED_IN_LAB",
+  "reason": null,
+  "signature_changed": false,
+  "attempts": [
+   {
+    "n": 1,
+    "reasons": [
+     "no_match"
+    ],
+    "visible_passed": null,
+    "has_diff": false,
+    "counts": null
+   },
+   {
+    "n": 2,
+    "reasons": [],
+    "visible_passed": true,
+    "has_diff": true,
+    "counts": {
+     "repro_passed": 1,
+     "repro_failed": 0,
+     "visible_passed": 32,
+     "visible_failed": 0
+    }
+   }
+  ]
+ }
+}

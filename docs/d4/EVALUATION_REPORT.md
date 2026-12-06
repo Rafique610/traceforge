@@ -19,7 +19,7 @@ Re-runs: runs interrupted before any model request by infrastructure (a power fa
 embedding-service timeouts while four streams ran in parallel, all $0) were re-run unchanged. No case was
 re-run because of its outcome.
 
-Budget: Baseten spend **$3.0605 of the $4.50 cap** (`results/d4/cost_latency.json`); no paid fallback.
+Budget: Baseten spend **$4.0211 of the $4.50 cap** (`results/d4/cost_latency.json`); no paid fallback.
 
 ---
 
@@ -88,8 +88,12 @@ Pure graph needs a lexical anchor from test output; with only incident + logs (B
 | G0 (graph ON, feedback OFF) | 56/106 (0.528) | 61/106 (0.575) | 79/106 (0.745) | 0.336 | 21 | 19/26 | 639 |
 | L1 (graph OFF, feedback ON) | 55/106 (0.519) | 61/106 (0.575) | 66/106 (0.623) | 0.280 | 19 | 20/26 | 654 |
 | L0 (graph OFF, feedback OFF) | 53/106 (0.500) | 62/106 (0.585) | 66/106 (0.623) | 0.280 | 23 | 17/26 | 673 |
-| G1+cfg (`retrieved_config` grounding) | 59/106 (0.557) | 82/106 (0.774) | 79/106 (0.745) | 0.345 | 8 | 11/26 | 576 |
+| G1+cfg (`retrieved_config` grounding; 3 sandbox errors re-run) | 61/106 (0.575) | 81/106 (0.764) | 79/106 (0.745) | 0.336 | 8 | 11/26 | 580 |
+| G1+cfg+declscope (+ declared config scope) | 66/106 (0.623) | 85/106 (0.802) | 79/106 (0.745) | 0.336 | 3 | 14/26 | 586 |
+| **G1+perm** (permission requests, approve-safe policy, declared scope, multi-target, TOML) | 62/106 (0.585) | 76/106 (0.717) | 85/106 (0.802) | 0.350 | 15 | 17/26 | 591 |
 | G1 − semantic anchors | 50/106 (0.472) | 59/106 (0.557) | 82/106 (0.774) | 0.328 | 24 | not run (ordinary only) | 543 |
+
+**Permission requests and declared scope (6 Dec 2026).** `retrieved_config` grounding with sandbox errors re-run: 61/106 verified (p = 0.053 vs G1), controls 11/26. Adding the declared config scope: 66/106 (p = 0.0015 vs G1; 18 gained, 3 lost; p = 0.30 vs G1+cfg), controls 14/26; only tfa4-097 and -104 were directly rescued by the rule, the rest is model variance. Permission requests (ADR 0005), decided by a declared approve-safe policy with no human: 62/106 verified (+11 over G1, +10.4 points, +21.6% relative, 20 gained / 9 lost, p = 0.061, **not significant**), controls 17/26, multi-file 3/13 (G1 1/13), TOML-only 4/18 (G1 2/18). 33 requests in 31 cases, 17 attempts blocked (key not retrieved), 16 of 27 ordinary requests verified, 4 requests on control cases. The permission condition does not beat automatic grounding on verified repairs (62 vs 66); it keeps the engineer in control. It bundles four changes and attributes the gain to none. See [`REPAIR_ACCURACY_ANALYSIS.md`](REPAIR_ACCURACY_ANALYSIS.md) §5 and tables T10–T12.
 
 **Replicates (T3).** G1, three runs × 20 stratified cases: verified 14, 16, 15 → **0.750 ± 0.050 (SD)**.
 Agreement across the three runs: retrieved top 10 identical 20/20, final status 16/20, diagnosis class 16/20,
@@ -271,7 +275,7 @@ All 4,151 Baseten requests of the A4 evaluation (`results/d4/cost_latency.json`,
 | Fallback provider used | 0 (none exists; Baseten only) |
 | Tokens in / cached in / out | 19,014,866 / 4,378,368 / 1,460,755 |
 | Mean cost per request | $0.000737 (list price) |
-| Total | $3.0605 of the $4.50 cap |
+| Total | $4.0211 of the $4.50 cap |
 
 Per case (T8, test split):
 

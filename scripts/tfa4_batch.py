@@ -38,14 +38,24 @@ import tfa4_a4_ledger as L  # noqa: E402
 
 PROVIDERS = {  # the only provider-specific knowledge in the driver
     "axforge": {"model": "glm-5.3-flash", "max_workers": 4, "account_flag": "--axforge-key"},
-    "beatapi": {"model": "glm-5.3-flash-free", "max_workers": 1, "account_flag": "--beatapi-account"},
-    "baseten": {"model": "zai-org/GLM-5.3-Flash", "max_workers": 8, "account_flag": None},  # USD cap: agent/baseten.py
+    "beatapi": {
+        "model": "glm-5.3-flash-free",
+        "max_workers": 1,
+        "account_flag": "--beatapi-account",
+    },
+    "baseten": {
+        "model": "zai-org/GLM-5.3-Flash",
+        "max_workers": 8,
+        "account_flag": None,
+    },  # USD cap: agent/baseten.py
     "openrouter": {"model": None, "max_workers": 1, "account_flag": None},  # model must end ':free'
 }
-SPLIT = {"pilot": ("dev", "tf-a4-dev.json", "runs/evidence_tfa4dev"),
-         "test": ("test", "tf-a4-v1.1.json", "runs/evidence_tfa4test"),
-         "replicate": ("test", "tf-a4-v1.1.json", "runs/evidence_tfa4test"),
-         "robustness": ("test", "tf-a4-v1.1.json", "runs/evidence_tfa4robust")}
+SPLIT = {
+    "pilot": ("dev", "tf-a4-dev.json", "runs/evidence_tfa4dev"),
+    "test": ("test", "tf-a4-v1.1.json", "runs/evidence_tfa4test"),
+    "replicate": ("test", "tf-a4-v1.1.json", "runs/evidence_tfa4test"),
+    "robustness": ("test", "tf-a4-v1.1.json", "runs/evidence_tfa4robust"),
+}
 
 
 def plan(workload: str) -> list[tuple[str, int]]:
@@ -81,37 +91,97 @@ def main() -> None:
     ap.add_argument("--grounding", choices=["incident_only", "retrieved"], default="incident_only")
     ap.add_argument("--retrieval", choices=["hybrid", "legacy"], default="hybrid")
     ap.add_argument("--condition", default="G1")
-    ap.add_argument("--no-semantic-anchors", action="store_true", help="single-component ablation: Semantic Anchor Discovery off")
-    ap.add_argument("--config-scope", choices=["frozen", "declared"], default="frozen", help="declared: layered-config scope rule (repair/config_scope.py)")
+    ap.add_argument(
+        "--no-semantic-anchors",
+        action="store_true",
+        help="single-component ablation: Semantic Anchor Discovery off",
+    )
+    ap.add_argument(
+        "--config-scope",
+        choices=["frozen", "declared"],
+        default="frozen",
+        help="declared: layered-config scope rule (repair/config_scope.py)",
+    )
+    ap.add_argument(
+        "--multi-target",
+        action="store_true",
+        help="bounded multi-target diagnosis (agent/multi_target.py)",
+    )
+    ap.add_argument(
+        "--toml-graph",
+        action="store_true",
+        help="TOML config files as graph nodes (codeintel/toml_config.py)",
+    )
+    ap.add_argument(
+        "--permissions",
+        choices=["off", "approve_safe", "reject_all"],
+        default="off",
+        help="permission requests instead of grounding/scope rejections, decided by a declared policy (agent/permissions.py)",
+    )
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--limit", type=int)
     ap.add_argument("--case-ids", nargs="+")
     ap.add_argument("--owner-billing-verified", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument(
+        "--rerun-sandbox-errors",
+        action="store_true",
+        help="also run cases whose only record ended in sandbox_error (infrastructure, not a result); the old record is kept",
+    )
     a = ap.parse_args()
     p = PROVIDERS[a.provider]
     a.model = a.model or p["model"]
     split, man, evd = SPLIT[a.workload]
-    graph = "off" if (a.retrieval == "hybrid" and a.condition.startswith("L")) else "on"  # revised design: L arm = Graph OFF ablation
-    rlabel = a.retrieval + ("_graphoff" if graph == "off" else "") + ("_noanchors" if a.no_semantic_anchors else "") + ("_declscope" if a.config_scope == "declared" else "")
+    graph = (
+        "off" if (a.retrieval == "hybrid" and a.condition.startswith("L")) else "on"
+    )  # revised design: L arm = Graph OFF ablation
+    rlabel = (
+        a.retrieval
+        + ("_graphoff" if graph == "off" else "")
+        + ("_noanchors" if a.no_semantic_anchors else "")
+        + ("_declscope" if a.config_scope == "declared" else "")
+        + ("_multi" if a.multi_target else "")
+        + ("_toml" if a.toml_graph else "")
+        + (f"_perm-{a.permissions}" if a.permissions != "off" else "")
+    )
     cond = f"{a.condition}-{rlabel}-v5-{a.grounding}-{a.provider}-{a.model.replace('/', '_').replace(':', '_')}"
     # the frozen test split runs only in --final-rc1 mode; robustness (perturbed copies of test cases)
     # runs there too, in its own tree and with its own evidence dir, so it never mixes with ordinary results
     final = a.workload in ("test", "replicate", "robustness")
     tree = ROOT / "results" / ("final/tfa4" if final else "development/tfa4") / a.workload / cond
     items = [(c, r) for c, r in plan(a.workload) if not a.case_ids or c in a.case_ids]
-    todo = [(c, r) for c, r in items if not any(tree.glob(f"*/cases/{c}.r{r}/run_meta.json"))]
+
+    def done(c, r):
+        metas = list(tree.glob(f"*/cases/{c}.r{r}/run_meta.json"))
+        if a.rerun_sandbox_errors and metas:
+            return any(
+                json.loads(m.read_text("utf-8")).get("failure_category") != "sandbox_error"
+                for m in metas
+            )
+        return bool(metas)
+
+    todo = [(c, r) for c, r in items if not done(c, r)]
     todo = todo[: a.limit] if a.limit else todo
-    print(f"condition {cond}: {len(items)} planned, {len(items) - len(todo)} already done (skipped), {len(todo)} to run")
+    print(
+        f"condition {cond}: {len(items)} planned, {len(items) - len(todo)} already done (skipped), {len(todo)} to run"
+    )
     if a.dry_run:
         print(" ", todo)
         return
     preflight(a)
     workers = max(1, min(a.workers, p["max_workers"]))
-    env = {**os.environ, "TRACEFORGE_RETRIEVAL": a.retrieval, "TRACEFORGE_LLM_REASONING_EFFORT": "low",
-           "TRACEFORGE_CFG_GROUNDING": "retrieved" if a.grounding == "retrieved" else "", "TRACEFORGE_HYBRID_GRAPH": graph,
-           "TRACEFORGE_HYBRID_ANCHORS": "off" if a.no_semantic_anchors else "on",
-           "TRACEFORGE_CONFIG_SCOPE": a.config_scope}
+    env = {
+        **os.environ,
+        "TRACEFORGE_RETRIEVAL": a.retrieval,
+        "TRACEFORGE_LLM_REASONING_EFFORT": "low",
+        "TRACEFORGE_CFG_GROUNDING": "retrieved" if a.grounding == "retrieved" else "",
+        "TRACEFORGE_HYBRID_GRAPH": graph,
+        "TRACEFORGE_HYBRID_ANCHORS": "off" if a.no_semantic_anchors else "on",
+        "TRACEFORGE_CONFIG_SCOPE": a.config_scope,
+        "TRACEFORGE_MULTI_TARGET": "on" if a.multi_target else "",
+        "TRACEFORGE_TOML_GRAPH": "on" if a.toml_graph else "",
+        "TRACEFORGE_PERMISSIONS": f"policy:{a.permissions}" if a.permissions != "off" else "",
+    }
     logs = ROOT / "runs" / "tfa4_batch"
     logs.mkdir(parents=True, exist_ok=True)
     stop = {"flag": False}
@@ -121,25 +191,70 @@ def main() -> None:
         if stop["flag"]:
             return case, rep, "skipped (stopped)"
         rid = f"{a.workload}-{case}-r{rep}-{int(time.time())}"
-        cmd = [str(PY), "-m", "traceforge.evaluation.runner", "--manifest", str(ROOT / "datasets/manifests" / man),
-               "--condition", a.condition, "--split", split, "--run-id", rid, "--real", "--pipeline", "v5",
-               "--evidence-dir", str(ROOT / evd), "--provider", a.provider, "--model", a.model,
-               "--case-ids", case, "--replicates", "1", "--replicate-start", str(rep), "--out", str(tree)]
+        cmd = [
+            str(PY),
+            "-m",
+            "traceforge.evaluation.runner",
+            "--manifest",
+            str(ROOT / "datasets/manifests" / man),
+            "--condition",
+            a.condition,
+            "--split",
+            split,
+            "--run-id",
+            rid,
+            "--real",
+            "--pipeline",
+            "v5",
+            "--evidence-dir",
+            str(ROOT / evd),
+            "--provider",
+            a.provider,
+            "--model",
+            a.model,
+            "--case-ids",
+            case,
+            "--replicates",
+            "1",
+            "--replicate-start",
+            str(rep),
+            "--out",
+            str(tree),
+        ]
         if final:
             sys.path.insert(0, str(BACKEND))
             from traceforge.evaluation.fingerprint import code_fingerprint
 
-            cmd += ["--final-rc1", "--selection", str(ROOT / "results/final/tfa4/selection.json"),
-                    "--rc-fingerprint", code_fingerprint()["sha256"]]
+            cmd += [
+                "--final-rc1",
+                "--selection",
+                str(ROOT / "results/final/tfa4/selection.json"),
+                "--rc-fingerprint",
+                code_fingerprint()["sha256"],
+            ]
         if p["account_flag"] and a.account:
             cmd += [p["account_flag"], a.account]
         if a.provider == "axforge":
-            cmd += ["--axforge-billing-verified"]  # passed through from the owner's flag (preflight)
+            cmd += [
+                "--axforge-billing-verified"
+            ]  # passed through from the owner's flag (preflight)
         with open(logs / f"{rid}.log", "w", encoding="utf-8") as f:
-            rc = subprocess.run(cmd, cwd=BACKEND, env={**env, "TRACEFORGE_CASE_ID": case, "TRACEFORGE_RUN_ID": rid}, stdout=f, stderr=subprocess.STDOUT).returncode
+            rc = subprocess.run(
+                cmd,
+                cwd=BACKEND,
+                env={**env, "TRACEFORGE_CASE_ID": case, "TRACEFORGE_RUN_ID": rid},
+                stdout=f,
+                stderr=subprocess.STDOUT,
+            ).returncode
         text = (logs / f"{rid}.log").read_text("utf-8", errors="replace")
-        if rc != 0 or "provider outage" in text or re.search(r"(Error code|status(_code)?)[\s:=]+40[23]\b", text):  # not bare digits: run ids contain them
-            stop["flag"] = True  # first provider/runner failure stops new starts; finished work stays
+        if (
+            rc != 0
+            or "provider outage" in text
+            or re.search(r"(Error code|status(_code)?)[\s:=]+40[23]\b", text)
+        ):  # not bare digits: run ids contain them
+            stop["flag"] = (
+                True  # first provider/runner failure stops new starts; finished work stays
+            )
         return case, rep, (text.strip().splitlines() or ["(no output)"])[-1]
 
     with ThreadPoolExecutor(workers) as ex:

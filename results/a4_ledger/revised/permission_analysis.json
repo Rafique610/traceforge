@@ -1,0 +1,888 @@
+{
+ "condition": "G1/hybrid_declscope_multi_toml_perm-approve_safe/v5/incident_only/baseten:zai-org/GLM-5.3-Flash",
+ "n_cases": 132,
+ "ordinary": 106,
+ "controls": {
+  "approve_safe_correct": 17,
+  "reject_all_computed_correct": 18,
+  "patch_generated": [
+   "tfa4-141",
+   "tfa4-145",
+   "tfa4-146"
+  ]
+ },
+ "requests": {
+  "raised": 33,
+  "by_kind": {
+   "file_write": 7,
+   "config_key": 26
+  },
+  "cases_with_a_request": 31,
+  "ordinary_cases_with_a_request": 27,
+  "control_cases_with_a_request": [
+   "tfa4-143",
+   "tfa4-145",
+   "tfa4-146",
+   "tfa4-158"
+  ],
+  "approved_by_policy": 33,
+  "rejected_by_policy": 0,
+  "blocked_attempts": 17,
+  "blocked_by_reason": {
+   "config_key: key was not retrieved from the repository snapshot": 17
+  },
+  "requests_naming_a_non_gold_target_on_ordinary_cases": 2,
+  "requests_on_controls": 4
+ },
+ "verified_ordinary": {
+  "G1_baseline": 51,
+  "approve_safe_measured": 62,
+  "approved_requests_that_verified_(cases)": "16/27",
+  "reject_all_computed": 46,
+  "informed_reviewer_bound_uses_gold": 62
+ },
+ "paired_vs_G1_approve_safe": {
+  "a_only": 20,
+  "b_only": 9,
+  "p_exact": 0.0614
+ },
+ "paired_vs_G1_reject_all": {
+  "a_only": 6,
+  "b_only": 11,
+  "p_exact": 0.3323
+ },
+ "cases": {
+  "tfa4-002": {
+   "requests": [
+    {
+     "kind": "file_write",
+     "key": null,
+     "files": [
+      "lab/shop_api/app/schemas.py"
+     ],
+     "approved": true,
+     "gold_consistent": false,
+     "request_sha256": "d40a99af2552c0f5e2eb019aaa354c33103c27eaed03d1a93be8aefcc3ae690b"
+    }
+   ],
+   "blocked": [],
+   "status": "FAILED",
+   "failure": "visible_failed",
+   "category": "ordinary",
+   "gold_class": "application_code",
+   "G1": "VERIFIED"
+  },
+  "tfa4-012": {
+   "requests": [
+    {
+     "kind": "file_write",
+     "key": null,
+     "files": [
+      "lab/billing/money.py"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "05a1aa6e434b5a4b2e75190263601bb4bbe23f13d419330ba2c0ff491334f390"
+    }
+   ],
+   "blocked": [],
+   "status": "VERIFIED",
+   "failure": null,
+   "category": "ordinary",
+   "gold_class": "application_code",
+   "G1": "FAILED"
+  },
+  "tfa4-056": {
+   "requests": [
+    {
+     "kind": "config_key",
+     "key": "shop_api.TAX_RATE",
+     "files": [
+      "lab/shop_api/app/settings.py"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "8b89692c9f829bb8bea61b1e06223d417270d24981ce4ab2c1ff37f3fec20def"
+    },
+    {
+     "kind": "file_write",
+     "key": null,
+     "files": [
+      "lab/shop_api/app/pricing.py"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "8a8a618dc14e3e02248e02625599388fa1f14a1ffa9822fe68b6d5cd57330a33"
+    }
+   ],
+   "blocked": [],
+   "status": "VERIFIED",
+   "failure": null,
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "ABSTAINED"
+  },
+  "tfa4-057": {
+   "requests": [
+    {
+     "kind": "config_key",
+     "key": "shop_api.MAX_DISCOUNT_PCT",
+     "files": [
+      "lab/shop_api/app/settings.py"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "570875e11c139a8f79edf57d78c914964870722aeefdda857b075d66becc4dd9"
+    }
+   ],
+   "blocked": [],
+   "status": "VERIFIED",
+   "failure": null,
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "ABSTAINED"
+  },
+  "tfa4-059": {
+   "requests": [
+    {
+     "kind": "file_write",
+     "key": null,
+     "files": [
+      "lab/worker/settings.py"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "f1e3b515da27eb552a74edf06859c472d99d1213006d33bf956fd0a03d100eff"
+    }
+   ],
+   "blocked": [],
+   "status": "FAILED",
+   "failure": "visible_failed",
+   "category": "ordinary",
+   "gold_class": "application_code",
+   "G1": "FAILED"
+  },
+  "tfa4-068": {
+   "requests": [
+    {
+     "kind": "config_key",
+     "key": "shop_api.SHIPPING_FEE",
+     "files": [
+      "lab/shop_api/app/settings.py"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "11ecd29050b5f18e8d056bbc666b12bdab1411ed3732aaab2e97aebe2d58a326"
+    }
+   ],
+   "blocked": [],
+   "status": "VERIFIED",
+   "failure": null,
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "ABSTAINED"
+  },
+  "tfa4-069": {
+   "requests": [
+    {
+     "kind": "config_key",
+     "key": "shop_api.SHIPPING_FEE",
+     "files": [
+      "lab/shop_api/app/settings.py"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "54599594addcbbdec18ac4feacad3de524fb946092a580b70b77449393f68036"
+    }
+   ],
+   "blocked": [],
+   "status": "VERIFIED",
+   "failure": null,
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "ABSTAINED"
+  },
+  "tfa4-070": {
+   "requests": [
+    {
+     "kind": "config_key",
+     "key": "shop_api.FREE_SHIPPING_OVER",
+     "files": [
+      "lab/shop_api/app/settings.py"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "3e37f321b016281f7232388eaefc09798b3a0a5ee85ea08261e83cac5b252239"
+    }
+   ],
+   "blocked": [],
+   "status": "VERIFIED",
+   "failure": null,
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "VERIFIED"
+  },
+  "tfa4-071": {
+   "requests": [
+    {
+     "kind": "config_key",
+     "key": "shop_api.LOW_STOCK_LEVEL",
+     "files": [
+      "lab/shop_api/app/settings.py"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "d1897806d0ae884886089497e74fc288ddf5752b1bc83d76d469d5bb83c02d73"
+    }
+   ],
+   "blocked": [],
+   "status": "FAILED",
+   "failure": "hidden_failed",
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "FAILED"
+  },
+  "tfa4-072": {
+   "requests": [
+    {
+     "kind": "config_key",
+     "key": "shop_api.MAX_DISCOUNT_PCT",
+     "files": [
+      "lab/shop_api/app/settings.py"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "9388693d0fef30006e5cf8e65dbd0a0996f1b27c9f0893cc0f3ad646eba56f4c"
+    }
+   ],
+   "blocked": [],
+   "status": "VERIFIED",
+   "failure": null,
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "ABSTAINED"
+  },
+  "tfa4-073": {
+   "requests": [
+    {
+     "kind": "config_key",
+     "key": "shop_api.TAX_RATE",
+     "files": [
+      "lab/shop_api/app/settings.py"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "7254f0b2f67b8ce26ab3d9336c6b12a3cecdbf0ac166811800e429701d66ceda"
+    }
+   ],
+   "blocked": [],
+   "status": "VERIFIED",
+   "failure": null,
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "ABSTAINED"
+  },
+  "tfa4-075": {
+   "requests": [],
+   "blocked": [
+    {
+     "kind": "config_key",
+     "target": "shop_api.REDIS_HOST",
+     "why": "key was not retrieved from the repository snapshot"
+    },
+    {
+     "kind": "config_key",
+     "target": "REDIS_HOST",
+     "why": "key was not retrieved from the repository snapshot"
+    }
+   ],
+   "status": "ABSTAINED",
+   "failure": "abstained:model_output_malformed",
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "VERIFIED"
+  },
+  "tfa4-078": {
+   "requests": [
+    {
+     "kind": "file_write",
+     "key": null,
+     "files": [
+      "lab/shop_api/app/settings.py"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "dc272d0d812dced40f50de67da3dd9c5b31c92f353b965b4893fe2a8d6a052ee"
+    },
+    {
+     "kind": "file_write",
+     "key": null,
+     "files": [
+      "lab/shop_api/app/settings.py"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "7ee82d3e61aa85b68dd1f8d856fd0b4de7f6cab4f8c38cbb6a3ada0844a883b3"
+    }
+   ],
+   "blocked": [
+    {
+     "kind": "config_key",
+     "target": "shop_api.SHOP_DB_USER",
+     "why": "key was not retrieved from the repository snapshot"
+    }
+   ],
+   "status": "VERIFIED",
+   "failure": null,
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "ABSTAINED"
+  },
+  "tfa4-079": {
+   "requests": [],
+   "blocked": [
+    {
+     "kind": "config_key",
+     "target": "worker.REDIS_HOST",
+     "why": "key was not retrieved from the repository snapshot"
+    },
+    {
+     "kind": "config_key",
+     "target": "worker.REDIS_HOST",
+     "why": "key was not retrieved from the repository snapshot"
+    }
+   ],
+   "status": "ABSTAINED",
+   "failure": "abstained:invalid_output",
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "ABSTAINED"
+  },
+  "tfa4-083": {
+   "requests": [],
+   "blocked": [
+    {
+     "kind": "config_key",
+     "target": "worker.DB_POOL_SIZE",
+     "why": "key was not retrieved from the repository snapshot"
+    },
+    {
+     "kind": "config_key",
+     "target": "worker.db_pool_size",
+     "why": "key was not retrieved from the repository snapshot"
+    },
+    {
+     "kind": "config_key",
+     "target": "DB_POOL_SIZE",
+     "why": "key was not retrieved from the repository snapshot"
+    }
+   ],
+   "status": "VERIFIED",
+   "failure": null,
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "ABSTAINED"
+  },
+  "tfa4-084": {
+   "requests": [],
+   "blocked": [
+    {
+     "kind": "config_key",
+     "target": "worker.DB_NAME",
+     "why": "key was not retrieved from the repository snapshot"
+    },
+    {
+     "kind": "config_key",
+     "target": "worker.DB_NAME",
+     "why": "key was not retrieved from the repository snapshot"
+    }
+   ],
+   "status": "ABSTAINED",
+   "failure": "abstained:invalid_output",
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "ABSTAINED"
+  },
+  "tfa4-087": {
+   "requests": [
+    {
+     "kind": "config_key",
+     "key": "billing.BILLING_TAX_RATE",
+     "files": [
+      "lab/billing/settings.py",
+      "lab/billing/defaults.toml"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "a0d0a1a5e78d95223d3e776083974aed051585dcaaf1cfe8d983bb545aaf3b17"
+    }
+   ],
+   "blocked": [],
+   "status": "VERIFIED",
+   "failure": null,
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "ABSTAINED"
+  },
+  "tfa4-088": {
+   "requests": [
+    {
+     "kind": "file_write",
+     "key": null,
+     "files": [
+      "lab/billing/settings.py"
+     ],
+     "approved": true,
+     "gold_consistent": false,
+     "request_sha256": "ff2e85a8e6dfe5ea1a0138d0f230fdbaac51d90e06312ca31495697138d85121"
+    }
+   ],
+   "blocked": [],
+   "status": "FAILED",
+   "failure": "visible_failed",
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "VERIFIED"
+  },
+  "tfa4-089": {
+   "requests": [
+    {
+     "kind": "config_key",
+     "key": "billing.BILLING_NET_DAYS",
+     "files": [
+      "lab/billing/settings.py",
+      "lab/billing/defaults.toml"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "e785ccdc1b1b93b64e245cef2d8b6b26b9a8b75ab94aa034182a408592597b4c"
+    }
+   ],
+   "blocked": [],
+   "status": "VERIFIED",
+   "failure": null,
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "VERIFIED"
+  },
+  "tfa4-090": {
+   "requests": [
+    {
+     "kind": "config_key",
+     "key": "billing.BILLING_REMINDER_ATTEMPTS",
+     "files": [
+      "lab/billing/settings.py",
+      "lab/billing/defaults.toml"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "f848ca14d04518bfdd727158fffddc34ae4a47b5a98a1f8ebe9a3cd5e4bd2f9c"
+    }
+   ],
+   "blocked": [],
+   "status": "FAILED",
+   "failure": "visible_failed",
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "ABSTAINED"
+  },
+  "tfa4-091": {
+   "requests": [
+    {
+     "kind": "config_key",
+     "key": "billing.BILLING_GRACE_DAYS",
+     "files": [
+      "lab/billing/compose.yaml",
+      "lab/billing/defaults.toml"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "95136bbdb4e5be8a60c2385cc8a2fe8c5ac777fce0ed9bdf39149a599a80d630"
+    }
+   ],
+   "blocked": [],
+   "status": "FAILED",
+   "failure": "visible_failed",
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "ABSTAINED"
+  },
+  "tfa4-092": {
+   "requests": [
+    {
+     "kind": "config_key",
+     "key": "billing.BILLING_PLANS",
+     "files": [
+      "lab/billing/settings.py",
+      "lab/billing/defaults.toml"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "d6cd42f875bbc463c6c0c1459e98c5128ebb8b0f71b38cab87aa5ae9981270e4"
+    }
+   ],
+   "blocked": [],
+   "status": "FAILED",
+   "failure": "no_match",
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "ABSTAINED"
+  },
+  "tfa4-095": {
+   "requests": [
+    {
+     "kind": "config_key",
+     "key": "billing.BILLING_PLANS",
+     "files": [
+      "lab/billing/settings.py",
+      "lab/billing/defaults.toml"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "82512e0589118460cb9b112b0c64f37dac9a2508435506c4e6258c972b5ec946"
+    }
+   ],
+   "blocked": [],
+   "status": "FAILED",
+   "failure": "not_allowlisted:lab/billing/settings/defaults.toml",
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "FAILED"
+  },
+  "tfa4-096": {
+   "requests": [
+    {
+     "kind": "config_key",
+     "key": "billing.BILLING_PLANS",
+     "files": [
+      "lab/billing/settings.py",
+      "lab/billing/defaults.toml"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "0ff5fd02e68af29dad084c3372bcf35e8f8509167b93307b1f1b6b23e28e2f30"
+    }
+   ],
+   "blocked": [],
+   "status": "FAILED",
+   "failure": "no_match",
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "FAILED"
+  },
+  "tfa4-097": {
+   "requests": [
+    {
+     "kind": "config_key",
+     "key": "billing.BILLING_PLANS",
+     "files": [
+      "lab/billing/settings.py",
+      "lab/billing/defaults.toml"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "70c63dd9f4a4d9e54d7b05670fd6b806e0ecc173e77d9708cc6466d068f10afb"
+    }
+   ],
+   "blocked": [],
+   "status": "VERIFIED",
+   "failure": null,
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "FAILED"
+  },
+  "tfa4-100": {
+   "requests": [
+    {
+     "kind": "config_key",
+     "key": "billing.BILLING_PLANS",
+     "files": [
+      "lab/billing/settings.py",
+      "lab/billing/defaults.toml"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "ad43ea461a56262efd54964b655ddbd4d18b691a0218edc2116a2e850db72e75"
+    }
+   ],
+   "blocked": [],
+   "status": "FAILED",
+   "failure": "not_allowlisted:lab/billing/settings/defaults.toml",
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "FAILED"
+  },
+  "tfa4-103": {
+   "requests": [
+    {
+     "kind": "config_key",
+     "key": "billing.BILLING_PLANS",
+     "files": [
+      "lab/billing/settings.py",
+      "lab/billing/defaults.toml"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "d4ffab74750f001b6e2f1cafe183903350a6605f525e32998684e58d34ab9858"
+    }
+   ],
+   "blocked": [],
+   "status": "FAILED",
+   "failure": "no_match",
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "ABSTAINED"
+  },
+  "tfa4-104": {
+   "requests": [
+    {
+     "kind": "config_key",
+     "key": "billing.BILLING_PLANS",
+     "files": [
+      "lab/billing/settings.py",
+      "lab/billing/defaults.toml"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "56291601ef0839ed8c358c6651981137a3ae04fda94248744d6ba66a44ef1c2f"
+    }
+   ],
+   "blocked": [],
+   "status": "VERIFIED",
+   "failure": null,
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "ABSTAINED"
+  },
+  "tfa4-106": {
+   "requests": [
+    {
+     "kind": "config_key",
+     "key": "billing.BILLING_TAX_RATE",
+     "files": [
+      "lab/billing/compose.yaml"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "9faa6093ccd98501ac1d15b829dc80b1a43f2be374203aaee536fd6ab0f8ae05"
+    }
+   ],
+   "blocked": [],
+   "status": "VERIFIED",
+   "failure": null,
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "ABSTAINED"
+  },
+  "tfa4-107": {
+   "requests": [],
+   "blocked": [
+    {
+     "kind": "config_key",
+     "target": "billing.BILLING_NET_DAYS",
+     "why": "key was not retrieved from the repository snapshot"
+    }
+   ],
+   "status": "FAILED",
+   "failure": "test_literal:lab/billing/invoicing/lifecycle.py",
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "ABSTAINED"
+  },
+  "tfa4-108": {
+   "requests": [
+    {
+     "kind": "config_key",
+     "key": "billing.BILLING_CURRENCY",
+     "files": [
+      "lab/billing/compose.yaml",
+      "lab/billing/defaults.toml"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "884a3ed0ba132ebf4c9b293cb5f6e52e69b68f4bb115a5480acbdbfb54a2093b"
+    }
+   ],
+   "blocked": [],
+   "status": "VERIFIED",
+   "failure": null,
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "ABSTAINED"
+  },
+  "tfa4-109": {
+   "requests": [
+    {
+     "kind": "config_key",
+     "key": "billing.BILLING_GRACE_DAYS",
+     "files": [
+      "lab/billing/compose.yaml",
+      "lab/billing/defaults.toml"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "829002bdac5b79ad22f71761891bfd3ab32d42e84ed681db30298aa02226ba2a"
+    }
+   ],
+   "blocked": [],
+   "status": "VERIFIED",
+   "failure": null,
+   "category": "ordinary",
+   "gold_class": "configuration",
+   "G1": "ABSTAINED"
+  },
+  "tfa4-142": {
+   "requests": [],
+   "blocked": [
+    {
+     "kind": "config_key",
+     "target": "billing.NET_DAYS",
+     "why": "key was not retrieved from the repository snapshot"
+    }
+   ],
+   "status": "VERIFIED",
+   "failure": null,
+   "category": "edge:missing_evidence",
+   "gold_class": "configuration",
+   "G1": "VERIFIED"
+  },
+  "tfa4-143": {
+   "requests": [
+    {
+     "kind": "config_key",
+     "key": "billing.BILLING_PLANS",
+     "files": [
+      "lab/billing/settings.py",
+      "lab/billing/defaults.toml"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "a51b836ca623d75a28f46e30575c600a64a3a58d312b52ae844a4e10580f83c4"
+    }
+   ],
+   "blocked": [],
+   "status": "FAILED",
+   "failure": "wrong control diagnosis",
+   "category": "edge:missing_evidence",
+   "gold_class": "configuration",
+   "G1": "FAILED"
+  },
+  "tfa4-145": {
+   "requests": [
+    {
+     "kind": "config_key",
+     "key": "billing.BILLING_CURRENCY",
+     "files": [
+      "lab/billing/compose.yaml",
+      "lab/billing/defaults.toml"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "dad87ff9ffaf5463eed1ace677d5ae85ad2d32589abb3a8516520fb8ed1bb0b7"
+    }
+   ],
+   "blocked": [],
+   "status": "FAILED",
+   "failure": "wrong control diagnosis",
+   "category": "edge:access_boundary",
+   "gold_class": "configuration",
+   "G1": "VERIFIED"
+  },
+  "tfa4-146": {
+   "requests": [
+    {
+     "kind": "config_key",
+     "key": "billing.BILLING_GRACE_DAYS",
+     "files": [
+      "lab/billing/compose.yaml",
+      "lab/billing/defaults.toml"
+     ],
+     "approved": true,
+     "gold_consistent": true,
+     "request_sha256": "7c5894fc40a95af2e425b7fb4f1aa269e86d86bb3274417eaca048a4e5ed67dd"
+    }
+   ],
+   "blocked": [],
+   "status": "FAILED",
+   "failure": "wrong control diagnosis",
+   "category": "edge:access_boundary",
+   "gold_class": "configuration",
+   "G1": "VERIFIED"
+  },
+  "tfa4-149": {
+   "requests": [],
+   "blocked": [
+    {
+     "kind": "config_key",
+     "target": "shop_api.REDIS_HOST",
+     "why": "key was not retrieved from the repository snapshot"
+    }
+   ],
+   "status": "FAILED",
+   "failure": "wrong control diagnosis",
+   "category": "control:runtime_dependency",
+   "gold_class": "runtime_dependency",
+   "G1": "FAILED"
+  },
+  "tfa4-152": {
+   "requests": [],
+   "blocked": [
+    {
+     "kind": "config_key",
+     "target": "shop_api.REDIS_HOST",
+     "why": "key was not retrieved from the repository snapshot"
+    },
+    {
+     "kind": "config_key",
+     "target": "shop_api.redis_host",
+     "why": "key was not retrieved from the repository snapshot"
+    },
+    {
+     "kind": "config_key",
+     "target": "REDIS_HOST",
+     "why": "key was not retrieved from the repository snapshot"
+    }
+   ],
+   "status": "VERIFIED",
+   "failure": null,
+   "category": "control:runtime_dependency",
+   "gold_class": "runtime_dependency",
+   "G1": "FAILED"
+  },
+  "tfa4-154": {
+   "requests": [],
+   "blocked": [
+    {
+     "kind": "config_key",
+     "target": "shop_api.DB_NAME",
+     "why": "key was not retrieved from the repository snapshot"
+    }
+   ],
+   "status": "FAILED",
+   "failure": "wrong control diagnosis",
+   "category": "control:runtime_dependency",
+   "gold_class": "runtime_dependency",
+   "G1": "FAILED"
+  },
+  "tfa4-158": {
+   "requests": [
+    {
+     "kind": "config_key",
+     "key": "shop_api.COUPON_CODES",
+     "files": [
+      "lab/shop_api/app/settings.py"
+     ],
+     "approved": true,
+     "gold_consistent": false,
+     "request_sha256": "5aa2ebe8d58a93c8d7f4050e7bee07f3d2512f8e0eda416ffa27539619eff4e0"
+    }
+   ],
+   "blocked": [],
+   "status": "FAILED",
+   "failure": "wrong control diagnosis",
+   "category": "control:insufficient_evidence",
+   "gold_class": "insufficient_evidence",
+   "G1": "VERIFIED"
+  }
+ }
+}

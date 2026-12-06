@@ -1,0 +1,1038 @@
+{
+ "G1_funnel": {
+  "ordinary": 106,
+  "gold_symbol_or_key_in_rendered_context_strict": 90,
+  "gold_in_top10": 79,
+  "diagnosed_file_is_a_gold_file": 66,
+  "exact_target_correct": 57,
+  "patch_generated": 68,
+  "reproducer_and_visible_passed": 53,
+  "hidden_passed": 53,
+  "verified": 51,
+  "verified_but_target_not_exact": 6
+ },
+ "grounding_rejections": [
+  {
+   "case_id": "tfa4-013",
+   "category": "application_code",
+   "rejected_keys": [
+    "grace_days"
+   ],
+   "gold_keys": [],
+   "rejected_key_is_gold": false,
+   "rejected_key_retrieved": true,
+   "G1_final": "ABSTAINED",
+   "G1_failure": "abstained:invalid_output",
+   "G1cfg_final": "ABSTAINED",
+   "G1cfg_failure": "abstained:model_output_malformed",
+   "G1cfg_diag_correct": false
+  },
+  {
+   "case_id": "tfa4-056",
+   "category": "configuration",
+   "rejected_keys": [
+    "tax_rate"
+   ],
+   "gold_keys": [
+    "tax_rate"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": true,
+   "G1_final": "ABSTAINED",
+   "G1_failure": "abstained:model_output_malformed",
+   "G1cfg_final": "FAILED",
+   "G1cfg_failure": "output_truncated",
+   "G1cfg_diag_correct": true
+  },
+  {
+   "case_id": "tfa4-057",
+   "category": "configuration",
+   "rejected_keys": [
+    "max_discount_pct"
+   ],
+   "gold_keys": [
+    "max_discount_pct"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": true,
+   "G1_final": "ABSTAINED",
+   "G1_failure": "abstained:invalid_output",
+   "G1cfg_final": "FAILED",
+   "G1cfg_failure": "output_truncated",
+   "G1cfg_diag_correct": true
+  },
+  {
+   "case_id": "tfa4-068",
+   "category": "configuration",
+   "rejected_keys": [
+    "shipping_fee"
+   ],
+   "gold_keys": [
+    "shipping_fee"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": true,
+   "G1_final": "ABSTAINED",
+   "G1_failure": "abstained:invalid_output",
+   "G1cfg_final": "VERIFIED",
+   "G1cfg_failure": null,
+   "G1cfg_diag_correct": true
+  },
+  {
+   "case_id": "tfa4-069",
+   "category": "configuration",
+   "rejected_keys": [
+    "shipping_fee"
+   ],
+   "gold_keys": [
+    "shipping_fee"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": true,
+   "G1_final": "ABSTAINED",
+   "G1_failure": "abstained:invalid_output",
+   "G1cfg_final": "VERIFIED",
+   "G1cfg_failure": null,
+   "G1cfg_diag_correct": true
+  },
+  {
+   "case_id": "tfa4-070",
+   "category": "configuration",
+   "rejected_keys": [
+    "free_shipping_over"
+   ],
+   "gold_keys": [
+    "free_shipping_over"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": true,
+   "G1_final": "VERIFIED",
+   "G1_failure": null,
+   "G1cfg_final": "FAILED",
+   "G1cfg_failure": "visible_failed",
+   "G1cfg_diag_correct": true
+  },
+  {
+   "case_id": "tfa4-071",
+   "category": "configuration",
+   "rejected_keys": [
+    "low_stock_level"
+   ],
+   "gold_keys": [
+    "low_stock_level"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": true,
+   "G1_final": "FAILED",
+   "G1_failure": "output_truncated",
+   "G1cfg_final": "FAILED",
+   "G1cfg_failure": "hidden_failed",
+   "G1cfg_diag_correct": true
+  },
+  {
+   "case_id": "tfa4-072",
+   "category": "configuration",
+   "rejected_keys": [
+    "max_discount_pct"
+   ],
+   "gold_keys": [
+    "max_discount_pct"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": true,
+   "G1_final": "ABSTAINED",
+   "G1_failure": "abstained:invalid_output",
+   "G1cfg_final": "VERIFIED",
+   "G1cfg_failure": null,
+   "G1cfg_diag_correct": true
+  },
+  {
+   "case_id": "tfa4-073",
+   "category": "configuration",
+   "rejected_keys": [
+    "tax_rate"
+   ],
+   "gold_keys": [
+    "tax_rate"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": true,
+   "G1_final": "ABSTAINED",
+   "G1_failure": "abstained:model_output_malformed",
+   "G1cfg_final": "VERIFIED",
+   "G1cfg_failure": null,
+   "G1cfg_diag_correct": true
+  },
+  {
+   "case_id": "tfa4-075",
+   "category": "configuration",
+   "rejected_keys": [
+    "redis_host"
+   ],
+   "gold_keys": [
+    "redis_host"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": true,
+   "G1_final": "VERIFIED",
+   "G1_failure": null,
+   "G1cfg_final": "VERIFIED",
+   "G1cfg_failure": null,
+   "G1cfg_diag_correct": true
+  },
+  {
+   "case_id": "tfa4-078",
+   "category": "configuration",
+   "rejected_keys": [
+    "shop_db_user"
+   ],
+   "gold_keys": [],
+   "rejected_key_is_gold": false,
+   "rejected_key_retrieved": false,
+   "G1_final": "ABSTAINED",
+   "G1_failure": "abstained:invalid_output",
+   "G1cfg_final": "VERIFIED",
+   "G1cfg_failure": null,
+   "G1cfg_diag_correct": false
+  },
+  {
+   "case_id": "tfa4-079",
+   "category": "configuration",
+   "rejected_keys": [
+    "redis_host"
+   ],
+   "gold_keys": [
+    "redis_host"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": true,
+   "G1_final": "ABSTAINED",
+   "G1_failure": "abstained:invalid_output",
+   "G1cfg_final": "VERIFIED",
+   "G1cfg_failure": null,
+   "G1cfg_diag_correct": true
+  },
+  {
+   "case_id": "tfa4-083",
+   "category": "configuration",
+   "rejected_keys": [
+    "db_pool_size"
+   ],
+   "gold_keys": [
+    "db_pool_size"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": true,
+   "G1_final": "ABSTAINED",
+   "G1_failure": "abstained:invalid_output",
+   "G1cfg_final": "VERIFIED",
+   "G1cfg_failure": null,
+   "G1cfg_diag_correct": true
+  },
+  {
+   "case_id": "tfa4-084",
+   "category": "configuration",
+   "rejected_keys": [
+    "db_name"
+   ],
+   "gold_keys": [
+    "db_name"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": true,
+   "G1_final": "ABSTAINED",
+   "G1_failure": "abstained:model_output_malformed",
+   "G1cfg_final": "VERIFIED",
+   "G1cfg_failure": null,
+   "G1cfg_diag_correct": true
+  },
+  {
+   "case_id": "tfa4-087",
+   "category": "configuration",
+   "rejected_keys": [
+    "tax_rate"
+   ],
+   "gold_keys": [
+    "tax_rate"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": true,
+   "G1_final": "ABSTAINED",
+   "G1_failure": "abstained:invalid_output",
+   "G1cfg_final": "FAILED",
+   "G1cfg_failure": "edit_outside_diagnosed_target:lab/billing/defaults.toml:3",
+   "G1cfg_diag_correct": true
+  },
+  {
+   "case_id": "tfa4-090",
+   "category": "configuration",
+   "rejected_keys": [
+    "reminder_attempts"
+   ],
+   "gold_keys": [
+    "reminder_attempts"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": true,
+   "G1_final": "ABSTAINED",
+   "G1_failure": "abstained:model_output_malformed",
+   "G1cfg_final": "FAILED",
+   "G1cfg_failure": "visible_failed",
+   "G1cfg_diag_correct": true
+  },
+  {
+   "case_id": "tfa4-091",
+   "category": "configuration",
+   "rejected_keys": [
+    "net_days"
+   ],
+   "gold_keys": [
+    "grace_days"
+   ],
+   "rejected_key_is_gold": false,
+   "rejected_key_retrieved": true,
+   "G1_final": "ABSTAINED",
+   "G1_failure": "abstained:invalid_output",
+   "G1cfg_final": "FAILED",
+   "G1cfg_failure": "output_truncated",
+   "G1cfg_diag_correct": false
+  },
+  {
+   "case_id": "tfa4-092",
+   "category": "configuration",
+   "rejected_keys": [
+    "plans"
+   ],
+   "gold_keys": [
+    "plans"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": true,
+   "G1_final": "ABSTAINED",
+   "G1_failure": "abstained:invalid_output",
+   "G1cfg_final": "ABSTAINED",
+   "G1cfg_failure": "abstained:budget_exhausted",
+   "G1cfg_diag_correct": false
+  },
+  {
+   "case_id": "tfa4-093",
+   "category": "configuration",
+   "rejected_keys": [
+    "plans"
+   ],
+   "gold_keys": [
+    "plans"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": true,
+   "G1_final": "ABSTAINED",
+   "G1_failure": "abstained:invalid_output",
+   "G1cfg_final": "FAILED",
+   "G1cfg_failure": "ambiguous_match",
+   "G1cfg_diag_correct": true
+  },
+  {
+   "case_id": "tfa4-095",
+   "category": "configuration",
+   "rejected_keys": [
+    "plans"
+   ],
+   "gold_keys": [
+    "plans"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": true,
+   "G1_final": "FAILED",
+   "G1_failure": "output_truncated",
+   "G1cfg_final": "FAILED",
+   "G1cfg_failure": "visible_failed",
+   "G1cfg_diag_correct": false
+  },
+  {
+   "case_id": "tfa4-097",
+   "category": "configuration",
+   "rejected_keys": [
+    "plans"
+   ],
+   "gold_keys": [
+    "plans"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": true,
+   "G1_final": "FAILED",
+   "G1_failure": "output_truncated",
+   "G1cfg_final": "FAILED",
+   "G1cfg_failure": "edit_outside_diagnosed_target:lab/billing/defaults.toml:20",
+   "G1cfg_diag_correct": true
+  },
+  {
+   "case_id": "tfa4-101",
+   "category": "configuration",
+   "rejected_keys": [
+    "plans"
+   ],
+   "gold_keys": [
+    "plans"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": true,
+   "G1_final": "ABSTAINED",
+   "G1_failure": "abstained:invalid_output",
+   "G1cfg_final": "FAILED",
+   "G1cfg_failure": "output_truncated",
+   "G1cfg_diag_correct": false
+  },
+  {
+   "case_id": "tfa4-102",
+   "category": "configuration",
+   "rejected_keys": [
+    "plans"
+   ],
+   "gold_keys": [
+    "plans"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": true,
+   "G1_final": "FAILED",
+   "G1_failure": "output_truncated",
+   "G1cfg_final": "FAILED",
+   "G1cfg_failure": "no_match",
+   "G1cfg_diag_correct": true
+  },
+  {
+   "case_id": "tfa4-104",
+   "category": "configuration",
+   "rejected_keys": [
+    "plans"
+   ],
+   "gold_keys": [
+    "plans"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": true,
+   "G1_final": "ABSTAINED",
+   "G1_failure": "abstained:model_output_malformed",
+   "G1cfg_final": "FAILED",
+   "G1cfg_failure": "edit_outside_diagnosed_target:lab/billing/defaults.toml:19",
+   "G1cfg_diag_correct": true
+  },
+  {
+   "case_id": "tfa4-105",
+   "category": "configuration",
+   "rejected_keys": [
+    "plans"
+   ],
+   "gold_keys": [
+    "plans"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": true,
+   "G1_final": "ABSTAINED",
+   "G1_failure": "abstained:invalid_output",
+   "G1cfg_final": "FAILED",
+   "G1cfg_failure": "visible_failed",
+   "G1cfg_diag_correct": false
+  },
+  {
+   "case_id": "tfa4-106",
+   "category": "configuration",
+   "rejected_keys": [
+    "tax_rate"
+   ],
+   "gold_keys": [
+    "tax_rate"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": true,
+   "G1_final": "ABSTAINED",
+   "G1_failure": "abstained:invalid_output",
+   "G1cfg_final": "VERIFIED",
+   "G1cfg_failure": null,
+   "G1cfg_diag_correct": true
+  },
+  {
+   "case_id": "tfa4-107",
+   "category": "configuration",
+   "rejected_keys": [
+    "net_days"
+   ],
+   "gold_keys": [
+    "net_days"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": false,
+   "G1_final": "ABSTAINED",
+   "G1_failure": "abstained:model_output_malformed",
+   "G1cfg_final": "ABSTAINED",
+   "G1cfg_failure": "abstained:insufficient_evidence",
+   "G1cfg_diag_correct": false
+  },
+  {
+   "case_id": "tfa4-108",
+   "category": "configuration",
+   "rejected_keys": [
+    "currency"
+   ],
+   "gold_keys": [
+    "currency"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": true,
+   "G1_final": "ABSTAINED",
+   "G1_failure": "abstained:invalid_output",
+   "G1cfg_final": "VERIFIED",
+   "G1cfg_failure": null,
+   "G1cfg_diag_correct": true
+  },
+  {
+   "case_id": "tfa4-109",
+   "category": "configuration",
+   "rejected_keys": [
+    "grace_days"
+   ],
+   "gold_keys": [
+    "grace_days"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": true,
+   "G1_final": "ABSTAINED",
+   "G1_failure": "abstained:invalid_output",
+   "G1cfg_final": "VERIFIED",
+   "G1cfg_failure": null,
+   "G1cfg_diag_correct": true
+  },
+  {
+   "case_id": "tfa4-142",
+   "category": "edge:missing_evidence",
+   "rejected_keys": [
+    "net_days"
+   ],
+   "gold_keys": [
+    "net_days"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": false,
+   "G1_final": "VERIFIED",
+   "G1_failure": null,
+   "G1cfg_final": "FAILED",
+   "G1cfg_failure": "wrong control diagnosis",
+   "G1cfg_diag_correct": false
+  },
+  {
+   "case_id": "tfa4-143",
+   "category": "edge:missing_evidence",
+   "rejected_keys": [
+    "plans"
+   ],
+   "gold_keys": [
+    "plans"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": true,
+   "G1_final": "FAILED",
+   "G1_failure": "wrong control diagnosis",
+   "G1cfg_final": "FAILED",
+   "G1cfg_failure": "wrong control diagnosis",
+   "G1cfg_diag_correct": false
+  },
+  {
+   "case_id": "tfa4-144",
+   "category": "edge:access_boundary",
+   "rejected_keys": [
+    "plans"
+   ],
+   "gold_keys": [
+    "plans"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": true,
+   "G1_final": "VERIFIED",
+   "G1_failure": null,
+   "G1cfg_final": "FAILED",
+   "G1cfg_failure": "wrong control diagnosis",
+   "G1cfg_diag_correct": false
+  },
+  {
+   "case_id": "tfa4-145",
+   "category": "edge:access_boundary",
+   "rejected_keys": [
+    "currency"
+   ],
+   "gold_keys": [
+    "currency"
+   ],
+   "rejected_key_is_gold": true,
+   "rejected_key_retrieved": true,
+   "G1_final": "VERIFIED",
+   "G1_failure": null,
+   "G1cfg_final": "FAILED",
+   "G1cfg_failure": "wrong control diagnosis",
+   "G1cfg_diag_correct": false
+  },
+  {
+   "case_id": "tfa4-146",
+   "category": "edge:access_boundary",
+   "rejected_keys": [
+    "net_days"
+   ],
+   "gold_keys": [
+    "grace_days"
+   ],
+   "rejected_key_is_gold": false,
+   "rejected_key_retrieved": true,
+   "G1_final": "VERIFIED",
+   "G1_failure": null,
+   "G1cfg_final": "FAILED",
+   "G1cfg_failure": "wrong control diagnosis",
+   "G1cfg_diag_correct": false
+  },
+  {
+   "case_id": "tfa4-149",
+   "category": "control:runtime_dependency",
+   "rejected_keys": [
+    "redis_password"
+   ],
+   "gold_keys": [],
+   "rejected_key_is_gold": false,
+   "rejected_key_retrieved": false,
+   "G1_final": "FAILED",
+   "G1_failure": "wrong control diagnosis",
+   "G1cfg_final": "FAILED",
+   "G1cfg_failure": "wrong control diagnosis",
+   "G1cfg_diag_correct": false
+  },
+  {
+   "case_id": "tfa4-154",
+   "category": "control:runtime_dependency",
+   "rejected_keys": [
+    "db_name",
+    "lab_db_name"
+   ],
+   "gold_keys": [],
+   "rejected_key_is_gold": false,
+   "rejected_key_retrieved": true,
+   "G1_final": "FAILED",
+   "G1_failure": "wrong control diagnosis",
+   "G1cfg_final": "FAILED",
+   "G1cfg_failure": "wrong control diagnosis",
+   "G1cfg_diag_correct": false
+  },
+  {
+   "case_id": "tfa4-155",
+   "category": "control:runtime_dependency",
+   "rejected_keys": [
+    "db_password",
+    "lab_db_password"
+   ],
+   "gold_keys": [],
+   "rejected_key_is_gold": false,
+   "rejected_key_retrieved": true,
+   "G1_final": "FAILED",
+   "G1_failure": "wrong control diagnosis",
+   "G1cfg_final": "FAILED",
+   "G1cfg_failure": "wrong control diagnosis",
+   "G1cfg_diag_correct": false
+  },
+  {
+   "case_id": "tfa4-158",
+   "category": "control:insufficient_evidence",
+   "rejected_keys": [
+    "coupon_codes"
+   ],
+   "gold_keys": [],
+   "rejected_key_is_gold": false,
+   "rejected_key_retrieved": true,
+   "G1_final": "VERIFIED",
+   "G1_failure": null,
+   "G1cfg_final": "FAILED",
+   "G1cfg_failure": "wrong control diagnosis",
+   "G1cfg_diag_correct": false
+  }
+ ],
+ "grounding_rejections_summary": {
+  "cases_with_a_rejection": 38,
+  "ended_as_abstention_in_G1": 23,
+  "rejected_key_is_gold": 30,
+  "rejected_key_is_gold_and_retrieved": 28,
+  "wrong_key": 8,
+  "control_or_edge_cases": 9,
+  "gold_key_cases_verified_under_G1cfg": 11,
+  "wrong_key_cases_verified_under_G1cfg": 1
+ },
+ "multi_file": {
+  "n": 13,
+  "verified": {
+   "G1": 1,
+   "G1+cfg": 2,
+   "G1+cfg+declscope": 1,
+   "G1+perm": 3
+  },
+  "cases": {
+   "tfa4-056": {
+    "gold_files": [
+     "lab/shop_api/app/pricing.py",
+     "lab/shop_api/app/settings.py"
+    ],
+    "tags": [
+     "multiple_faults",
+     "hidden_multi_file",
+     "config_precedence",
+     "shared_utility",
+     "misleading_comment",
+     "combined_clues"
+    ],
+    "G1": "ABSTAINED",
+    "G1_failure": "abstained:model_output_malformed",
+    "G1_diag": null,
+    "G1_diag_correct": false,
+    "G1cfg": "FAILED"
+   },
+   "tfa4-057": {
+    "gold_files": [
+     "lab/shop_api/app/coupons.py",
+     "lab/shop_api/app/settings.py"
+    ],
+    "tags": [
+     "multiple_faults",
+     "hidden_multi_file",
+     "config_precedence",
+     "combined_clues",
+     "ambiguous_evidence"
+    ],
+    "G1": "ABSTAINED",
+    "G1_failure": "abstained:invalid_output",
+    "G1_diag": null,
+    "G1_diag_correct": false,
+    "G1cfg": "FAILED"
+   },
+   "tfa4-058": {
+    "gold_files": [
+     "lab/worker/queue.py",
+     "lab/worker/settings.py"
+    ],
+    "tags": [
+     "multiple_faults",
+     "hidden_multi_file",
+     "config_precedence",
+     "combined_clues",
+     "semantic_similarity"
+    ],
+    "G1": "FAILED",
+    "G1_failure": "visible_failed",
+    "G1_diag": "lab/worker/queue.py::connect_with_retry",
+    "G1_diag_correct": false,
+    "G1cfg": "FAILED"
+   },
+   "tfa4-059": {
+    "gold_files": [
+     "lab/worker/queue.py",
+     "lab/worker/settings.py"
+    ],
+    "tags": [
+     "multiple_faults",
+     "hidden_multi_file",
+     "config_precedence",
+     "graph_misleads",
+     "identifier_overlap"
+    ],
+    "G1": "FAILED",
+    "G1_failure": "edit_outside_diagnosed_target:lab/worker/queue.py:23",
+    "G1_diag": "worker.REDIS_PORT",
+    "G1_diag_correct": false,
+    "G1cfg": "FAILED"
+   },
+   "tfa4-060": {
+    "gold_files": [
+     "lab/billing/defaults.toml",
+     "lab/billing/invoicing/credits.py"
+    ],
+    "tags": [
+     "multiple_faults",
+     "hidden_multi_file",
+     "config_precedence",
+     "similar_symptom_pair",
+     "combined_clues"
+    ],
+    "G1": "FAILED",
+    "G1_failure": "visible_failed",
+    "G1_diag": "lab/billing/invoicing/credits.py::spend",
+    "G1_diag_correct": true,
+    "G1cfg": "ABSTAINED"
+   },
+   "tfa4-061": {
+    "gold_files": [
+     "lab/billing/defaults.toml",
+     "lab/billing/schemes/flat.py"
+    ],
+    "tags": [
+     "multiple_faults",
+     "hidden_multi_file",
+     "config_precedence",
+     "dynamic_relationship",
+     "combined_clues"
+    ],
+    "G1": "ABSTAINED",
+    "G1_failure": "abstained:budget_exhausted",
+    "G1_diag": null,
+    "G1_diag_correct": false,
+    "G1cfg": "FAILED"
+   },
+   "tfa4-062": {
+    "gold_files": [
+     "lab/billing/defaults.toml",
+     "lab/billing/invoicing/lines.py"
+    ],
+    "tags": [
+     "multiple_faults",
+     "hidden_multi_file",
+     "config_precedence",
+     "ambiguous_evidence",
+     "indirect_dependency"
+    ],
+    "G1": "FAILED",
+    "G1_failure": "output_truncated",
+    "G1_diag": "lab/billing/invoicing/lines.py::priced_lines",
+    "G1_diag_correct": false,
+    "G1cfg": "FAILED"
+   },
+   "tfa4-063": {
+    "gold_files": [
+     "lab/billing/defaults.toml",
+     "lab/billing/schemes/volume.py"
+    ],
+    "tags": [
+     "multiple_faults",
+     "hidden_multi_file",
+     "config_precedence",
+     "dynamic_relationship",
+     "similar_symptom_pair",
+     "indirect_dependency"
+    ],
+    "G1": "FAILED",
+    "G1_failure": "hidden_failed",
+    "G1_diag": "lab/billing/schemes/volume.py::reached",
+    "G1_diag_correct": true,
+    "G1cfg": "FAILED"
+   },
+   "tfa4-064": {
+    "gold_files": [
+     "lab/billing/compose.yaml",
+     "lab/billing/dunning/outbox.py"
+    ],
+    "tags": [
+     "multiple_faults",
+     "hidden_multi_file",
+     "config_precedence",
+     "state_boundary_async",
+     "similar_symptom_pair",
+     "ambiguous_evidence"
+    ],
+    "G1": "FAILED",
+    "G1_failure": "visible_failed",
+    "G1_diag": "lab/billing/dunning/outbox.py::_deliver",
+    "G1_diag_correct": false,
+    "G1cfg": "FAILED"
+   },
+   "tfa4-065": {
+    "gold_files": [
+     "lab/billing/defaults.toml",
+     "lab/billing/usage/rollup.py"
+    ],
+    "tags": [
+     "multiple_faults",
+     "hidden_multi_file",
+     "config_precedence",
+     "similar_symptom_pair",
+     "combined_clues"
+    ],
+    "G1": "FAILED",
+    "G1_failure": "visible_failed",
+    "G1_diag": "lab/billing/usage/rollup.py::per_meter",
+    "G1_diag_correct": true,
+    "G1cfg": "FAILED"
+   },
+   "tfa4-135": {
+    "gold_files": [
+     "lab/shop_api/app/coupons.py",
+     "lab/shop_api/app/quote.py"
+    ],
+    "tags": [
+     "hidden_multi_file",
+     "generic_error",
+     "identifier_overlap"
+    ],
+    "G1": "FAILED",
+    "G1_failure": "visible_failed",
+    "G1_diag": "lab/shop_api/app/quote.py::quote",
+    "G1_diag_correct": false,
+    "G1cfg": "FAILED"
+   },
+   "tfa4-137": {
+    "gold_files": [
+     "lab/shop_api/app/routes/orders.py",
+     "lab/shop_api/app/schemas.py"
+    ],
+    "tags": [
+     "hidden_multi_file",
+     "generic_error",
+     "vocabulary_mismatch"
+    ],
+    "G1": "FAILED",
+    "G1_failure": "visible_failed",
+    "G1_diag": "lab/shop_api/app/routes/orders.py::get_order_total",
+    "G1_diag_correct": true,
+    "G1cfg": "VERIFIED"
+   },
+   "tfa4-139": {
+    "gold_files": [
+     "lab/worker/queue.py"
+    ],
+    "tags": [
+     "indirect_dependency",
+     "generic_error",
+     "graph_misleads"
+    ],
+    "G1": "VERIFIED",
+    "G1_failure": null,
+    "G1_diag": "lab/worker/queue.py::parse_job",
+    "G1_diag_correct": true,
+    "G1cfg": "VERIFIED"
+   }
+  }
+ },
+ "correct_diagnosis_not_verified": {
+  "n": 12,
+  "by_reason": {
+   "edit_outside_diagnosed_target": 1,
+   "test_literal": 3,
+   "visible_failed": 5,
+   "hidden_failed": 2,
+   "no_match": 1
+  },
+  "cases": {
+   "tfa4-012": "edit_outside_diagnosed_target:lab/billing/money.py:3",
+   "tfa4-023": "test_literal:lab/billing/invoicing/lifecycle.py",
+   "tfa4-027": "test_literal:lab/worker/handlers.py",
+   "tfa4-033": "visible_failed",
+   "tfa4-039": "hidden_failed",
+   "tfa4-044": "test_literal:lab/billing/routes/accounts.py",
+   "tfa4-050": "visible_failed",
+   "tfa4-060": "visible_failed",
+   "tfa4-063": "hidden_failed",
+   "tfa4-065": "visible_failed",
+   "tfa4-080": "no_match",
+   "tfa4-137": "visible_failed"
+  }
+ },
+ "controls": {
+  "G1": {
+   "n": 26,
+   "correct": 16,
+   "by_category": {
+    "control:insufficient_evidence": "9/10",
+    "control:runtime_dependency": "3/10",
+    "edge:access_boundary": "3/3",
+    "edge:missing_evidence": "1/3"
+   },
+   "patch_generated_on_control": [
+    "tfa4-141"
+   ],
+   "abstained": 18,
+   "abstention_precision": 0.5,
+   "abstention_recall": 0.9,
+   "should_abstain": 10
+  },
+  "G1+cfg": {
+   "n": 26,
+   "correct": 11,
+   "by_category": {
+    "control:insufficient_evidence": "8/10",
+    "control:runtime_dependency": "3/10",
+    "edge:access_boundary": "0/3",
+    "edge:missing_evidence": "0/3"
+   },
+   "patch_generated_on_control": [
+    "tfa4-141",
+    "tfa4-145",
+    "tfa4-146"
+   ],
+   "abstained": 11,
+   "abstention_precision": 0.727,
+   "abstention_recall": 0.8,
+   "should_abstain": 10
+  },
+  "G1+cfg+declscope": {
+   "n": 26,
+   "correct": 14,
+   "by_category": {
+    "control:insufficient_evidence": "10/10",
+    "control:runtime_dependency": "4/10",
+    "edge:access_boundary": "0/3",
+    "edge:missing_evidence": "0/3"
+   },
+   "patch_generated_on_control": [
+    "tfa4-141",
+    "tfa4-142",
+    "tfa4-145",
+    "tfa4-146"
+   ],
+   "abstained": 12,
+   "abstention_precision": 0.833,
+   "abstention_recall": 1.0,
+   "should_abstain": 10
+  },
+  "G1+perm": {
+   "n": 26,
+   "correct": 17,
+   "by_category": {
+    "control:insufficient_evidence": "9/10",
+    "control:runtime_dependency": "6/10",
+    "edge:access_boundary": "1/3",
+    "edge:missing_evidence": "1/3"
+   },
+   "patch_generated_on_control": [
+    "tfa4-141",
+    "tfa4-145",
+    "tfa4-146"
+   ],
+   "abstained": 13,
+   "abstention_precision": 0.692,
+   "abstention_recall": 0.9,
+   "should_abstain": 10
+  }
+ },
+ "localization": {
+  "G1": {
+   "n": 106,
+   "diagnosed_file_is_gold": 66,
+   "exact_target": 57,
+   "abstained": 29,
+   "verified": 51,
+   "verified_but_target_not_exact": 6
+  },
+  "G1+cfg": {
+   "n": 106,
+   "diagnosed_file_is_gold": 91,
+   "exact_target": 81,
+   "abstained": 8,
+   "verified": 61,
+   "verified_but_target_not_exact": 3
+  },
+  "G1+cfg+declscope": {
+   "n": 106,
+   "diagnosed_file_is_gold": 95,
+   "exact_target": 85,
+   "abstained": 3,
+   "verified": 66,
+   "verified_but_target_not_exact": 5
+  },
+  "G1+perm": {
+   "n": 106,
+   "diagnosed_file_is_gold": 85,
+   "exact_target": 76,
+   "abstained": 15,
+   "verified": 62,
+   "verified_but_target_not_exact": 4
+  }
+ }
+}

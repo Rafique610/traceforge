@@ -46,6 +46,7 @@ SEM_HOPS = 2
 
 def structured(case, cond: str, sym: dict) -> EvidenceBundle:
     """Same as tfa4_run_baselines.structured (kept identical)."""
+
     def item(n, kind, text):
         return EvidenceItem(id=f"EV-{n:04d}", kind=kind, service=case.service, content=text,
                             sha256=hashlib.sha256(text.encode()).hexdigest())  # fmt: skip
@@ -54,7 +55,9 @@ def structured(case, cond: str, sym: dict) -> EvidenceBundle:
     log = "\n".join(x for x in (case.logs, case.stack_trace if cond == "A" else "") if x.strip())
     if log:
         items.append(item(2, "log", log))
-    ev = EvidenceBundle(incident_id=case.case_id, base_sha="0" * 40, compose_sha256="0" * 64, items=items)
+    ev = EvidenceBundle(
+        incident_id=case.case_id, base_sha="0" * 40, compose_sha256="0" * 64, items=items
+    )
     if cond == "A" and sym.get("items"):
         s = sm.Symptom(status=sym["status"], items=[sm.SymptomItem(**i) for i in sym["items"]],
                        counts=sym.get("counts", {}), sources=sym.get("sources", {}), truncated=sym.get("truncated", False))  # fmt: skip
@@ -81,6 +84,14 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--version", default="v1.1")
     ap.add_argument("--shard", default="0/1")
+    ap.add_argument(
+        "--out-name",
+        default="hybrid_features",
+        help="output folder under results/a4_retrieval/<version>/",
+    )
+    ap.add_argument(
+        "--service", help="only cases of this service (e.g. billing for the TOML replay)"
+    )
     a = ap.parse_args()
     i, n = map(int, a.shard.split("/"))
     qdir = DS / "tf-a4/retrieval" / ("" if a.version == "v1" else a.version)
@@ -88,7 +99,7 @@ def main() -> None:
     for cond in ("A", "B"):
         for r in map(json.loads, open(qdir / f"queries_{cond}.jsonl", encoding="utf-8")):
             queries.setdefault(r["case_id"], {})[cond] = r["query"]
-    out = ROOT / "results/a4_retrieval" / a.version / "hybrid_features"
+    out = ROOT / "results/a4_retrieval" / a.version / a.out_name
     out.mkdir(parents=True, exist_ok=True)
     sem = get("RET-SEM")
     for cid in sorted(queries)[i::n]:
@@ -96,10 +107,14 @@ def main() -> None:
         if f.exists():
             continue
         case = TfA4Case.model_validate_json((DS / "cases" / cid / "case.json").read_bytes())
+        if a.service and case.service != a.service:
+            continue
         work = Path(tempfile.mkdtemp(prefix="tf-a4h-"))
         try:
             p = DS / "cases" / cid / "mutation.patch"
-            tree = materialize(p.read_text("utf-8") if p.is_file() else "", work / "t", ROOT / "lab", case.service)
+            tree = materialize(
+                p.read_text("utf-8") if p.is_file() else "", work / "t", ROOT / "lab", case.service
+            )
             apply_evidence_access(case, tree)
             acc = tree / ACCESS_FILE
             refused = json.loads(acc.read_text("utf-8")) if acc.is_file() else None
@@ -109,7 +124,10 @@ def main() -> None:
             rec = {"case_id": cid, "service": case.service, "access": refused, "conds": {}}
             t0 = time.perf_counter()
             sem_text = queries[cid]["B"]  # incident + logs: the semantic channel in both conditions
-            dense = [(h.id, float(h.score)) for h in sem.scores(ctx, ctx.make_query(cid, sem_text, case.service), POOL)]
+            dense = [
+                (h.id, float(h.score))
+                for h in sem.scores(ctx, ctx.make_query(cid, sem_text, case.service), POOL)
+            ]
             dense_seen: dict[str, float] = {}
             for h, s in dense:
                 dense_seen.setdefault(h, s)
@@ -125,7 +143,9 @@ def main() -> None:
                 t1 = time.perf_counter()
                 raw = idx.scores(tokenize(queries[cid][cond]))
                 bm = {}
-                for c, s in sorted(zip(idx.chunks, raw, strict=True), key=lambda x: (-x[1], x[0].hit_id)):
+                for c, s in sorted(
+                    zip(idx.chunks, raw, strict=True), key=lambda x: (-x[1], x[0].hit_id)
+                ):
                     if c.kind != "test" and s > 0 and c.hit_id not in bm:
                         bm[c.hit_id] = float(s)
                     if len(bm) == POOL:

@@ -188,6 +188,98 @@
   }
  },
  {
+  "case_id": "tfa4-088",
+  "incident_id": "ab15c016-f8fd-50b9-aab6-1917d2c3131a",
+  "why": "verified TOML configuration fix (key moved out of the wrong table)",
+  "service": "billing",
+  "title": "New invoices carry no tax at all",
+  "incident_text": "New invoices carry no tax at all. The rate card file still contains the 0.20 tax line.",
+  "logs": "",
+  "stack_trace": "",
+  "difficulty": "hard",
+  "challenge_tags": [
+   "config_precedence",
+   "misleading_semantic",
+   "ambiguous_evidence",
+   "identifier_overlap"
+  ],
+  "fault_family": "tax_inside_plan_table",
+  "recorded": true,
+  "run": {
+   "condition": "G1",
+   "provider": "baseten",
+   "model": "zai-org/GLM-5.3-Flash",
+   "started_at": "2026-12-05T10:02:42.043340+00:00",
+   "tokens_in": 12271,
+   "tokens_out": 1146,
+   "latency_ms": 79780
+  },
+  "outcome": "TEST_VERIFIED_IN_LAB",
+  "diagnosis_class": "configuration",
+  "ground_truth": {
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "gold_symbols": [],
+   "gold_config_keys": [
+    "billing.TAX_RATE"
+   ],
+   "dependency_path": [
+    "POST /accounts/{id}/invoices",
+    "build_draft",
+    "tax_on",
+    "tax_rate"
+   ],
+   "distance": 2
+  }
+ },
+ {
+  "case_id": "tfa4-097",
+  "incident_id": "7e52a8f1-0704-5ec9-b57a-bb66319b8886",
+  "why": "verified TOML fix after permission requests (approve-safe policy, no human)",
+  "service": "billing",
+  "title": "Team invoices charge a monthly fee of 4.90; the price list says 49.00.",
+  "incident_text": "Team invoices charge a monthly fee of 4.90; the price list says 49.00.",
+  "logs": "",
+  "stack_trace": "",
+  "difficulty": "medium",
+  "challenge_tags": [
+   "graph_leads_to_cause",
+   "identifier_overlap"
+  ],
+  "fault_family": "team_fee_shifted",
+  "recorded": true,
+  "run": {
+   "condition": "G1",
+   "provider": "baseten",
+   "model": "zai-org/GLM-5.3-Flash",
+   "started_at": "2026-12-06T11:28:06.491783+00:00",
+   "tokens_in": 36214,
+   "tokens_out": 1572,
+   "latency_ms": 142983
+  },
+  "outcome": "TEST_VERIFIED_IN_LAB",
+  "diagnosis_class": "configuration",
+  "ground_truth": {
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "gold_symbols": [],
+   "gold_config_keys": [
+    "billing.plans.team"
+   ],
+   "dependency_path": [
+    "POST /accounts/{id}/invoices",
+    "build_draft",
+    "priced_lines",
+    "plans.team"
+   ],
+   "distance": 2
+  }
+ },
+ {
   "case_id": "tfa4-147",
   "incident_id": "1d169698-6b9a-5116-b1b4-16e2b20ba585",
   "why": "control: runtime dependency, no patch proposed",

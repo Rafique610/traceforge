@@ -15,13 +15,14 @@ from datetime import UTC, datetime
 from functools import partial
 from pathlib import Path
 
-from traceforge.agent import config_grounding, gateway
+from traceforge.agent import config_grounding, gateway, multi_target, permissions
 from traceforge.agent.e2e import allowlist, build_repo, rm_tree, slug, visible_sources
 from traceforge.agent.lab_collect import SCRATCH
 from traceforge.agent.persist import RunLog
 from traceforge.agent.real_sources import HiddenLeakGuard, make_sandbox_run_tests, real_sources
 from traceforge.agent.repair_run import run_case_with_repair
 from traceforge.agent.retrieval_select import retrieval_mode, select_retrieval
+from traceforge.codeintel import toml_config
 from traceforge.config import Settings
 from traceforge.contracts.agent_run import AgentRunRecord
 from traceforge.contracts.case_manifest import CaseManifest
@@ -229,9 +230,15 @@ def make_real_run_fn(
             t_start = time.monotonic()
             repo, head = build_repo(case, datasets, repo_dir)
             config_scope.apply()
-            src = config_grounding.apply(
-                select_retrieval(real_sources(manifest, evidence_dir, repo), repo)
+            multi_target.apply()  # opt-in TRACEFORGE_MULTI_TARGET=on; wraps the scope rule above
+            permissions.apply()  # opt-in TRACEFORGE_PERMISSIONS=policy:*; outermost wrapper
+            src = permissions.wrap_sources(
+                config_grounding.apply(
+                    select_retrieval(real_sources(manifest, evidence_dir, repo), repo)
+                )
             )
+            if (pb := permissions.policy_broker()) is not None:
+                permissions.begin(pb)
             guard = HiddenLeakGuard(
                 datasets / "hidden_tests",
                 [case.case_id],
@@ -284,6 +291,9 @@ def make_real_run_fn(
                 pipeline=pipeline, symptom=sym_obj, diagnose_only=diagnose_only, saved=saved,
             )  # fmt: skip
             art["patch_source"], art["baseline_visible"] = patch_source, baseline_visible
+            if (pst := permissions.end()) is not None:
+                art["permissions"] = {"mode": permissions.mode(), "log": pst.log,
+                                      "denied": pst.denied}  # fmt: skip
             if pipeline == "v5":  # retrieval record: L, G and their union (no gold, no model)
                 from traceforge.retrieval.compare import compare
 
@@ -330,6 +340,8 @@ def _save_artifacts(run_dir, case, replicate, rec, art, guard, tier, provider, m
     )
     (d / "diagnosis.json").write_text(sub.model_dump_json(indent=2) if sub else "null", "utf-8")
     (d / "trace.json").write_text(json.dumps(art.get("trace"), indent=2), "utf-8")
+    if art.get("permissions") is not None:  # every request, decision and blocked attempt
+        (d / "permissions.json").write_text(json.dumps(art["permissions"], indent=2), "utf-8")
     if art.get("sym_obj") is not None:  # v5 only: every symptom detail with its provenance
         so = art["sym_obj"]
         (d / "symptom.json").write_text(json.dumps(so.as_dict(), indent=2), "utf-8")
@@ -368,6 +380,9 @@ def _save_artifacts(run_dir, case, replicate, rec, art, guard, tier, provider, m
                       } for x in rr.attempts] if rr else [],
         "hidden_passed": rr.hidden_passed if rr else None,
         "hidden_counts": {"passed": hidden.passed, "failed": hidden.failed} if hidden else None,
+        **({"multi_target_incomplete": multi_target.incomplete(sub, diff),
+            "multi_target_dropped": getattr(sub, "_dropped_secondary", [])}
+           if multi_target.enabled() and sub is not None else {}),
         "signature_changed": rr.signature_changed if rr else None,
     }, indent=2), "utf-8")  # fmt: skip
     ev = (evidence_dir / f"{case.case_id}.json").read_bytes()
@@ -387,6 +402,9 @@ def _save_artifacts(run_dir, case, replicate, rec, art, guard, tier, provider, m
         "pipeline_version": rec.pipeline_version, "retrieval": retrieval_mode(),
         "evidence_grounding": config_grounding.grounding_mode(),
         "config_scope": config_scope.scope_mode(),
+        "multi_target": "on" if multi_target.enabled() else "off",
+        "toml_graph": "on" if toml_config.enabled() else "off",
+        "permissions": permissions.mode(),
         "hybrid_graph": _live_mode("graph_mode") if retrieval_mode() == "hybrid" else None,
         "hybrid_anchors": _live_mode("anchors_mode") if retrieval_mode() == "hybrid" else None,
         "code_fingerprint": code_fingerprint() if rec.pipeline_version == "v5" else None,

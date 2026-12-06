@@ -39,8 +39,16 @@ def experiments() -> dict:
     ret = jl("results/a4_retrieval/v1.1/summary.json")
     abl = jl("results/a4_retrieval/v1.1/component_ablation_single.json")
     tax = jl("results/a4_ledger/failure_analysis/baseten_g1/taxonomy.json")
-    labels = {"G1": "Graph + Feedback", "G0": "Graph, no feedback", "L1": "No graph, feedback", "L0": "No graph, no feedback",
-              "G1+cfg": "G1 + retrieved-config grounding", "G1-anchors": "G1 without semantic anchors"}
+    labels = {
+        "G1": "Graph + Feedback",
+        "G0": "Graph, no feedback",
+        "L1": "No graph, feedback",
+        "L0": "No graph, no feedback",
+        "G1+cfg": "G1 + retrieved-config grounding",
+        "G1-anchors": "G1 without semantic anchors",
+        "G1+cfg+declscope": "G1+cfg + declared config scope",
+        "G1+perm": "Permission requests (approve-safe policy) + declared scope + multi-target + TOML",
+    }
     conds = []
     for k, v in cmp_["conditions"].items():
         c = v["controls_and_edge_correct"]
@@ -86,7 +94,13 @@ def repository() -> dict:
     nx = g.nx
     files: dict[str, dict] = {}
     for p in sorted(lab.rglob("*")):
-        if p.is_file() and "__pycache__" not in p.parts and ".pytest_cache" not in p.parts and p.suffix in {".py", ".toml", ".yaml", ".yml", ".example", ".ini", ".cfg", ".md", ".txt", ".json"}:
+        if (
+            p.is_file()
+            and "__pycache__" not in p.parts
+            and ".pytest_cache" not in p.parts
+            and p.suffix
+            in {".py", ".toml", ".yaml", ".yml", ".example", ".ini", ".cfg", ".md", ".txt", ".json"}
+        ):
             rel = p.relative_to(ROOT).as_posix()
             files[rel] = {"path": rel, "lines": len(p.read_text(encoding="utf-8", errors="replace").splitlines()), "symbols": [],
                           "in_graph": False}  # fmt: skip
@@ -102,7 +116,15 @@ def repository() -> dict:
             continue
         f["in_graph"] = True
         if d.get("kind") in {"function", "class", "method", "settings_field", "config_key", "test"}:
-            f["symbols"].append({"id": nid, "kind": d["kind"], "name": d.get("name") or nid.split("::")[-1], "start": d.get("start"), "end": d.get("end")})
+            f["symbols"].append(
+                {
+                    "id": nid,
+                    "kind": d["kind"],
+                    "name": d.get("name") or nid.split("::")[-1],
+                    "start": d.get("start"),
+                    "end": d.get("end"),
+                }
+            )
     agg: dict[tuple[str, str], dict] = defaultdict(lambda: defaultdict(int))
     sym_edges = []
     for u, v, d in nx.edges(data=True):
@@ -112,9 +134,11 @@ def repository() -> dict:
         if fu and fv and fu != fv:
             agg[(fu, fv)][d["type"]] += 1
         if d["type"] in {"calls", "reads_config", "declares_config", "tests_covers"}:
-            sym_edges.append({"from": u, "to": v, "type": d["type"], "provenance": d.get("provenance")})
+            sym_edges.append(
+                {"from": u, "to": v, "type": d["type"], "provenance": d.get("provenance")}
+            )
     for f in files.values():
-        f["symbols"].sort(key=lambda s: (s["start"] or 0))
+        f["symbols"].sort(key=lambda s: s["start"] or 0)
     try:
         measured = jl("results/d4/incremental_index.json")
     except FileNotFoundError:
@@ -124,7 +148,15 @@ def repository() -> dict:
     idx = None
     if active:
         a = json.loads(active[-1].read_text(encoding="utf-8"))
-        man = json.loads((active[-1].parent / "manifests" / Path(a["manifest"]).name).read_text(encoding="utf-8")) if a.get("manifest") else {}
+        man = (
+            json.loads(
+                (active[-1].parent / "manifests" / Path(a["manifest"]).name).read_text(
+                    encoding="utf-8"
+                )
+            )
+            if a.get("manifest")
+            else {}
+        )
         idx = {"model": active[-1].parent.parent.name, "dims": int(active[-1].parent.name), "chunks": len(man.get("chunks", [])),
                "indexed_at": datetime.fromtimestamp(active[-1].stat().st_mtime, UTC).isoformat(timespec="seconds"), "commit": a.get("commit")}  # fmt: skip
     toml = [p for p in files if p.endswith(".toml")]
@@ -193,6 +225,11 @@ def settings() -> dict:
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, fn in (("experiments", experiments), ("repository", repository), ("demo_cases", demo_cases), ("settings", settings)):
+    for name, fn in (
+        ("experiments", experiments),
+        ("repository", repository),
+        ("demo_cases", demo_cases),
+        ("settings", settings),
+    ):
         (OUT / f"{name}.json").write_text(json.dumps(fn(), indent=1), encoding="utf-8")
         print("wrote", OUT / f"{name}.json")

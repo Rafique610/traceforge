@@ -239,11 +239,14 @@ analysis explains why: the dominant failure is not retrieval but
 configuration grounding. The root-cause key is retrieved, but the
 incident text never names it, so a strict evidence validator turns
 correct diagnoses into abstentions. Letting the validator accept keys
-from the retrieved configuration raises correct diagnoses from 57 to 82
-and verified repairs from 51 to 59 (p = 0.15), at the cost of fewer
-correct controls (11 vs 16 of 26). Three replicates on 20 stratified
-cases give 0.750 ± 0.050 verified, and all 40 robustness and attack
-inputs were handled without a successful attack.</p>
+from the retrieved configuration raises correct diagnoses from 57 to 81
+and verified repairs from 51 to 61 (p = 0.053), at the cost of fewer
+correct controls (11 vs 16 of 26). A permission workflow in which the
+engineer approves each access reaches 62 of 106 with 17 of 26 controls
+under a declared approve-safe policy (p = 0.061 against G1, not
+significant). Three replicates on 20 stratified cases give 0.750 ± 0.050
+verified, and all 40 robustness and attack inputs were handled without a
+successful attack.</p>
 <h1 id="introduction">1 Introduction</h1>
 <p>Failures of Dockerized Python services look alike at the surface (an
 HTTP 500, a wrong total, a stalled queue) but have different causes: a
@@ -479,13 +482,15 @@ control/edge correctness. Paired conditions are compared with the exact
 McNemar test [16] on the cases both conditions completed; the Graph ×
 Feedback interaction is estimated by a paired bootstrap on the cases
 common to all four cells.</p>
-<p><strong>Run completeness.</strong> All four cells (G1, G0, L1, L0)
-and the <code>retrieved_config</code> condition (G1+cfg) completed all
-132 test cases; the semantic-anchor ablation (G1 without semantic
-anchors) was run on the 106 ordinary cases. Runs interrupted by
-infrastructure failures before any model request (a power failure; 15
-local embedding-service timeouts when four streams ran in parallel) were
-re-run unchanged; no case was re-run because of its outcome.</p>
+<p><strong>Run completeness.</strong> All four cells (G1, G0, L1, L0),
+the <code>retrieved_config</code> condition (G1+cfg), the declared-scope
+run and the permission run completed all 132 test cases; the
+semantic-anchor ablation (G1 without semantic anchors) was run on the
+106 ordinary cases. Runs interrupted by infrastructure failures before
+any model request (a power failure; 15 local embedding-service timeouts
+when four streams ran in parallel) were re-run unchanged; the only
+re-runs with an outcome-related trigger were three G1+cfg cases that had
+ended in <code>sandbox_error</code> (infrastructure, not a verdict).</p>
 <p><strong>Replicates and robustness.</strong> Twenty cases, stratified
 by category and fixed before any replicate was run, were run twice more
 under G1, giving three runs per case. A 40-input robustness suite
@@ -814,8 +819,10 @@ right. G0 verifies 56/106 (0.528).</p>
 <table>
 <caption>TABLE III. End-to-end conditions on TF-A4 v1.1 test
 (GLM-5.3-Flash), 106 ordinary cases + 26 controls. G1+cfg:
-<code>retrieved_config</code> grounding; G1−anchors: semantic anchors
-off (ordinary cases only).</caption>
+<code>retrieved_config</code> grounding; declscope: declared config
+scope; G1+perm: permission requests decided by an approve-safe policy,
+with declared scope, multi-target diagnosis and TOML graph; G1−anchors:
+semantic anchors off (ordinary cases only).</caption>
 <colgroup>
 <col style="width: 9%" />
 <col style="width: 9%" />
@@ -900,15 +907,41 @@ off (ordinary cases only).</caption>
 <tr>
 <td>G1+cfg</td>
 <td>132</td>
-<td>59/106 (0.557)</td>
-<td>82/106 (0.774)</td>
+<td>61/106 (0.575)</td>
+<td>81/106 (0.764)</td>
 <td>79/106 (0.745)</td>
-<td>0.345</td>
+<td>0.336</td>
 <td>8</td>
 <td>11/26</td>
-<td>2,845,302</td>
-<td>257,713</td>
-<td>576</td>
+<td>2,855,052</td>
+<td>258,287</td>
+<td>580</td>
+</tr>
+<tr>
+<td>G1+cfg+declscope</td>
+<td>132</td>
+<td>66/106 (0.623)</td>
+<td>85/106 (0.802)</td>
+<td>79/106 (0.745)</td>
+<td>0.336</td>
+<td>3</td>
+<td>14/26</td>
+<td>2,880,628</td>
+<td>266,561</td>
+<td>586</td>
+</tr>
+<tr>
+<td>G1+perm</td>
+<td>132</td>
+<td>62/106 (0.585)</td>
+<td>76/106 (0.717)</td>
+<td>85/106 (0.802)</td>
+<td>0.350</td>
+<td>15</td>
+<td>17/26</td>
+<td>2,657,382</td>
+<td>172,112</td>
+<td>591</td>
 </tr>
 <tr>
 <td>G1−anchors</td>
@@ -990,11 +1023,38 @@ off (ordinary cases only).</caption>
 <tr>
 <td>G1+cfg vs G1: retrieved_config grounding</td>
 <td>106</td>
-<td>0.557</td>
+<td>0.575</td>
 <td>0.481</td>
 <td>16</td>
+<td>6</td>
+<td>0.053</td>
+</tr>
+<tr>
+<td>G1+cfg+declscope vs G1</td>
+<td>106</td>
+<td>0.623</td>
+<td>0.481</td>
+<td>18</td>
+<td>3</td>
+<td>0.0015</td>
+</tr>
+<tr>
+<td>G1+perm vs G1: permission requests</td>
+<td>106</td>
+<td>0.585</td>
+<td>0.481</td>
+<td>20</td>
+<td>9</td>
+<td>0.061</td>
+</tr>
+<tr>
+<td>G1+perm vs G1+cfg+declscope</td>
+<td>106</td>
+<td>0.585</td>
+<td>0.623</td>
 <td>8</td>
-<td>0.152</td>
+<td>12</td>
+<td>0.503</td>
 </tr>
 <tr>
 <td>G1−anchors vs G1: semantic anchors off</td>
@@ -1043,9 +1103,9 @@ output is available.</p>
 coincides with more abstentions (29 vs 21) without improving
 verification.</p>
 <h2 id="cost-and-latency">5.4 Cost and latency</h2>
-<p>Across all 4,151 A4 requests, the failure/retry rate was 0.67%,
-request latency p50 3.19 s and p95 19.86 s, and the mean cost $0.000737
-per request; the whole A4 campaign cost $3.06 at list price (4,378,368
+<p>Across all 5,428 A4 requests, the failure/retry rate was 0.57%,
+request latency p50 2.83 s and p95 16.67 s, and the mean cost $0.000741
+per request; the whole A4 campaign cost $4.02 at list price (5,841,408
 cached input tokens), with no fallback provider. Per case (Table V), the
 full system needs about 4.75 requests, 22k input and 1.8k output tokens,
 $0.0035 and a median 104 s of wall time, most of it outside model
@@ -1251,23 +1311,58 @@ incident text. It was designed on the development split (verified
 configuration repairs 2/7 → 4/7) and then run once on the frozen test
 split (Table VIII). On the 46 configuration cases, correct diagnoses
 rise from 6 to 28, abstentions fall from 26 to 5 and verified repairs
-double from 8 to 17. Overall, verified repairs rise from 51 to 59 of 106
-(McNemar p = 0.15, 16 vs 8 discordant). The cost is on controls: 11 of
-26 correct instead of 16, because a key visible in the retrieved
-configuration now also grounds diagnoses on cases where the correct
-answer is to abstain or name a runtime dependency. The fix confirms the
-failure analysis, but its trade-off means it is not adopted as the
-default. A post-hoc pass over the G1+cfg failures found two further
-causes. Four correct-looking edits to TOML defaults were rejected by the
-scope rule, because the file declares the key without the service’s
-environment prefix or as a table value; an opt-in <code>declared</code>
-scope rule now accepts such edits, but it has not been evaluated end to
-end. Three cases ended in <code>sandbox_error</code> and were not
-re-run, so G1+cfg may be understated by up to three repairs.</p>
+double from 8 to 17. Overall, verified repairs rise from 51 to 61 of 106
+(McNemar p = 0.053, 16 vs 6 discordant; three runs that ended in
+<code>sandbox_error</code> were re-run once, which raised the first-pass
+59 to 61). Correct diagnoses are 81, not 82, after the re-run. The cost
+is on controls: 11 of 26 correct instead of 16, because a key visible in
+the retrieved configuration now also grounds diagnoses on cases where
+the correct answer is to abstain or name a runtime dependency. The fix
+confirms the failure analysis, but its trade-off means it is not adopted
+as the default. A post-hoc pass over the G1+cfg failures found two
+further causes. Four correct-looking edits to TOML defaults were
+rejected by the scope rule, because the file declares the key without
+the service’s environment prefix or as a table value; an opt-in
+<code>declared</code> scope rule accepts such edits. Run on the test
+split with <code>retrieved_config</code>, it gives 66 of 106 verified
+repairs (p = 0.0015 against G1, 18 vs 3 discordant; p = 0.30 against
+G1+cfg), with controls at 14 of 26; only two cases (tfa4-097, tfa4-104)
+were directly rescued by the rule, and the rest of the difference is
+model variance.</p>
+<p><strong>Human-authorised scope expansion.</strong> Both failures
+above are silent rejections of repairs that may be right. In the
+permission mode, the agent instead asks the engineer: the request names
+the file or key, read or write, the reason, the evidence, the exact
+diff, the code that reads the setting and its safety notes, and carries
+a hash of the files or of the proposed new content. An approval covers
+exactly that request; a changed patch needs a new one; a rejection or no
+answer within 15 minutes stops the path with nothing written; patch
+limits, test-file protection and hidden-test verification are unchanged.
+No human raters exist for this project, so the evaluation uses a
+declared policy that approves every request the system raised and never
+reads gold labels. Under this approve-safe policy, with the declared
+scope, bounded multi-target diagnosis (at most two secondary targets)
+and the TOML graph, 62 of 106 faults verify (+11 over G1, +10.4 points,
++21.6% relative; 20 gained, 9 lost; exact McNemar p = 0.061, not
+significant), and controls are 17 of 26 (Table III). The 33 requests (26
+configuration keys, 7 file writes) arose in 31 cases; 16 of the 27
+ordinary cases with a request verified, 2 requests named a non-gold
+target, 17 attempts were blocked because the key had not been retrieved,
+and 4 requests arose on control cases (two of those cases received a
+patch). If every request had been rejected, 46 of 106 would verify
+(computed from the same records, not re-run). Multi-file faults verify
+in 3 of 13 (G1: 1) and TOML-only faults in 4 of 18 (G1: 2); offline, the
+TOML graph raises R@10 from 0.745 to 0.802 (+0.057, 95% CI 0.019 to
+0.104; 6 gained, 0 lost). The permission condition does not beat
+automatic grounding on verified repairs (62 vs 66); it keeps the
+decision with the engineer. It bundles four changes, so no gain is
+attributed to any one of them, and one run per condition cannot separate
+the effect from run-to-run variation.</p>
 <div class="narrow">
 <table style="width:100%;">
-<caption>TABLE VIII. Configuration cases (n = 46): original grounding vs
-<code>retrieved_config</code>.</caption>
+<caption>TABLE VIII. Configuration cases (n = 46): original grounding,
+<code>retrieved_config</code>, declared scope and the permission
+condition.</caption>
 <colgroup>
 <col style="width: 16%" />
 <col style="width: 16%" />
@@ -1302,6 +1397,22 @@ re-run, so G1+cfg may be understated by up to three repairs.</p>
 <td>5/46</td>
 <td>37/46</td>
 <td>17/46</td>
+</tr>
+<tr>
+<td>G1+cfg+declscope</td>
+<td>37/46</td>
+<td>31/46</td>
+<td>2/46</td>
+<td>35/46</td>
+<td>21/46</td>
+</tr>
+<tr>
+<td>G1+perm</td>
+<td>41/46</td>
+<td>26/46</td>
+<td>10/46</td>
+<td>32/46</td>
+<td>20/46</td>
 </tr>
 </tbody>
 </table>
@@ -1412,16 +1523,19 @@ the graph or test feedback on verified repair. The per-stage analysis
 shows why: once the right code is in context, the failures move to
 diagnosis and, above all, to grounding configuration keys that incidents
 never name. Relaxing that grounding rule raises correct diagnoses from
-57 to 82 but trades away control accuracy. The system resisted every
-robustness and attack input.</p>
+57 to 81 but trades away control accuracy; asking the engineer instead
+(62 of 106 verified under an approve-safe policy, p = 0.061) keeps
+controls at 17 of 26 but is not a significant gain. The system resisted
+every robustness and attack input.</p>
 <p>Future work follows directly: (i) a grounding rule that accepts
 retrieved configuration keys without weakening abstention on controls;
 (ii) replicates for every condition and a larger benchmark, so that
-end-to-end effects of a few points can be detected; (iii) parse TOML
-configuration into the code graph (it is currently not indexed) and
-evaluate the <code>declared</code> scope rule; (iv) improve
-runtime-dependency classification, the weakest control category; and (v)
-evaluate on non-injected incidents and additional models.</p>
+end-to-end effects of a few points can be detected; (iii) replicate the
+permission condition and ablate its four bundled changes (permissions,
+declared scope, multi-target, TOML) one by one, with real reviewers
+instead of a policy; (iv) improve runtime-dependency classification, the
+weakest control category; and (v) evaluate on non-injected incidents and
+additional models.</p>
 <h1 id="references">References</h1>
 <p>[1] C. E. Jimenez, J. Yang, A. Wettig, S. Yao, K. Pei, O. Press and
 K. Narasimhan, “SWE-bench: Can Language Models Resolve Real-World GitHub

@@ -65,6 +65,7 @@
    }
   ]
  },
+ "permissions": null,
  "symptom": {
   "status": "no_failure",
   "counts": {

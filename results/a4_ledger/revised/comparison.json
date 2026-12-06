@@ -87,13 +87,13 @@
   "G1+cfg": {
    "cases": 132,
    "interrupted": 0,
-   "verified_repair_ordinary": "59/106",
-   "diagnosis_correct_ordinary": "82/106",
+   "verified_repair_ordinary": "61/106",
+   "diagnosis_correct_ordinary": "81/106",
    "retrieval_R@10_ordinary": "79/106",
-   "retrieval_MRR_ordinary": 0.345,
+   "retrieval_MRR_ordinary": 0.341,
    "abstained_ordinary": 8,
-   "scope_or_safety_rejections": 11,
-   "evidence_grounded": "110/122",
+   "scope_or_safety_rejections": 12,
+   "evidence_grounded": "111/122",
    "controls_and_edge_correct": "11/26",
    "by_category_correct": {
     "control:insufficient_evidence": "8/10",
@@ -101,9 +101,9 @@
     "edge:access_boundary": "0/3",
     "edge:missing_evidence": "0/3"
    },
-   "tokens_in": 2845302,
-   "tokens_out": 257713,
-   "requests": 576
+   "tokens_in": 2855052,
+   "tokens_out": 258287,
+   "requests": 580
   },
   "G1-anchors": {
    "cases": 106,
@@ -120,6 +120,48 @@
    "tokens_in": 2495594,
    "tokens_out": 208866,
    "requests": 543
+  },
+  "G1+cfg+declscope": {
+   "cases": 132,
+   "interrupted": 0,
+   "verified_repair_ordinary": "66/106",
+   "diagnosis_correct_ordinary": "85/106",
+   "retrieval_R@10_ordinary": "79/106",
+   "retrieval_MRR_ordinary": 0.336,
+   "abstained_ordinary": 3,
+   "scope_or_safety_rejections": 10,
+   "evidence_grounded": "110/127",
+   "controls_and_edge_correct": "14/26",
+   "by_category_correct": {
+    "control:insufficient_evidence": "10/10",
+    "control:runtime_dependency": "4/10",
+    "edge:access_boundary": "0/3",
+    "edge:missing_evidence": "0/3"
+   },
+   "tokens_in": 2880628,
+   "tokens_out": 266561,
+   "requests": 586
+  },
+  "G1+perm": {
+   "cases": 132,
+   "interrupted": 0,
+   "verified_repair_ordinary": "62/106",
+   "diagnosis_correct_ordinary": "76/106",
+   "retrieval_R@10_ordinary": "85/106",
+   "retrieval_MRR_ordinary": 0.35,
+   "abstained_ordinary": 15,
+   "scope_or_safety_rejections": 5,
+   "evidence_grounded": "104/115",
+   "controls_and_edge_correct": "17/26",
+   "by_category_correct": {
+    "control:insufficient_evidence": "9/10",
+    "control:runtime_dependency": "6/10",
+    "edge:access_boundary": "1/3",
+    "edge:missing_evidence": "1/3"
+   },
+   "tokens_in": 2657382,
+   "tokens_out": 172112,
+   "requests": 591
   }
  },
  "paired_verified_repair": {
@@ -157,11 +199,11 @@
   },
   "G1+cfg vs G1: retrieved_config vs original grounding": {
    "n": 106,
-   "a_rate": 0.557,
+   "a_rate": 0.575,
    "b_rate": 0.481,
    "a_only": 16,
-   "b_only": 8,
-   "p_exact": 0.1516
+   "b_only": 6,
+   "p_exact": 0.0525
   },
   "G1-anchors vs G1: semantic anchors off vs on": {
    "n": 106,
@@ -170,6 +212,38 @@
    "a_only": 8,
    "b_only": 9,
    "p_exact": 1.0
+  },
+  "G1+cfg+declscope vs G1+cfg: declared config scope vs frozen scope": {
+   "n": 106,
+   "a_rate": 0.623,
+   "b_rate": 0.575,
+   "a_only": 10,
+   "b_only": 5,
+   "p_exact": 0.3018
+  },
+  "G1+cfg+declscope vs G1: retrieved_config + declared scope vs original": {
+   "n": 106,
+   "a_rate": 0.623,
+   "b_rate": 0.481,
+   "a_only": 18,
+   "b_only": 3,
+   "p_exact": 0.0015
+  },
+  "G1+perm vs G1: permission requests (approve_safe) + declscope + multi + TOML vs original": {
+   "n": 106,
+   "a_rate": 0.585,
+   "b_rate": 0.481,
+   "a_only": 20,
+   "b_only": 9,
+   "p_exact": 0.0614
+  },
+  "G1+perm vs G1+cfg+declscope: permission requests vs automatic retrieved_config": {
+   "n": 106,
+   "a_rate": 0.585,
+   "b_rate": 0.623,
+   "a_only": 8,
+   "b_only": 12,
+   "p_exact": 0.5034
   }
  },
  "interaction_(G1-G0)-(L1-L0)": {
@@ -186,23 +260,51 @@
    "diagnosis_correct": "6/46",
    "abstained": "26/46",
    "grounded": "14/46",
-   "verified": "8/46"
+   "verified": "8/46",
+   "scope_rejected": "0/46"
   },
   "G1+cfg": {
    "R@10": "37/46",
    "diagnosis_correct": "28/46",
    "abstained": "5/46",
    "grounded": "37/46",
-   "verified": "17/46"
+   "verified": "17/46",
+   "scope_rejected": "5/46"
+  },
+  "G1+cfg+declscope": {
+   "R@10": "37/46",
+   "diagnosis_correct": "31/46",
+   "abstained": "2/46",
+   "grounded": "35/46",
+   "verified": "21/46",
+   "scope_rejected": "1/46"
+  },
+  "G1+perm": {
+   "R@10": "41/46",
+   "diagnosis_correct": "26/46",
+   "abstained": "10/46",
+   "grounded": "32/46",
+   "verified": "20/46",
+   "scope_rejected": "0/46"
   }
  },
  "controls_edge_G1_vs_G1+cfg": {
   "G1": "16/26",
-  "G1+cfg": "11/26"
+  "G1+cfg": "11/26",
+  "G1+cfg+declscope": "14/26",
+  "G1+perm": "17/26"
  },
  "application_cases_verified_G1_vs_G1+cfg": {
   "G1": "43/60",
-  "G1+cfg": "42/60"
+  "G1+cfg": "44/60",
+  "G1+cfg+declscope": "45/60",
+  "G1+perm": "42/60"
+ },
+ "sandbox_errors": {
+  "G1": [],
+  "G1+cfg": [],
+  "G1+cfg+declscope": [],
+  "G1+perm": []
  },
  "replicates": {
   "cases_with_3_runs": 20,

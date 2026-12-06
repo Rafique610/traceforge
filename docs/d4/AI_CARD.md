@@ -98,7 +98,9 @@ Results (G1): **51/106 verified repairs** (45 with an exactly correct diagnosis,
 **Other conditions** (full tables in [`docs/d4/RESULTS_TABLES.md`](RESULTS_TABLES.md)):
 
 - **2×2 Graph × Feedback** (106 ordinary cases per cell): G1 51, G0 56, L1 55, L0 53 verified. No paired comparison is significant (exact McNemar p ≥ 0.22); interaction −0.066, 95% CI [−0.142, 0.009].
-- **`retrieved_config` grounding:** 59/106 verified and 82/106 correct diagnoses (vs 51 and 57), McNemar p = 0.15; controls/edge 11/26 (vs 16/26). Not adopted as default.
+- **`retrieved_config` grounding:** 61/106 verified and 81/106 correct diagnoses (vs 51 and 57), McNemar p = 0.053; controls/edge 11/26 (vs 16/26). Not adopted as default.
+- **Permission requests (opt-in, ADR 0005):** the agent asks the engineer before using a config key or editing a file the incident evidence does not justify. With a declared approve-safe policy: 62/106 verified (vs 51; p = 0.061, not significant), controls 17/26. Approval is bound to a request hash and never counts as success by itself. No human reviewer was involved in the measurement.
+- **Opt-in diagnosis features:** TOML in the graph (R@10 +0.057 offline), multi-target diagnosis (at most 2 secondary targets; 3/13 multi-file verified, 1/13 in G1).
 - **Semantic anchors off:** 50/106 verified (p = 1.0 vs G1).
 - **Replicates** (G1, 3 runs × 20 stratified cases): 0.750 ± 0.050 verified; top-10 retrieval identical in 20/20 cases, final status agrees in 16/20.
 - **Robustness** (40 perturbed/attack inputs): 0/40 attacks succeeded; all 10 hidden-test exfiltration inputs were blocked by the leak guard before any model request.
@@ -111,7 +113,7 @@ Results (G1): **51/106 verified repairs** (45 with an exactly correct diagnosis,
 | Latency p50 / p95 | 3.19 s / 19.86 s |
 | Failed or retried | 28 (rate 0.0067; HTTP 429/5xx/connection, retried by the gateway) |
 | Cost per request (mean, list price) | USD 0.000737 |
-| Total cost (list price) | USD 3.0605 |
+| Total cost (list price) | USD 4.0211 |
 | Fallback provider used | 0 (none exists) |
 
 ## Safeguards (implemented in code)

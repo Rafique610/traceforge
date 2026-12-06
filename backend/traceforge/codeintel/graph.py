@@ -15,8 +15,14 @@ from .cache import FactsCache, sha
 from .compose_graph import dotenv_keys, is_compose, is_dotenv
 from .config import REVERSE_OF, SKIP_DIRS, GraphConfig
 from .python_ast import parse_python
+from .toml_config import enabled as toml_enabled
+from .toml_config import is_config_toml, parse_toml
 
 DEFAULT_CACHE = Path(".cache/graph")
+# Callers that pass cache_dir=None (the frozen live path, retrieval/sources.py) can still opt in to
+# the content-hash-validated per-file facts cache by naming a directory here. The graph is identical
+# with or without the cache (cache entries are keyed by file sha256); only parse time changes.
+CACHE_ENV = "TRACEFORGE_GRAPH_CACHE"
 
 
 @dataclass
@@ -64,8 +70,11 @@ def detect_sha(repo: Path) -> str:
         return "nogit"
 
 
-def scan(repo: Path, max_bytes: int) -> tuple[dict[str, bytes], dict[str, str], dict[str, str]]:
-    """-> (python files rel->bytes, compose rel->text, dotenv rel->text). POSIX rel paths."""
+def scan(
+    repo: Path, max_bytes: int, tomls: dict[str, str] | None = None
+) -> tuple[dict[str, bytes], dict[str, str], dict[str, str]]:
+    """-> (python files rel->bytes, compose rel->text, dotenv rel->text). POSIX rel paths.
+    When `tomls` is given, configuration TOML files are collected into it (rel->text)."""
     py, compose, dotenv = {}, {}, {}
     for dirpath, dirs, files in os.walk(repo):
         dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS)
@@ -81,6 +90,8 @@ def scan(repo: Path, max_bytes: int) -> tuple[dict[str, bytes], dict[str, str], 
                     compose[rel] = p.read_text(encoding="utf-8", errors="replace")
                 elif is_dotenv(name):
                     dotenv[rel] = p.read_text(encoding="utf-8", errors="replace")
+                elif tomls is not None and is_config_toml(name):
+                    tomls[rel] = p.read_text(encoding="utf-8", errors="replace")
             except OSError:
                 continue
     return py, compose, dotenv
@@ -123,7 +134,10 @@ def build_graph(
     cfg = config or GraphConfig()
     repo = Path(repo_path).resolve()
     base_sha = base_sha or detect_sha(repo)
-    py, compose, dotenv = scan(repo, cfg.max_file_bytes)
+    tomls: dict[str, str] | None = {} if toml_enabled() else None
+    py, compose, dotenv = scan(repo, cfg.max_file_bytes, tomls)
+    if cache_dir is None and os.environ.get(CACHE_ENV):
+        cache_dir = os.environ[CACHE_ENV]  # opt-in facts cache for callers that pass None
     cache = FactsCache(Path(cache_dir), repo, base_sha) if cache_dir is not None else None
     facts, entries, parsed = {}, {}, 0
     for rel in sorted(py):
@@ -137,12 +151,20 @@ def build_graph(
     if cache:
         cache.save(entries)
     t1 = time.perf_counter()
-    b = assemble(repo, facts, compose, {r: dotenv_keys(t) for r, t in dotenv.items()}, cfg)
+    b = assemble(
+        repo,
+        facts,
+        compose,
+        {r: dotenv_keys(t) for r, t in dotenv.items()},
+        cfg,
+        {r: parse_toml(t) for r, t in (tomls or {}).items()},
+    )
     g = _to_nx(b, cfg)
     h = hashlib.sha256(
         "".join(f"{r}={e['sha']};" for r, e in entries.items()).encode()
         + "".join(
-            f"{r}={sha(t.encode())};" for r, t in sorted({**compose, **dotenv}.items())
+            f"{r}={sha(t.encode())};"
+            for r, t in sorted({**compose, **dotenv, **(tomls or {})}.items())
         ).encode()
     ).hexdigest()
     graph = Graph(repo, base_sha, h, g, cfg)
@@ -151,6 +173,7 @@ def build_graph(
         "reparsed": parsed,
         "from_cache": len(py) - parsed,
         "syntax_errors": sum(1 for f in facts.values() if f["error"]),
+        **({"toml_files": len(tomls)} if tomls is not None else {}),
         "parse_seconds": t1 - t0,
         "assemble_seconds": time.perf_counter() - t1,
         "total_seconds": time.perf_counter() - t0,

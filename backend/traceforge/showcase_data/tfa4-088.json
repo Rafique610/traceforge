@@ -1,0 +1,302 @@
+{
+ "case_id": "tfa4-088",
+ "source_tag": "recorded TF-A4 run tfa4-088",
+ "why": "verified TOML configuration fix (key moved out of the wrong table)",
+ "run": {
+  "provider": "baseten",
+  "model": "zai-org/GLM-5.3-Flash",
+  "condition": "G1",
+  "pipeline_version": "v5",
+  "retrieval": "hybrid",
+  "evidence_grounding": "incident_only",
+  "started_at": "2026-12-05T10:02:42.043340+00:00",
+  "finished_at": "2026-12-05T10:04:07.894677+00:00",
+  "tokens_in": 12271,
+  "tokens_out": 1146,
+  "latency_ms": 79780,
+  "failure_category": "none",
+  "patch_sha256": "479921db85f5a40cda6066cf6ed86f20a304d4f4f9862538602bc883b95c75e8",
+  "code_fingerprint": "ee3d8d873a6e939451650d031a919799138e621859f79bdd91994af3f6456b51",
+  "run_dir": "results/final/tfa4/test/G1-hybrid-v5-incident_only-baseten-zai-org_GLM-5.3-Flash/test-tfa4-088-r0-1796464934/cases/tfa4-088.r0"
+ },
+ "evidence": {
+  "incident_id": "inc-tfa4-088",
+  "base_sha": "da6f85bce77bbce86cba26bfb85cbfbe5403e9c6",
+  "compose_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "items": [
+   {
+    "id": "EV-0001",
+    "kind": "issue",
+    "service": "billing",
+    "content": "New invoices carry no tax at all. The rate card file still contains the 0.20 tax line.",
+    "sha256": "387f2ef13ebb5db6a3dfee4cc7a33bf02632f271b1a0edb333f6e44f468dfd69",
+    "path": null,
+    "line": null,
+    "ts": null,
+    "scope": null,
+    "basis": null,
+    "origin": null
+   },
+   {
+    "id": "EV-0002",
+    "kind": "issue",
+    "service": "billing",
+    "content": "SYMPTOM summary of the base commit's visible test runs: reproducer: 1 failed, 0 passed; visible: 2 failed, 30 passed",
+    "sha256": "c0bf01be49f6c5ca1bb6d96c9cb8c5aaaa3867e015942533279e18e189e7b92a",
+    "path": null,
+    "line": null,
+    "ts": null,
+    "scope": "runtime",
+    "basis": "observed",
+    "origin": "visible test run on the base commit (sandbox)"
+   },
+   {
+    "id": "EV-0003",
+    "kind": "issue",
+    "service": "billing",
+    "content": "SYMPTOM failing test in the visible reproducer: test_symptom.py::test_a_quiet_starter_month_carries_tax\nrequest made by the test: POST /accounts; POST /accounts/1/invoices\ncheck: assert desk.invoice(desk.account())[\"tax\"] != \"0.00\"\ndetail: AssertionError: assert '0.00' != '0.00'",
+    "sha256": "3c880bdb6690ee894d9fd6628c6f89dcbffefa6958600056502e84985b01d67e",
+    "path": "/reproducer/test_symptom.py",
+    "line": 4,
+    "ts": null,
+    "scope": "runtime",
+    "basis": "observed",
+    "origin": "visible test run on the base commit (sandbox)"
+   },
+   {
+    "id": "EV-0004",
+    "kind": "issue",
+    "service": "billing",
+    "content": "SYMPTOM failing test in the visible suite: tests/test_configuration.py::test_the_shipped_file_supplies_rates_and_plans\ncheck: assert (cfg.currency, cfg.tax_rate, cfg.net_days) == (\"EUR\", Decimal(\"0.20\"), 14)\ncompared: left=('EUR', Decimal('0'), 14) right=('EUR', Decimal('0.20'), 14) (left = produced by the code under test, right = required by the test)\ndetail: At index 1 diff: Decimal('0') != Decimal('0.20')\ndetail: Use -v to get more diff",
+    "sha256": "afa47e045aec596bc0508bc68267f3ad2177609c7fa1365d538728d5b7c41581",
+    "path": "tests/test_configuration.py",
+    "line": 20,
+    "ts": null,
+    "scope": "runtime",
+    "basis": "observed",
+    "origin": "visible test run on the base commit (sandbox)"
+   },
+   {
+    "id": "EV-0005",
+    "kind": "issue",
+    "service": "billing",
+    "content": "SYMPTOM failing test in the visible suite: tests/test_invoices.py::test_totals_apply_credit_before_tax\nrequest made by the test: POST /accounts; POST /usage; POST /accounts/1/invoices\ncheck: assert (inv[\"subtotal\"], inv[\"credit\"], inv[\"tax\"], inv[\"total\"]) == (\ncompared: left=('9.00', '4.0...0.00', '5.00') right=('9.00', '4.0...1.00', '6.00') (left = produced by the code under test, right = required by the test)\ndetail: At index 2 diff: '0.00' != '1.00'\ndetail: Use -v to get more diff",
+    "sha256": "be1a2341f1d6f10121171ce8abed5946f56b736a35d30ea9f8e8731e60cac9f7",
+    "path": "tests/test_invoices.py",
+    "line": 37,
+    "ts": null,
+    "scope": "runtime",
+    "basis": "observed",
+    "origin": "visible test run on the base commit (sandbox)"
+   }
+  ]
+ },
+ "permissions": null,
+ "symptom": {
+  "status": "ok",
+  "counts": {
+   "reproducer": {
+    "passed": 0,
+    "failed": 1
+   },
+   "visible": {
+    "passed": 30,
+    "failed": 2
+   }
+  }
+ },
+ "context": {
+  "n_retrieved": 19,
+  "hits": [
+   {
+    "id": "sym:lab/billing/settings.py::BillingSettings.tax_rate",
+    "path": "lab/billing/settings.py",
+    "lines": [
+     28,
+     28
+    ],
+    "score": 1.38,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.535",
+     "hybrid:evidence_graph=1.502 hops=0",
+     "hybrid:semantic_graph=1.294 hops=0"
+    ]
+   },
+   {
+    "id": "cfg:billing.BILLING_TAX_RATE",
+    "path": "lab/billing/settings.py",
+    "lines": [
+     28,
+     28
+    ],
+    "score": 1.3236,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.508",
+     "hybrid:evidence_graph=1.502 hops=0",
+     "hybrid:semantic_graph=1.294 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/billing/invoicing/assemble.py::build_draft",
+    "path": "lab/billing/invoicing/assemble.py",
+    "lines": [
+     24,
+     53
+    ],
+    "score": 1.0115,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.429",
+     "hybrid:evidence_graph=1.655 hops=1",
+     "hybrid:semantic_graph=0.804 hops=1"
+    ]
+   },
+   {
+    "id": "sym:lab/shop_api/app/settings.py::Settings.tax_rate",
+    "path": "lab/shop_api/app/settings.py",
+    "lines": [
+     24,
+     24
+    ],
+    "score": 0.916,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.488",
+     "hybrid:evidence_graph=1.431 hops=0",
+     "hybrid:semantic_graph=0.918 hops=0"
+    ]
+   },
+   {
+    "id": "cfg:shop_api.TAX_RATE",
+    "path": "lab/shop_api/app/settings.py",
+    "lines": [
+     24,
+     24
+    ],
+    "score": 0.8524,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.458",
+     "hybrid:evidence_graph=1.431 hops=0",
+     "hybrid:semantic_graph=0.918 hops=0"
+    ]
+   },
+   {
+    "id": "sym:lab/billing/routes/invoices.py::draft_invoice",
+    "path": "lab/billing/routes/invoices.py",
+    "lines": [
+     39,
+     52
+    ],
+    "score": 0.8329,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.409",
+     "hybrid:evidence_graph=1.722 hops=0",
+     "hybrid:semantic_graph=0.395 hops=2"
+    ]
+   },
+   {
+    "id": "sym:lab/billing/invoicing/levy.py::tax_on",
+    "path": "lab/billing/invoicing/levy.py",
+    "lines": [
+     8,
+     9
+    ],
+    "score": 0.7937,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.481",
+     "hybrid:evidence_graph=0.916 hops=2",
+     "hybrid:semantic_graph=0.508 hops=2"
+    ]
+   },
+   {
+    "id": "sym:lab/billing/tests/test_invoices.py::_bill",
+    "path": "lab/billing/tests/test_invoices.py",
+    "lines": [
+     6,
+     7
+    ],
+    "score": 0.7537,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.520",
+     "hybrid:evidence_graph=0.300 hops=0",
+     "hybrid:semantic_graph=0.658 hops=0"
+    ]
+   },
+   {
+    "id": "cfg:billing.BILLING_CURRENCY",
+    "path": "lab/billing/compose.yaml",
+    "lines": [
+     45,
+     45
+    ],
+    "score": 0.7405,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.382",
+     "hybrid:evidence_graph=1.496 hops=0",
+     "hybrid:semantic_graph=0.475 hops=2"
+    ]
+   },
+   {
+    "id": "sym:lab/billing/invoicing/lines.py::priced_lines",
+    "path": "lab/billing/invoicing/lines.py",
+    "lines": [
+     11,
+     19
+    ],
+    "score": 0.696,
+    "reasons": [
+     "hybrid:final",
+     "hybrid:cos=0.435",
+     "hybrid:evidence_graph=0.916 hops=2",
+     "hybrid:semantic_graph=0.508 hops=2"
+    ]
+   }
+  ]
+ },
+ "diagnosis": {
+  "cause_class": "configuration",
+  "config_key": "billing.tax_rate",
+  "path": null,
+  "qualname": null,
+  "supporting_evidence_ids": [
+   "EV-0002",
+   "EV-0003",
+   "EV-0004",
+   "EV-0005",
+   "EV-0001"
+  ],
+  "contradicting_evidence_ids": [],
+  "rationale": "In lab/billing/defaults.toml the line tax_rate = \"0.20\" sits inside the [plans.starter] section (lines 8-11), so it is parsed as plans.starter.tax_rate, not a top-level tax_rate. BillingSettings.tax_rate therefore falls back to its default Decimal(\"0\"), and build_draft computes tax_on(net, 0) = 0.00. Moving tax_rate to the top level of defaults.toml fixes all three failures.",
+  "observed_symptom": "New invoices have tax \"0.00\"; loaded settings show tax_rate Decimal('0') instead of the shipped 0.20, so two config/invoice tests fail.",
+  "reconciliation": "The settings source order (init, env, file) is correct: env wins over file as the other test requires, and with no env override the file should supply 0.20 — it fails only because the key is nested in the wrong TOML table, not because of source precedence.",
+  "confidence": "high",
+  "sufficient_evidence": true
+ },
+ "patch_diff": "diff --git a/lab/billing/defaults.toml b/lab/billing/defaults.toml\n--- a/lab/billing/defaults.toml\n+++ b/lab/billing/defaults.toml\n@@ -1,12 +1,12 @@\n # Deployment defaults; BILLING_* environment variables win over this file.\n currency = \"EUR\"\n+tax_rate = \"0.20\"\n net_days = 14\n grace_days = 3\n reminder_attempts = 3\n reminder_backoff_s = 0.5\n \n [plans.starter]\n-tax_rate = \"0.20\"\n base_fee = \"5.00\"\n charges = [\n   { meter = \"api_calls\", scheme = \"graduated\", tiers = [\n",
+ "repair": {
+  "outcome": "TEST_VERIFIED_IN_LAB",
+  "reason": null,
+  "signature_changed": false,
+  "attempts": [
+   {
+    "n": 1,
+    "reasons": [],
+    "visible_passed": true,
+    "has_diff": true,
+    "counts": {
+     "repro_passed": 1,
+     "repro_failed": 0,
+     "visible_passed": 32,
+     "visible_failed": 0
+    }
+   }
+  ]
+ }
+}

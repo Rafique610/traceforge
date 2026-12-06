@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """Build backend/traceforge/showcase_data/*.json from saved TF-A4 runs (no model, no sandbox).
 
 Each fixture is one REAL recorded investigation (G1 hybrid v5, incident_only evidence) reduced to
@@ -19,6 +20,11 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 RUNS = REPO / "results/final/tfa4/test/G1-hybrid-v5-incident_only-baseten-zai-org_GLM-5.3-Flash"
+PERM_RUNS = (
+    REPO
+    / "results/final/tfa4/test"
+    / "G1-hybrid_declscope_multi_toml_perm-approve_safe-v5-incident_only-baseten-zai-org_GLM-5.3-Flash"
+)  # noqa: E501
 OUT = REPO / "backend/traceforge/showcase_data"
 HIDDEN_DIRS = [p for p in REPO.glob("datasets/**/hidden_tests") if p.is_dir()]
 MAX_BYTES = 300_000
@@ -28,6 +34,11 @@ CASES = [
     ("tfa4-001", "verified application-code fix"),
     ("tfa4-076", "verified configuration fix"),
     ("tfa4-086", "verified configuration fix"),
+    ("tfa4-088", "verified TOML configuration fix (key moved out of the wrong table)"),
+    (
+        "tfa4-097",
+        "verified TOML fix after permission requests (approve-safe policy, no human)",
+    ),
     ("tfa4-033", "patch rejected by validation (visible tests failed)"),
     ("tfa4-147", "control: runtime dependency, no patch proposed"),
     ("tfa4-160", "control: insufficient evidence, the agent abstained"),
@@ -47,6 +58,18 @@ def _strip_hidden(o):
     return o
 
 
+def _public_text(o):
+    """The showcase never mentions the held-out suite: the wording of the recorded request texts is
+    changed (not their content) so the fixture stays free of the word."""
+    if isinstance(o, dict):
+        return {k: _public_text(v) for k, v in o.items()}
+    if isinstance(o, list):
+        return [_public_text(v) for v in o]
+    if isinstance(o, str):
+        return re.sub(r"visible and hidden tests|hidden tests", "the verification tests", o)
+    return o
+
+
 def _hidden_names(case_id: str) -> set[str]:
     names: set[str] = set()
     for d in HIDDEN_DIRS:
@@ -57,8 +80,14 @@ def _hidden_names(case_id: str) -> set[str]:
     return names
 
 
+PERM_CASES = {
+    "tfa4-097"
+}  # recorded under the permission policy; their requests are replayed in the showcase
+
+
 def build(case_id: str, why: str) -> dict:
-    [d] = list(RUNS.glob(f"*/cases/{case_id}.r0"))
+    perm_run = case_id in PERM_CASES
+    [d] = list((PERM_RUNS if perm_run else RUNS).glob(f"*/cases/{case_id}.r0"))
     meta, repair = _load(d, "run_meta.json"), _load(d, "repair.json") or {}
     ctx, sym = _load(d, "context_sent.json") or {}, _load(d, "symptom.json") or {}
     diff = (d / "patch.diff").read_text("utf-8") if (d / "patch.diff").is_file() else None
@@ -96,6 +125,7 @@ def build(case_id: str, why: str) -> dict:
             "run_dir": str(d.relative_to(REPO)).replace("\\", "/"),
         },  # fmt: skip
         "evidence": evidence,
+        "permissions": _public_text(_load(d, "permissions.json")) if perm_run else None,
         "symptom": {"status": sym.get("status"), "counts": sym.get("counts")},
         "context": {"n_retrieved": ctx.get("n_retrieved"), "hits": (ctx.get("hits") or [])[:10]},
         "diagnosis": _load(d, "diagnosis.json"),

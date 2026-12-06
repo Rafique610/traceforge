@@ -10,6 +10,7 @@ from .compose_graph import add_compose, add_dotenv
 from .config import UNKNOWN_PREFIX, GraphConfig
 from .symbols import Symbols, cid, fid
 from .tests_map import is_test_file, is_test_name
+from .toml_config import bind, precedence, service_dir
 
 _CONF_ROOT = re.compile(r"setting|conf|cfg", re.I)
 
@@ -179,6 +180,7 @@ def assemble(
     composes: dict[str, str],
     dotenvs: dict[str, list[dict]],
     cfg: GraphConfig,
+    tomls: dict[str, dict] | None = None,
 ) -> Builder:
     b = Builder(cfg.edge_weights)
     b.unknown_conf = cfg.unknown_confidence
@@ -203,6 +205,8 @@ def assemble(
     for src_rel, dst, line in sym.import_edges:
         b.edge(f"file:{src_rel}", f"file:{dst}", "imports", "ast", f"{src_rel}:{line}")
     by_name = _bind_config(b, sym, facts)
+    if tomls:
+        _add_toml(b, root, tomls)
     repo_names = frozenset(fn["name"] for f in facts.values() for fn in f["functions"])
     for rel in sorted(facts):
         f = facts[rel]
@@ -235,3 +239,35 @@ def _n_lines(root: Path, rel: str) -> int:
             return sum(1 for _ in fh)
     except OSError:
         return 1
+
+
+def _add_toml(b: Builder, root: Path, tomls: dict[str, dict]) -> None:
+    """TOML entries as `config_value` nodes, bound to settings keys of the same service folder."""
+    fields: dict[str, list[tuple[str, str]]] = {}
+    for (u, v, t, _p), _e in b.edges.items():
+        if t == "reads_config" and u.startswith("field:") and "." in u.split("::", 1)[-1]:
+            name = u.rsplit(".", 1)[-1].lower()
+            fields.setdefault(service_dir(b.nodes[u]["path"]), []).append((name, v[4:]))
+    order: dict[str, list[str] | None] = {}  # service folder -> settings source order
+    for u, d in b.nodes.items():
+        if u.startswith("field:") and (svc := service_dir(d["path"])) not in order:
+            src = root / d["path"]
+            order[svc] = precedence(src.read_text("utf-8", "replace")) if src.is_file() else None
+    for rel, parsed in sorted(tomls.items()):
+        b.node(f"file:{rel}", "file", path=rel, start=1, end=max(1, _n_lines(root, rel)),
+               **({"error": parsed["error"]} if parsed["error"] else {}))  # fmt: skip
+        bound = bind(rel, parsed["entries"], fields)
+        for e in parsed["entries"]:
+            attrs = {"path": rel, "start": e["line"], "end": e["end"], "name": e["key"],
+                     "toml_kind": e["kind"], "table": e["table"]}  # fmt: skip
+            attrs |= {k: e[k] for k in ("value", "type") if k in e}
+            key = bound.get(e["key"])
+            if key and (o := order.get(service_dir(rel))) and "toml" in o:
+                # e.g. "init > env BILLING_TAX_RATE > this file > class default"
+                names = {"env": f"env {key}", "toml": "this file"}
+                attrs["precedence"] = " > ".join([names.get(x, x) for x in o] + ["class default"])
+            nid = b.node(f"toml:{rel}::{e['key']}", "config_value", **attrs)
+            prov = f"{rel}:{e['line']}"
+            b.edge(nid, f"file:{rel}", "defined_in", "toml", prov)
+            if key and f"cfg:{key}" in b.nodes:
+                b.edge(nid, f"cfg:{key}", "declares_config", "toml", prov)

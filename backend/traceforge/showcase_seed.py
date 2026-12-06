@@ -74,6 +74,28 @@ def _runs(inc: Incident, fx: dict) -> list[ValidationRun]:
     return rows
 
 
+def _permissions(db: Session, inc: Incident, fx: dict, kind: str) -> None:
+    """Recorded permission requests of an evaluation run, replayed as audit events. The decision
+    is the run's declared policy (no engineer took part); the actor says so."""
+    from traceforge.permission_api import DECIDED, REQUESTED
+    from traceforge.permission_api import _event as perm_event
+
+    perm = fx.get("permissions") or {}
+    for row in perm.get("log") or []:
+        req = row.get("request")
+        if not req or req.get("kind") != kind or not row.get("decision"):
+            continue
+        repository.add_event(db, perm_event(inc.id, "agent", REQUESTED, req))
+        dec = row["decision"]
+        actor = f"{dec['by']} (evaluation run, no human)"
+        repository.add_event(db, perm_event(inc.id, actor, DECIDED, {
+            "request_id": req["id"], "request_sha256": row.get("request_sha256"),
+            "approved": dec["approved"], "note": "recorded evaluation policy decision",
+            "scope": {"files": req["files"], "config_key": req["config_key"],
+                      "binding": req["binding"]}}))  # fmt: skip
+    db.commit()
+
+
 def replay(db: Session, fx: dict) -> Incident:
     """Insert one recorded investigation through the normal lifecycle (commits)."""
     ev = fx["evidence"]
@@ -100,6 +122,7 @@ def replay(db: Session, fx: dict) -> Incident:
         for h in fx["context"]["hits"]
     ]  # fmt: skip
     go(State.CONTEXT_RETRIEVED, payload={"hits": fx["context"]["n_retrieved"], "ranked": ranked})
+    _permissions(db, inc, fx, "config_key")
 
     d = fx["diagnosis"] or {}
     cause = d.get("cause_class") or "insufficient_evidence"
@@ -126,6 +149,7 @@ def replay(db: Session, fx: dict) -> Incident:
             rr = SimpleNamespace(diff=diff, patch_sha256=sha,
                                  signature_changed=rep["signature_changed"])  # fmt: skip
             go(State.PATCH_PROPOSED, "agent", {"patch_sha256": sha})
+            _permissions(db, inc, fx, "file_write")
             go(State.VALIDATING)
             verified = rep["outcome"] == "TEST_VERIFIED_IN_LAB"
             last = (rep["attempts"] or [{}])[-1].get("counts") or {}

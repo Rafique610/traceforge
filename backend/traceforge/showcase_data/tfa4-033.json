@@ -78,6 +78,7 @@
    }
   ]
  },
+ "permissions": null,
  "symptom": {
   "status": "ok",
   "counts": {

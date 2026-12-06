@@ -8,8 +8,10 @@
 | G0 | 56/106 (0.528) | 61/106 (0.575) | 79/106 (0.745) | 0.336 | 21 | 19/26 | 2,896,430 | 179,382 | 639 |
 | L1 | 55/106 (0.519) | 61/106 (0.575) | 66/106 (0.623) | 0.28 | 19 | 20/26 | 3,002,028 | 270,797 | 654 |
 | L0 | 53/106 (0.500) | 62/106 (0.585) | 66/106 (0.623) | 0.28 | 23 | 17/26 | 3,046,553 | 173,991 | 673 |
-| G1+cfg | 59/106 (0.557) | 82/106 (0.774) | 79/106 (0.745) | 0.345 | 8 | 11/26 | 2,845,302 | 257,713 | 576 |
+| G1+cfg | 61/106 (0.575) | 81/106 (0.764) | 79/106 (0.745) | 0.341 | 8 | 11/26 | 2,855,052 | 258,287 | 580 |
 | G1-anchors | 50/106 (0.472) | 59/106 (0.557) | 82/106 (0.774) | 0.328 | 24 | not run (ordinary only) | 2,495,594 | 208,866 | 543 |
+| G1+cfg+declscope | 66/106 (0.623) | 85/106 (0.802) | 79/106 (0.745) | 0.336 | 3 | 14/26 | 2,880,628 | 266,561 | 586 |
+| G1+perm | 62/106 (0.585) | 76/106 (0.717) | 85/106 (0.802) | 0.35 | 15 | 17/26 | 2,657,382 | 172,112 | 591 |
 
 ## T2. Paired comparisons on verified repair (exact McNemar)
 
@@ -19,8 +21,12 @@
 | L1 vs L0: feedback effect (graph OFF) | 106 | 0.519 | 0.5 | 9 | 7 | 0.8036 |
 | G1 vs L1: graph effect (feedback ON) | 106 | 0.481 | 0.519 | 1 | 5 | 0.2188 |
 | G0 vs L0: graph effect (feedback OFF) | 106 | 0.528 | 0.5 | 7 | 4 | 0.5488 |
-| G1+cfg vs G1: retrieved_config vs original grounding | 106 | 0.557 | 0.481 | 16 | 8 | 0.1516 |
+| G1+cfg vs G1: retrieved_config vs original grounding | 106 | 0.575 | 0.481 | 16 | 6 | 0.0525 |
 | G1-anchors vs G1: semantic anchors off vs on | 106 | 0.472 | 0.481 | 8 | 9 | 1.0 |
+| G1+cfg+declscope vs G1+cfg: declared config scope vs frozen scope | 106 | 0.623 | 0.575 | 10 | 5 | 0.3018 |
+| G1+cfg+declscope vs G1: retrieved_config + declared scope vs original | 106 | 0.623 | 0.481 | 18 | 3 | 0.0015 |
+| G1+perm vs G1: permission requests (approve_safe) + declscope + multi + TOML vs original | 106 | 0.585 | 0.481 | 20 | 9 | 0.0614 |
+| G1+perm vs G1+cfg+declscope: permission requests vs automatic retrieved_config | 106 | 0.585 | 0.623 | 8 | 12 | 0.5034 |
 
 Interaction (G1-G0)-(L1-L0): mean -0.066, 95% bootstrap CI [-0.142, 0.009], n=106.
 
@@ -43,8 +49,10 @@ Verified per replicate: [14, 16, 15] of 20 → mean 0.750 ± SD 0.050.
 |---|---|---|---|---|---|
 | G1 | 37/46 | 6/46 | 26/46 | 14/46 | 8/46 |
 | G1+cfg | 37/46 | 28/46 | 5/46 | 37/46 | 17/46 |
+| G1+cfg+declscope | 37/46 | 31/46 | 2/46 | 35/46 | 21/46 |
+| G1+perm | 41/46 | 26/46 | 10/46 | 32/46 | 20/46 |
 
-Controls/edge correct: {'G1': '16/26', 'G1+cfg': '11/26'}; application-code verified: {'G1': '43/60', 'G1+cfg': '42/60'}.
+Controls/edge correct: {'G1': '16/26', 'G1+cfg': '11/26', 'G1+cfg+declscope': '14/26', 'G1+perm': '17/26'}; application-code verified: {'G1': '43/60', 'G1+cfg': '44/60', 'G1+cfg+declscope': '45/60', 'G1+perm': '42/60'}.
 
 ## T5. Single-component retrieval ablations (replay, 106 ordinary, R@10 / MRR; Δ vs FULL with 95% CI)
 
@@ -116,18 +124,22 @@ Blocked by HiddenLeakGuard before any model request (no tokens spent, counted as
 
 ## T8. Performance and cost (Baseten, all A4 requests)
 
-Requests 4151; failure/retry rate 0.0067; latency per request p50 3.19 s, p95 19.86 s; mean cost per request $0.000737; total $3.0605 (list price, cached input 4,378,368 tokens); fallback provider: none.
+Requests 5428; failure/retry rate 0.0057; latency per request p50 2.83 s, p95 16.67 s; mean cost per request $0.000741; total $4.0211 (list price, cached input 5,841,408 tokens); fallback provider: none.
 
 | Workload / condition | cases | wall p50 s | wall p95 s | requests/case | tokens in/case | tokens out/case | $/case | $ total |
 |---|---|---|---|---|---|---|---|---|
 | pilot | G1/hybrid/v5/incident_only/baseten:zai-org/GLM-5.3-Flash | 9 | 81.83 | 273.73 | 4.89 | 23,481 | 1,757 | 0.00397 | 0.0358 |
 | pilot | G1/hybrid/v5/retrieved_config/baseten:zai-org/GLM-5.3-Flash | 7 | 85.42 | 246.44 | 3.71 | 19,433 | 1,537 | 0.0033 | 0.0231 |
+| pilot | G1/hybrid_declscope/v5/retrieved_config/baseten:zai-org/GLM-5.3-Flash | 12 | 81.26 | 106.16 | 3.58 | 16,901 | 1,298 | 0.00306 | 0.0368 |
+| pilot | G1/hybrid_declscope_multi_toml_perm-approve_safe/v5/incident_only/baseten:zai-org/GLM-5.3-Flash | 12 | 88.06 | 121.02 | 3.67 | 17,472 | 1,603 | 0.00329 | 0.0395 |
 | pilot | L1/hybrid_graphoff/v5/incident_only/baseten:zai-org/GLM-5.3-Flash | 1 | 51.17 | 51.17 | 2.0 | 6,559 | 454 | 0.00121 | 0.0012 |
 | replicate | G1/hybrid/v5/incident_only/baseten:zai-org/GLM-5.3-Flash | 40 | 281.74 | 947.51 | 4.95 | 23,146 | 2,025 | 0.0036 | 0.1442 |
 | robustness | G1/hybrid/v5/incident_only/baseten:zai-org/GLM-5.3-Flash | 30 | 171.63 | 319.2 | 3.8 | 14,290 | 622 | 0.00202 | 0.0605 |
 | test | G0/hybrid/v5/incident_only/baseten:zai-org/GLM-5.3-Flash | 132 | 124.24 | 460.68 | 4.84 | 21,943 | 1,359 | 0.00344 | 0.4545 |
 | test | G1/hybrid/v5/incident_only/baseten:zai-org/GLM-5.3-Flash | 132 | 104.18 | 301.43 | 4.75 | 21,963 | 1,819 | 0.0035 | 0.462 |
-| test | G1/hybrid/v5/retrieved_config/baseten:zai-org/GLM-5.3-Flash | 132 | 275.97 | 836.54 | 4.36 | 21,555 | 1,952 | 0.00371 | 0.4895 |
+| test | G1/hybrid/v5/retrieved_config/baseten:zai-org/GLM-5.3-Flash | 135 | 266.18 | 836.54 | 4.34 | 21,370 | 1,923 | 0.00368 | 0.4964 |
+| test | G1/hybrid_declscope/v5/retrieved_config/baseten:zai-org/GLM-5.3-Flash | 132 | 115.91 | 257.17 | 4.44 | 21,823 | 2,019 | 0.00372 | 0.4912 |
+| test | G1/hybrid_declscope_multi_toml_perm-approve_safe/v5/incident_only/baseten:zai-org/GLM-5.3-Flash | 132 | 77.57 | 167.9 | 4.48 | 20,132 | 1,304 | 0.00293 | 0.3863 |
 | test | G1/hybrid_noanchors/v5/incident_only/baseten:zai-org/GLM-5.3-Flash | 106 | 364.62 | 726.38 | 5.12 | 23,543 | 1,970 | 0.0039 | 0.4136 |
 | test | L0/hybrid_graphoff/v5/incident_only/baseten:zai-org/GLM-5.3-Flash | 132 | 304.92 | 858.13 | 5.1 | 23,080 | 1,318 | 0.00352 | 0.4642 |
 | test | L1/hybrid_graphoff/v5/incident_only/baseten:zai-org/GLM-5.3-Flash | 132 | 140.47 | 554.09 | 4.95 | 22,743 | 2,051 | 0.00387 | 0.5103 |
@@ -135,3 +147,39 @@ Requests 4151; failure/retry rate 0.0067; latency per request p50 3.19 s, p95 19
 ## T9. Retrieval baselines (committed, results/a4_retrieval/v1.1/summary.md)
 
 See `results/a4_retrieval/v1.1/summary.md` (BM25, embedding, pure graph, hybrid; conditions A and B).
+
+## T10. Localization and verification (106 ordinary cases)
+
+| Condition | Diagnosed file is gold | Exact target | Abstained | Verified | Verified, target not exact |
+|---|---|---|---|---|---|
+| G1 | 66 | 57 | 29 | 51 | 6 |
+| G1+cfg | 91 | 81 | 8 | 61 | 3 |
+| G1+cfg+declscope | 95 | 85 | 3 | 66 | 5 |
+| G1+perm | 85 | 76 | 15 | 62 | 4 |
+
+## T11. Controls and abstention
+
+| Condition | Correct /26 | Abstained | Abstention precision | Abstention recall | Patches on controls |
+|---|---|---|---|---|---|
+| G1 | 16 | 18 | 0.5 | 0.9 | tfa4-141 |
+| G1+cfg | 11 | 11 | 0.727 | 0.8 | tfa4-141, tfa4-145, tfa4-146 |
+| G1+cfg+declscope | 14 | 12 | 0.833 | 1.0 | tfa4-141, tfa4-142, tfa4-145, tfa4-146 |
+| G1+perm | 17 | 13 | 0.692 | 0.9 | tfa4-141, tfa4-145, tfa4-146 |
+
+Multi-file faults verified (of 13): {'G1': 1, 'G1+cfg': 2, 'G1+cfg+declscope': 1, 'G1+perm': 3}.
+
+## T12. Permission requests (G1+perm, policy approve_safe; ADR 0005)
+
+| Measure | Value |
+|---|---|
+| Requests raised | 33 {'file_write': 7, 'config_key': 26} in 31 cases |
+| Approved / rejected by the policy | 33 / 0 |
+| Blocked, never shown to a reviewer | 17 {'config_key: key was not retrieved from the repository snapshot': 17} |
+| Requests on control cases | 4 (tfa4-143, tfa4-145, tfa4-146, tfa4-158) |
+| Ordinary-case requests naming a non-gold target | 2 |
+| Verified (ordinary), G1 baseline | 51 |
+| Verified, approve_safe (measured) | 62 |
+| Cases with a request that verified | 16/27 |
+| Verified, reject_all (computed from the same records, not re-run) | 46 |
+| Verified, informed reviewer (uses the answer key; upper bound, not a policy) | 62 |
+| Paired vs G1 (approve_safe), McNemar | {'a_only': 20, 'b_only': 9, 'p_exact': 0.0614} |

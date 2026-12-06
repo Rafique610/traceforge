@@ -30,16 +30,16 @@ def db():
 
 def test_fixture_is_small_and_has_nothing_hidden():
     files = sorted(showcase_seed.DATA.glob("*.json"))
-    assert len(files) == 6 and sum(f.stat().st_size for f in files) < 300_000
+    assert len(files) == 8 and sum(f.stat().st_size for f in files) < 300_000
     for f in files:
         assert "hidden" not in f.read_text("utf-8").lower(), f.name
 
 
 def test_seed_replays_recorded_runs_once(db):
-    assert showcase_seed.seed(db) == 6
+    assert showcase_seed.seed(db) == 8
     assert showcase_seed.seed(db) == 0  # not empty any more
     items, total = repository.list_incidents(db, None, 100, 0)
-    assert total == 6 and all(i.state is State.REVIEW_PENDING for i in items)
+    assert total == 8 and all(i.state is State.REVIEW_PENDING for i in items)
     by_case = {i.case_id: i for i in items}
     outcomes = {}
     for case_id, inc in by_case.items():
@@ -53,12 +53,17 @@ def test_seed_replays_recorded_runs_once(db):
         )  # fmt: skip
         report = build_report(db, inc.id)
         assert report.header.case_id == case_id
-    assert sorted(outcomes.values()).count("VERIFIED") == 3
+    assert sorted(outcomes.values()).count("VERIFIED") == 5
     assert outcomes["tfa4-033"] == "UNVERIFIED" and outcomes["tfa4-160"] == "INCONCLUSIVE"
     assert (
         outcomes["tfa4-147"] == "DIAGNOSED"
         and by_case["tfa4-147"].cause_class == "runtime_dependency"
     )  # noqa: E501
+    kinds = [e.event_type for e in repository.list_events(db, by_case["tfa4-097"].id)]
+    assert kinds.count("permission_requested") == kinds.count("permission_decided") >= 1
+    assert "permission_requested" not in [  # only the recorded permission case carries requests
+        e.event_type for e in repository.list_events(db, by_case["tfa4-001"].id)
+    ]
     assert repair.get_patch(db, by_case["tfa4-147"].id) is None
     patch = repair.get_patch(db, by_case["tfa4-001"].id)
     fx = json.loads((showcase_seed.DATA / "tfa4-001.json").read_text("utf-8"))

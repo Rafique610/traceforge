@@ -30,7 +30,7 @@ The code involved:
 | Chunks | `retrieval/corpus.py` | One chunk per function or method, class header (≤ 12 lines), test function, config key and settings field, each with a start and end line |
 | Functions, classes, methods | `sym:<path>::<qualname>` ids | Diagnosis names `path` + `qualname`; `agent/handoff.py::validate_target` checks that the symbol exists |
 | Variables / settings fields | Class-level assignments are their own chunk (`field:` node) | For example `WorkerSettings.max_retries` |
-| Config keys | `cfg:<KEY>` nodes from Compose and `.env`; `reads_config` / `declares_config` edges | **TOML files are not parsed** (see §6) |
+| Config keys | `cfg:<KEY>` nodes from Compose and `.env`; `reads_config` / `declares_config` edges. With `TRACEFORGE_TOML_GRAPH=on`, every TOML key, table and array element is a `toml:<file>::<dotted.key>` node (`codeintel/toml_config.py`, parsed with `tomllib`), with its line range, value, type and precedence, linked to the settings field it sets | TOML: implemented, tested, opt-in (see §5) |
 | Lines | `retrieval/context_budget.py::pack` | Line-numbered excerpts (≤ 80 lines per hit); the scope check (`repair/scope.py`) limits code edits to the diagnosed symbol's line range |
 | Callers and callees | `calls` edges; the agent tool `get_neighbors` (`agent/tools.py`) | The model can walk callers and callees at diagnosis time |
 
@@ -48,7 +48,9 @@ Suppose an incident reports a wrong checkout total. The steps below are what the
 
 The error surfaces at `checkout.py`, while the root cause is `discount.py`.
 
-**Limitation.** The diagnosis schema holds **one** target. Multi-file faults therefore verify in only 1 of 13 cases (measured).
+**Limitation.** The v5 diagnosis schema holds **one** target. Multi-file faults therefore verify in only 1 of 13 cases (measured, G1).
+
+**Opt-in extension (`TRACEFORGE_MULTI_TARGET=on`, `agent/multi_target.py`).** The diagnosis may add at most 2 secondary targets, each with a reason and evidence ids. A secondary must be a different, existing symbol on a permitted path (or a config key that passes the same grounding rule). Invalid secondaries are dropped, never patched. The scope check accepts an edit if the primary's rule or one valid secondary's rule accepts its file; the 2-file and 60-line patch limits are unchanged. Implemented and tested (13 unit tests); the end-to-end result is in §8.
 
 ### Real example from the demo (tfa4-086)
 
@@ -139,11 +141,23 @@ The script `scripts/measure_incremental_index.py` was run once on a copy of `lab
 | Rename one function | 1 | 1 (1 deleted + 1 new; 3 edge-only) | — | 0.14 s |
 | Delete one file | 0 | 0 (2 deleted; 5 edge-only) | — | 0.03 s |
 
+With `TRACEFORGE_TOML_GRAPH=on` (`results/d4/incremental_index_toml.json`, same script with `--toml`, 479 chunks cold):
+
+| Step | Chunks embedded | Reused | Sync time |
+|---|---|---|---|
+| Cold | 473 | 0 | 25.69 s |
+| Warm, no change | 0 | 479 | 0.03 s |
+| Edit one TOML value (`lab/billing/defaults.toml`) | 1 | 476 | 0.14 s |
+| Rename the TOML file | 8 (7 bound keys change their note, 1 new) | 469 | 0.84 s |
+| Delete the TOML file | 7 (their notes lose the file) | 469 | 0.62 s |
+
+A TOML edit reaches the index through the settings-field chunk it is bound to, so only that chunk is re-embedded. Measured once on a copy of `lab/`; `verify` reported 0 problems at every step.
+
 ### What is missing
 
 1. **The live path rebuilds the code graph without the per-file facts cache.** `retrieval/sources.py` calls `build_graph(..., cache_dir=None)`. A full build takes about 0.22 s on the lab repo, so the gain from enabling the cache is small. The file is in the RC1 fingerprint and was left unchanged.
-2. **No file watcher or git hook triggers a sync.** A sync runs when an investigation needs the index.
-3. **TOML configuration is not parsed into the graph or chunks**, so it is neither embedded nor reachable by the walk. The Repository page lists these files.
+2. **Re-index trigger.** `python -m traceforge.index watch --repo <path>` polls a cheap repository fingerprint (git HEAD plus `git status --porcelain`, or a file mtime/size walk outside git) and runs an incremental sync only when it changes, using the per-file facts cache. Implemented and tested (`tests/index/test_watch.py`); no git hook is installed.
+3. **TOML configuration** is parsed only when `TRACEFORGE_TOML_GRAPH=on`. Bound TOML keys are attached to their settings field's chunk (a `# declared in` note with the line range, value, type and precedence, e.g. `init > env BILLING_TAX_RATE > this file > class default`), so they are reachable by the walk without new index units. A TOML key with no settings field becomes its own chunk. Offline replay on TF-A4 test (`results/a4_retrieval/v1.1/toml_graph_replay.json`): condition A R@10 0.745 → 0.802 (+0.057, 95% CI [0.019, 0.104], 6 gained, 0 lost); on the 23 TOML-located faults 0.783 → 0.957. Condition B: −0.019 (CI [−0.057, 0.019]), not significant.
 
 ## 6. Optimizations
 
@@ -165,9 +179,12 @@ The script `scripts/measure_incremental_index.py` was run once on a copy of `lab
 |---|---|
 | Hybrid retrieval, graph walk, anchors, ranking | Implemented, tested, measured |
 | Incremental embedding index | Implemented, tested (`tests/index`), measured |
-| Facts cache in the live graph build | Implemented but not enabled in the live path |
-| TOML config in the graph | Not implemented |
-| Layered-config scope rule (`declared`) | Implemented (opt-in), unit-tested, **not evaluated end to end** |
+| Facts cache in the live graph build | Implemented; enabled when `TRACEFORGE_GRAPH_CACHE` is set (the live path itself is fingerprinted and unchanged) |
+| TOML config in the graph | Implemented (opt-in), tested, measured offline (R@10 +0.057) |
+| Re-index trigger (`index watch`) | Implemented, tested |
+| Layered-config scope rule (`declared`) | Implemented (opt-in), tested, evaluated end to end (G1+cfg+declscope 66/106, §8) |
+| Multi-target diagnosis | Implemented (opt-in), tested; end to end in §8 |
+| Permission requests (ADR 0005) | Implemented (opt-in), tested; end to end in §8 |
 | retrieved_config grounding | Implemented (opt-in), evaluated (59/106; controls 11/26), not default |
 | Hash-bound review | Implemented, tested |
 | Human evaluation | Not conducted |

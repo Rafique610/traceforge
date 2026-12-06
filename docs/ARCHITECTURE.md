@@ -1,6 +1,6 @@
 # TraceForge architecture
 
-**Labels:** sections marked CURRENT describe code that exists; sections marked PROPOSED are not implemented and not approved. Last synced 2026-12-05 (revised A4 architecture section added).
+**Labels:** sections marked CURRENT describe code that exists; sections marked PROPOSED are not implemented and not approved. Last synced 2026-12-06 (permission workflow and opt-in features added).
 
 Backend: FastAPI + SQLAlchemy/Alembic (Postgres) in `backend/traceforge/`; `main.py` only wires routers. Frontend: React reviewer UI in `frontend/`.
 
@@ -88,3 +88,9 @@ Retrieval today is BM25 over graph-derived chunks (L) plus a 2-hop graph walk (G
 
 ## Root-cause traversal, impact report and regression validation (PROPOSED; implemented as new modules, not in the default path)
 Current architecture is unchanged. Status 2026-11-25: `traceforge/analysis/` (overlay, traversal, ranker, impact report, provider `s15`) is implemented and tested (ranker preregistered NO-GO; impact GO on fixtures); the regression layer is wired only as an opt-in (`--rc rc2 --regression graph|s15`, off by default; no live model run). Code implemented by Ruhan at the owner's direction on 2026-11-25; NOT reviewed by Rafique. A **proposed** (25 Nov 2026, pending owner approval) offline follow-up adds, in new modules working on a graph copy: an overlay with evidence classes (`static`, `observed`, `inferred`, `unknown`), budgeted bidirectional traversal with a candidate ranker (P5-S12), a change-impact report with visible-test selection (P5-S15), and, conditionally and RC2 only, regression-aware validation in the repair loop (P5-S17). Evaluated against preregistered thresholds (P5-S16), not guaranteed; hidden tests never enter graph, report or feedback. See [plans/ARCHITECTURE.md](plans/ARCHITECTURE.md#root-cause-traversal-impact-report-and-regression-validation-proposed-25-nov-2026) and [research/root-cause-impact-regression-design.md](research/root-cause-impact-regression-design.md).
+
+## Human-authorised scope expansion (CURRENT, opt-in; ADR 0005, 6 Dec 2026)
+
+With `TRACEFORGE_PERMISSIONS=ui`, a repair that needs a configuration key the incident evidence does not name, or an edit to a permitted file outside the diagnosed target, raises a **permission request** instead of a silent rejection (`agent/permissions.py`). Requests, decisions and expiries are insert-only audit events (`permission_requested`, `permission_decided`, `permission_expired`); `permission_api.py` serves `GET /incidents/{id}/permissions`, `POST .../{request_id}/decision` and `GET /permissions/pending`. A decision must quote the SHA-256 of the request it was shown (409 otherwise). The UI shows the requests in the investigation workspace (`PermissionPanel`) and as a counter on the notification bell. The public showcase is read-only. Approved or not, the patch limits (2 files, 60 lines), test-file protection, the sandbox and the hash-bound review are unchanged. **Deterministic code decides whether a request may be raised; an engineer decides whether it is approved; the model only proposes the diagnosis and the patch.**
+
+Related opt-in features (all outside the RC1 file set, off by default): TOML configuration as graph nodes (`TRACEFORGE_TOML_GRAPH=on`), bounded multi-target diagnosis (`TRACEFORGE_MULTI_TARGET=on`), the declared layered-config scope rule (`TRACEFORGE_CONFIG_SCOPE=declared`) and the re-index trigger (`python -m traceforge.index watch`). See `docs/d4/SYSTEM_EXPLAINED.md`.

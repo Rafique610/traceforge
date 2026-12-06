@@ -36,11 +36,40 @@ function useOutside(open: boolean, close: () => void) {
 }
 
 /** Notifications: the latest real audit events of the five most recent investigations, fetched on open. */
+interface PendingPermission {
+  incident_id: string
+  request_id: string
+  kind: string
+  files: string[]
+  config_key: string | null
+  requested_at: string
+}
+
+/** Open permission requests across incidents (GET /permissions/pending), polled every 15 s. */
+function usePendingPermissions(): PendingPermission[] {
+  const [rows, setRows] = useState<PendingPermission[]>([])
+  useEffect(() => {
+    let alive = true
+    const load = () =>
+      apiGet<PendingPermission[]>('/permissions/pending')
+        .then((r) => alive && setRows(r))
+        .catch(() => undefined)
+    load()
+    const t = setInterval(load, 15000)
+    return () => {
+      alive = false
+      clearInterval(t)
+    }
+  }, [])
+  return rows
+}
+
 export function Notifications() {
   const [open, setOpen] = useState(false)
   const [items, setItems] = useState<AuditEvent[] | null>(null)
   const [failed, setFailed] = useState(false)
   const ref = useOutside(open, () => setOpen(false))
+  const pending = usePendingPermissions()
 
   async function toggle() {
     const next = !open
@@ -58,11 +87,37 @@ export function Notifications() {
 
   return (
     <div className="menu-wrap" ref={ref}>
-      <button type="button" className="btn btn-ghost icon-btn" aria-label="Notifications" aria-expanded={open} aria-haspopup="true" onClick={toggle}>
+      <button
+        type="button"
+        className="btn btn-ghost icon-btn notif-btn"
+        aria-label={pending.length ? `Notifications: ${pending.length} permission request${pending.length > 1 ? 's' : ''} awaiting a decision` : 'Notifications'}
+        aria-expanded={open}
+        aria-haspopup="true"
+        onClick={toggle}
+      >
         <Icon name="bell" />
+        {pending.length > 0 && <span className="notif-dot">{pending.length}</span>}
       </button>
       {open && (
         <div className="menu menu-wide">
+          {pending.length > 0 && (
+            <>
+              <div className="menu-h">Permission required</div>
+              <ul className="menu-list">
+                {pending.map((p) => (
+                  <li key={p.request_id}>
+                    <a href={incidentHref(p.incident_id)} onClick={() => setOpen(false)}>
+                      <Icon name="shield" size={14} /> Write access to <span className="mono">{p.config_key ?? p.files[0]}</span>
+                      <span className="muted">
+                        {' '}
+                        · <span className="mono">{p.incident_id.slice(0, 8)}</span> · <Time iso={p.requested_at} />
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
           <div className="menu-h">Recent activity</div>
           {failed ? (
             <p className="muted menu-pad">Could not load recent events.</p>

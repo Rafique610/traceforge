@@ -1,0 +1,470 @@
+{
+ "population": 106,
+ "note": "Features were extracted twice with scripts/tfa4_hybrid_features.py: the frozen run (results/a4_retrieval/v1.1/hybrid_features) and a run with TRACEFORGE_TOML_GRAPH=on for every billing case (hybrid_features_toml, --service billing). The only config TOML in the lab is lab/billing/defaults.toml (pyproject.toml files are skipped) and features are extracted on the case's own service tree, so a non-billing case's features are identical with the flag on; the OFF features are reused for those cases. The ranking is retrieval_next.final.rank with the frozen live config (live.FROZEN), as in tfa4_component_ablation.py; no weight is tuned.",
+ "per_case": {
+  "tfa4-008": {
+   "A": {
+    "off_R@10": 0.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.0,
+    "on_RR": 0.143
+   }
+  },
+  "tfa4-010": {
+   "A": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.167,
+    "on_RR": 0.2
+   }
+  },
+  "tfa4-011": {
+   "A": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.167,
+    "on_RR": 0.143
+   }
+  },
+  "tfa4-013": {
+   "A": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.2,
+    "on_RR": 0.25
+   }
+  },
+  "tfa4-015": {
+   "A": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.111,
+    "on_RR": 0.1
+   }
+  },
+  "tfa4-016": {
+   "A": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.25,
+    "on_RR": 0.2
+   }
+  },
+  "tfa4-021": {
+   "A": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.143,
+    "on_RR": 0.2
+   }
+  },
+  "tfa4-029": {
+   "A": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.2,
+    "on_RR": 0.143
+   },
+   "B": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.143,
+    "on_RR": 0.125
+   }
+  },
+  "tfa4-041": {
+   "A": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 1.0,
+    "on_RR": 0.333
+   }
+  },
+  "tfa4-042": {
+   "A": {
+    "off_R@10": 0.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.0,
+    "on_RR": 0.125
+   }
+  },
+  "tfa4-043": {
+   "A": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.25,
+    "on_RR": 0.333
+   },
+   "B": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.5,
+    "on_RR": 0.333
+   }
+  },
+  "tfa4-061": {
+   "A": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.167,
+    "on_RR": 1.0
+   },
+   "B": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.167,
+    "on_RR": 0.333
+   }
+  },
+  "tfa4-062": {
+   "A": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.1,
+    "on_RR": 0.25
+   }
+  },
+  "tfa4-063": {
+   "A": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.1,
+    "on_RR": 0.125
+   }
+  },
+  "tfa4-065": {
+   "A": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.1,
+    "on_RR": 0.167
+   }
+  },
+  "tfa4-087": {
+   "A": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.5,
+    "on_RR": 0.333
+   }
+  },
+  "tfa4-091": {
+   "A": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 1.0,
+    "on_RR": 0.5
+   }
+  },
+  "tfa4-092": {
+   "A": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.333,
+    "on_RR": 1.0
+   },
+   "B": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.2,
+    "on_RR": 1.0
+   }
+  },
+  "tfa4-093": {
+   "A": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.111,
+    "on_RR": 0.2
+   }
+  },
+  "tfa4-094": {
+   "A": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.1,
+    "on_RR": 0.25
+   }
+  },
+  "tfa4-095": {
+   "A": {
+    "off_R@10": 0.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.0,
+    "on_RR": 0.125
+   }
+  },
+  "tfa4-096": {
+   "A": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.2,
+    "on_RR": 0.333
+   },
+   "B": {
+    "off_R@10": 1.0,
+    "on_R@10": 0.0,
+    "off_RR": 0.1,
+    "on_RR": 0.0
+   }
+  },
+  "tfa4-097": {
+   "A": {
+    "off_R@10": 0.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.0,
+    "on_RR": 0.143
+   }
+  },
+  "tfa4-098": {
+   "A": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.167,
+    "on_RR": 0.25
+   },
+   "B": {
+    "off_R@10": 0.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.0,
+    "on_RR": 0.2
+   }
+  },
+  "tfa4-100": {
+   "A": {
+    "off_R@10": 0.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.0,
+    "on_RR": 0.2
+   }
+  },
+  "tfa4-101": {
+   "A": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.111,
+    "on_RR": 0.167
+   }
+  },
+  "tfa4-102": {
+   "A": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.1,
+    "on_RR": 0.125
+   }
+  },
+  "tfa4-103": {
+   "A": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.125,
+    "on_RR": 0.167
+   }
+  },
+  "tfa4-104": {
+   "A": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.333,
+    "on_RR": 1.0
+   },
+   "B": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.167,
+    "on_RR": 0.25
+   }
+  },
+  "tfa4-105": {
+   "A": {
+    "off_R@10": 0.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.0,
+    "on_RR": 0.167
+   }
+  },
+  "tfa4-106": {
+   "A": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.5,
+    "on_RR": 0.2
+   },
+   "B": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.5,
+    "on_RR": 0.2
+   }
+  },
+  "tfa4-108": {
+   "A": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 1.0,
+    "on_RR": 0.125
+   },
+   "B": {
+    "off_R@10": 1.0,
+    "on_R@10": 0.0,
+    "off_RR": 1.0,
+    "on_RR": 0.0
+   }
+  },
+  "tfa4-022": {
+   "B": {
+    "off_R@10": 1.0,
+    "on_R@10": 0.0,
+    "off_RR": 0.1,
+    "on_RR": 0.0
+   }
+  },
+  "tfa4-109": {
+   "B": {
+    "off_R@10": 1.0,
+    "on_R@10": 1.0,
+    "off_RR": 0.143,
+    "on_RR": 0.111
+   }
+  }
+ },
+ "A | all (106)": {
+  "n": 106,
+  "off": {
+   "R@10": 0.745,
+   "MRR": 0.329
+  },
+  "on": {
+   "R@10": 0.802,
+   "MRR": 0.342
+  },
+  "dR@10": 0.057,
+  "dR@10_ci95": [
+   0.019,
+   0.104
+  ],
+  "dMRR": 0.014,
+  "dMRR_ci95": [
+   -0.019,
+   0.048
+  ],
+  "gained_hits": 6,
+  "lost_hits": 0
+ },
+ "A | billing": {
+  "n": 51,
+  "off": {
+   "R@10": 0.667,
+   "MRR": 0.265
+  },
+  "on": {
+   "R@10": 0.784,
+   "MRR": 0.293
+  },
+  "dR@10": 0.118,
+  "dR@10_ci95": [
+   0.039,
+   0.216
+  ],
+  "dMRR": 0.029,
+  "dMRR_ci95": [
+   -0.042,
+   0.099
+  ],
+  "gained_hits": 6,
+  "lost_hits": 0
+ },
+ "A | TOML-located (mutation edits defaults.toml)": {
+  "n": 23,
+  "off": {
+   "R@10": 0.783,
+   "MRR": 0.263
+  },
+  "on": {
+   "R@10": 0.957,
+   "MRR": 0.391
+  },
+  "dR@10": 0.174,
+  "dR@10_ci95": [
+   0.043,
+   0.348
+  ],
+  "dMRR": 0.128,
+  "dMRR_ci95": [
+   0.027,
+   0.248
+  ],
+  "gained_hits": 4,
+  "lost_hits": 0
+ },
+ "B | all (106)": {
+  "n": 106,
+  "off": {
+   "R@10": 0.632,
+   "MRR": 0.309
+  },
+  "on": {
+   "R@10": 0.613,
+   "MRR": 0.304
+  },
+  "dR@10": -0.019,
+  "dR@10_ci95": [
+   -0.057,
+   0.019
+  ],
+  "dMRR": -0.004,
+  "dMRR_ci95": [
+   -0.031,
+   0.018
+  ],
+  "gained_hits": 1,
+  "lost_hits": 3
+ },
+ "B | billing": {
+  "n": 51,
+  "off": {
+   "R@10": 0.529,
+   "MRR": 0.248
+  },
+  "on": {
+   "R@10": 0.49,
+   "MRR": 0.239
+  },
+  "dR@10": -0.039,
+  "dR@10_ci95": [
+   -0.118,
+   0.039
+  ],
+  "dMRR": -0.009,
+  "dMRR_ci95": [
+   -0.063,
+   0.04
+  ],
+  "gained_hits": 1,
+  "lost_hits": 3
+ },
+ "B | TOML-located (mutation edits defaults.toml)": {
+  "n": 23,
+  "off": {
+   "R@10": 0.391,
+   "MRR": 0.194
+  },
+  "on": {
+   "R@10": 0.391,
+   "MRR": 0.244
+  },
+  "dR@10": 0.0,
+  "dR@10_ci95": [
+   -0.13,
+   0.13
+  ],
+  "dMRR": 0.05,
+  "dMRR_ci95": [
+   -0.001,
+   0.126
+  ],
+  "gained_hits": 1,
+  "lost_hits": 1
+ }
+}

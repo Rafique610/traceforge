@@ -16,7 +16,7 @@ REVERSE_OF: dict[str, str] = {
 }
 FORWARD_TYPES = tuple(REVERSE_OF)
 UNKNOWN_PREFIX = "unknown:"
-SOURCES = ("ast", "compose", "settings", "dotenv")
+SOURCES = ("ast", "compose", "settings", "dotenv", "toml")
 
 # Never produce an UNKNOWN edge for these attribute names (builtin container/str/file methods).
 COMMON_METHODS = frozenset(
