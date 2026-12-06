@@ -223,3 +223,15 @@ Condition: G1 + retrieved config + declared scope + TOML graph + permission poli
 | Controls (evenly spaced subset) | 17 | 11 correct | 12 correct |
 
 The 39 were selected because they failed once: about 7 would verify by chance (7 of 40 flipped between the previous best and the final run). Projection, not measurement: about 78 to 85 of 106 (range 74 to 88). Fixes not ablated.
+
+## T15. RC2 on the full test split (7 Dec 2026; one run per case; opt-in condition, not held-out)
+
+| Measure | Final run (RC1 + recovery) | RC2 |
+|---|---|---|
+| Ordinary verified | 67/106 | 85/106 (Wilson 95% 0.716 to 0.867) |
+| Gained / lost vs final run | | 21 / 3 (097, 105, 108) |
+| Correct diagnoses (ordinary) | 86/106 | 90/106 |
+| Controls and edge cases correct | 16/26 | 16/26 |
+| Requests / list-price cost (all 132 RC2 runs) | | 584 / $0.61 |
+
+Caveats: one run per case; the fixes were designed from failures on these same cases (not a held-out estimate); fixes not ablated; the frozen 67/106 is unchanged. Source: `results/a4_ledger/revised/rc2_targeted.json` (`full_rc2`), script `scripts/tfa4_rc2_report.py`.

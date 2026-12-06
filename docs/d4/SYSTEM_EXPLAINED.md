@@ -183,7 +183,7 @@ A TOML edit reaches the index through the settings-field chunk it is bound to, s
 | TOML config in the graph | Implemented (opt-in), tested, measured offline (R@10 +0.057) |
 | Re-index trigger (`index watch`) | Implemented, tested |
 | Layered-config scope rule (`declared`) | Implemented (opt-in), tested, evaluated end to end (G1+cfg+declscope 66/106, §8) |
-| RC2 diagnosis-to-repair fixes (`agent/repair_v2.py`) | Implemented (opt-in), unit and end-to-end tested; measured once on a targeted subset (21/39 previously unverified now verify, 23/24 regression sample, controls 12/17); no full-benchmark number |
+| RC2 diagnosis-to-repair fixes (`agent/repair_v2.py`) | Implemented (opt-in), unit and end-to-end tested; measured once on the full split (85/106 ordinary verified; 21 gained, 3 lost; controls 16/26 as before; not held-out, fixes not ablated); no full-benchmark number |
 | Attempt recovery (ADR 0006) | Implemented (opt-in), tested; measured once on the frozen split: 67/106 verified (+1 over 66/106, not significant; the 85/106 target was not reached) |
 | Multi-target diagnosis | Implemented (opt-in), tested; end to end in §8 |
 | Permission requests (ADR 0005) | Implemented (opt-in), tested; end to end in §8 |

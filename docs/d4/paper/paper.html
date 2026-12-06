@@ -1133,21 +1133,20 @@ the final status agreed in only 16 of 20 cases, the diagnosed target in
 14 and the patch hash in 15. Run-to-run variation therefore comes from
 the model, not retrieval, and a 1–2 case difference per 20 is the same
 order as the effects tested above.</p>
-<p><strong>RC2 targeted evaluation.</strong> A forensic analysis of the
-39 unverified cases found deterministic defects between a correct
-diagnosis and a verified repair (a validator that abstained on correct
+<p><strong>RC2 evaluation.</strong> A forensic analysis of the 39
+unverified cases found deterministic defects between a correct diagnosis
+and a verified repair (a validator that abstained on correct
 configuration diagnoses, retries that repeated identical prompts or
 contradicted the files shown, a literal rule that rejected domain
 constants, an import-line scope rejection, capped diagnose replies).
-Nine fixes were implemented as an opt-in module and evaluated once on a
-targeted subset because the remaining credit could not fund a full run:
-21 of the 39 previously unverified cases verified (13 never before), 23
-of 24 sampled previously verified cases still verified, and controls
-were 12/17 against 11/17. Because the 39 were selected on failure, part
-of this is expected run-to-run variation, and the individual fixes were
-not ablated; the result is reported in the evaluation report (section
-2.4) as a targeted measurement and a clearly labelled projection, not as
-a new benchmark score.</p>
+Nine fixes were implemented as an opt-in module and run once on all 132
+test cases (first a targeted subset, then the remaining 52 cases with a
+second Baseten key): 85 of 106 ordinary cases verified against 67 for
+the frozen final run (21 gained, 3 lost), and controls stayed at 16/26.
+The fixes were designed from failures on these same cases, were not
+ablated and ran together with the TOML graph and the permission policy,
+so 85/106 is one run on the development split, not a held-out estimate
+(evaluation report, sections 2.4 and 2.5).</p>
 <p><strong>Final run: attempt recovery.</strong> The last measurement
 adds attempt recovery to the best configuration (G1+cfg+declscope+recov,
 Table III) and reruns the frozen 106 cases plus 26 controls once. It
@@ -1583,18 +1582,16 @@ hash-bound approve/reject review in the product.</li>
 into three lab services written for this study. Real incidents are
 messier, and results may not transfer to large production codebases or
 other languages.</li>
-<li><strong>RC2 fixes measured on a subset only.</strong> After the
-forensic analysis, nine diagnosis-to-repair fixes were implemented
-(opt-in, outside the frozen RC1 code) and run once on the 39 cases the
-final run left unverified, plus a 24-case regression sample and 17
-controls. 21 of the 39 verified, 23 of the 24 sampled earlier successes
-still verified, and controls went from 11/17 to 12/17 correct (two
-controls regressed). The 39 cases were selected because they had failed,
-so run-to-run variation accounts for part of the gain (about 7 of 39 by
-the observed flip rate); a projection, not a measurement, is about 78 to
-85 of 106. No full-benchmark number for RC2 exists, the fixes cannot be
-separated from the TOML graph and the permission policy they ran with,
-and the 85/106 target is not demonstrated.</li>
+<li><strong>RC2 result is not held-out.</strong> Nine
+diagnosis-to-repair fixes (opt-in, outside the frozen RC1 code) were
+derived from the failures of the 39 unverified test cases and then run
+once on all 132 cases: 85 of 106 ordinary cases verified against 67 for
+the frozen final run. Because the fixes were designed from failures on
+the same split, the number is likely optimistic; one run per case means
+some run-to-run variation (about 7 of 39 unverified cases flip between
+runs of nearly identical code); the fixes cannot be separated from the
+TOML graph and the permission policy they ran with; and controls did not
+improve (16/26). The frozen 67/106 result is unchanged.</li>
 <li><strong>Target not reached and a single final run.</strong> The 80%
 goal (85 of 106) was not met: the final system verifies 67 of 106. The
 final configuration was measured once, so its one-case lead over the

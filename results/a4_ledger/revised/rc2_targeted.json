@@ -155,21 +155,21 @@
   "note": "extrapolates a 24-case sample to 67 verified cases; the 39 phase-A cases were chosen because they failed once, so part of the gain is expected regression to the mean; one run per case; NOT a full benchmark"
  },
  "cost": {
-  "cases_run": 80,
-  "requests": 396,
-  "input_tokens": 1997247,
-  "output_tokens": 270490,
-  "list_price_usd": 0.4348
+  "cases_run": 132,
+  "requests": 584,
+  "input_tokens": 2919915,
+  "output_tokens": 348596,
+  "list_price_usd": 0.6123
  },
  "mechanisms_fired_cases": {
-  "plan": 26,
+  "plan": 30,
   "import_line_allowed": 2,
   "domain_literal_allowed": 3,
-  "diagnose_retry": 4,
-  "diagnose_retry_result": 4,
+  "diagnose_retry": 6,
+  "diagnose_retry_result": 6,
   "rejection_recorded": 10,
-  "truncation_retry": 7,
-  "config_target_validated": 3,
+  "truncation_retry": 10,
+  "config_target_validated": 4,
   "secondary_candidate": 1
  },
  "final_outcome_by_case": {
@@ -183,12 +183,37 @@
    "after": "FAILED",
    "after_failure": "visible_failed"
   },
+  "tfa4-003": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
   "tfa4-004": {
    "before": "VERIFIED",
    "after": "VERIFIED",
    "after_failure": null
   },
+  "tfa4-005": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
+  "tfa4-006": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
   "tfa4-007": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
+  "tfa4-008": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
+  "tfa4-009": {
    "before": "VERIFIED",
    "after": "VERIFIED",
    "after_failure": null
@@ -208,8 +233,18 @@
    "after": "VERIFIED",
    "after_failure": null
   },
+  "tfa4-013": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
   "tfa4-014": {
    "before": "FAILED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
+  "tfa4-015": {
+   "before": "VERIFIED",
    "after": "VERIFIED",
    "after_failure": null
   },
@@ -223,7 +258,22 @@
    "after": "VERIFIED",
    "after_failure": null
   },
+  "tfa4-018": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
   "tfa4-019": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
+  "tfa4-020": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
+  "tfa4-021": {
    "before": "VERIFIED",
    "after": "VERIFIED",
    "after_failure": null
@@ -233,7 +283,22 @@
    "after": "VERIFIED",
    "after_failure": null
   },
+  "tfa4-023": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
+  "tfa4-024": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
   "tfa4-025": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
+  "tfa4-026": {
    "before": "VERIFIED",
    "after": "VERIFIED",
    "after_failure": null
@@ -243,7 +308,22 @@
    "after": "VERIFIED",
    "after_failure": null
   },
+  "tfa4-028": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
   "tfa4-029": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
+  "tfa4-030": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
+  "tfa4-031": {
    "before": "VERIFIED",
    "after": "VERIFIED",
    "after_failure": null
@@ -258,7 +338,22 @@
    "after": "VERIFIED",
    "after_failure": null
   },
+  "tfa4-034": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
   "tfa4-035": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
+  "tfa4-036": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
+  "tfa4-037": {
    "before": "VERIFIED",
    "after": "VERIFIED",
    "after_failure": null
@@ -273,7 +368,22 @@
    "after": "FAILED",
    "after_failure": "hidden_failed"
   },
+  "tfa4-040": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
+  "tfa4-041": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
   "tfa4-042": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
+  "tfa4-043": {
    "before": "VERIFIED",
    "after": "VERIFIED",
    "after_failure": null
@@ -283,12 +393,32 @@
    "after": "FAILED",
    "after_failure": "test_literal:lab/billing/routes/accounts.py"
   },
+  "tfa4-045": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
   "tfa4-046": {
    "before": "VERIFIED",
    "after": "VERIFIED",
    "after_failure": null
   },
+  "tfa4-047": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
+  "tfa4-050": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
   "tfa4-051": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
+  "tfa4-055": {
    "before": "VERIFIED",
    "after": "VERIFIED",
    "after_failure": null
@@ -348,6 +478,11 @@
    "after": "VERIFIED",
    "after_failure": null
   },
+  "tfa4-069": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
   "tfa4-070": {
    "before": "FAILED",
    "after": "VERIFIED",
@@ -358,13 +493,28 @@
    "after": "FAILED",
    "after_failure": "hidden_failed"
   },
+  "tfa4-072": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
   "tfa4-073": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
+  "tfa4-074": {
    "before": "VERIFIED",
    "after": "VERIFIED",
    "after_failure": null
   },
   "tfa4-075": {
    "before": "ABSTAINED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
+  "tfa4-076": {
+   "before": "VERIFIED",
    "after": "VERIFIED",
    "after_failure": null
   },
@@ -378,7 +528,22 @@
    "after": "VERIFIED",
    "after_failure": null
   },
+  "tfa4-079": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
+  "tfa4-080": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
   "tfa4-083": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
+  "tfa4-084": {
    "before": "VERIFIED",
    "after": "VERIFIED",
    "after_failure": null
@@ -388,7 +553,17 @@
    "after": "VERIFIED",
    "after_failure": null
   },
+  "tfa4-086": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
   "tfa4-087": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
+  "tfa4-088": {
    "before": "VERIFIED",
    "after": "VERIFIED",
    "after_failure": null
@@ -407,6 +582,11 @@
    "before": "FAILED",
    "after": "FAILED",
    "after_failure": "visible_failed"
+  },
+  "tfa4-092": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
   },
   "tfa4-093": {
    "before": "FAILED",
@@ -427,6 +607,11 @@
    "before": "FAILED",
    "after": "VERIFIED",
    "after_failure": null
+  },
+  "tfa4-097": {
+   "before": "VERIFIED",
+   "after": "FAILED",
+   "after_failure": "visible_failed"
   },
   "tfa4-098": {
    "before": "FAILED",
@@ -463,12 +648,32 @@
    "after": "FAILED",
    "after_failure": "no_match"
   },
+  "tfa4-106": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
   "tfa4-107": {
    "before": "ABSTAINED",
    "after": "VERIFIED",
    "after_failure": null
   },
+  "tfa4-108": {
+   "before": "VERIFIED",
+   "after": "FAILED",
+   "after_failure": "sandbox_error"
+  },
   "tfa4-109": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
+  "tfa4-112": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
+  "tfa4-133": {
    "before": "VERIFIED",
    "after": "VERIFIED",
    "after_failure": null
@@ -488,6 +693,16 @@
    "after": "VERIFIED",
    "after_failure": null
   },
+  "tfa4-138": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
+  "tfa4-139": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
   "tfa4-141": {
    "before": "VERIFIED",
    "after": "FAILED",
@@ -498,12 +713,22 @@
    "after": "VERIFIED",
    "after_failure": null
   },
+  "tfa4-143": {
+   "before": "FAILED",
+   "after": "FAILED",
+   "after_failure": "wrong control diagnosis"
+  },
   "tfa4-144": {
    "before": "FAILED",
    "after": "FAILED",
    "after_failure": "wrong control diagnosis"
   },
   "tfa4-145": {
+   "before": "FAILED",
+   "after": "FAILED",
+   "after_failure": "wrong control diagnosis"
+  },
+  "tfa4-146": {
    "before": "FAILED",
    "after": "FAILED",
    "after_failure": "wrong control diagnosis"
@@ -518,6 +743,11 @@
    "after": "VERIFIED",
    "after_failure": null
   },
+  "tfa4-149": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
   "tfa4-150": {
    "before": "VERIFIED",
    "after": "VERIFIED",
@@ -525,6 +755,11 @@
   },
   "tfa4-151": {
    "before": "FAILED",
+   "after": "FAILED",
+   "after_failure": "wrong control diagnosis"
+  },
+  "tfa4-152": {
+   "before": "VERIFIED",
    "after": "FAILED",
    "after_failure": "wrong control diagnosis"
   },
@@ -538,6 +773,11 @@
    "after": "VERIFIED",
    "after_failure": null
   },
+  "tfa4-155": {
+   "before": "FAILED",
+   "after": "FAILED",
+   "after_failure": "wrong control diagnosis"
+  },
   "tfa4-156": {
    "before": "VERIFIED",
    "after": "VERIFIED",
@@ -548,12 +788,22 @@
    "after": "VERIFIED",
    "after_failure": null
   },
+  "tfa4-158": {
+   "before": "FAILED",
+   "after": "FAILED",
+   "after_failure": "wrong control diagnosis"
+  },
   "tfa4-159": {
    "before": "VERIFIED",
    "after": "VERIFIED",
    "after_failure": null
   },
   "tfa4-160": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
+  "tfa4-161": {
    "before": "VERIFIED",
    "after": "VERIFIED",
    "after_failure": null
@@ -568,10 +818,68 @@
    "after": "VERIFIED",
    "after_failure": null
   },
+  "tfa4-164": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
+  },
   "tfa4-165": {
    "before": "VERIFIED",
    "after": "VERIFIED",
    "after_failure": null
+  },
+  "tfa4-166": {
+   "before": "VERIFIED",
+   "after": "VERIFIED",
+   "after_failure": null
   }
+ },
+ "full_rc2": {
+  "cases": 132,
+  "ordinary": 106,
+  "ordinary_verified": 85,
+  "ordinary_verified_final_run_rc1": 67,
+  "gained_vs_final": [
+   "tfa4-012",
+   "tfa4-014",
+   "tfa4-027",
+   "tfa4-033",
+   "tfa4-059",
+   "tfa4-060",
+   "tfa4-070",
+   "tfa4-075",
+   "tfa4-078",
+   "tfa4-085",
+   "tfa4-090",
+   "tfa4-093",
+   "tfa4-096",
+   "tfa4-098",
+   "tfa4-101",
+   "tfa4-102",
+   "tfa4-103",
+   "tfa4-104",
+   "tfa4-107",
+   "tfa4-135",
+   "tfa4-137"
+  ],
+  "lost_vs_final": [
+   "tfa4-097",
+   "tfa4-105",
+   "tfa4-108"
+  ],
+  "exact_mcnemar_p_descriptive_only": 0.0003,
+  "wilson95_verified_fraction": [
+   0.716,
+   0.867
+  ],
+  "diagnosis_correct_ordinary": 90,
+  "controls": 26,
+  "controls_diagnosis_correct": 16,
+  "controls_diagnosis_correct_final_run": 16,
+  "status_ordinary": {
+   "FAILED": 21,
+   "VERIFIED": 85
+  },
+  "caveat": "one run per case; the nine fixes were designed from failures observed on these same test-split cases, so this is NOT a held-out estimate; fixes not ablated; the frozen RC1 result (67/106) is unchanged"
  }
 }
