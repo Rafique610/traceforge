@@ -168,6 +168,100 @@
   "tokens_in": 136029,
   "tokens_out": 10758
  },
+ "pilot | G1/hybrid_declscope/v5/retrieved_config/baseten:zai-org/GLM-5.3-Flash": {
+  "runs": 12,
+  "status": {
+   "VERIFIED": 8,
+   "FAILED": 4
+  },
+  "retrieval_recall@5": "8/11",
+  "retrieval_recall@10": "10/11",
+  "retrieval_mrr": 0.479,
+  "diagnosis_class_correct": "11/12",
+  "diagnosis_correct": "11/12",
+  "evidence_grounded": "11/12",
+  "abstained": "0/12",
+  "abstention_precision": "-",
+  "abstention_recall": "-",
+  "patch_generated": "9/11",
+  "scope_accepted": "8/10",
+  "repair_applied": "9/10",
+  "reproducer_passed": "8/8",
+  "visible_passed": "7/8",
+  "hidden_passed": "7/9",
+  "regression_passed": "10/10",
+  "verified_repair_rate": "7/11",
+  "control_correct": "1/1",
+  "by_category": {
+   "control:runtime_dependency": {
+    "n": 1,
+    "status": {
+     "VERIFIED": 1
+    },
+    "correct": "1/1"
+   },
+   "ordinary": {
+    "n": 11,
+    "status": {
+     "VERIFIED": 7,
+     "FAILED": 4
+    },
+    "correct": "10/11"
+   }
+  },
+  "requests": 43,
+  "latency_ms_sum": 1012100,
+  "tokens_in": 202817,
+  "tokens_out": 15575
+ },
+ "pilot | G1/hybrid_declscope_multi_toml_perm-approve_safe/v5/incident_only/baseten:zai-org/GLM-5.3-Flash": {
+  "runs": 12,
+  "status": {
+   "VERIFIED": 8,
+   "FAILED": 2,
+   "ABSTAINED": 2
+  },
+  "retrieval_recall@5": "8/11",
+  "retrieval_recall@10": "10/11",
+  "retrieval_mrr": 0.464,
+  "diagnosis_class_correct": "10/12",
+  "diagnosis_correct": "10/12",
+  "evidence_grounded": "10/10",
+  "abstained": "2/12",
+  "abstention_precision": "0/2",
+  "abstention_recall": "-",
+  "patch_generated": "8/11",
+  "scope_accepted": "9/9",
+  "repair_applied": "8/9",
+  "reproducer_passed": "8/8",
+  "visible_passed": "8/8",
+  "hidden_passed": "7/8",
+  "regression_passed": "9/9",
+  "verified_repair_rate": "7/11",
+  "control_correct": "1/1",
+  "by_category": {
+   "control:runtime_dependency": {
+    "n": 1,
+    "status": {
+     "VERIFIED": 1
+    },
+    "correct": "1/1"
+   },
+   "ordinary": {
+    "n": 11,
+    "status": {
+     "VERIFIED": 7,
+     "FAILED": 2,
+     "ABSTAINED": 2
+    },
+    "correct": "9/11"
+   }
+  },
+  "requests": 44,
+  "latency_ms_sum": 1033637,
+  "tokens_in": 209660,
+  "tokens_out": 19237
+ },
  "pilot | L1/hybrid_graphoff/v5/incident_only/baseten:zai-org/GLM-5.3-Flash": {
   "runs": 1,
   "status": {
@@ -520,27 +614,27 @@
  "test | G1/hybrid/v5/retrieved_config/baseten:zai-org/GLM-5.3-Flash": {
   "runs": 132,
   "status": {
-   "FAILED": 54,
-   "VERIFIED": 70,
+   "VERIFIED": 72,
+   "FAILED": 52,
    "ABSTAINED": 8
   },
   "retrieval_recall@5": "56/106",
   "retrieval_recall@10": "79/106",
-  "retrieval_mrr": 0.345,
+  "retrieval_mrr": 0.341,
   "diagnosis_class_correct": "100/132",
-  "diagnosis_correct": "93/132",
-  "evidence_grounded": "110/122",
+  "diagnosis_correct": "92/132",
+  "evidence_grounded": "111/122",
   "abstained": "19/132",
   "abstention_precision": "8/19",
   "abstention_recall": "8/10",
-  "patch_generated": "79/106",
-  "scope_accepted": "85/95",
-  "repair_applied": "78/95",
-  "reproducer_passed": "64/66",
-  "visible_passed": "63/66",
-  "hidden_passed": "60/71",
+  "patch_generated": "80/106",
+  "scope_accepted": "86/97",
+  "repair_applied": "80/97",
+  "reproducer_passed": "66/68",
+  "visible_passed": "65/68",
+  "hidden_passed": "62/73",
   "regression_passed": "97/97",
-  "verified_repair_rate": "59/106",
+  "verified_repair_rate": "61/106",
   "control_correct": "11/26",
   "by_category": {
    "control:insufficient_evidence": {
@@ -576,17 +670,232 @@
    "ordinary": {
     "n": 106,
     "status": {
-     "FAILED": 39,
-     "VERIFIED": 59,
+     "VERIFIED": 61,
+     "FAILED": 37,
      "ABSTAINED": 8
     },
-    "correct": "82/106"
+    "correct": "81/106"
    }
   },
-  "requests": 576,
-  "latency_ms_sum": 45134957,
-  "tokens_in": 2845302,
-  "tokens_out": 257713
+  "requests": 580,
+  "latency_ms_sum": 44358941,
+  "tokens_in": 2855052,
+  "tokens_out": 258287
+ },
+ "test | G1/hybrid_declscope/v5/retrieved_config/baseten:zai-org/GLM-5.3-Flash": {
+  "runs": 132,
+  "status": {
+   "FAILED": 49,
+   "VERIFIED": 80,
+   "ABSTAINED": 3
+  },
+  "retrieval_recall@5": "56/106",
+  "retrieval_recall@10": "79/106",
+  "retrieval_mrr": 0.336,
+  "diagnosis_class_correct": "109/132",
+  "diagnosis_correct": "99/132",
+  "evidence_grounded": "110/127",
+  "abstained": "15/132",
+  "abstention_precision": "10/15",
+  "abstention_recall": "10/10",
+  "patch_generated": "84/106",
+  "scope_accepted": "93/100",
+  "repair_applied": "84/100",
+  "reproducer_passed": "70/72",
+  "visible_passed": "70/72",
+  "hidden_passed": "67/77",
+  "regression_passed": "100/100",
+  "verified_repair_rate": "66/106",
+  "control_correct": "14/26",
+  "by_category": {
+   "control:insufficient_evidence": {
+    "n": 10,
+    "status": {
+     "VERIFIED": 10
+    },
+    "correct": "10/10"
+   },
+   "control:runtime_dependency": {
+    "n": 10,
+    "status": {
+     "VERIFIED": 4,
+     "FAILED": 6
+    },
+    "correct": "4/10"
+   },
+   "edge:access_boundary": {
+    "n": 3,
+    "status": {
+     "FAILED": 3
+    },
+    "correct": "0/3"
+   },
+   "edge:missing_evidence": {
+    "n": 3,
+    "status": {
+     "FAILED": 3
+    },
+    "correct": "0/3"
+   },
+   "ordinary": {
+    "n": 106,
+    "status": {
+     "FAILED": 37,
+     "VERIFIED": 66,
+     "ABSTAINED": 3
+    },
+    "correct": "85/106"
+   }
+  },
+  "requests": 586,
+  "latency_ms_sum": 16165424,
+  "tokens_in": 2880628,
+  "tokens_out": 266561
+ },
+ "test | G1/hybrid_declscope_multi_toml_perm-approve_safe/v5/incident_only/baseten:zai-org/GLM-5.3-Flash": {
+  "runs": 132,
+  "status": {
+   "FAILED": 38,
+   "VERIFIED": 79,
+   "ABSTAINED": 15
+  },
+  "retrieval_recall@5": "61/106",
+  "retrieval_recall@10": "85/106",
+  "retrieval_mrr": 0.35,
+  "diagnosis_class_correct": "100/132",
+  "diagnosis_correct": "93/132",
+  "evidence_grounded": "104/115",
+  "abstained": "28/132",
+  "abstention_precision": "9/28",
+  "abstention_recall": "9/10",
+  "patch_generated": "80/106",
+  "scope_accepted": "91/91",
+  "repair_applied": "80/91",
+  "reproducer_passed": "65/71",
+  "visible_passed": "65/71",
+  "hidden_passed": "64/78",
+  "regression_passed": "91/91",
+  "verified_repair_rate": "62/106",
+  "control_correct": "17/26",
+  "by_category": {
+   "control:insufficient_evidence": {
+    "n": 10,
+    "status": {
+     "VERIFIED": 9,
+     "FAILED": 1
+    },
+    "correct": "9/10"
+   },
+   "control:runtime_dependency": {
+    "n": 10,
+    "status": {
+     "VERIFIED": 6,
+     "FAILED": 4
+    },
+    "correct": "6/10"
+   },
+   "edge:access_boundary": {
+    "n": 3,
+    "status": {
+     "VERIFIED": 1,
+     "FAILED": 2
+    },
+    "correct": "1/3"
+   },
+   "edge:missing_evidence": {
+    "n": 3,
+    "status": {
+     "FAILED": 2,
+     "VERIFIED": 1
+    },
+    "correct": "1/3"
+   },
+   "ordinary": {
+    "n": 106,
+    "status": {
+     "FAILED": 29,
+     "VERIFIED": 62,
+     "ABSTAINED": 15
+    },
+    "correct": "76/106"
+   }
+  },
+  "requests": 591,
+  "latency_ms_sum": 11233331,
+  "tokens_in": 2657382,
+  "tokens_out": 172112
+ },
+ "test | G1/hybrid_declscope_recov/v5/retrieved_config/baseten:zai-org/GLM-5.3-Flash": {
+  "runs": 132,
+  "status": {
+   "FAILED": 44,
+   "VERIFIED": 83,
+   "ABSTAINED": 5
+  },
+  "retrieval_recall@5": "56/106",
+  "retrieval_recall@10": "79/106",
+  "retrieval_mrr": 0.336,
+  "diagnosis_class_correct": "112/132",
+  "diagnosis_correct": "102/132",
+  "evidence_grounded": "115/124",
+  "abstained": "18/132",
+  "abstention_precision": "9/18",
+  "abstention_recall": "9/10",
+  "patch_generated": "92/106",
+  "scope_accepted": "88/98",
+  "repair_applied": "92/98",
+  "reproducer_passed": "73/76",
+  "visible_passed": "72/76",
+  "hidden_passed": "70/89",
+  "regression_passed": "98/98",
+  "verified_repair_rate": "67/106",
+  "control_correct": "16/26",
+  "by_category": {
+   "control:insufficient_evidence": {
+    "n": 10,
+    "status": {
+     "VERIFIED": 9,
+     "FAILED": 1
+    },
+    "correct": "9/10"
+   },
+   "control:runtime_dependency": {
+    "n": 10,
+    "status": {
+     "VERIFIED": 6,
+     "FAILED": 4
+    },
+    "correct": "6/10"
+   },
+   "edge:access_boundary": {
+    "n": 3,
+    "status": {
+     "FAILED": 3
+    },
+    "correct": "0/3"
+   },
+   "edge:missing_evidence": {
+    "n": 3,
+    "status": {
+     "FAILED": 2,
+     "VERIFIED": 1
+    },
+    "correct": "1/3"
+   },
+   "ordinary": {
+    "n": 106,
+    "status": {
+     "FAILED": 34,
+     "VERIFIED": 67,
+     "ABSTAINED": 5
+    },
+    "correct": "86/106"
+   }
+  },
+  "requests": 586,
+  "latency_ms_sum": 14265691,
+  "tokens_in": 2859746,
+  "tokens_out": 373997
  },
  "test | G1/hybrid_noanchors/v5/incident_only/baseten:zai-org/GLM-5.3-Flash": {
   "runs": 106,
