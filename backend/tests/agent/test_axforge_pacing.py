@@ -152,7 +152,7 @@ def test_parallel_workers_in_one_process_are_serialised_and_spaced(monkeypatch):
         t.join(20)
     starts.sort()
     assert len(starts) == 4
-    # stamps are taken after pace() returns, so a loaded runner adds jitter; unspaced starts are ~0 apart
+    # stamps are taken after pace() returns: allow runner jitter (unspaced starts are ~0 apart)
     assert all(b - a >= 0.4 - 0.2 for a, b in zip(starts, starts[1:], strict=False))
 
 
