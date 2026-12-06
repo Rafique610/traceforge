@@ -235,3 +235,5 @@ The 39 were selected because they failed once: about 7 would verify by chance (7
 | Requests / list-price cost (all 132 RC2 runs) | | 584 / $0.61 |
 
 Caveats: one run per case; the fixes were designed from failures on these same cases (not a held-out estimate); fixes not ablated; the frozen 67/106 is unchanged. Source: `results/a4_ledger/revised/rc2_targeted.json` (`full_rc2`), script `scripts/tfa4_rc2_report.py`.
+
+Additional checks (7 Dec 2026): three RC2 runs on 20 stratified cases verified 10, 11 and 10 of the 13 ordinary ones (10 in all three runs, 1 changing, 2 never); the 12 dev-split incidents gave 10/11 ordinary verified and 1/1 control correct under RC2 (not part of the forensic analysis; earlier development incidents; small sample). Fixes still not ablated.

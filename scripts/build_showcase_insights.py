@@ -77,7 +77,10 @@ def experiments() -> dict:
         rc2["noise_reference"] = r["noise_reference_prev_best_vs_final"]
         if "projection_not_measured" in r:
             rc2["projection_not_measured"] = r["projection_not_measured"]
-        rc2["note"] = "Targeted: the 39 cases the final run left unverified, plus a regression sample; one run per case. The 39 were selected because they failed once, so part of the gain is expected to be run-to-run variation. Not a full benchmark; the frozen final run (67/106) is unchanged."
+        for k in ("full_rc2", "replicates_rc2", "dev_split_rc2"):
+            if k in r:
+                rc2[k] = {kk: vv for kk, vv in r[k].items() if kk not in ("per_case", "gained_vs_final")} if k != "full_rc2" else {kk: vv for kk, vv in r[k].items()}
+        rc2["note"] = "Earlier targeted phase (superseded by the full run above): the 39 cases the final run left unverified, plus a regression sample; one run per case. The 39 were selected because they failed once, so part of the gain is expected to be run-to-run variation. Not a full benchmark; the frozen final run (67/106) is unchanged."
         rc2["phase_a"] = {k: v for k, v in rc2["phase_a"].items() if k in ("cases", "after_verified", "gained", "gained_also_verified_in_an_earlier_condition", "gained_never_verified_before", "still_unverified")}
     return {
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),

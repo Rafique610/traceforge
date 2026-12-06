@@ -1,4 +1,34 @@
-# D6 review of 30 generated outputs
+# D6 human evaluation of generated outputs
+
+Two parts: (A) round 2, the rubric's D6 evaluation: 15 outputs rated independently by Ruhan and Rafique, with agreement reported; (B) round 1, a joint review of 30 outputs against model-proposed ratings (kept below as a working record, not used as evidence of agreement).
+
+## A. Round 2: independent ratings and agreement (7 Dec 2026)
+
+**Sample and procedure.** 15 outputs from the frozen final run (RC1 + attempt recovery), none used in round 1: 6 verified ordinary, 5 unverified ordinary that produced output, 4 abstained controls, shuffled (seed 20261207). The packet showed the full evidence given to the system, its diagnosis, rationale and patch, with no test results, status or labels. Each rater rated alone with the same six criteria and 1-5 scale as round 1 (correctness, groundedness, explanation clarity, patch minimality and safety, patch correctness, trust Y/N) plus a comment, and did not see any earlier rating. Sheets are saved as submitted: `results/d6/round2/rating_sheet_Ruhan_filled.csv`, `rating_sheet_Rafique_filled.csv`; packet `results/d6/round2/D6_round2_packet.md` (built by `scripts/tfa4_d6_packet2.py`).
+
+**Agreement (computed from the two sheets only; `results/d6/round2/agreement_ruhan_rafique.json`).** Outputs with a blank numeric field for both raters (no diagnosis, abstentions with no patch) are excluded from that criterion.
+
+| Criterion | n | Exact agreement | Within 1 point | Quadratic-weighted kappa | Mean abs. difference |
+|---|---|---|---|---|---|
+| Correctness | 14 | 0.79 | 1.00 | 0.83 | 0.21 |
+| Groundedness | 14 | 0.86 | 0.93 | 0.81 | 0.21 |
+| Explanation clarity | 14 | 0.93 | 1.00 | 0.81 | 0.07 |
+| Patch minimality/safety | 11 | 0.55 | 1.00 | 0.80 | 0.45 |
+| Patch correctness | 11 | 0.45 | 0.91 | 0.82 | 0.64 |
+| Trust (Y/N), Cohen's kappa | 15 | 0.87 | | 0.73 (bootstrap 95% 0.36 to 1.00) | |
+
+Bootstrap 95% intervals for the weighted kappas of correctness, groundedness and clarity are 0.33 to 0.93, 0.14 to 1.00 and 0.00 to 1.00. They are wide because n is 14 to 15.
+
+**Where the raters differed.** Trust differed on two outputs (O01, O09). Score differences were all one point, with Rafique scoring lower on most of them, mainly on patch minimality and patch correctness (e.g. O01, O05, O09, O10).
+
+**Descriptive results (after unblinding).** Mean scores, Ruhan / Rafique: correctness 4.64 / 4.43, groundedness 4.36 / 4.29, explanation clarity 4.79 / 4.71, patch minimality and safety 4.45 / 4.00, patch correctness 3.91 / 3.27. Trust Y: 10 / 8 of 15. Among the 9 outputs recorded as verified or correctly abstained, trust was Y for 9 and 7; among the 5 recorded as failed, 1 and 1; the one remaining control (no diagnosis) was N for both.
+
+**What both raters found.** Abstentions on controls were justified (O02, O11, O14), and clean one-line fixes were trusted (O06, O08, O13, O15). Trust was withheld where the proposed value was not established by the evidence (O04, O09), where the patch contradicted the evidence's arithmetic (O10: the proposed scheme gives 28.00, not 24.00), where the patch only capped a recorded amount without restoring consumed credit (O03), and where the patch hardcoded credentials (O07).
+
+**Limits.** 15 outputs is a small sample and the intervals above are wide; there are two raters, who are the authors; patches are judged from the diff and evidence shown, not full source files; the outputs come from the frozen final run, not the later RC2 run. No model rated these outputs, so no LLM-as-judge is used in round 2 (the rubric's LLM-judge check applies only when one is used). Claude built the packet and computed the statistics from the sheets; it did not rate round 2.
+
+## B. Round 1: joint review of 30 model-proposed ratings
+
 
 Reviewed together by Ruhan and Rafique. Sample: 30 outputs from the frozen final run (10 verified, 10 unverified that produced output, 5 abstained ordinary, 5 abstained controls), shuffled and shown as P01-P30 with the evidence, diagnosis, rationale and patch only (no test results or status). Scale 1-5 (5 best) on correctness, groundedness, explanation clarity, patch minimality/safety and patch correctness, plus a trust Y/N. Rubric row D6: "Sample of generated outputs rated by at least two people with agreement reported; any LLM-as-judge checked against these ratings".
 
@@ -14,7 +44,7 @@ Reviewed together by Ruhan and Rafique. Sample: 30 outputs from the frozen final
 Patches are generally minimal and controlled. Correctness, evidence-grounding and confidence calibration still need improvement.
 
 ## Scope of this review (D6 status)
-This is a joint review of 30 outputs by the two authors, with the per-output scores below as the working record (the scores were proposed by Claude and then reviewed by us). It is **not** the rubric's D6 evaluation: two people have not rated the outputs independently, no inter-rater agreement has been computed, and no figure of that kind is reported. D6 is therefore still recorded as not completed in the compliance table.
+This is a joint review of 30 outputs by the two authors, with the per-output scores below as the working record (the scores were proposed by Claude and then reviewed by us). It is not the rubric's D6 evaluation; the independent ratings and agreement are in part A.
 
 ## Review details
 - **Date and reviewers:** 6 Dec 2026; Ruhan and Rafique, reviewing together.
@@ -25,11 +55,8 @@ This is a joint review of 30 outputs by the two authors, with the per-output sco
 - **Limits:** one 30-output sample, not a statistical estimate; patch correctness is judged from the diff and truncated evidence, not full source files; the six no-diagnosis outputs cannot be scored; scores are on 1-5 scales with anchors written by the reviewers' proposal, not a validated instrument; the review covers the frozen final run, not the later RC2 targeted run.
 - **Where the findings point:** each cited ID is explained in the justification column below (for example P03 and P06 for rationale-vs-patch contradictions, P04 and P18 for unaddressed symptoms, P21 for over-confidence).
 
-## What remains for a full D6
-1. Two people each rate the same 30 outputs independently, without seeing the other's scores or this file's ratings.
-2. Compute agreement from those two score sets (for example Cohen's kappa on trust, weighted kappa on the 1-5 scales).
-3. Compare the proposed scores in this document with the two people's ratings and report that agreement as well.
-4. Only then update the D6 row in `docs/d4/D4_COMPLIANCE.md` and the report.
+## Status of round 1
+Round 1 is a review of ratings that were proposed by Claude and then reviewed and adjusted by Ruhan and Rafique (7 and 14 of 104 score cells changed, all by one point, trust calls unchanged), so it is not independent and no agreement figure is taken from it. The D6 agreement evidence is round 2 above.
 
 ## Ratings (working record)
 

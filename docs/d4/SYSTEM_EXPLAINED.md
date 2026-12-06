@@ -189,5 +189,5 @@ A TOML edit reaches the index through the settings-field chunk it is bound to, s
 | Permission requests (ADR 0005) | Implemented (opt-in), tested; end to end in §8 |
 | retrieved_config grounding | Implemented (opt-in), evaluated (59/106; controls 11/26), not default |
 | Hash-bound review | Implemented, tested |
-| Human evaluation | Not conducted |
+| Human evaluation | Done on 15 outputs by two raters; trust kappa 0.73, weighted kappa 0.80 to 0.83 (small sample) |
 | Public deployment | Read-only replay; not interactive |

@@ -162,11 +162,11 @@
   "list_price_usd": 0.6123
  },
  "mechanisms_fired_cases": {
-  "plan": 30,
   "import_line_allowed": 2,
+  "plan": 30,
   "domain_literal_allowed": 3,
-  "diagnose_retry": 6,
   "diagnose_retry_result": 6,
+  "diagnose_retry": 6,
   "rejection_recorded": 10,
   "truncation_retry": 10,
   "config_target_validated": 4,
@@ -881,5 +881,42 @@
    "VERIFIED": 85
   },
   "caveat": "one run per case; the nine fixes were designed from failures observed on these same test-split cases, so this is NOT a held-out estimate; fixes not ablated; the frozen RC1 result (67/106) is unchanged"
+ },
+ "replicates_rc2": {
+  "cases_with_three_runs": 20,
+  "ordinary_cases": 13,
+  "verified_per_run": {
+   "0": 10,
+   "1": 11,
+   "2": 10
+  },
+  "cases_verified_in_3_of_3": 10,
+  "in_2_of_3": 0,
+  "in_1_of_3": 1,
+  "in_0_of_3": 2,
+  "cases_changing_status_between_runs": 1,
+  "note": "same condition, same cases, three independent runs; shows how much one run moves"
+ },
+ "dev_split_rc2": {
+  "cases": 12,
+  "ordinary": 11,
+  "ordinary_verified": 10,
+  "controls": 1,
+  "controls_diagnosis_correct": 1,
+  "per_case": {
+   "tfa4-dev-01": "VERIFIED",
+   "tfa4-dev-02": "VERIFIED",
+   "tfa4-dev-03": "VERIFIED",
+   "tfa4-dev-07": "VERIFIED",
+   "tfa4-dev-09": "FAILED",
+   "tfa4-dev-10": "VERIFIED",
+   "tfa4-dev-12": "VERIFIED",
+   "tfa4-dev-13": "VERIFIED",
+   "tfa4-dev-14": "VERIFIED",
+   "tfa4-dev-15": "VERIFIED",
+   "tfa4-dev-16": "VERIFIED",
+   "tfa4-dev-17": "VERIFIED"
+  },
+  "note": "12 development incidents; the nine fixes were derived from test-split failures, so these are cases the forensic analysis did not use; small sample"
  }
 }

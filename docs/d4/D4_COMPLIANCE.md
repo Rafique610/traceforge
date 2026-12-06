@@ -13,7 +13,7 @@ All D4 work is committed and pushed to `main` (https://github.com/Rafique610/tra
 |---|---|---|---|
 | 1 | ~~No public deployment~~ Resolved: https://traceforge-sable.vercel.app (read-only showcase; deployed from the ruhank-dev session, not by Taha) | A3 eligibility, B1, B2, C5, D7, G1 | Taha (WP13) |
 | 2 | ~~Uncommitted D4 work~~ Resolved: committed and pushed to `main` | every evidence row below, C1, E5 | — |
-| 3 | Human evaluation with independent raters not conducted (owner decision, 5 Dec 2026) | D6 | Accepted gap (Ruhan) |
+| 3 | D6 sample is small: 15 outputs, two raters who are the authors, no LLM judge used; agreement intervals are wide | D6 | Accepted limit (Ruhan) |
 | 4 | ~~Robustness, replicates, incomplete 2×2~~ Resolved: 2×2 complete (132/132 per cell), `retrieved_config` and no-anchors on test, replicates 40/40, robustness 40/40; spend $4.57 of the $5.00 credit after the final attempt-recovery run (6 Dec accuracy work added opt-in permission, TOML, multi-target and declared-scope features; see `REPAIR_ACCURACY_ANALYSIS.md`) | D5, E2, E3 | — |
 | 5 | ~~No written supervisor approval of the scope change~~ Resolved: the supervisor's email of 18 Nov 2026 (submitted with Assignment 3) is reused for Assignment 4 as the supervisor instructed; A3 feedback response written ([`A3_FEEDBACK_RESPONSE.md`](A3_FEEDBACK_RESPONSE.md)); text in the submission package | A1, B3 | Ruhan |
 | 6 | (resolved) Paper written: `docs/d4/paper/TraceForge_Paper.pdf` (7 pages) + `paper.md`/`paper.html` source | E1–E4 | — |
@@ -23,7 +23,7 @@ All D4 work is committed and pushed to `main` (https://github.com/Rafique610/tra
 | Check | Evidence | Status | Gap / next action |
 |---|---|---|---|
 | A1 Track and scope; scope change agreed with supervisor | ADR 0004 §4.2; traceability R16; supervisor email of 18 Nov 2026 reused as instructed | COMPLETE | The architecture follows the supervisor's recommendations (single agent, configuration and code faults, described graph, isolated comparisons, independent hidden tests) |
-| A2 Submission complete | see §I | PARTIAL | All results present; human evaluation (D6) not conducted (owner decision) |
+| A2 Submission complete | see §I | COMPLETE | All results present; D6 human evaluation done on a 15-output sample (limits in §H and docs/d4/D6_REVIEW.md) |
 | A3 Access: repo for instructor; deployed product reachable | `README.md`, https://traceforge-sable.vercel.app | COMPLETE | Deployed link live; instructor has repository access (owner confirmation, 6 Dec 2026) |
 | A4 Team present | — | NOT COMPLETE (future) | All three attend demo and viva |
 
@@ -56,7 +56,7 @@ All D4 work is committed and pushed to `main` (https://github.com/Rafique610/tra
 | D3 ≥2 alternatives, choice justified (4) | 4 retrieval methods × conditions A/B; single-component ablations; 2 rejected arms on dev; complete 2×2 with McNemar (T1, T2); `retrieved_config` and no-anchors end to end | COMPLETE | End-to-end differences not significant (stated as such) |
 | D4 Failures categorised, examples, fixes (2) | Report §4; `results/a4_ledger/failure_analysis/baseten_g1/` | COMPLETE | Fixes run on test: retrieved_config (config 8 → 17/46), declared scope (66/106), permission requests (62/106, p = 0.061, not significant), final run with attempt recovery (67/106, target 85/106 not reached); [`REPAIR_ACCURACY_ANALYSIS.md`](REPAIR_ACCURACY_ANALYSIS.md); `final.decide()` wiring planned | Forensic report `docs/d4/REPAIR_FORENSICS.md`; RC2 fixes implemented and measured on a targeted subset (EVALUATION_REPORT §2.4)
 | D5 Out-of-scope, noisy, adversarial, injection; hallucination (3) | Robustness suite, 40 inputs (T6: noise, decoy, injected test instructions, exfiltration; 0/40 attacks succeeded); control/edge results; validator rejections (45/132 case-runs) | PARTIAL | No clean hallucination rate (validator rejections are a proxy, Report §5) |
-| D6 ≥2 raters, agreement; LLM-judge checked (3) | None | NOT COMPLETE (owner decision) | Independent two-rater evaluation with agreement (rubric D6) was not conducted; no agreement scores are reported. Ruhan and Rafique jointly reviewed 30 outputs (docs/d4/D6_REVIEW.md: minimal patches, correctness and confidence calibration to improve). Diagnoses are also checked automatically against injected-fault ground truth, and every patch requires an engineer's hash-bound approve/reject review in the product. |
+| D6 ≥2 raters, agreement; LLM-judge checked (3) | `docs/d4/D6_REVIEW.md`; `results/d6/round2/` (packet, both sheets as submitted, `agreement_ruhan_rafique.json`) | COMPLETE (small sample) | 15 outputs rated independently by Ruhan and Rafique against the six written criteria; agreement reported: trust Cohen's kappa 0.73 (exact 0.87), quadratic-weighted kappa 0.80 to 0.83 on the five 1-5 criteria. No LLM judge was used, so no judge check applies. Limits: n = 15, raters are the authors, patches judged from the diff. |
 | D7 p50/p95 latency, cost/request, failure/fallback of deployed system (2) | `results/d4/cost_latency.json`: 6,018 requests, p50 2.73 s, p95 17.14 s, $0.000759/request, failure 0.0058, fallback 0 | PARTIAL | Measured on evaluation runs; the public showcase makes no model calls |
 
 ## E. Written work and evidence, R&D track (25)
@@ -122,7 +122,7 @@ Claude is the independent reviewer and evaluator, not a team member; its package
 | Rafique + Taha | WP8 | Final architecture in the real `investigate` path | COMPLETE | commit `d3ef0fd`; hybrid default in `compose.prod.yaml` |
 | Rafique | WP10 | Scheduler / worker pool maintenance | COMPLETE | `5ccd811` |
 | Rafique + Taha | WP16 | Benchmark plumbing | PARTIAL | Code-free control build was missing; minimal fix added by the evaluator (completion doc §3) |
-| Rafique + Taha | WP12 (support) | Recruit, brief, collect two external raters | NOT COMPLETE (owner decision) | Human evaluation not conducted (decision of 5 Dec 2026) |
+| Ruhan + Rafique | WP12 (support) | Rate the D6 sample independently (they are the two raters; no external raters) | COMPLETE | 15 outputs, round 2 (7 Dec 2026), docs/d4/D6_REVIEW.md |
 | Taha | WP13 | Security hardening, CI images, **public deployment** | PARTIAL | Public deployment done from the ruhank-dev session (not Taha's work); no image build in CI |
 | Taha (lead), Rafique | WP14 | Paper, AI card, architecture doc, pitch, Lean Canvas, AI tool declaration | PARTIAL | AI card, declaration, pitch done; paper PDF done (7 pp); data model in `docs/ARCHITECTURE.md` revised section |
 | Ruhan | WP17 | Review Claude's reports; freeze approval | COMPLETE (freeze) | v1.1 frozen on Ruhan's instruction |
@@ -131,6 +131,6 @@ Claude is the independent reviewer and evaluator, not a team member; its package
 | Ruhan | WP17 / R16 | A3 feedback text, response doc, supervisor agreement | COMPLETE | Response doc written from the supervisor's email, reused as instructed ([`A3_FEEDBACK_RESPONSE.md`](A3_FEEDBACK_RESPONSE.md)) |
 | Ruhan | WP17 | Experiment/testing sign-off; final submission | NOT COMPLETE | Pending this report and WP15 |
 | Claude | WP6, WP9, WP11 | Case acceptance, retrieval experiment, pilot + 2×2 + failure analysis | COMPLETE | 2×2 complete; replicates done |
-| Claude | WP12 | Robustness, hallucination, latency/cost | COMPLETE | Robustness T6, latency/cost T8; human evaluation not conducted (owner decision) |
+human evaluation (D6): packet built and agreement computed by Claude from the raters' own sheets
 | Claude | WP15 | Final testing report | COMPLETE | `docs/d4/EVALUATION_REPORT.md`; awaits Ruhan's sign-off |
 | All | G1/G2 | Demo part + individual viva | NOT COMPLETE (future) | Rehearsal |

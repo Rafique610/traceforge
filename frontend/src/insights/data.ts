@@ -68,6 +68,14 @@ export interface Rc2Targeted {
   noise_reference: { gained: number; lost: number; flip_rate_unverified_to_verified: number | null }
   projection_not_measured?: { point: number; noise_adjusted_point: number; range_using_95ci_of_loss_rate: [number, number]; note: string }
   cost: { cases_run: number; requests: number; list_price_usd: number }
+  full_rc2?: {
+    cases: number; ordinary: number; ordinary_verified: number; ordinary_verified_final_run_rc1: number
+    gained_vs_final: string[]; lost_vs_final: string[]; wilson95_verified_fraction: [number, number]
+    diagnosis_correct_ordinary: number; controls: number; controls_diagnosis_correct: number
+    controls_diagnosis_correct_final_run: number; caveat: string
+  }
+  replicates_rc2?: { cases_with_three_runs: number; ordinary_cases: number; verified_per_run: Record<string, number>; cases_verified_in_3_of_3: number; cases_changing_status_between_runs: number }
+  dev_split_rc2?: { cases: number; ordinary: number; ordinary_verified: number; controls: number; controls_diagnosis_correct: number; note: string }
 }
 
 export interface RepoSymbol {

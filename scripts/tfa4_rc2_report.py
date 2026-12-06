@@ -275,6 +275,29 @@ def main() -> None:
         "status_ordinary": dict(Counter(after[c]["status"] for c in ordc)),
         "caveat": "one run per case; the nine fixes were designed from failures observed on these same test-split cases, so this is NOT a held-out estimate; fixes not ablated; the frozen RC1 result (67/106) is unchanged",
     }
+    # run-to-run variation under RC2: the stratified replicate cases, 3 runs each (test rep 0 + replicate reps 1 and 2)
+    rep_rows = RC.best_rows(rows, "replicate")
+    rep = {(c, r): x for (cond, c, r), x in rep_rows.items() if cond == RC2}
+    rcases = sorted({c for c, _ in rep})
+    full = [c for c in rcases if all((c, r) in rep for r in (1, 2)) and c in after]
+    ordr = [c for c in full if after[c]["category"] == "ordinary"]
+    per_run = {k: sum(ver(after[c] if k == 0 else rep[(c, k)]) for c in ordr) for k in (0, 1, 2)}
+    cnt = Counter(sum(ver(after[c] if k == 0 else rep[(c, k)]) for k in (0, 1, 2)) for c in ordr)
+    out["replicates_rc2"] = {
+        "cases_with_three_runs": len(full), "ordinary_cases": len(ordr), "verified_per_run": per_run,
+        "cases_verified_in_3_of_3": cnt.get(3, 0), "in_2_of_3": cnt.get(2, 0), "in_1_of_3": cnt.get(1, 0), "in_0_of_3": cnt.get(0, 0),
+        "cases_changing_status_between_runs": cnt.get(1, 0) + cnt.get(2, 0),
+        "note": "same condition, same cases, three independent runs; shows how much one run moves",
+    }
+    # dev split (pilot) under RC2: cases the nine fixes were not designed from (dev incidents were not part of the forensic analysis)
+    pil = {c: x for (cond, c, r), x in RC.best_rows(rows, "pilot").items() if cond == RC2 and r == 0}
+    po = [c for c in pil if pil[c]["category"] == "ordinary"]
+    out["dev_split_rc2"] = {
+        "cases": len(pil), "ordinary": len(po), "ordinary_verified": sum(ver(pil[c]) for c in po),
+        "controls": len(pil) - len(po), "controls_diagnosis_correct": sum(bool(pil[c]["diagnosis_correct"]) for c in pil if c not in po),
+        "per_case": {c: pil[c]["status"] for c in sorted(pil)},
+        "note": "12 development incidents; the nine fixes were derived from test-split failures, so these are cases the forensic analysis did not use; small sample",
+    }
     OUT.write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(
         json.dumps(

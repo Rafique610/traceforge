@@ -26,7 +26,7 @@ Status values: **COMPLETE**, **PARTIAL**, **NOT COMPLETE**, **FUTURE** (happens 
 | Check | Status | Evidence | Remaining action |
 |---|---|---|---|
 | A1 Track and scope; any scope change agreed with the supervisor | COMPLETE | ADR 0004, [`A3_FEEDBACK_RESPONSE.md`](A3_FEEDBACK_RESPONSE.md); supervisor email of 18 Nov 2026 (reused as instructed, text in the package) | — |
-| A2 Submission complete | PARTIAL | §1 above | Human evaluation (D6) was deliberately not conducted |
+| A2 Submission complete | COMPLETE | §1 above | D6 done on a 15-output sample (docs/d4/D6_REVIEW.md) |
 | A3 Access (repository, deployed link) | COMPLETE | §1 rows 7–8; instructor repository access confirmed by the owner | — |
 | A4 Team present | FUTURE | — | All three members attend the demonstration and viva |
 
@@ -37,7 +37,7 @@ Status values: **COMPLETE**, **PARTIAL**, **NOT COMPLETE**, **FUTURE** (happens 
 | C1 Contribution of every member | COMPLETE | Per-member contributions are in the paper (Appendix A) and the README; the commit history is left unchanged |
 | C2 One-command Compose start | COMPLETE | Verified from a clean clone on 6 Dec 2026 and by the CI `compose` job |
 | C4 CI/CD | COMPLETE | Green run 47672206118 on commit e55a616: ruff/format, tests, frontend, contract drift, image build, Compose start, GHCR publish on `main` (the showcase is deployed with the Vercel CLI) |
-| D6 Human evaluation | NOT COMPLETE (owner decision) | Not conducted; no ratings are reported or invented |
+| D6 Human evaluation | COMPLETE (small sample) | 15 outputs, two raters, agreement reported; docs/d4/D6_REVIEW.md, results/d6/round2/ |
 | E5 Reproducibility | COMPLETE | `scripts/reproduce_main_tables.py` run on the submission package (see the package check) |
 | G1 Demonstration with at least two difficult or failure cases | FUTURE | Showcase cases tfa4-086 (multi-hop config) and tfa4-088 (TOML); failure cases: an access-boundary control (abstains) and a rejected permission request |
 | G2 Individual viva | FUTURE | `docs/guide/viva.md` |

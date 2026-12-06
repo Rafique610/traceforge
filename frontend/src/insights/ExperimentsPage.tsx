@@ -171,10 +171,27 @@ function Rc2Card({ d }: { d: Experiments }) {
   return (
     <section className="card" aria-labelledby="c-rc2">
       <header>
-        <h2 id="c-rc2">RC2 targeted evaluation (diagnosis-to-repair fixes)</h2>
-        <span className="meta">one run per case, not a full benchmark</span>
+        <h2 id="c-rc2">RC2 diagnosis-to-repair fixes: full test split</h2>
+        <span className="meta">opt-in condition, one run per case, not a held-out estimate</span>
       </header>
       <ul className="pg-takeaway">
+        {r.full_rc2 && (
+          <li>
+            All {r.full_rc2.cases} test cases run under RC2: <b>{r.full_rc2.ordinary_verified}/{r.full_rc2.ordinary}</b> ordinary cases verified against {r.full_rc2.ordinary_verified_final_run_rc1}/{r.full_rc2.ordinary} for the frozen final run ({r.full_rc2.gained_vs_final.length} gained, {r.full_rc2.lost_vs_final.length} lost); controls {r.full_rc2.controls_diagnosis_correct}/{r.full_rc2.controls} correct, as before.
+          </li>
+        )}
+        {r.replicates_rc2 && (
+          <li>
+            Run-to-run check: {r.replicates_rc2.cases_with_three_runs} cases run three times verified {Object.values(r.replicates_rc2.verified_per_run).join(', ')} of {r.replicates_rc2.ordinary_cases} ordinary cases per run ({r.replicates_rc2.cases_changing_status_between_runs} case changed between runs).
+          </li>
+        )}
+        {r.dev_split_rc2 && (
+          <li>
+            Dev split (not part of the forensic analysis, small sample): {r.dev_split_rc2.ordinary_verified}/{r.dev_split_rc2.ordinary} ordinary verified.
+          </li>
+        )}
+        {r.full_rc2 && <li className="muted">{r.full_rc2.caveat}</li>}
+        <li className="muted">Earlier targeted phase (superseded by the full run above):</li>
         <li>
           The {a.cases} cases the final run left unverified: <b>{a.after_verified}</b> verified under RC2 (
           {a.gained_never_verified_before.length} of them had never verified in any earlier condition).

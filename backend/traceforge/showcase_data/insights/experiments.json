@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T18:20:42+00:00",
+ "generated_at": "2026-12-06T22:16:50+00:00",
  "sources": [
   "results/a4_ledger/revised/comparison.json",
   "results/d4/cost_latency.json",
@@ -140,11 +140,11 @@
    "note": "descriptive only: the 39 phase-A cases were selected because they failed in the previous run, so this cohort is not a random sample and the p-value is not valid inference"
   },
   "cost": {
-   "cases_run": 80,
-   "requests": 396,
-   "input_tokens": 1997247,
-   "output_tokens": 270490,
-   "list_price_usd": 0.4348
+   "cases_run": 132,
+   "requests": 584,
+   "input_tokens": 2919915,
+   "output_tokens": 348596,
+   "list_price_usd": 0.6123
   },
   "condition": "G1/hybrid_declscope_toml_perm-approve_safe_rc2/v5/retrieved_config/baseten:zai-org/GLM-5.3-Flash",
   "noise_reference": {
@@ -166,7 +166,78 @@
    ],
    "note": "extrapolates a 24-case sample to 67 verified cases; the 39 phase-A cases were chosen because they failed once, so part of the gain is expected regression to the mean; one run per case; NOT a full benchmark"
   },
-  "note": "Targeted: the 39 cases the final run left unverified, plus a regression sample; one run per case. The 39 were selected because they failed once, so part of the gain is expected to be run-to-run variation. Not a full benchmark; the frozen final run (67/106) is unchanged."
+  "full_rc2": {
+   "cases": 132,
+   "ordinary": 106,
+   "ordinary_verified": 85,
+   "ordinary_verified_final_run_rc1": 67,
+   "gained_vs_final": [
+    "tfa4-012",
+    "tfa4-014",
+    "tfa4-027",
+    "tfa4-033",
+    "tfa4-059",
+    "tfa4-060",
+    "tfa4-070",
+    "tfa4-075",
+    "tfa4-078",
+    "tfa4-085",
+    "tfa4-090",
+    "tfa4-093",
+    "tfa4-096",
+    "tfa4-098",
+    "tfa4-101",
+    "tfa4-102",
+    "tfa4-103",
+    "tfa4-104",
+    "tfa4-107",
+    "tfa4-135",
+    "tfa4-137"
+   ],
+   "lost_vs_final": [
+    "tfa4-097",
+    "tfa4-105",
+    "tfa4-108"
+   ],
+   "exact_mcnemar_p_descriptive_only": 0.0003,
+   "wilson95_verified_fraction": [
+    0.716,
+    0.867
+   ],
+   "diagnosis_correct_ordinary": 90,
+   "controls": 26,
+   "controls_diagnosis_correct": 16,
+   "controls_diagnosis_correct_final_run": 16,
+   "status_ordinary": {
+    "FAILED": 21,
+    "VERIFIED": 85
+   },
+   "caveat": "one run per case; the nine fixes were designed from failures observed on these same test-split cases, so this is NOT a held-out estimate; fixes not ablated; the frozen RC1 result (67/106) is unchanged"
+  },
+  "replicates_rc2": {
+   "cases_with_three_runs": 20,
+   "ordinary_cases": 13,
+   "verified_per_run": {
+    "0": 10,
+    "1": 11,
+    "2": 10
+   },
+   "cases_verified_in_3_of_3": 10,
+   "in_2_of_3": 0,
+   "in_1_of_3": 1,
+   "in_0_of_3": 2,
+   "cases_changing_status_between_runs": 1,
+   "note": "same condition, same cases, three independent runs; shows how much one run moves"
+  },
+  "dev_split_rc2": {
+   "cases": 12,
+   "ordinary": 11,
+   "ordinary_verified": 10,
+   "controls": 1,
+   "controls_diagnosis_correct": 1,
+   "note": "12 development incidents; the nine fixes were derived from test-split failures, so these are cases the forensic analysis did not use; small sample"
+  },
+  "note": "Earlier targeted phase (superseded by the full run above): the 39 cases the final run left unverified, plus a regression sample; one run per case. The 39 were selected because they failed once, so part of the gain is expected to be run-to-run variation. Not a full benchmark; the frozen final run (67/106) is unchanged."
  },
  "conditions": [
   {

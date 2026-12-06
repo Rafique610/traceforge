@@ -14,7 +14,7 @@ cited next to it, and every table regenerates with `python scripts/reproduce_mai
 | G1 without semantic anchors on test | **Complete**: 106/106 ordinary cases |
 | Replicates (20 stratified cases × r1/r2; r0 = main G1 run) | **Complete**: 40/40 |
 | Robustness suite (40 inputs) | **Complete**: 40/40 |
-| Human evaluation (D6) | **Not conducted** (owner decision, 5 Dec 2026; see §6) |
+| Human evaluation (D6) | **Complete (small sample)**: 15 outputs, two raters, agreement reported (§6)
 | Deployed-system latency | Not measured: the public instance (https://traceforge-sable.vercel.app) is a read-only showcase with no model calls; D7 figures come from evaluation runs |
 
 Re-runs: runs interrupted before any model request by infrastructure (a power failure; 15 local
@@ -120,7 +120,7 @@ One live run (cache disabled, temperature 0) of the frozen 106 ordinary cases pl
 - **Controls and abstention (reported separately; not part of the 106).** 16/26 correct: insufficient-evidence 9/10, runtime-dependency 6/10, missing-evidence 1/3, access-boundary 0/3. 13 abstentions, precision 0.69, recall 0.90; patches were produced on two controls (tfa4-145, tfa4-146).
 - **What the recovery did.** 30 recovery events fired in the run (20 rejection-feedback re-prompts, 10 truncation retries); 25 of them in 19 ordinary cases, the other 5 on controls. Rejection feedback reached 11 ordinary cases and 4 of them verified (tfa4-092, -105, -109, -112), none of which verified in the previous best run. The truncation retry reached 9 ordinary cases and converted none (all 9 stayed unverified). Meanwhile six previously verified cases were lost (tfa4-011, -070, -075, -090, -104, -107), and none of those six had a recovery event, so they are run-to-run variation of the same model at temperature 0, not an effect of the recovery. The net +1 therefore cannot be attributed to the recovery. **Measured claim: the combined run reached 67/106. Not claimed: that attempt recovery causes the +1.**
 - **Cost of this run:** 590 provider requests (4 failed or retried and re-issued by the gateway), 2,859,746 input and 373,997 output tokens, $0.5454 at list price; median case wall time 88.5 s, 95th percentile 251.1 s. Statistics beyond the paired tests above were not computed: with 7 gained and 6 lost cases an interval would add nothing.
-- **Human evaluation was not conducted** for this run or any other (§6).
+- Human evaluation (D6) covers 15 outputs from this run (§6).
 
 ### 2.4 RC2 diagnosis-to-repair fixes: targeted evaluation (6 Dec 2026; completed on the full split in 2.5)
 
@@ -159,6 +159,12 @@ The remaining 52 cases (43 ordinary, 9 control/edge) were run with the second Ba
 | Largest patch | 5 changed lines | 10 changed lines | all within the 60-line / 2-file limits; no patch edits a test; 0 hidden-fragment hits |
 
 **How to read this.** (1) It is one run per case, and the earlier comparison of two runs of nearly the same code moved 7 of 40 unverified cases, so a few cases of this gain are run-to-run variation. (2) The nine fixes were designed from the failures of these same test-split cases (the forensic report), so 85/106 is **not a held-out estimate**; it measures the opt-in RC2 condition on the split it was developed against, and a fresh split or independent repeats could score lower. (3) The fixes were not ablated, and ran together with the TOML graph and the approve-safe permission policy. (4) The paired p-value (exact McNemar 21 against 3, p = 0.0003) is descriptive for the same reason. (5) The frozen RC1 result stays 67/106 and the original 85/106 target is met only by this separate, opt-in RC2 condition, not by the frozen submission configuration. (6) Controls were not improved (16/26 both).
+
+**Checks added on 7 Dec 2026 (`results/a4_ledger/revised/rc2_targeted.json`, blocks `replicates_rc2` and `dev_split_rc2`).**
+- **Run-to-run variation under RC2.** 20 stratified test cases (13 ordinary, 7 controls) were run twice more under the same RC2 condition, three runs each. Ordinary cases verified per run: 10, 11 and 10 of 13. Ten of the 13 verified in all three runs, two in none, and one changed between runs. On this sample one run is a stable measurement (a 13-case sample, so only a rough indication), which lowers but does not remove the single-run caveat for the other cases.
+- **Dev split.** The 12 development incidents were run once under RC2: 10 of 11 ordinary cases verified and the one control was diagnosed correctly. The nine fixes were derived from test-split failures, so these incidents were not part of the forensic analysis; they are earlier development cases that were used in RC1 work, so this is a small sanity check and not a held-out test.
+- **Not done.** The fixes were not ablated one by one, so the contribution of each fix and of the TOML graph and permission policy is not separated, and controls did not improve (16/26 both). A truly held-out estimate needs new incidents.
+- **Cost.** The two extra checks and the 52 remaining cases together cost about $0.37 of the second key's $5 credit.
 
 ## 3. Comparison of alternatives (D3)
 
@@ -319,10 +325,18 @@ patch SHA-256 (409 on mismatch), Baseten model lock and USD hard cap.
 
 ## 6. Human evaluation (D6)
 
-**Independent two-rater evaluation with agreement: not conducted (owner decision, 5 Dec 2026); no agreement scores are reported.** Ruhan and Rafique did jointly review 30 outputs (see `docs/d4/D6_REVIEW.md`). Findings: patches are minimal (1-2 lines, one file); correctness, evidence-grounding and confidence calibration need improvement; the control abstentions were justified; six outputs had no diagnosis; case P08 needs another look because the ledger marks its diagnosis incorrect although the patch verified. Generated diagnoses are instead checked automatically against injected-fault ground truth and by deterministic evidence-grounding validators, and every patch requires an engineer's hash-bound approve/reject review in the product.
+**Done on a small sample.** Ruhan and Rafique independently rated 15 outputs of the frozen final run (6 verified, 5 unverified that produced output, 4 abstained controls) against six written criteria: correctness, groundedness, explanation clarity, patch minimality and safety, patch correctness (each 1-5, 5 best) and trust (Y/N). Each rated alone from a blinded packet (full evidence, diagnosis, rationale and patch, no test results or labels). Packet, both sheets as submitted and the statistics are in `results/d6/round2/`; method, per-criterion results and limits are in `docs/d4/D6_REVIEW.md`.
 
-The automatic checks are reported in §2 (diagnosis correctness against injected-fault gold), §4.3 (control and
-edge cases) and §5 (grounding-validator rejections). No LLM-as-judge is used.
+| Criterion | n | Exact agreement | Quadratic-weighted kappa |
+|---|---|---|---|
+| Correctness | 14 | 0.79 | 0.83 |
+| Groundedness | 14 | 0.86 | 0.81 |
+| Explanation clarity | 14 | 0.93 | 0.81 |
+| Patch minimality/safety | 11 | 0.55 | 0.80 |
+| Patch correctness | 11 | 0.45 | 0.82 |
+| Trust (Y/N) | 15 | 0.87 | 0.73 (Cohen; bootstrap 95% 0.36 to 1.00) |
+
+Both raters trusted the clean one-line fixes and the justified abstentions, and withheld trust where the proposed value was not established by the evidence, where the patch contradicted the evidence, or where it hardcoded credentials. **Limits:** 15 outputs, so the intervals are wide; the two raters are the authors; patches are judged from the diff; the outputs are from the frozen final run, not the later RC2 run. No LLM judge was used, so no judge check applies. An earlier 30-output joint review of model-proposed ratings (round 1) is kept in the same document as a working record and is not used for agreement.
 
 ## 7. Performance and cost (D7)
 
@@ -359,7 +373,7 @@ showcase that serves recorded runs and makes no model calls, so it has no infere
 
 ## 8. Remaining gaps
 
-1. Human evaluation (D6) not conducted (owner decision).
+1. D6 sample is small (15 outputs, two raters who are the authors); see §6.
 2. Replicates cover G1 only (20 cases); other conditions are single runs.
 3. Runtime-dependency controls remain weak (3/10 in G1, 6/10 in the final run); deterministic `final.decide()` routing is planned, not built.
 5. The 85/106 target was not reached (67/106 in the final run). The remaining failures are mostly patches that compile but fail the visible tests (17), abstentions (8), wrong diagnoses (20 of 106), and multi-file and multiple-fault cases (0/12 and 0/10). The credit is spent ($0.43 left), so no further full run is planned; the final run was a single run, so its +1 over the previous best is within model run-to-run variation.
