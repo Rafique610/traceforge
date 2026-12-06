@@ -15,16 +15,16 @@ All D4 work is committed and pushed to `main` (https://github.com/Rafique610/tra
 | 2 | ~~Uncommitted D4 work~~ Resolved: committed and pushed to `main` | every evidence row below, C1, E5 | — |
 | 3 | Human evaluation with independent raters not conducted (owner decision, 5 Dec 2026) | D6 | Accepted gap (Ruhan) |
 | 4 | ~~Robustness, replicates, incomplete 2×2~~ Resolved: 2×2 complete (132/132 per cell), `retrieved_config` and no-anchors on test, replicates 40/40, robustness 40/40; spend $4.57 of the $5.00 credit after the final attempt-recovery run (6 Dec accuracy work added opt-in permission, TOML, multi-target and declared-scope features; see `REPAIR_ACCURACY_ANALYSIS.md`) | D5, E2, E3 | — |
-| 5 | No written supervisor approval of the scope change (revised retrieval architecture); A3 feedback response written ([`A3_FEEDBACK_RESPONSE.md`](A3_FEEDBACK_RESPONSE.md)) from the reused A3 supervisor email | A1, B3 | Ruhan |
+| 5 | ~~No written supervisor approval of the scope change~~ Resolved: the supervisor's email of 18 Nov 2026 (submitted with Assignment 3) is reused for Assignment 4 as the supervisor instructed; A3 feedback response written ([`A3_FEEDBACK_RESPONSE.md`](A3_FEEDBACK_RESPONSE.md)); text in the submission package | A1, B3 | Ruhan |
 | 6 | (resolved) Paper written: `docs/d4/paper/TraceForge_Paper.pdf` (7 pages) + `paper.md`/`paper.html` source | E1–E4 | — |
 
 ## A. Eligibility (no marks; failing blocks evaluation)
 
 | Check | Evidence | Status | Gap / next action |
 |---|---|---|---|
-| A1 Track and scope; scope change agreed with supervisor | ADR 0004 §4.2; traceability R16 | PARTIAL | Final hybrid architecture is a significant change; supervisor email approved 2 Dec but no reply on file; no written supervisor approval exists ([`A3_FEEDBACK_RESPONSE.md`](A3_FEEDBACK_RESPONSE.md) §3). Ruhan: send/obtain written agreement |
+| A1 Track and scope; scope change agreed with supervisor | ADR 0004 §4.2; traceability R16; supervisor email of 18 Nov 2026 reused as instructed | COMPLETE | The architecture follows the supervisor's recommendations (single agent, configuration and code faults, described graph, isolated comparisons, independent hidden tests) |
 | A2 Submission complete | see §I | PARTIAL | All results present; human evaluation (D6) not conducted (owner decision) |
-| A3 Access: repo for instructor; deployed product reachable | `README.md`, https://traceforge-sable.vercel.app | PARTIAL | Deployed link live; confirm instructor has repo access |
+| A3 Access: repo for instructor; deployed product reachable | `README.md`, https://traceforge-sable.vercel.app | COMPLETE | Deployed link live; instructor has repository access (owner confirmation, 6 Dec 2026) |
 | A4 Team present | — | NOT COMPLETE (future) | All three attend demo and viva |
 
 ## B. Product completeness (20)
@@ -41,9 +41,9 @@ All D4 work is committed and pushed to `main` (https://github.com/Rafique610/tra
 | Req | Evidence | Status | Gap / next action |
 |---|---|---|---|
 | C1 Commits from every member; branches + PRs; structure (2) | `git log`: Rafique610 55, ruhank-dev 46, Muhammad Rafique 2; 2 merged PRs (traceability R18) | PARTIAL | No commits under Taha's name (pushes via Rafique610; attribution note in `docs/plans/TEAM_WORK_DISTRIBUTION.md`). PR workflow: owner accepted the risk (direct pushes to `main`, 2 Dec) |
-| C2 Dockerfile per service + one-command Compose (3) | `backend/Dockerfile`, `frontend/Dockerfile`, `compose.prod.yaml` (db, api, web) | PARTIAL | Clean-clone `docker compose -f compose.prod.yaml up` not verified; embedding service (Ollama) is outside Compose (falls back to legacy retriever) |
+| C2 Dockerfile per service + one-command Compose (3) | `backend/Dockerfile`, `frontend/Dockerfile`, `compose.prod.yaml` (db, api, web) | COMPLETE | Verified from a clean clone on 6 Dec 2026 (db, api and web healthy, web 200, `/api/health` ok) and on every push by the CI `compose` job; embedding service (Ollama) is outside Compose (falls back to legacy retriever) |
 | C3 Env config; no secrets in repo/history (2) | Pydantic `Settings`, `.env` ignored, `.env.example`; gitleaks audit (traceability §2, 2 Dec) | COMPLETE | Re-run gitleaks on the working tree before committing (new Baseten code reads `baseten_api` from `.env`) |
-| C4 CI on every change; build/deploy where possible (3) | `.github/workflows/ci.yml`: ruff, pytest (not docker/e2e), alembic, frontend lint/vitest/build, contracts | PARTIAL | No image build/deploy job; no gitleaks job (WP2b); show a recent green run |
+| C4 CI on every change; build/deploy where possible (3) | `.github/workflows/ci.yml`: ruff + format, pytest (not docker/e2e), alembic, frontend lint/vitest/build, contract drift, image build, clean-checkout Compose start with smoke test, GHCR image publish on `main` | COMPLETE | Green run 47672206118 (commit e55a616, all six jobs). The public showcase is deployed with the Vercel CLI, not by a pipeline job; no gitleaks job in CI (secrets are scanned before each commit) |
 | C5 Public deployment incl. inference endpoints (2) | https://traceforge-sable.vercel.app, `docs/d4/DEPLOYMENT.md`, `vercel.json`, `api/index.py` | PARTIAL | App is public (Vercel Hobby, free); inference endpoint (Baseten) not called from the public instance |
 | C6 Observability: model/prompt versions, latency, cost, errors (2) | gateway records latency, list-price USD, ok/error (`backend/traceforge/agent/gateway.py`, `baseten.py`, `runs/baseten_usage.jsonl`); prompt version in `agent/prompting.py`/`pipeline.py`; `results/d4/cost_latency.json` | PARTIAL | No dashboard (Langfuse/MLflow-style view); confirm tool calls and prompt version appear in the per-call log |
 
@@ -128,7 +128,7 @@ Claude is the independent reviewer and evaluator, not a team member; its package
 | Ruhan | WP17 | Review Claude's reports; freeze approval | COMPLETE (freeze) | v1.1 frozen on Ruhan's instruction |
 | Ruhan | WP17 | Approve commit of the D4 work | COMPLETE | Routine commits/pushes authorised in the final execution order |
 | Ruhan | WP17 | Decide spend of remaining budget | COMPLETE | Authorised; final spend $4.5665 of the $5.00 credit (owner raised the ceiling on 6 Dec 2026) after the 6 Dec accuracy experiments and the final attempt-recovery run |
-| Ruhan | WP17 / R16 | A3 feedback text, response doc, supervisor agreement | PARTIAL | Response doc written from the reused A3 email ([`A3_FEEDBACK_RESPONSE.md`](A3_FEEDBACK_RESPONSE.md)); no written supervisor agreement to the scope change |
+| Ruhan | WP17 / R16 | A3 feedback text, response doc, supervisor agreement | COMPLETE | Response doc written from the supervisor's email, reused as instructed ([`A3_FEEDBACK_RESPONSE.md`](A3_FEEDBACK_RESPONSE.md)) |
 | Ruhan | WP17 | Experiment/testing sign-off; final submission | NOT COMPLETE | Pending this report and WP15 |
 | Claude | WP6, WP9, WP11 | Case acceptance, retrieval experiment, pilot + 2×2 + failure analysis | COMPLETE | 2×2 complete; replicates done |
 | Claude | WP12 | Robustness, hallucination, latency/cost | COMPLETE | Robustness T6, latency/cost T8; human evaluation not conducted (owner decision) |

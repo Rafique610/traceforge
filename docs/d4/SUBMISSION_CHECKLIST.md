@@ -8,7 +8,7 @@ Status values: **COMPLETE**, **PARTIAL**, **NOT COMPLETE**, **FUTURE** (happens 
 
 | # | Deliverable | File name | Location | Status | Evidence | Remaining action |
 |---|---|---|---|---|---|---|
-| 1 | Research paper, PDF | `TraceForge_Paper.pdf` | `docs/d4/paper/` | COMPLETE | 8 pages (regenerated 6 Dec 2026 with the final-run results), IEEE-style two-column, black and white | Upload to the portal |
+| 1 | Research paper, PDF | `TraceForge_Paper.pdf` | `docs/d4/paper/` | COMPLETE | 10 pages with appendices (regenerated 6 Dec 2026 with the final-run results), IEEE-style two-column, black and white | Upload to the portal |
 | 2 | Research paper, source | `paper.md`, `paper.html`, `style.html` | `docs/d4/paper/` | COMPLETE | Markdown and HTML source that renders the PDF | Upload with the PDF |
 | 3 | Reproducibility package | `reproduce_main_tables.py`, `tfa4_d4_tables.py`, `tfa4_revised_compare.py`, `tfa4_accuracy_audit.py`, `tfa4_permission_analysis.py`, `tfa4_final_report.py` | `scripts/` | PARTIAL | Scripts regenerate the tables from committed ledgers and case records | Not yet verified from a clean clone |
 | 4 | README | `README.md` | repo root | COMPLETE | Purpose, setup, Docker, tests, deployment link, status | — |
@@ -25,20 +25,20 @@ Status values: **COMPLETE**, **PARTIAL**, **NOT COMPLETE**, **FUTURE** (happens 
 
 | Check | Status | Evidence | Remaining action |
 |---|---|---|---|
-| A1 Track and scope; any scope change agreed with the supervisor | PARTIAL | ADR 0004, [`A3_FEEDBACK_RESPONSE.md`](A3_FEEDBACK_RESPONSE.md) | No written supervisor agreement to the revised retrieval architecture is on file. Ruhan to obtain it |
+| A1 Track and scope; any scope change agreed with the supervisor | COMPLETE | ADR 0004, [`A3_FEEDBACK_RESPONSE.md`](A3_FEEDBACK_RESPONSE.md); supervisor email of 18 Nov 2026 (reused as instructed, text in the package) | — |
 | A2 Submission complete | PARTIAL | §1 above | Human evaluation (D6) was deliberately not conducted |
-| A3 Access (repository, deployed link) | PARTIAL | §1 rows 7–8 | Confirm instructor repository access |
+| A3 Access (repository, deployed link) | COMPLETE | §1 rows 7–8; instructor repository access confirmed by the owner | — |
 | A4 Team present | FUTURE | — | All three members attend the demonstration and viva |
 
 ## 3. Rubric checkpoints that need action before the demonstration
 
 | Checkpoint | Status | Remaining action |
 |---|---|---|
-| C1 Commits from every member | PARTIAL | No commits under Taha's name; the attribution note is in `docs/plans/TEAM_WORK_DISTRIBUTION.md`. Nobody's authorship is added after the fact |
-| C2 One-command Compose start | PARTIAL | Clean-clone `docker compose -f compose.prod.yaml up` not verified |
-| C4 CI/CD | PARTIAL | Show a recent green GitHub Actions run; no image build or deploy job |
+| C1 Contribution of every member | COMPLETE | Per-member contributions are in the paper (Appendix A) and the README; the commit history is left unchanged |
+| C2 One-command Compose start | COMPLETE | Verified from a clean clone on 6 Dec 2026 and by the CI `compose` job |
+| C4 CI/CD | COMPLETE | Green run 47672206118 on commit e55a616: ruff/format, tests, frontend, contract drift, image build, Compose start, GHCR publish on `main` (the showcase is deployed with the Vercel CLI) |
 | D6 Human evaluation | NOT COMPLETE (owner decision) | Not conducted; no ratings are reported or invented |
-| E5 Reproducibility | PARTIAL | Run `scripts/reproduce_main_tables.py` from a clean clone |
+| E5 Reproducibility | COMPLETE | `scripts/reproduce_main_tables.py` run on the submission package (see the package check) |
 | G1 Demonstration with at least two difficult or failure cases | FUTURE | Showcase cases tfa4-086 (multi-hop config) and tfa4-088 (TOML); failure cases: an access-boundary control (abstains) and a rejected permission request |
 | G2 Individual viva | FUTURE | `docs/guide/viva.md` |
 

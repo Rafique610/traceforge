@@ -25,7 +25,23 @@ Copy-Item .env.example .env   # fill in TRACEFORGE_DB_NAME, _USER, _PASSWORD (ne
 docker compose -f compose.prod.yaml up -d --build
 ```
 
+Verified from a clean clone on 6 Dec 2026 (all three services healthy) and on every push by the CI `compose` job. If an older `db-data` volume from a previous run has a different password, run `docker compose -f compose.prod.yaml down -v` first.
+
 This starts Postgres, the API and the web UI (http://localhost:8080, or `TRACEFORGE_WEB_PORT`). Retrieval defaults to `TRACEFORGE_RETRIEVAL=hybrid`, which needs Ollama with the embedding model reachable at `TRACEFORGE_OLLAMA_BASE_URL` (default `http://host.docker.internal:11434`); if it is not reachable the API falls back to the legacy BM25+graph retriever (`TRACEFORGE_RETRIEVAL_FALLBACK=legacy`).
+
+## Team contributions
+
+Muhammad Ruhan Kamran (23I-0062), Muhammad Rafique (23I-0747), Taha Ahmed (23I-0532); supervisor Sir Akhtar Jamil; track R&D Product.
+
+- **Ruhan:** project lead and final submission; created the final architecture (semantic anchors, graph-guided retrieval, hierarchical narrowing, evidence ranking, abstention); optimization (declared config scope, permission requests, TOML graph, multi-target diagnosis, attempt recovery, cost and rate-limit control, layered repository explorer, reinvestigation); testing (test suites, evaluation runs including the final benchmark, robustness, freeze approval and sign-off); incident API, gateway, pipeline agent, repair loop, review, GitHub intake, reviewer UI, experiment runner.
+- **Rafique:** built the entire TF-A4 dataset (lab services, fault injection, Docker setups, gold labels, visible and hidden tests, manifests, provenance, the frozen v1.1 split, correction of rejected cases); sandbox, evidence collector, code graph, retrieval baselines, metrics and statistics, benchmark plumbing, security tests, repository ownership.
+- **Taha:** retrieval integration and hierarchical narrowing, evidence display in the UI, benchmark condition switches and jobs-file generator, security hardening, container images, CI and public deployment, paper lead, AI card, architecture document, pitch and Lean Canvas, AI tool declaration, and the Assignment 3 evaluation tooling (metrics, rule-based baseline, failure analysis, statistics, model sensitivity, BugsInPy subset, UI polish).
+
+AI assistance (Claude Code) is declared in [`docs/d4/AI_TOOL_DECLARATION.md`](docs/d4/AI_TOOL_DECLARATION.md).
+
+## Model providers and rate limits
+
+All reported results use **Baseten** (`zai-org/GLM-5.3-Flash`; account limit 15 requests/min and 100,000 tokens/min, held at 14 and 95,000 by a shared limiter; $4.5665 of the $5.00 credit). **AxForge** (2 requests/min, 3M-token free allowance) and **BeatAPI** (free tier, about 1 request/min) were used only for early development and a superseded first G1 attempt; the local **Ollama** model `jina-embeddings-v2-base-code` supplies the embeddings. Full table: [`docs/d4/AI_CARD.md`](docs/d4/AI_CARD.md).
 
 ## Running the earlier RC1 evaluation (legacy, pre-A4)
 

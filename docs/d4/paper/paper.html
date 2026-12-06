@@ -202,6 +202,9 @@
   html, body { font-size:10pt !important; background:#fff !important; color:#000 !important; }
   td { white-space:nowrap; }
   .wide td, .wide th { font-size:7.6pt; }
+  .textual td, .textual th { white-space:normal; text-align:left; vertical-align:top; }
+  .textual td:first-child { white-space:nowrap; }
+  .textual table { width:100%; }
   </style>
 </head>
 <body>
@@ -1610,6 +1613,220 @@ declared scope, multi-target, TOML) one by one, with real reviewers
 instead of a policy; (iv) improve runtime-dependency classification, the
 weakest control category; and (v) evaluate on non-injected incidents and
 additional models.</p>
+<h1 id="appendix-a-team-contributions">Appendix A: Team
+contributions</h1>
+<p>Group: Muhammad Ruhan Kamran (23I-0062), Muhammad Rafique (23I-0747),
+Taha Ahmed (23I-0532). Supervisor: Sir Akhtar Jamil. Track: R&amp;D
+Product. All three members are responsible for, and can explain, every
+part of the product, code, evaluation and written work.</p>
+<div class="wide textual">
+<table>
+<caption>TABLE A1. Team contributions.</caption>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Member</th>
+<th>Contribution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Muhammad Ruhan Kamran</td>
+<td>Project lead and final submission. <strong>Created the final
+architecture</strong> (semantic anchor discovery, graph-guided
+retrieval, hierarchical narrowing, evidence-based ranking, diagnosis
+with abstention, and the decision to leave BM25 out of the frozen
+configuration). <strong>Optimization:</strong> declared configuration
+scope, human-authorised permission requests, TOML configuration in the
+graph, bounded multi-target diagnosis, attempt recovery, cost and
+rate-limit control, the layered repository explorer and reinvestigation.
+<strong>Testing:</strong> backend and frontend test suites, the
+evaluation harness and every benchmark run including the final one, the
+robustness suite, the dataset freeze approval and result sign-off. Also
+incident API and state machine, model gateway, pipeline agent, repair
+loop, report and hash-bound review, GitHub intake, reviewer UI,
+experiment runner</td>
+</tr>
+<tr>
+<td>Muhammad Rafique</td>
+<td><strong>Built the TF-A4 dataset entirely:</strong> the lab services,
+fault injection, reproducible Docker setups, logs and reproduction
+steps, gold files and symbols, expected diagnoses and repairs, visible
+and hidden tests, regression checks, difficulty and challenge tags,
+manifests and provenance, the frozen v1.1 split (132 test and 20
+development cases), and the correction of rejected cases. Also sandbox
+runner, evidence collector, code graph, retrieval baselines, metrics and
+statistics, benchmark plumbing (runner mode, evidence collection, case
+verification, leak guard), security tests, repository ownership</td>
+</tr>
+<tr>
+<td>Taha Ahmed</td>
+<td>Retrieval integration and hierarchical narrowing; evidence display
+in the UI; benchmark condition switches (Graph ON/OFF) and jobs-file
+generator; security hardening implementation; container images, CI and
+public deployment; paper lead (method, related work, system), AI card,
+architecture document, pitch and Lean Canvas, AI tool declaration; from
+the Assignment 3 plan: GitHub issue intake, evaluation metrics and
+rule-based baseline, failure analysis and results presentation,
+statistics, model-sensitivity runs, BugsInPy subset, UI polish and audit
+view</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>AI assistance is declared separately in the AI tool declaration:
+Claude Code helped with coding, independent review of every dataset
+case, execution of the evaluation and its statistics, and drafting of
+documents from saved results. No human evaluation was conducted; no
+human ratings are reported.</p>
+<h1 id="appendix-b-model-providers-uses-and-rate-limits">Appendix B:
+Model providers, uses and rate limits</h1>
+<div class="wide textual">
+<table>
+<caption>TABLE B1. Model providers, uses and rate limits.</caption>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Provider, model</th>
+<th>Used for</th>
+<th>Limits and enforcement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseten Model APIs, <code>zai-org/GLM-5.3-Flash</code></td>
+<td>All reported results (frozen test split, pilots, replicates,
+robustness, final run): 6,018 requests, $4.5665 at list price of the
+$5.00 credit</td>
+<td>Account limit 15 requests/min and 100,000 tokens/min (dashboard, 5
+Dec 2026); shared limiter holds the client at 14 RPM and 95,000 TPM; USD
+cap per run from a persistent ledger</td>
+</tr>
+<tr>
+<td>AxForge, <code>glm-5.3-flash</code></td>
+<td>Early development and a first G1 attempt (54 of 132 case-runs) that
+stopped when the free allowance was nearly spent; superseded, not
+pooled, not reported</td>
+<td>3M-token free allowance per key enforced by a ledger; 2 requests/min
+(at least 30 s between starts, one in flight)</td>
+</tr>
+<tr>
+<td>BeatAPI, <code>glm-5.3-flash-free</code></td>
+<td>Development pilots only (13 case-runs)</td>
+<td>About 1 request/min per account, client waits at least 90 s; later
+banned for multi-account use, so now disabled unless explicitly
+authorised</td>
+</tr>
+<tr>
+<td>Ollama (local), <code>jina-embeddings-v2-base-code</code>;
+<code>qwen2.5-coder:7b</code></td>
+<td>Embeddings for semantic anchors and dense retrieval; early local
+comparator</td>
+<td>No rate limit; local hardware</td>
+</tr>
+<tr>
+<td>OpenRouter, Mistral, Groq</td>
+<td>Supported by the gateway in free-only mode; probed during model
+selection</td>
+<td>Not used for any reported result</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h1 id="appendix-c-links-access-and-artifacts">Appendix C: Links, access
+and artifacts</h1>
+<ul>
+<li><strong>Repository</strong> (instructor has access):
+https://github.com/Rafique610/traceforge</li>
+<li><strong>Deployed product</strong> (read-only showcase of recorded
+runs; the live workflow with model and sandbox runs locally):
+https://traceforge-sable.vercel.app</li>
+<li><strong>One-command local start</strong>, verified from a clean
+clone on 6 Dec 2026 (database, API and web all healthy):
+<code>cp .env.example .env</code>, fill the database values, then
+<code>docker compose -f compose.prod.yaml up -d --build</code>; the web
+UI is on port 8080.</li>
+<li><strong>CI/CD</strong> (GitHub Actions,
+<code>.github/workflows/ci.yml</code>): backend (ruff, format check,
+migrations, tests), frontend (lint, tests, build), contract-schema
+drift, image build, a clean-checkout Compose start with a smoke test,
+and a publish job that pushes the API and web images to GHCR on every
+green push to <code>main</code>. The public showcase itself is deployed
+with the Vercel CLI from a clean clone of <code>main</code>.</li>
+<li><strong>Datasets:</strong> <code>datasets/</code> (TF-A4 v1.1
+manifest, hash and case files). <strong>Results:</strong>
+<code>results/a4_ledger/</code> (ledger of every run, the final run in
+<code>revised/final_run.json</code>),
+<code>results/a4_retrieval/</code>, <code>results/d4/</code>, and
+<code>docs/d4/RESULTS_TABLES.md</code>. <strong>Reproduce the
+tables</strong> from saved records, without model calls:
+<code>python scripts/reproduce_main_tables.py</code>.</li>
+<li><strong>Supervisor correspondence:</strong> the email of 18 Nov 2026
+from Sir Akhtar Jamil, submitted with Assignment 3 and reused here as
+instructed, permits the project to proceed after the recommended
+changes; the architecture follows them (a single tool-calling agent,
+configuration and code faults only, a described retrieval graph,
+isolated component comparisons, independent hidden tests). The text is
+in the submission package.</li>
+<li><strong>Human evaluation (rubric D6):</strong> not conducted; none
+is reported.</li>
+</ul>
+<h1 id="appendix-d-submission-package-map">Appendix D: Submission
+package map</h1>
+<div class="wide">
+<table>
+<caption>TABLE D1. Assignment 4 section 9 items and where they are in
+the package.</caption>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Assignment 4 §9 item</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Research paper, PDF and source</td>
+<td><code>1_Research_Paper/</code></td>
+</tr>
+<tr>
+<td>Reproducibility package</td>
+<td><code>2_Reproducibility_Package/</code> (repository snapshot at the
+final commit, with instructions)</td>
+</tr>
+<tr>
+<td>README, architecture document, AI card</td>
+<td><code>3_Shared_Documentation/</code></td>
+</tr>
+<tr>
+<td>Repository and deployed links</td>
+<td>Appendix C and <code>4_Links_and_Access.txt</code></td>
+</tr>
+<tr>
+<td>AI evaluation datasets and results</td>
+<td><code>5_AI_Evaluation_Datasets_and_Results/</code></td>
+</tr>
+<tr>
+<td>Investor pitch with updated Lean Canvas</td>
+<td><code>6_Investor_Pitch/</code></td>
+</tr>
+<tr>
+<td>AI tool declaration</td>
+<td><code>7_AI_Tool_Declaration.md</code></td>
+</tr>
+</tbody>
+</table>
+</div>
 <h1 id="references">References</h1>
 <p>[1] C. E. Jimenez, J. Yang, A. Wettig, S. Yao, K. Pei, O. Press and
 K. Narasimhan, “SWE-bench: Can Language Models Resolve Real-World GitHub

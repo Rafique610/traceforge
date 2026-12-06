@@ -330,6 +330,62 @@ TraceForge shows that anchoring retrieval in runtime evidence over a code/config
 
 Future work follows directly: (i) a grounding rule that accepts retrieved configuration keys without weakening abstention on controls; (ii) replicates for every condition and a larger benchmark, so that end-to-end effects of a few points can be detected; (iii) replicate the permission condition and ablate its four bundled changes (permissions, declared scope, multi-target, TOML) one by one, with real reviewers instead of a policy; (iv) improve runtime-dependency classification, the weakest control category; and (v) evaluate on non-injected incidents and additional models.
 
+# Appendix A: Team contributions
+
+Group: Muhammad Ruhan Kamran (23I-0062), Muhammad Rafique (23I-0747), Taha Ahmed (23I-0532). Supervisor: Sir Akhtar Jamil. Track: R&D Product. All three members are responsible for, and can explain, every part of the product, code, evaluation and written work.
+
+::: {.wide .textual}
+Table: TABLE A1. Team contributions.
+
+| Member | Contribution |
+|---|---|
+| Muhammad Ruhan Kamran | Project lead and final submission. **Created the final architecture** (semantic anchor discovery, graph-guided retrieval, hierarchical narrowing, evidence-based ranking, diagnosis with abstention, and the decision to leave BM25 out of the frozen configuration). **Optimization:** declared configuration scope, human-authorised permission requests, TOML configuration in the graph, bounded multi-target diagnosis, attempt recovery, cost and rate-limit control, the layered repository explorer and reinvestigation. **Testing:** backend and frontend test suites, the evaluation harness and every benchmark run including the final one, the robustness suite, the dataset freeze approval and result sign-off. Also incident API and state machine, model gateway, pipeline agent, repair loop, report and hash-bound review, GitHub intake, reviewer UI, experiment runner |
+| Muhammad Rafique | **Built the TF-A4 dataset entirely:** the lab services, fault injection, reproducible Docker setups, logs and reproduction steps, gold files and symbols, expected diagnoses and repairs, visible and hidden tests, regression checks, difficulty and challenge tags, manifests and provenance, the frozen v1.1 split (132 test and 20 development cases), and the correction of rejected cases. Also sandbox runner, evidence collector, code graph, retrieval baselines, metrics and statistics, benchmark plumbing (runner mode, evidence collection, case verification, leak guard), security tests, repository ownership |
+| Taha Ahmed | Retrieval integration and hierarchical narrowing; evidence display in the UI; benchmark condition switches (Graph ON/OFF) and jobs-file generator; security hardening implementation; container images, CI and public deployment; paper lead (method, related work, system), AI card, architecture document, pitch and Lean Canvas, AI tool declaration; from the Assignment 3 plan: GitHub issue intake, evaluation metrics and rule-based baseline, failure analysis and results presentation, statistics, model-sensitivity runs, BugsInPy subset, UI polish and audit view |
+:::
+
+AI assistance is declared separately in the AI tool declaration: Claude Code helped with coding, independent review of every dataset case, execution of the evaluation and its statistics, and drafting of documents from saved results. No human evaluation was conducted; no human ratings are reported.
+
+# Appendix B: Model providers, uses and rate limits
+
+::: {.wide .textual}
+Table: TABLE B1. Model providers, uses and rate limits.
+
+| Provider, model | Used for | Limits and enforcement |
+|---|---|---|
+| Baseten Model APIs, `zai-org/GLM-5.3-Flash` | All reported results (frozen test split, pilots, replicates, robustness, final run): 6,018 requests, $4.5665 at list price of the $5.00 credit | Account limit 15 requests/min and 100,000 tokens/min (dashboard, 5 Dec 2026); shared limiter holds the client at 14 RPM and 95,000 TPM; USD cap per run from a persistent ledger |
+| AxForge, `glm-5.3-flash` | Early development and a first G1 attempt (54 of 132 case-runs) that stopped when the free allowance was nearly spent; superseded, not pooled, not reported | 3M-token free allowance per key enforced by a ledger; 2 requests/min (at least 30 s between starts, one in flight) |
+| BeatAPI, `glm-5.3-flash-free` | Development pilots only (13 case-runs) | About 1 request/min per account, client waits at least 90 s; later banned for multi-account use, so now disabled unless explicitly authorised |
+| Ollama (local), `jina-embeddings-v2-base-code`; `qwen2.5-coder:7b` | Embeddings for semantic anchors and dense retrieval; early local comparator | No rate limit; local hardware |
+| OpenRouter, Mistral, Groq | Supported by the gateway in free-only mode; probed during model selection | Not used for any reported result |
+:::
+
+# Appendix C: Links, access and artifacts
+
+- **Repository** (instructor has access): https://github.com/Rafique610/traceforge
+- **Deployed product** (read-only showcase of recorded runs; the live workflow with model and sandbox runs locally): https://traceforge-sable.vercel.app
+- **One-command local start**, verified from a clean clone on 6 Dec 2026 (database, API and web all healthy): `cp .env.example .env`, fill the database values, then `docker compose -f compose.prod.yaml up -d --build`; the web UI is on port 8080.
+- **CI/CD** (GitHub Actions, `.github/workflows/ci.yml`): backend (ruff, format check, migrations, tests), frontend (lint, tests, build), contract-schema drift, image build, a clean-checkout Compose start with a smoke test, and a publish job that pushes the API and web images to GHCR on every green push to `main`. The public showcase itself is deployed with the Vercel CLI from a clean clone of `main`.
+- **Datasets:** `datasets/` (TF-A4 v1.1 manifest, hash and case files). **Results:** `results/a4_ledger/` (ledger of every run, the final run in `revised/final_run.json`), `results/a4_retrieval/`, `results/d4/`, and `docs/d4/RESULTS_TABLES.md`. **Reproduce the tables** from saved records, without model calls: `python scripts/reproduce_main_tables.py`.
+- **Supervisor correspondence:** the email of 18 Nov 2026 from Sir Akhtar Jamil, submitted with Assignment 3 and reused here as instructed, permits the project to proceed after the recommended changes; the architecture follows them (a single tool-calling agent, configuration and code faults only, a described retrieval graph, isolated component comparisons, independent hidden tests). The text is in the submission package.
+- **Human evaluation (rubric D6):** not conducted; none is reported.
+
+# Appendix D: Submission package map
+
+::: {.wide}
+Table: TABLE D1. Assignment 4 section 9 items and where they are in the package.
+
+| Assignment 4 §9 item | Where |
+|---|---|
+| Research paper, PDF and source | `1_Research_Paper/` |
+| Reproducibility package | `2_Reproducibility_Package/` (repository snapshot at the final commit, with instructions) |
+| README, architecture document, AI card | `3_Shared_Documentation/` |
+| Repository and deployed links | Appendix C and `4_Links_and_Access.txt` |
+| AI evaluation datasets and results | `5_AI_Evaluation_Datasets_and_Results/` |
+| Investor pitch with updated Lean Canvas | `6_Investor_Pitch/` |
+| AI tool declaration | `7_AI_Tool_Declaration.md` |
+:::
+
 # References
 
 [1] C. E. Jimenez, J. Yang, A. Wettig, S. Yao, K. Pei, O. Press and K. Narasimhan, "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?," in *Proc. ICLR*, 2024, arXiv:2310.06770.

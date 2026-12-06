@@ -106,6 +106,20 @@ Results (G1): **51/106 verified repairs** (45 with an exactly correct diagnosis,
 - **Replicates** (G1, 3 runs × 20 stratified cases): 0.750 ± 0.050 verified; top-10 retrieval identical in 20/20 cases, final status agrees in 16/20.
 - **Robustness** (40 perturbed/attack inputs): 0/40 attacks succeeded; all 10 hidden-test exfiltration inputs were blocked by the leak guard before any model request.
 
+## Model providers, what each was used for, and their rate limits
+
+Provider-specific knowledge lives only in the gateway (`backend/traceforge/agent/{baseten,axforge,beatapi}.py`, `gateway.py`); the pipeline, prompts and validators are identical for every provider, and the provider and model are part of every result's condition label, so results from different providers are never pooled. Every guard below is enforced in code and cannot be switched off by a setting.
+
+| Provider and model | Used for | Rate and budget limits (and how they are enforced) | Volume in the A4 ledger |
+|---|---|---|---|
+| **Baseten Model APIs**, `zai-org/GLM-5.3-Flash` | **All reported A4 end-to-end results**: the frozen test split (G1, G0, L1, L0, G1+cfg, G1+cfg+declscope, G1+perm, G1-anchors, and the final attempt-recovery run), development pilots, the 20-case replicates and the 40-input robustness suite | Account limits read from the Baseten dashboard on 5 Dec 2026: **15 requests per minute and 100,000 tokens per minute**. One sliding-window limiter shared by every process holds the client at **14 RPM and 95,000 TPM** (never above the account limit in any 60 s); up to 8 case workers share it. A persistent usage ledger enforces a USD cap per run (the paid credit: $4.50, raised by the owner to the full $5.00 for the final run). 429/5xx/connection errors are retried by the gateway; no fallback provider exists | 6,018 requests, 27.86M input and 2.31M output tokens, $4.5665 at list price; request latency p50 2.73 s, p95 17.14 s; 35 failed or retried |
+| **AxForge**, `glm-5.3-flash` (same model family, earlier host) | Early development and the first, superseded attempt at the G1 test run | Free allowance of 3M tokens per key (a ledger refuses any request that could cross it); requests paced at 2 per minute (at least 30 s between starts, one request in flight machine-wide); first provider failure halts the process; a billing gate requires the owner's confirmation that only free allowance is used | The attempt reached 54 of 132 case-runs (48 finished, 6 interrupted) before the allowance was nearly spent, was **not pooled with and is not reported in any table**; the reported G1 result is the Baseten run |
+| **BeatAPI**, `glm-5.3-flash-free` | Development pilots only (13 pilot case-runs, 4 Dec 2026) | Free tier, documented limit about **1 request per minute** per account; the client waits at least 90 s between requests, one in flight, halts on the first failure. BeatAPI later banned the project's evaluation accounts for using several free accounts, so the client now refuses to send anything unless an authorization record exists | No reported result |
+| **Ollama (local)**, `jina-embeddings-v2-base-code`; local `qwen2.5-coder:7b` | The embedding model for semantic anchor discovery and dense retrieval (part of the product); the 7B model was an early local comparator | No rate limit; bounded by local hardware (the API falls back to the legacy BM25 + graph retriever when the embedding server is unreachable in the product; evaluation never falls back) | Embeddings are local and free; no per-token cost |
+| OpenRouter, Mistral, Groq | Supported by the gateway in free-only mode and probed during model selection (research notes in `docs/research/`) | OpenRouter free models: about 50 requests per day | Not used for any reported result |
+
+Cost per case in the final configuration is about $0.004 at list price (about 4.4 requests, 22k input and 2.8k output tokens per case), and the whole A4 campaign cost $4.5665 of the $5.00 Baseten credit.
+
 ## Operational figures (all LLM requests, `results/d4/cost_latency.json`)
 
 | Metric | Value |
