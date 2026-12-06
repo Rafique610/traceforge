@@ -1,0 +1,3284 @@
+{
+ "ordinary": 106,
+ "per_case": {
+  "tfa4-001": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/shop_api/app/orders.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "decoy_function",
+    "identifier_overlap",
+    "similar_symptom_pair"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    48
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-002": {
+   "cat": "rejected_before_test:edit_outside_diagnosed_target",
+   "status": "FAILED",
+   "dx_correct": false,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/shop_api/app/queue.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "graph_misleads",
+    "identifier_overlap"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "rejected_edit_outside",
+    "rejected_edit_outside",
+    "rejected_edit_outside"
+   ],
+   "retry_prompts_identical": true,
+   "patch_tokens": [
+    144,
+    149,
+    149
+   ],
+   "verified_in_other_condition": [
+    "G1"
+   ],
+   "recovery": [
+    "rejection_feedback",
+    "rejection_feedback"
+   ]
+  },
+  "tfa4-003": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/shop_api/app/coupons.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "vocabulary_mismatch",
+    "decoy_function",
+    "similar_symptom_pair"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    34
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-004": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/shop_api/app/orders.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "identifier_overlap",
+    "graph_leads_to_cause"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    40
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-005": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/worker/queue.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "ambiguous_evidence",
+    "vocabulary_mismatch"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    27
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope"
+   ],
+   "recovery": []
+  },
+  "tfa4-006": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/worker/retry.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "shared_utility",
+    "graph_leads_to_cause"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    33
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-007": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/billing/schemes/graduated.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "dynamic_relationship",
+    "indirect_dependency"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    54
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-008": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/billing/usage/intake.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "test_link_toward",
+    "ambiguous_evidence"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    65
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope"
+   ],
+   "recovery": []
+  },
+  "tfa4-009": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/billing/periods.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "shared_utility",
+    "indirect_dependency",
+    "vocabulary_mismatch"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    78
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-010": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/billing/dunning/due.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "test_link_toward",
+    "indirect_dependency",
+    "semantic_similarity"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    64
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-011": {
+   "cat": "visible_failed",
+   "status": "FAILED",
+   "dx_correct": false,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/billing/invoicing/credits.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "misleading_comment",
+    "combined_clues",
+    "indirect_dependency"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_fail",
+    "rejected_no_match",
+    "rejected_no_match"
+   ],
+   "retry_prompts_identical": true,
+   "patch_tokens": [
+    1139,
+    351,
+    634
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-012": {
+   "cat": "rejected_before_test:edit_outside_diagnosed_target",
+   "status": "FAILED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/billing/money.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "shared_utility",
+    "test_link_toward",
+    "indirect_dependency"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "rejected_edit_outside",
+    "rejected_edit_outside",
+    "rejected_edit_outside"
+   ],
+   "retry_prompts_identical": true,
+   "patch_tokens": [
+    114,
+    70,
+    71
+   ],
+   "verified_in_other_condition": [
+    "G1+perm"
+   ],
+   "recovery": [
+    "rejection_feedback",
+    "rejection_feedback"
+   ]
+  },
+  "tfa4-013": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/billing/invoicing/lifecycle.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "similar_symptom_pair",
+    "graph_misleads",
+    "ambiguous_evidence"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    46
+   ],
+   "verified_in_other_condition": [
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-014": {
+   "cat": "output_truncated",
+   "status": "FAILED",
+   "dx_correct": false,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/billing/dunning/due.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "similar_symptom_pair",
+    "test_link_toward",
+    "graph_leads_to_cause"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "applied_fail",
+    "no_reply"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    31,
+    8192,
+    12288
+   ],
+   "verified_in_other_condition": [],
+   "recovery": [
+    "truncation_retry"
+   ]
+  },
+  "tfa4-015": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/billing/usage/rollup.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "ambiguous_evidence",
+    "vocabulary_mismatch"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    39
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-016": {
+   "cat": "rejected_before_test:test_literal",
+   "status": "FAILED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/billing/invoicing/assemble.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "test_link_toward",
+    "identifier_overlap"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "rejected_test_literal",
+    "rejected_test_literal",
+    "rejected_test_literal"
+   ],
+   "retry_prompts_identical": true,
+   "patch_tokens": [
+    202,
+    170,
+    166
+   ],
+   "verified_in_other_condition": [],
+   "recovery": [
+    "rejection_feedback",
+    "rejection_feedback"
+   ]
+  },
+  "tfa4-017": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/worker/queue.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "misleading_semantic",
+    "vocabulary_mismatch"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    69
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-018": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/worker/queue.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "generic_error",
+    "combined_clues",
+    "indirect_dependency"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    38
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-019": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/shop_api/app/coupons.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "similar_symptom_pair",
+    "combined_clues"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    62
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-020": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/shop_api/app/health.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "misleading_semantic",
+    "ambiguous_evidence"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    42
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-021": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/billing/dunning/outbox.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "generic_error",
+    "state_boundary_async",
+    "indirect_dependency",
+    "similar_symptom_pair"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    29
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-022": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/billing/dunning/outbox.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "state_boundary_async",
+    "misleading_comment",
+    "combined_clues"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    139
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-023": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/billing/invoicing/lifecycle.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "similar_symptom_pair",
+    "dynamic_relationship",
+    "test_link_away",
+    "combined_clues"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    141
+   ],
+   "verified_in_other_condition": [
+    "G1+cfg+declscope"
+   ],
+   "recovery": []
+  },
+  "tfa4-024": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/billing/invoicing/credits.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "similar_symptom_pair",
+    "combined_clues"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    44
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-025": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/shop_api/app/coupons.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "indirect_dependency",
+    "decoy_function"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    72
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-026": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/shop_api/app/coupons.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "state_boundary_async",
+    "semantic_similarity"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    28
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-027": {
+   "cat": "rejected_before_test:test_literal",
+   "status": "FAILED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/worker/handlers.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "misleading_comment",
+    "state_boundary_async"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "rejected_test_literal",
+    "rejected_test_literal",
+    "rejected_test_literal"
+   ],
+   "retry_prompts_identical": true,
+   "patch_tokens": [
+    111,
+    109,
+    111
+   ],
+   "verified_in_other_condition": [],
+   "recovery": [
+    "rejection_feedback",
+    "rejection_feedback"
+   ]
+  },
+  "tfa4-028": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": false,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/worker/queue.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "generic_error",
+    "state_boundary_async",
+    "test_link_toward"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    115
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-029": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/billing/routes/accounts.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "generic_error",
+    "test_link_toward",
+    "graph_misleads"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    76
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-030": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/billing/periods.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "state_boundary_async",
+    "test_link_toward",
+    "indirect_dependency",
+    "similar_symptom_pair"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    45
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-031": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/shop_api/app/orders.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "similar_symptom_pair",
+    "shared_utility",
+    "identifier_overlap"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    55
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-032": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/shop_api/app/coupons.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "generic_error",
+    "ambiguous_evidence",
+    "indirect_dependency"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    46
+   ],
+   "verified_in_other_condition": [
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-033": {
+   "cat": "visible_failed",
+   "status": "FAILED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/shop_api/app/health.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "misleading_semantic",
+    "semantic_similarity",
+    "test_link_toward"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_fail",
+    "rejected_no_match",
+    "rejected_no_match"
+   ],
+   "retry_prompts_identical": true,
+   "patch_tokens": [
+    79,
+    512,
+    336
+   ],
+   "verified_in_other_condition": [
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-034": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": false,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/shop_api/app/inventory.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "misleading_semantic",
+    "vocabulary_mismatch",
+    "indirect_dependency"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    57
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-035": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/shop_api/app/schemas.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "identifier_overlap",
+    "graph_leads_to_cause",
+    "decoy_function"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    43
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope"
+   ],
+   "recovery": []
+  },
+  "tfa4-036": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/shop_api/app/routes/orders.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "misleading_semantic",
+    "decoy_function",
+    "identifier_overlap"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    69
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-037": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/worker/emails.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "misleading_semantic",
+    "vocabulary_mismatch",
+    "indirect_dependency"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    46
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-038": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/worker/handlers.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "state_boundary_async",
+    "ambiguous_evidence",
+    "similar_symptom_pair",
+    "test_link_toward"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    63
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-039": {
+   "cat": "hidden_failed",
+   "status": "FAILED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/worker/queue.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "generic_error",
+    "state_boundary_async",
+    "combined_clues",
+    "indirect_dependency"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    46
+   ],
+   "verified_in_other_condition": [],
+   "recovery": []
+  },
+  "tfa4-040": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/worker/settings.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "identifier_overlap",
+    "combined_clues",
+    "indirect_dependency",
+    "similar_symptom_pair"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    24
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope"
+   ],
+   "recovery": []
+  },
+  "tfa4-041": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/billing/invoicing/lines.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "identifier_overlap",
+    "decoy_function",
+    "ambiguous_evidence",
+    "test_link_away"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    40
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope"
+   ],
+   "recovery": []
+  },
+  "tfa4-042": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/billing/schemes/volume.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "dynamic_relationship",
+    "decoy_function",
+    "indirect_dependency",
+    "similar_symptom_pair"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    83
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-043": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/billing/dunning/due.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "state_boundary_async",
+    "semantic_similarity"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    70
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-044": {
+   "cat": "rejected_before_test:test_literal",
+   "status": "FAILED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/billing/routes/accounts.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "misleading_semantic",
+    "identifier_overlap",
+    "similar_symptom_pair"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "rejected_test_literal",
+    "rejected_test_literal",
+    "rejected_test_literal"
+   ],
+   "retry_prompts_identical": true,
+   "patch_tokens": [
+    174,
+    174,
+    174
+   ],
+   "verified_in_other_condition": [],
+   "recovery": [
+    "rejection_feedback",
+    "rejection_feedback"
+   ]
+  },
+  "tfa4-045": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/shop_api/app/catalog.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "graph_leads_to_cause",
+    "identifier_overlap"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    42
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-046": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/shop_api/app/shipping.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "semantic_similarity",
+    "graph_leads_to_cause",
+    "test_link_toward"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    42
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-047": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/shop_api/app/routes/orders.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "semantic_similarity",
+    "decoy_function"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    56
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-050": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/worker/queue.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "similar_symptom_pair",
+    "ambiguous_evidence",
+    "decoy_function"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_fail",
+    "rejected_no_match",
+    "applied_pass"
+   ],
+   "retry_prompts_identical": true,
+   "patch_tokens": [
+    117,
+    149,
+    145
+   ],
+   "verified_in_other_condition": [
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-051": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/billing/invoicing/levy.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "similar_symptom_pair",
+    "indirect_dependency",
+    "decoy_function"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    38
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-055": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/billing/routes/accounts.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "similar_symptom_pair",
+    "generic_error",
+    "graph_misleads"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    91
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-056": {
+   "cat": "visible_failed",
+   "status": "FAILED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/shop_api/app/pricing.py",
+    "lab/shop_api/app/settings.py"
+   ],
+   "multi_file": true,
+   "tags": [
+    "multiple_faults",
+    "hidden_multi_file",
+    "config_precedence",
+    "shared_utility",
+    "misleading_comment",
+    "combined_clues"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "applied_fail",
+    "applied_fail",
+    "rejected_no_match"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    38,
+    8192,
+    2951,
+    39
+   ],
+   "verified_in_other_condition": [
+    "G1+perm"
+   ],
+   "recovery": [
+    "truncation_retry"
+   ]
+  },
+  "tfa4-057": {
+   "cat": "visible_failed",
+   "status": "FAILED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/shop_api/app/coupons.py",
+    "lab/shop_api/app/settings.py"
+   ],
+   "multi_file": true,
+   "tags": [
+    "multiple_faults",
+    "hidden_multi_file",
+    "config_precedence",
+    "combined_clues",
+    "ambiguous_evidence"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "applied_fail",
+    "rejected_no_match",
+    "rejected_edit_outside"
+   ],
+   "retry_prompts_identical": true,
+   "patch_tokens": [
+    34,
+    568,
+    8192,
+    12158
+   ],
+   "verified_in_other_condition": [
+    "G1+perm"
+   ],
+   "recovery": [
+    "truncation_retry"
+   ]
+  },
+  "tfa4-058": {
+   "cat": "hidden_failed",
+   "status": "FAILED",
+   "dx_correct": false,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/worker/queue.py",
+    "lab/worker/settings.py"
+   ],
+   "multi_file": true,
+   "tags": [
+    "multiple_faults",
+    "hidden_multi_file",
+    "config_precedence",
+    "combined_clues",
+    "semantic_similarity"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "applied_fail",
+    "rejected_edit_outside",
+    "applied_pass"
+   ],
+   "retry_prompts_identical": true,
+   "patch_tokens": [
+    217,
+    279,
+    567
+   ],
+   "verified_in_other_condition": [],
+   "recovery": []
+  },
+  "tfa4-059": {
+   "cat": "visible_failed",
+   "status": "FAILED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/worker/queue.py",
+    "lab/worker/settings.py"
+   ],
+   "multi_file": true,
+   "tags": [
+    "multiple_faults",
+    "hidden_multi_file",
+    "config_precedence",
+    "graph_misleads",
+    "identifier_overlap"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_fail",
+    "rejected_edit_outside",
+    "rejected_edit_outside"
+   ],
+   "retry_prompts_identical": true,
+   "patch_tokens": [
+    35,
+    332,
+    892
+   ],
+   "verified_in_other_condition": [],
+   "recovery": []
+  },
+  "tfa4-060": {
+   "cat": "visible_failed",
+   "status": "FAILED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/billing/defaults.toml",
+    "lab/billing/invoicing/credits.py"
+   ],
+   "multi_file": true,
+   "tags": [
+    "multiple_faults",
+    "hidden_multi_file",
+    "config_precedence",
+    "similar_symptom_pair",
+    "combined_clues"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_fail",
+    "rejected_edit_outside",
+    "rejected_edit_outside"
+   ],
+   "retry_prompts_identical": true,
+   "patch_tokens": [
+    47,
+    507,
+    559
+   ],
+   "verified_in_other_condition": [],
+   "recovery": []
+  },
+  "tfa4-061": {
+   "cat": "visible_failed",
+   "status": "FAILED",
+   "dx_correct": false,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/billing/defaults.toml",
+    "lab/billing/schemes/flat.py"
+   ],
+   "multi_file": true,
+   "tags": [
+    "multiple_faults",
+    "hidden_multi_file",
+    "config_precedence",
+    "dynamic_relationship",
+    "combined_clues"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_fail",
+    "applied_fail",
+    "applied_fail"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    66,
+    8192,
+    1075,
+    34
+   ],
+   "verified_in_other_condition": [],
+   "recovery": [
+    "truncation_retry"
+   ]
+  },
+  "tfa4-062": {
+   "cat": "output_truncated",
+   "status": "FAILED",
+   "dx_correct": false,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/billing/defaults.toml",
+    "lab/billing/invoicing/lines.py"
+   ],
+   "multi_file": true,
+   "tags": [
+    "multiple_faults",
+    "hidden_multi_file",
+    "config_precedence",
+    "ambiguous_evidence",
+    "indirect_dependency"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_fail",
+    "no_reply"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    40,
+    8192,
+    12288
+   ],
+   "verified_in_other_condition": [],
+   "recovery": [
+    "truncation_retry"
+   ]
+  },
+  "tfa4-063": {
+   "cat": "hidden_failed",
+   "status": "FAILED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/billing/defaults.toml",
+    "lab/billing/schemes/volume.py"
+   ],
+   "multi_file": true,
+   "tags": [
+    "multiple_faults",
+    "hidden_multi_file",
+    "config_precedence",
+    "dynamic_relationship",
+    "similar_symptom_pair",
+    "indirect_dependency"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_fail",
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    123,
+    307
+   ],
+   "verified_in_other_condition": [],
+   "recovery": []
+  },
+  "tfa4-064": {
+   "cat": "visible_failed",
+   "status": "FAILED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/billing/compose.yaml",
+    "lab/billing/dunning/outbox.py"
+   ],
+   "multi_file": true,
+   "tags": [
+    "multiple_faults",
+    "hidden_multi_file",
+    "config_precedence",
+    "state_boundary_async",
+    "similar_symptom_pair",
+    "ambiguous_evidence"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "applied_fail",
+    "rejected_no_match",
+    "applied_fail"
+   ],
+   "retry_prompts_identical": true,
+   "patch_tokens": [
+    106,
+    1015,
+    622
+   ],
+   "verified_in_other_condition": [],
+   "recovery": []
+  },
+  "tfa4-065": {
+   "cat": "visible_failed",
+   "status": "FAILED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/billing/defaults.toml",
+    "lab/billing/usage/rollup.py"
+   ],
+   "multi_file": true,
+   "tags": [
+    "multiple_faults",
+    "hidden_multi_file",
+    "config_precedence",
+    "similar_symptom_pair",
+    "combined_clues"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_fail",
+    "rejected_no_match",
+    "rejected_no_match"
+   ],
+   "retry_prompts_identical": true,
+   "patch_tokens": [
+    153,
+    8192,
+    4319,
+    7155
+   ],
+   "verified_in_other_condition": [],
+   "recovery": [
+    "truncation_retry"
+   ]
+  },
+  "tfa4-068": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/shop_api/app/settings.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "identifier_overlap",
+    "decoy_function"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    38
+   ],
+   "verified_in_other_condition": [
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-069": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/shop_api/app/settings.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "similar_symptom_pair",
+    "identifier_overlap",
+    "ambiguous_evidence"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    38
+   ],
+   "verified_in_other_condition": [
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-070": {
+   "cat": "visible_failed",
+   "status": "FAILED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/shop_api/app/settings.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "similar_symptom_pair",
+    "decoy_function",
+    "ambiguous_evidence"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "applied_fail",
+    "rejected_no_match",
+    "rejected_no_match"
+   ],
+   "retry_prompts_identical": true,
+   "patch_tokens": [
+    40,
+    411,
+    270
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-071": {
+   "cat": "hidden_failed",
+   "status": "FAILED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/shop_api/app/settings.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "identifier_overlap",
+    "decoy_function"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    34
+   ],
+   "verified_in_other_condition": [],
+   "recovery": []
+  },
+  "tfa4-072": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/shop_api/app/settings.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "decoy_function",
+    "semantic_similarity"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    34
+   ],
+   "verified_in_other_condition": [
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-073": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/shop_api/app/settings.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "decoy_function",
+    "graph_leads_to_cause"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    36
+   ],
+   "verified_in_other_condition": [
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-074": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/shop_api/app/settings.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "generic_error",
+    "decoy_function",
+    "indirect_dependency"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    44
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope"
+   ],
+   "recovery": []
+  },
+  "tfa4-075": {
+   "cat": "abstained",
+   "status": "ABSTAINED",
+   "dx_correct": false,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/shop_api/app/settings.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "config_precedence",
+    "ambiguous_evidence",
+    "indirect_dependency"
+   ],
+   "dx_shape": "none",
+   "attempts": [],
+   "retry_prompts_identical": false,
+   "patch_tokens": [],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope"
+   ],
+   "recovery": []
+  },
+  "tfa4-076": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/shop_api/app/settings.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "config_precedence",
+    "test_link_toward",
+    "combined_clues"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    36
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-077": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/shop_api/app/settings.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "config_precedence",
+    "identifier_overlap",
+    "test_link_toward"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    36
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-078": {
+   "cat": "visible_failed",
+   "status": "FAILED",
+   "dx_correct": false,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/shop_api/app/settings.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "config_precedence",
+    "graph_misleads",
+    "generic_error"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_fail",
+    "rejected_no_match",
+    "rejected_no_match"
+   ],
+   "retry_prompts_identical": true,
+   "patch_tokens": [
+    48,
+    3938,
+    2306
+   ],
+   "verified_in_other_condition": [
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-079": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/worker/settings.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "config_precedence",
+    "ambiguous_evidence"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    31
+   ],
+   "verified_in_other_condition": [
+    "G1+cfg+declscope"
+   ],
+   "recovery": []
+  },
+  "tfa4-080": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/worker/settings.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "config_precedence",
+    "test_link_toward",
+    "graph_misleads"
+   ],
+   "dx_shape": "path=1 key=1 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    34
+   ],
+   "verified_in_other_condition": [
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-083": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/worker/settings.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "identifier_overlap",
+    "graph_leads_to_cause"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "applied_fail",
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    33,
+    133
+   ],
+   "verified_in_other_condition": [
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-084": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/worker/settings.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "similar_symptom_pair",
+    "decoy_function",
+    "indirect_dependency"
+   ],
+   "dx_shape": "path=1 key=1 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    32
+   ],
+   "verified_in_other_condition": [
+    "G1+cfg+declscope"
+   ],
+   "recovery": []
+  },
+  "tfa4-085": {
+   "cat": "visible_failed",
+   "status": "FAILED",
+   "dx_correct": false,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/worker/settings.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "config_precedence",
+    "test_link_toward"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_fail",
+    "rejected_edit_outside",
+    "rejected_no_match"
+   ],
+   "retry_prompts_identical": true,
+   "patch_tokens": [
+    47,
+    3381,
+    1082
+   ],
+   "verified_in_other_condition": [],
+   "recovery": []
+  },
+  "tfa4-086": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/worker/settings.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "generic_error",
+    "misleading_semantic"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    33
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-087": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "multi_file": false,
+   "tags": [
+    "identifier_overlap",
+    "decoy_function",
+    "graph_leads_to_cause"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    29
+   ],
+   "verified_in_other_condition": [
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-088": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "multi_file": false,
+   "tags": [
+    "config_precedence",
+    "misleading_semantic",
+    "ambiguous_evidence"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    6908
+   ],
+   "verified_in_other_condition": [
+    "G1"
+   ],
+   "recovery": []
+  },
+  "tfa4-089": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "multi_file": false,
+   "tags": [
+    "generic_error",
+    "config_precedence",
+    "similar_symptom_pair"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    28
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-090": {
+   "cat": "abstained",
+   "status": "FAILED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "multi_file": false,
+   "tags": [
+    "state_boundary_async",
+    "graph_misleads",
+    "indirect_dependency"
+   ],
+   "dx_shape": "path=1 key=1 qual=0",
+   "attempts": [],
+   "retry_prompts_identical": false,
+   "patch_tokens": [],
+   "verified_in_other_condition": [
+    "G1+cfg+declscope"
+   ],
+   "recovery": []
+  },
+  "tfa4-091": {
+   "cat": "output_truncated",
+   "status": "FAILED",
+   "dx_correct": false,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "multi_file": false,
+   "tags": [
+    "state_boundary_async",
+    "semantic_similarity"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "applied_fail",
+    "no_reply"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    1255,
+    8192,
+    12288
+   ],
+   "verified_in_other_condition": [],
+   "recovery": [
+    "truncation_retry"
+   ]
+  },
+  "tfa4-092": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "multi_file": false,
+   "tags": [
+    "decoy_function",
+    "indirect_dependency"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "rejected_no_match",
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    1570,
+    126
+   ],
+   "verified_in_other_condition": [],
+   "recovery": [
+    "rejection_feedback"
+   ]
+  },
+  "tfa4-093": {
+   "cat": "hidden_failed",
+   "status": "FAILED",
+   "dx_correct": false,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "multi_file": false,
+   "tags": [
+    "dynamic_relationship",
+    "decoy_function",
+    "semantic_similarity"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_fail",
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    172,
+    8033
+   ],
+   "verified_in_other_condition": [],
+   "recovery": []
+  },
+  "tfa4-094": {
+   "cat": "abstained",
+   "status": "ABSTAINED",
+   "dx_correct": false,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "multi_file": false,
+   "tags": [
+    "identifier_overlap",
+    "misleading_semantic"
+   ],
+   "dx_shape": "none",
+   "attempts": [],
+   "retry_prompts_identical": false,
+   "patch_tokens": [],
+   "verified_in_other_condition": [],
+   "recovery": []
+  },
+  "tfa4-095": {
+   "cat": "abstained",
+   "status": "ABSTAINED",
+   "dx_correct": false,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "multi_file": false,
+   "tags": [
+    "decoy_function",
+    "misleading_semantic",
+    "indirect_dependency"
+   ],
+   "dx_shape": "path=0 key=0 qual=0",
+   "attempts": [],
+   "retry_prompts_identical": false,
+   "patch_tokens": [],
+   "verified_in_other_condition": [],
+   "recovery": []
+  },
+  "tfa4-096": {
+   "cat": "visible_failed",
+   "status": "FAILED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "multi_file": false,
+   "tags": [
+    "graph_leads_to_cause",
+    "decoy_function"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "rejected_no_match",
+    "applied_fail",
+    "rejected_no_match"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    2340,
+    691,
+    474
+   ],
+   "verified_in_other_condition": [],
+   "recovery": [
+    "rejection_feedback"
+   ]
+  },
+  "tfa4-097": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "multi_file": false,
+   "tags": [
+    "graph_leads_to_cause",
+    "identifier_overlap"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    1073
+   ],
+   "verified_in_other_condition": [
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-098": {
+   "cat": "visible_failed",
+   "status": "FAILED",
+   "dx_correct": false,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "multi_file": false,
+   "tags": [
+    "dynamic_relationship",
+    "generic_error",
+    "graph_misleads"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_fail",
+    "rejected_edit_outside",
+    "applied_fail"
+   ],
+   "retry_prompts_identical": true,
+   "patch_tokens": [
+    1142,
+    5536,
+    6958
+   ],
+   "verified_in_other_condition": [],
+   "recovery": []
+  },
+  "tfa4-100": {
+   "cat": "visible_failed",
+   "status": "FAILED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "multi_file": false,
+   "tags": [
+    "semantic_similarity",
+    "decoy_function"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "applied_fail",
+    "rejected_no_match",
+    "rejected_no_match"
+   ],
+   "retry_prompts_identical": true,
+   "patch_tokens": [
+    441,
+    8192,
+    8119,
+    536
+   ],
+   "verified_in_other_condition": [],
+   "recovery": [
+    "truncation_retry"
+   ]
+  },
+  "tfa4-101": {
+   "cat": "output_truncated",
+   "status": "FAILED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "multi_file": false,
+   "tags": [
+    "graph_leads_to_cause",
+    "dynamic_relationship"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "rejected_no_match",
+    "no_reply"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    518,
+    8192,
+    12288
+   ],
+   "verified_in_other_condition": [],
+   "recovery": [
+    "rejection_feedback",
+    "truncation_retry"
+   ]
+  },
+  "tfa4-102": {
+   "cat": "abstained",
+   "status": "ABSTAINED",
+   "dx_correct": false,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "multi_file": false,
+   "tags": [
+    "dynamic_relationship",
+    "semantic_similarity"
+   ],
+   "dx_shape": "none",
+   "attempts": [],
+   "retry_prompts_identical": false,
+   "patch_tokens": [],
+   "verified_in_other_condition": [],
+   "recovery": []
+  },
+  "tfa4-103": {
+   "cat": "abstained",
+   "status": "FAILED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "multi_file": false,
+   "tags": [
+    "graph_leads_to_cause",
+    "identifier_overlap"
+   ],
+   "dx_shape": "path=1 key=1 qual=0",
+   "attempts": [],
+   "retry_prompts_identical": false,
+   "patch_tokens": [],
+   "verified_in_other_condition": [],
+   "recovery": []
+  },
+  "tfa4-104": {
+   "cat": "abstained",
+   "status": "FAILED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "multi_file": false,
+   "tags": [
+    "identifier_overlap",
+    "graph_leads_to_cause",
+    "similar_symptom_pair"
+   ],
+   "dx_shape": "path=1 key=1 qual=0",
+   "attempts": [],
+   "retry_prompts_identical": false,
+   "patch_tokens": [],
+   "verified_in_other_condition": [
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-105": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/billing/defaults.toml"
+   ],
+   "multi_file": false,
+   "tags": [
+    "graph_leads_to_cause",
+    "ambiguous_evidence"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "rejected_no_match",
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    1149,
+    128
+   ],
+   "verified_in_other_condition": [],
+   "recovery": [
+    "rejection_feedback"
+   ]
+  },
+  "tfa4-106": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/billing/compose.yaml"
+   ],
+   "multi_file": false,
+   "tags": [
+    "config_precedence",
+    "combined_clues",
+    "decoy_function"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    340
+   ],
+   "verified_in_other_condition": [
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-107": {
+   "cat": "abstained",
+   "status": "ABSTAINED",
+   "dx_correct": false,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/billing/compose.yaml"
+   ],
+   "multi_file": false,
+   "tags": [
+    "config_precedence",
+    "state_boundary_async"
+   ],
+   "dx_shape": "none",
+   "attempts": [],
+   "retry_prompts_identical": false,
+   "patch_tokens": [],
+   "verified_in_other_condition": [
+    "G1+cfg+declscope"
+   ],
+   "recovery": []
+  },
+  "tfa4-108": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/billing/compose.yaml"
+   ],
+   "multi_file": false,
+   "tags": [
+    "config_precedence",
+    "vocabulary_mismatch"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    30
+   ],
+   "verified_in_other_condition": [
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-109": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/billing/compose.yaml"
+   ],
+   "multi_file": false,
+   "tags": [
+    "config_precedence",
+    "generic_error",
+    "similar_symptom_pair"
+   ],
+   "dx_shape": "path=0 key=1 qual=0",
+   "attempts": [
+    "rejected_no_match",
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    1699,
+    140
+   ],
+   "verified_in_other_condition": [
+    "G1+perm"
+   ],
+   "recovery": [
+    "rejection_feedback"
+   ]
+  },
+  "tfa4-112": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": false,
+   "cause_class": "configuration",
+   "gold_files": [
+    "lab/billing/settings.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "similar_symptom_pair",
+    "config_precedence",
+    "misleading_semantic"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "rejected_edit_outside",
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    126,
+    353
+   ],
+   "verified_in_other_condition": [],
+   "recovery": [
+    "rejection_feedback"
+   ]
+  },
+  "tfa4-133": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/worker/retry.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "shared_utility",
+    "misleading_comment",
+    "indirect_dependency",
+    "vocabulary_mismatch",
+    "generic_error"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    33
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-134": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/shop_api/app/pricing.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "shared_utility",
+    "misleading_comment",
+    "vocabulary_mismatch",
+    "indirect_dependency"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    42
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-135": {
+   "cat": "visible_failed",
+   "status": "FAILED",
+   "dx_correct": false,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/shop_api/app/coupons.py",
+    "lab/shop_api/app/quote.py"
+   ],
+   "multi_file": true,
+   "tags": [
+    "hidden_multi_file",
+    "generic_error",
+    "identifier_overlap"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_fail",
+    "applied_fail",
+    "applied_fail"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    103,
+    117,
+    129
+   ],
+   "verified_in_other_condition": [],
+   "recovery": []
+  },
+  "tfa4-137": {
+   "cat": "visible_failed",
+   "status": "FAILED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/shop_api/app/routes/orders.py",
+    "lab/shop_api/app/schemas.py"
+   ],
+   "multi_file": true,
+   "tags": [
+    "hidden_multi_file",
+    "generic_error",
+    "vocabulary_mismatch"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_fail",
+    "rejected_no_match",
+    "rejected_edit_outside"
+   ],
+   "retry_prompts_identical": true,
+   "patch_tokens": [
+    39,
+    165,
+    125
+   ],
+   "verified_in_other_condition": [],
+   "recovery": []
+  },
+  "tfa4-138": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/worker/handlers.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "misleading_semantic",
+    "vocabulary_mismatch",
+    "decoy_function"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    45
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  },
+  "tfa4-139": {
+   "cat": "verified",
+   "status": "VERIFIED",
+   "dx_correct": true,
+   "cause_class": "application_code",
+   "gold_files": [
+    "lab/worker/queue.py"
+   ],
+   "multi_file": false,
+   "tags": [
+    "indirect_dependency",
+    "generic_error",
+    "graph_misleads"
+   ],
+   "dx_shape": "path=1 key=0 qual=1",
+   "attempts": [
+    "applied_pass"
+   ],
+   "retry_prompts_identical": false,
+   "patch_tokens": [
+    24
+   ],
+   "verified_in_other_condition": [
+    "G1",
+    "G1+cfg+declscope",
+    "G1+perm"
+   ],
+   "recovery": []
+  }
+ },
+ "unverified": 39,
+ "categories": {
+  "abstained": [
+   "tfa4-075",
+   "tfa4-090",
+   "tfa4-094",
+   "tfa4-095",
+   "tfa4-102",
+   "tfa4-103",
+   "tfa4-104",
+   "tfa4-107"
+  ],
+  "hidden_failed": [
+   "tfa4-039",
+   "tfa4-058",
+   "tfa4-063",
+   "tfa4-071",
+   "tfa4-093"
+  ],
+  "output_truncated": [
+   "tfa4-014",
+   "tfa4-062",
+   "tfa4-091",
+   "tfa4-101"
+  ],
+  "rejected_before_test:edit_outside_diagnosed_target": [
+   "tfa4-002",
+   "tfa4-012"
+  ],
+  "rejected_before_test:test_literal": [
+   "tfa4-016",
+   "tfa4-027",
+   "tfa4-044"
+  ],
+  "visible_failed": [
+   "tfa4-011",
+   "tfa4-033",
+   "tfa4-056",
+   "tfa4-057",
+   "tfa4-059",
+   "tfa4-060",
+   "tfa4-061",
+   "tfa4-064",
+   "tfa4-065",
+   "tfa4-070",
+   "tfa4-078",
+   "tfa4-085",
+   "tfa4-096",
+   "tfa4-098",
+   "tfa4-100",
+   "tfa4-135",
+   "tfa4-137"
+  ]
+ },
+ "multi_file": {
+  "cases": [
+   "tfa4-056",
+   "tfa4-057",
+   "tfa4-058",
+   "tfa4-059",
+   "tfa4-060",
+   "tfa4-061",
+   "tfa4-062",
+   "tfa4-063",
+   "tfa4-064",
+   "tfa4-065",
+   "tfa4-135",
+   "tfa4-137"
+  ],
+  "verified": 0
+ },
+ "retry_after_tested_failure": {
+  "cases": 24,
+  "slots": {
+   "not_tested:rejected_no_match": 18,
+   "not_tested:no_reply": 3,
+   "tested": 12,
+   "not_tested:rejected_edit_outside": 9
+  },
+  "verified_afterwards": [
+   "tfa4-050",
+   "tfa4-083"
+  ]
+ },
+ "verified_by_attempt": {
+  "1": 61,
+  "3": 1,
+  "2": 5
+ },
+ "cases_with_identical_retry_prompts": [
+  "tfa4-002",
+  "tfa4-011",
+  "tfa4-012",
+  "tfa4-016",
+  "tfa4-027",
+  "tfa4-033",
+  "tfa4-044",
+  "tfa4-050",
+  "tfa4-057",
+  "tfa4-058",
+  "tfa4-059",
+  "tfa4-060",
+  "tfa4-064",
+  "tfa4-065",
+  "tfa4-070",
+  "tfa4-078",
+  "tfa4-085",
+  "tfa4-098",
+  "tfa4-100",
+  "tfa4-137"
+ ],
+ "diagnosis_shape_vs_outcome": {
+  "none": {
+   "false": 4
+  },
+  "path=0 key=0 qual=0": {
+   "false": 1
+  },
+  "path=0 key=1 qual=0": {
+   "false": 11,
+   "true": 19
+  },
+  "path=1 key=0 qual=1": {
+   "true": 46,
+   "false": 20
+  },
+  "path=1 key=1 qual=0": {
+   "false": 3
+  },
+  "path=1 key=1 qual=1": {
+   "true": 2
+  }
+ },
+ "truncation_tokens": {
+  "tfa4-014": [
+   31,
+   8192,
+   12288
+  ],
+  "tfa4-062": [
+   40,
+   8192,
+   12288
+  ],
+  "tfa4-091": [
+   1255,
+   8192,
+   12288
+  ],
+  "tfa4-101": [
+   518,
+   8192,
+   12288
+  ]
+ },
+ "unverified_verified_elsewhere": [
+  "tfa4-002",
+  "tfa4-011",
+  "tfa4-012",
+  "tfa4-033",
+  "tfa4-056",
+  "tfa4-057",
+  "tfa4-070",
+  "tfa4-075",
+  "tfa4-078",
+  "tfa4-090",
+  "tfa4-104",
+  "tfa4-107"
+ ],
+ "billing_toml": {
+  "cases": [
+   "tfa4-060",
+   "tfa4-061",
+   "tfa4-062",
+   "tfa4-063",
+   "tfa4-065",
+   "tfa4-087",
+   "tfa4-088",
+   "tfa4-089",
+   "tfa4-090",
+   "tfa4-091",
+   "tfa4-092",
+   "tfa4-093",
+   "tfa4-094",
+   "tfa4-095",
+   "tfa4-096",
+   "tfa4-097",
+   "tfa4-098",
+   "tfa4-100",
+   "tfa4-101",
+   "tfa4-102",
+   "tfa4-103",
+   "tfa4-104",
+   "tfa4-105"
+  ],
+  "G1": 2,
+  "G1+cfg+declscope": 4,
+  "G1+perm": 4,
+  "G1+cfg+declscope+recov": 6
+ },
+ "recovery": {
+  "cases": 19,
+  "verified": [
+   "tfa4-092",
+   "tfa4-105",
+   "tfa4-109",
+   "tfa4-112"
+  ],
+  "by_first_attempt": {
+   "rejected_edit_outside": {
+    "n": 3,
+    "verified": 1
+   },
+   "applied_fail": {
+    "n": 8,
+    "verified": 0
+   },
+   "rejected_test_literal": {
+    "n": 3,
+    "verified": 0
+   },
+   "rejected_no_match": {
+    "n": 5,
+    "verified": 3
+   }
+  }
+ }
+}
