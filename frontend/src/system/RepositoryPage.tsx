@@ -10,7 +10,7 @@ const DEFAULT = 'lab/worker/settings.py'
  *  the AST graph) and the embedding index state. Snapshot built by scripts/build_showcase_insights.py. */
 export function RepositoryPage() {
   const { data, error, reload } = useApi<Repository>('/insights/repository')
-  const [sel, setSel] = useState<string | null>(null)
+  const [sel, setSel] = useState<string | null>(() => new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('file')) // #/repository?file=… deep link (from the hierarchy)
   const [q, setQ] = useState('')
   const [tab, setTab] = useState<Tab>('graph')
   const [open, setOpen] = useState<Record<string, boolean>>({})

@@ -197,6 +197,29 @@ def demo_cases() -> list[dict]:
     return out
 
 
+def hierarchy() -> dict:
+    """Layered repository view (codeintel/hierarchy.py) of the real lab code graph, with TOML keys."""
+    import os
+
+    from traceforge.codeintel import build_graph
+    from traceforge.codeintel.hierarchy import build_hierarchy
+
+    prev = os.environ.get("TRACEFORGE_TOML_GRAPH")
+    os.environ["TRACEFORGE_TOML_GRAPH"] = "on"  # the snapshot shows TOML keys; the frozen live path is unchanged
+    try:
+        g = build_graph(ROOT / "lab", base_sha="snapshot", cache_dir=None)
+    finally:
+        if prev is None:
+            os.environ.pop("TRACEFORGE_TOML_GRAPH", None)
+        else:
+            os.environ["TRACEFORGE_TOML_GRAPH"] = prev
+    h = build_hierarchy(g, "lab")
+    h["path_prefix"] = "lab/"  # node paths are relative to the lab folder
+    h["source"] = "code graph of the committed lab repository (no model, no run)"
+    h["generated_at"] = datetime.now(UTC).isoformat(timespec="seconds")
+    return h
+
+
 def settings() -> dict:
     """Frozen configuration, read from the code itself (no copies typed by hand)."""
     from traceforge.agent import diagnose, patch
@@ -227,6 +250,7 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     for name, fn in (
         ("experiments", experiments),
+        ("hierarchy", hierarchy),
         ("repository", repository),
         ("demo_cases", demo_cases),
         ("settings", settings),

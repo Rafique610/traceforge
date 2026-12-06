@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T11:56:41+00:00",
+ "generated_at": "2026-12-06T13:08:02+00:00",
  "repository": "lab services (shop_api, billing, worker) used by TF-A4",
  "services": [
   "billing",
@@ -11,7 +11,7 @@
   "nodes": 475,
   "edges": 1008,
   "python_files": 78,
-  "build_s": 0.221
+  "build_s": 0.229
  },
  "files": [
   {

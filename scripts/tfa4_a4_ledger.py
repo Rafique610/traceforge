@@ -278,6 +278,7 @@ def condition_label(meta: dict | None, run_id: str) -> str:
             if meta.get("permissions", "off") != "off"
             else ""
         )
+        + ("_recov" if meta.get("attempt_recovery") == "on" else "")
     )
     return "/".join(
         [

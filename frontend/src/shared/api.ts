@@ -48,6 +48,12 @@ export async function apiPost<T>(path: string, body: unknown): Promise<T> {
   return (await res.json()) as T
 }
 
+export async function apiDelete<T>(path: string): Promise<T> {
+  const res = await fetch(BASE + path, { method: 'DELETE' })
+  if (!res.ok) throw new ApiError(res.status, await detailOf(res, `DELETE ${path} failed with status ${res.status}`))
+  return (await res.json()) as T
+}
+
 export const SHOWCASE_NOTICE = 'Read-only public showcase: actions are disabled on this deployment'
 
 /** True when the server refused a write because it runs in read-only showcase mode. */

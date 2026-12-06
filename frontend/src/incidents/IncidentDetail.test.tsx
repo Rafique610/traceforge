@@ -61,11 +61,15 @@ describe('IncidentDetail', () => {
       'Validation',
       'Engineer review',
       'Guidance',
+      'Run & history',
       'Audit timeline (0)',
     ])
     expect(screen.queryByRole('heading', { name: 'Rate this report' })).toBeNull()
     expect(screen.getAllByText('Traceback boom').length).toBeGreaterThan(0)
-    expect(screen.getByRole('button', { name: 'Investigate' })).toBeEnabled()
+    // not CREATED: the header offers a confirmed Reinvestigate (a new incident), never a second /investigate
+    expect(screen.queryByRole('button', { name: 'Investigate' })).toBeNull()
+    expect(screen.getByRole('button', { name: /Reinvestigate…/ })).toBeEnabled()
+    expect(screen.getByRole('link', { name: /Open in hierarchy/ })).toHaveAttribute('href', '#/hierarchy?incident=i1')
     expect(screen.getByLabelText('Unified diff')).toBeInTheDocument()
   })
 
@@ -152,7 +156,7 @@ describe('IncidentDetail investigate', () => {
     expect(screen.getByRole('button', { name: 'Investigating…' })).toBeDisabled()
     await act(async () => { await vi.advanceTimersByTimeAsync(2100) })
     expect(screen.getByRole('status')).toHaveTextContent('now REVIEW_PENDING')
-    expect(screen.getByRole('button', { name: 'Investigate' })).toBeEnabled()
+    expect(screen.getByRole('button', { name: /Reinvestigate…/ })).toBeEnabled()
   })
 
   it('explains a 409 in plain language', async () => {

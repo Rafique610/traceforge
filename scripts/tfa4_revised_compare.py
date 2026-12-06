@@ -39,6 +39,8 @@ CONDS = {
     "G1-anchors": f"G1/hybrid_noanchors/v5/incident_only/{MODEL}",
     "G1+cfg+declscope": f"G1/hybrid_declscope/v5/retrieved_config/{MODEL}",
     "G1+perm": f"G1/hybrid_declscope_multi_toml_perm-approve_safe/v5/incident_only/{MODEL}",
+    # not yet measured: needs a funded run (scripts/tfa4_batch.py ... --attempt-recovery); absent rows are skipped
+    "G1+perm+recov": f"G1/hybrid_declscope_multi_toml_perm-approve_safe_recov/v5/incident_only/{MODEL}",
 }
 OUT = ROOT / "results/a4_ledger/revised"
 

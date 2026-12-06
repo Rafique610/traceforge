@@ -118,6 +118,11 @@ def main() -> None:
         default="off",
         help="permission requests instead of grounding/scope rejections, decided by a declared policy (agent/permissions.py)",
     )
+    ap.add_argument(
+        "--attempt-recovery",
+        action="store_true",
+        help="one retry after a truncated patch reply; rejection reasons fed to the next attempt (agent/attempt_recovery.py)",
+    )
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--limit", type=int)
     ap.add_argument("--case-ids", nargs="+")
@@ -143,6 +148,7 @@ def main() -> None:
         + ("_multi" if a.multi_target else "")
         + ("_toml" if a.toml_graph else "")
         + (f"_perm-{a.permissions}" if a.permissions != "off" else "")
+        + ("_recov" if a.attempt_recovery else "")
     )
     cond = f"{a.condition}-{rlabel}-v5-{a.grounding}-{a.provider}-{a.model.replace('/', '_').replace(':', '_')}"
     # the frozen test split runs only in --final-rc1 mode; robustness (perturbed copies of test cases)
@@ -181,6 +187,7 @@ def main() -> None:
         "TRACEFORGE_MULTI_TARGET": "on" if a.multi_target else "",
         "TRACEFORGE_TOML_GRAPH": "on" if a.toml_graph else "",
         "TRACEFORGE_PERMISSIONS": f"policy:{a.permissions}" if a.permissions != "off" else "",
+        "TRACEFORGE_ATTEMPT_RECOVERY": "on" if a.attempt_recovery else "",
     }
     logs = ROOT / "runs" / "tfa4_batch"
     logs.mkdir(parents=True, exist_ok=True)

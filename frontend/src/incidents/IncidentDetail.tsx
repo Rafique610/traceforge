@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { GuidancePanel } from '../review/GuidancePanel'
 import { PermissionPanel } from '../review/PermissionPanel'
 import { ReviewPanel } from '../review/ReviewPanel'
+import { ExecutionPanel } from './ExecutionPanel'
 import { ApiError, BASE, SHOWCASE_NOTICE, apiGet, apiPost, errorMessage, isShowcase } from '../shared/api'
 import { DiffView } from '../shared/DiffView'
 import { exactTime, shortId } from '../shared/format'
@@ -60,6 +61,8 @@ export function IncidentDetail({ id }: { id: string }) {
   const [investigating, setInvestigating] = useState(false)
   const [investigateError, setInvestigateError] = useState<string | null>(null)
   const [investigateNote, setInvestigateNote] = useState<string | null>(null)
+  const [confirmRe, setConfirmRe] = useState(false)
+  const [reBusy, setReBusy] = useState(false)
   const startState = useRef<string | null>(null)
   const statusRef = useRef<HTMLDivElement>(null)
   const [now, setNow] = useState(() => Date.now())
@@ -98,6 +101,22 @@ export function IncidentDetail({ id }: { id: string }) {
     }
     setInvestigateNote('Investigation started. This page refreshes until the incident state changes.')
     toast('Investigation started', 'info')
+  }
+
+  /** POST /reinvestigate: a NEW incident on a fresh disposable copy; this one is never modified. */
+  async function reinvestigate() {
+    setReBusy(true)
+    setInvestigateError(null)
+    try {
+      const r = await apiPost<{ incident_id: string }>(`/incidents/${id}/reinvestigate`, {})
+      toast('Reinvestigation started as a new incident', 'info')
+      window.location.hash = `#/incidents/${r.incident_id}`
+    } catch (e) {
+      setInvestigateError(investigateErrorText(e))
+    } finally {
+      setReBusy(false)
+      setConfirmRe(false)
+    }
   }
 
   const load = useCallback(async () => {
@@ -224,7 +243,7 @@ export function IncidentDetail({ id }: { id: string }) {
   const canReinvestigate = incident.state === 'CREATED' && !!incident.case_id && !polling
   const reinvestigateHint = !incident.case_id
     ? 'Only lab bugs can be re-investigated: the sandbox needs the bug’s code and tests.'
-    : `The backend starts an investigation only from CREATED; this incident is ${incident.state}. Guidance you add is kept for the next run.`
+    : `Guidance is used by the next run of this same incident, and the backend starts an investigation only from CREATED; this incident is ${incident.state}. “Reinvestigate…” in the header starts a new incident in a fresh copy; guidance added here is not carried over to it.`
 
   const current =
     workflow.find((s) => s.status === 'active' || s.status === 'fail') ?? [...workflow].reverse().find((s) => s.status !== 'idle')
@@ -255,16 +274,32 @@ export function IncidentDetail({ id }: { id: string }) {
             <a className="btn" href={`${BASE}/incidents/${id}/report?format=md`} target="_blank" rel="noreferrer">
               Report (Markdown)
             </a>
-            <button
-              type="button"
-              className="btn btn-primary"
-              disabled={investigating || polling || !incident.case_id}
-              title={incident.case_id ? undefined : NOT_INVESTIGABLE}
-              aria-busy={investigating}
-              onClick={investigate}
-            >
-              {investigating ? 'Investigating…' : 'Investigate'}
-            </button>
+            <a className="btn" href={`#/hierarchy?incident=${id}`} title="Draw what this investigation retrieved, diagnosed and patched on the layered repository hierarchy (saved data only)">
+              <Icon name="layers" size={14} /> Open in hierarchy
+            </a>
+            {incident.state === 'CREATED' ? (
+              <button
+                type="button"
+                className="btn btn-primary"
+                disabled={investigating || polling || !incident.case_id}
+                title={incident.case_id ? undefined : NOT_INVESTIGABLE}
+                aria-busy={investigating}
+                onClick={investigate}
+              >
+                {investigating ? 'Investigating…' : 'Investigate'}
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="btn btn-primary"
+                disabled={investigating || polling || reBusy || !incident.case_id}
+                title={incident.case_id ? 'Run a new investigation of this case in a fresh disposable copy. This incident stays unchanged.' : NOT_INVESTIGABLE}
+                aria-expanded={confirmRe}
+                onClick={() => setConfirmRe(true)}
+              >
+                <Icon name="refresh" size={14} /> Reinvestigate…
+              </button>
+            )}
           </>
         }
       />
@@ -279,6 +314,17 @@ export function IncidentDetail({ id }: { id: string }) {
       <div ref={statusRef} tabIndex={-1} role="status" aria-live="polite" className="muted status-line">
         {investigateNote}
       </div>
+      {confirmRe && (
+        <div className="notice warn-box" role="alertdialog" aria-label="Confirm reinvestigation">
+          <strong>Reinvestigate this case?</strong> This starts a <em>new</em> investigation (a new incident) in its own disposable working copy and calls the configured model provider, which uses API budget. This incident, its saved results and the dataset are not changed.
+          <div className="hx-actions">
+            <button type="button" className="btn btn-sm btn-primary" disabled={reBusy} onClick={reinvestigate}>
+              {reBusy ? 'Starting…' : 'Start reinvestigation'}
+            </button>
+            <button type="button" className="btn btn-sm" onClick={() => setConfirmRe(false)}>Cancel</button>
+          </div>
+        </div>
+      )}
       {!incident.case_id && incident.state === 'CREATED' && <p className="muted">{NOT_INVESTIGABLE}</p>}
       {investigateError && (
         <p role="alert" className="error">
@@ -631,6 +677,10 @@ export function IncidentDetail({ id }: { id: string }) {
               onReinvestigate={investigate}
               preset={preset}
             />
+          </Section>
+
+          <Section id="sec-exec" title="Run & history">
+            <ExecutionPanel id={id} onChanged={load} />
           </Section>
 
           <Section id="sec-audit" title={`Audit timeline (${events?.length ?? 0})`}>

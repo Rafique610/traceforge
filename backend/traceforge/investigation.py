@@ -245,6 +245,9 @@ class InvestigationFactory:
         from traceforge.agent import permissions
 
         permissions.apply()  # opt-in TRACEFORGE_PERMISSIONS=ui: engineer approves in the UI
+        from traceforge.agent import attempt_recovery
+
+        attempt_recovery.apply()  # opt-in TRACEFORGE_ATTEMPT_RECOVERY=on
         # opt-in TRACEFORGE_CFG_GROUNDING=retrieved; default unchanged
         src = permissions.wrap_sources(
             config_grounding.apply(
@@ -380,7 +383,14 @@ def investigate(
         from traceforge.agent import permissions
 
         permissions.end()
-        if plan is not None and plan.cleanup:
+        keep = False
+        try:
+            from traceforge.executions import keep_workspace
+
+            keep = keep_workspace(sf, incident_id)  # a reinvestigation keeps its copy to inspect
+        except Exception:  # pragma: no cover
+            log.exception("could not check the execution marker")
+        if plan is not None and plan.cleanup and not keep:
             try:
                 plan.cleanup()
             except Exception:  # pragma: no cover

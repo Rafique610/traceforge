@@ -15,7 +15,7 @@ from datetime import UTC, datetime
 from functools import partial
 from pathlib import Path
 
-from traceforge.agent import config_grounding, gateway, multi_target, permissions
+from traceforge.agent import attempt_recovery, config_grounding, gateway, multi_target, permissions
 from traceforge.agent.e2e import allowlist, build_repo, rm_tree, slug, visible_sources
 from traceforge.agent.lab_collect import SCRATCH
 from traceforge.agent.persist import RunLog
@@ -232,6 +232,8 @@ def make_real_run_fn(
             config_scope.apply()
             multi_target.apply()  # opt-in TRACEFORGE_MULTI_TARGET=on; wraps the scope rule above
             permissions.apply()  # opt-in TRACEFORGE_PERMISSIONS=policy:*; outermost wrapper
+            attempt_recovery.apply()  # opt-in TRACEFORGE_ATTEMPT_RECOVERY=on
+            attempt_recovery.begin()
             src = permissions.wrap_sources(
                 config_grounding.apply(
                     select_retrieval(real_sources(manifest, evidence_dir, repo), repo)
@@ -291,6 +293,7 @@ def make_real_run_fn(
                 pipeline=pipeline, symptom=sym_obj, diagnose_only=diagnose_only, saved=saved,
             )  # fmt: skip
             art["patch_source"], art["baseline_visible"] = patch_source, baseline_visible
+            art["recovery"] = attempt_recovery.events()
             if (pst := permissions.end()) is not None:
                 art["permissions"] = {"mode": permissions.mode(), "log": pst.log,
                                       "denied": pst.denied}  # fmt: skip
@@ -340,6 +343,8 @@ def _save_artifacts(run_dir, case, replicate, rec, art, guard, tier, provider, m
     )
     (d / "diagnosis.json").write_text(sub.model_dump_json(indent=2) if sub else "null", "utf-8")
     (d / "trace.json").write_text(json.dumps(art.get("trace"), indent=2), "utf-8")
+    if art.get("recovery"):  # truncation retries and rejection feedback actually issued
+        (d / "recovery.json").write_text(json.dumps(art["recovery"], indent=2), "utf-8")
     if art.get("permissions") is not None:  # every request, decision and blocked attempt
         (d / "permissions.json").write_text(json.dumps(art["permissions"], indent=2), "utf-8")
     if art.get("sym_obj") is not None:  # v5 only: every symptom detail with its provenance
@@ -405,6 +410,7 @@ def _save_artifacts(run_dir, case, replicate, rec, art, guard, tier, provider, m
         "multi_target": "on" if multi_target.enabled() else "off",
         "toml_graph": "on" if toml_config.enabled() else "off",
         "permissions": permissions.mode(),
+        "attempt_recovery": "on" if attempt_recovery.enabled() else "off",
         "hybrid_graph": _live_mode("graph_mode") if retrieval_mode() == "hybrid" else None,
         "hybrid_anchors": _live_mode("anchors_mode") if retrieval_mode() == "hybrid" else None,
         "code_fingerprint": code_fingerprint() if rec.pipeline_version == "v5" else None,

@@ -7,6 +7,7 @@ import { IncidentList } from './incidents/IncidentList'
 import { NewIncidentPage } from './incidents/NewIncident'
 import { Shell } from './layout/Shell'
 import { ErrorBoundary, NotFound } from './shared/ErrorBoundary'
+import { HierarchyPage } from './hierarchy/HierarchyPage'
 import { useRoute } from './shared/router'
 import { ToastProvider } from './shared/toast'
 import { ExperimentsPage } from './insights/ExperimentsPage'
@@ -28,6 +29,7 @@ export default function App() {
         {route.name === 'eval-detail' && <RunDetail key={route.id} id={route.id} />}
         {route.name === 'eval-compare' && <FactorialView runIds={route.runs} />}
         {route.name === 'repository' && <RepositoryPage />}
+        {route.name === 'hierarchy' && <HierarchyPage incident={route.incident} node={route.node} />}
         {route.name === 'deployments' && <DeploymentsPage />}
         {route.name === 'settings' && <SettingsPage />}
         {route.name === 'demo' && <GuidedDemo caseId={route.caseId} step={route.step} />}

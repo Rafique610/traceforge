@@ -26,6 +26,7 @@ const GROUPS: { label: string; items: NavItem[] }[] = [
     label: 'Platform',
     items: [
       { href: '#/repository', label: 'Repository', icon: 'database', active: (r) => r.name === 'repository' },
+      { href: '#/hierarchy', label: 'Hierarchy', icon: 'layers', active: (r) => r.name === 'hierarchy' },
       {
         href: '#/evaluation',
         label: 'Experiments & Analytics',
@@ -57,6 +58,10 @@ export function breadcrumbs(r: Route): { label: string; href?: string }[] {
       return [home, { label: 'Experiments & Analytics', href: '#/evaluation' }, { label: r.id }]
     case 'repository':
       return [home, { label: 'Repository' }]
+    case 'hierarchy':
+      return r.incident
+        ? [home, { label: 'Investigations', href: '#/incidents' }, { label: r.incident.slice(0, 8), href: `#/incidents/${r.incident}` }, { label: 'Hierarchy' }]
+        : [home, { label: 'Hierarchy' }]
     case 'deployments':
       return [home, { label: 'Deployments & System' }]
     case 'demo':

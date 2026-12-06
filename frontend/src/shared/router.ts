@@ -9,6 +9,7 @@ export type Route =
   | { name: 'eval-detail'; id: string }
   | { name: 'eval-compare'; runs: string[] }
   | { name: 'repository' }
+  | { name: 'hierarchy'; incident: string | null; node: string | null }
   | { name: 'deployments' }
   | { name: 'settings' }
   | { name: 'demo'; caseId: string | null; step: number }
@@ -21,6 +22,10 @@ export function parseHash(hash: string): Route {
   if (path === '/incidents/new') return { name: 'new' }
   if (path === '/evaluation') return { name: 'eval-list' }
   if (path === '/repository') return { name: 'repository' }
+  if (path === '/hierarchy') {
+    const q = new URLSearchParams(hash.split('?')[1] ?? '')
+    return { name: 'hierarchy', incident: q.get('incident'), node: q.get('node') }
+  }
   if (path === '/deployments') return { name: 'deployments' }
   if (path === '/settings') return { name: 'settings' }
   const d = /^\/demo(?:\/([^/]+))?$/.exec(path)

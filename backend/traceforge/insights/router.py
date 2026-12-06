@@ -20,7 +20,7 @@ from traceforge.reviews.models import Review
 
 router = APIRouter(prefix="/insights", tags=["insights"])
 DATA = Path(__file__).resolve().parents[1] / "showcase_data" / "insights"
-NAMES = {"experiments", "repository", "demo-cases", "settings"}
+NAMES = {"experiments", "repository", "demo-cases", "settings", "hierarchy"}
 
 
 @cache

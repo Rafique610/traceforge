@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from traceforge.config import get_settings
 from traceforge.evaluation.analysis.router import router as evaluation_report_router
 from traceforge.evaluation.router import router as evaluation_router
+from traceforge.executions import router as executions_router
 from traceforge.github.router import router as github_router
 from traceforge.guidance.router import router as guidance_router
 from traceforge.health.http import RequestHygieneMiddleware, register_error_handlers
@@ -45,5 +46,6 @@ app.include_router(ratings_router)
 app.include_router(evaluation_report_router)
 app.include_router(insights_router)
 app.include_router(permissions_router)
+app.include_router(executions_router)
 register_incident_handlers(app)
 register_review_handlers(app)
