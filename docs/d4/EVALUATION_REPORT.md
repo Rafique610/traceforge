@@ -305,7 +305,7 @@ patch SHA-256 (409 on mismatch), Baseten model lock and USD hard cap.
 
 ## 6. Human evaluation (D6)
 
-**Not conducted (owner decision, 5 Dec 2026).** Human evaluation with independent raters (rubric D6) was not conducted; no human ratings or agreement scores are reported. Generated diagnoses are instead checked automatically against injected-fault ground truth and by deterministic evidence-grounding validators, and every patch requires an engineer's hash-bound approve/reject review in the product.
+**Independent two-rater evaluation with agreement: not conducted (owner decision, 5 Dec 2026); no agreement scores are reported.** Ruhan and Rafique did jointly review 30 outputs (see `docs/d4/D6_REVIEW.md`). Findings: patches are minimal (1-2 lines, one file); correctness, evidence-grounding and confidence calibration need improvement; the control abstentions were justified; six outputs had no diagnosis; case P08 needs another look because the ledger marks its diagnosis incorrect although the patch verified. Generated diagnoses are instead checked automatically against injected-fault ground truth and by deterministic evidence-grounding validators, and every patch requires an engineer's hash-bound approve/reject review in the product.
 
 The automatic checks are reported in §2 (diagnosis correctness against injected-fault gold), §4.3 (control and
 edge cases) and §5 (grounding-validator rejections). No LLM-as-judge is used.

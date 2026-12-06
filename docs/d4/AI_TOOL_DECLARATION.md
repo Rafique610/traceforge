@@ -10,6 +10,6 @@ Group: Muhammad Ruhan Kamran, Muhammad Rafique, Taha Ahmed. Project: TraceForge 
 | jina-embeddings-v2-base-code (local, Ollama) | the product | Semantic anchor discovery / dense retrieval | — |
 | ChatGPT (OpenAI) | Ruhan | Drafting of the original Assignment 3 proposal text (reviewed and revised by the team) | Not used for the A4 dataset, code, evaluation or results |
 
-Human evaluation: Human evaluation with independent raters (rubric D6) was not conducted; no human ratings or agreement scores are reported. Generated diagnoses are instead checked automatically against injected-fault ground truth and by deterministic evidence-grounding validators, and every patch requires an engineer's hash-bound approve/reject review in the product. No LLM was used as a judge.
+Human evaluation: Human evaluation with independent raters (rubric D6) was not conducted; no human ratings or agreement scores are reported. Generated diagnoses are instead checked automatically against injected-fault ground truth and by deterministic evidence-grounding validators, and every patch requires an engineer's hash-bound approve/reject review in the product. Claude proposed the per-output scores for the 30-output review in docs/d4/D6_REVIEW.md, which Ruhan and Rafique then reviewed; it was not used as an automatic judge anywhere else.
 
 Disclosure: the independent case reviewer and evaluator (Claude) is an AI system; reviewer-independence limits are discussed in ADR 0004 §3.7 and in the paper's limitations.
