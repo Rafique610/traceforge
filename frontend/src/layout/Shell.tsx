@@ -50,11 +50,11 @@ export function breadcrumbs(r: Route): { label: string; href?: string }[] {
     case 'detail':
       return [home, { label: 'Investigations', href: '#/incidents' }, { label: r.id.slice(0, 8) }]
     case 'eval-list':
-      return [home, { label: 'Experiments' }]
+      return [home, { label: 'Experiments & Analytics' }]
     case 'eval-compare':
-      return [home, { label: 'Experiments', href: '#/evaluation' }, { label: 'Compare conditions' }]
+      return [home, { label: 'Experiments & Analytics', href: '#/evaluation' }, { label: 'Compare conditions' }]
     case 'eval-detail':
-      return [home, { label: 'Experiments', href: '#/evaluation' }, { label: r.id }]
+      return [home, { label: 'Experiments & Analytics', href: '#/evaluation' }, { label: r.id }]
     case 'repository':
       return [home, { label: 'Repository' }]
     case 'deployments':

@@ -2,7 +2,8 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { apiGet, apiPost, errorMessage } from '../shared/api'
 import { incidentHref } from '../shared/router'
 import type { GitHubIntakeOut, Incident, LabCaseList } from '../shared/types'
-import { PageHeader } from '../shared/ui'
+import { useApi, type SystemInfo } from '../insights/data'
+import { Icon } from '../shared/ui'
 import { validateGitHubUrl } from './validate'
 
 export function GitHubForm({ onCreated }: { onCreated: (i: Incident) => void }) {
@@ -216,15 +217,60 @@ export function NewIncident({ onCreated }: { onCreated: (i: Incident) => void })
   )
 }
 
+const NEXT: [string, string][] = [
+  ['Snapshot', 'The service code is locked at a commit so every step reads the same files.'],
+  ['Evidence', 'Logs, health checks, configuration and a visible test run are collected and hashed.'],
+  ['Retrieval', 'Hybrid retrieval ranks code by embedding similarity and a graph walk from the evidence.'],
+  ['Diagnosis', 'The model names one root-cause symbol or config key, citing evidence ids, or abstains.'],
+  ['Patch + sandbox', 'A scoped patch is tested against the reproducer and visible suite in Docker.'],
+  ['Review', 'You approve, request changes or reject; the decision is bound to the patch hash.'],
+]
+
 export function NewIncidentPage() {
+  const sys = useApi<SystemInfo>('/insights/system')
+  const readOnly = sys.data?.showcase
   return (
-    <div className="page-narrow">
-      <PageHeader title="New investigation" sub="Start from a lab bug, import a public GitHub issue, or describe a failing service with its error and logs." />
-      <NewIncident
-        onCreated={(i) => {
-          window.location.hash = incidentHref(i.id)
-        }}
-      />
-    </div>
+    <>
+      <div className="pg-hero">
+        <div className="titles">
+          <h1>New investigation</h1>
+          <div className="sub">Start from a lab bug, import a public GitHub issue, or describe a failing service with its error and logs.</div>
+        </div>
+      </div>
+      {readOnly && (
+        <div className="pg-callout neutral" role="note">
+          <Icon name="info" />
+          <span>
+            This is the read-only public showcase: the server refuses new investigations (HTTP 403) and no model is configured. Walk through
+            a recorded investigation in the <a href="#/demo">Guided Demo</a> instead.
+          </span>
+        </div>
+      )}
+      <div className="pg-grid">
+        <div className="pg-col">
+          <NewIncident
+            onCreated={(i) => {
+              window.location.hash = incidentHref(i.id)
+            }}
+          />
+        </div>
+        <section className="card" aria-labelledby="ni-next">
+          <header>
+            <h2 id="ni-next">What happens next</h2>
+          </header>
+          <ol className="pg-next">
+            {NEXT.map(([t, d], i) => (
+              <li key={t}>
+                <span className="n">{i + 1}</span>
+                <span>
+                  <strong>{t}</strong>
+                  <span className="muted">{d}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
+    </>
   )
 }

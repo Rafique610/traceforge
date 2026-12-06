@@ -1,0 +1,52 @@
+{
+ "generated_at": "2026-12-06T08:40:48+00:00",
+ "retrieval": {
+  "weights": {
+   "cos": 0.5,
+   "gs": 0.5,
+   "ga": 0.5,
+   "bm25": 0.0
+  },
+  "files": 10,
+  "off_service": 0.2,
+  "pool": 100,
+  "semantic_anchors": 10,
+  "semantic_hops": 2,
+  "evidence_hops": 3,
+  "embedding_model": "jina-embeddings-v2-base-code via local Ollama",
+  "query_kinds": [
+   "issue",
+   "log"
+  ],
+  "context_reserve": 0.2,
+  "max_excerpt_lines": 80,
+  "source": "backend/traceforge/retrieval_next/live.py"
+ },
+ "diagnosis": {
+  "tool_budget": 8,
+  "max_rejected": 3,
+  "source": "backend/traceforge/agent/diagnose.py"
+ },
+ "patch": {
+  "max_attempts": 3,
+  "max_output_tokens": 8192,
+  "source": "backend/traceforge/agent/patch.py, repair/loop.py"
+ },
+ "fingerprint": {
+  "sha256": "ee3d8d873a6e939451650d031a919799138e621859f79bdd91994af3f6456b51",
+  "files": 28,
+  "rc1": "ee3d8d873a6e939451650d031a919799138e621859f79bdd91994af3f6456b51"
+ },
+ "opt_in": [
+  {
+   "env": "TRACEFORGE_CONFIG_SCOPE=declared",
+   "what": "layered-config scope rule",
+   "status": "unit-tested, not evaluated end to end"
+  },
+  {
+   "env": "--grounding retrieved",
+   "what": "retrieved_config grounding",
+   "status": "evaluated: 59/106 verified, controls 11/26; not default"
+  }
+ ]
+}

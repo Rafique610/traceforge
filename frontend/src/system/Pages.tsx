@@ -2,7 +2,7 @@ import { useHealth } from '../health/HealthBadge'
 import { EVENT_TEXT } from '../incidents/parts'
 import { useApi, type SystemInfo } from '../insights/data'
 import { BASE } from '../shared/api'
-import { Empty, ErrorBox, Icon, Loading, PageHeader, Pill, Time } from '../shared/ui'
+import { Empty, ErrorBox, Icon, Loading, Pill, Time } from '../shared/ui'
 
 /** Deployments & System: what this deployment is, from GET /health and GET /insights/system. */
 export function DeploymentsPage() {
@@ -129,35 +129,168 @@ export function DeploymentsPage() {
   )
 }
 
-/** Settings: read-only view of how this console is configured. */
+interface FrozenSettings {
+  retrieval: {
+    weights: Record<string, number>
+    files: number
+    off_service: number
+    pool: number
+    semantic_anchors: number
+    semantic_hops: number
+    evidence_hops: number
+    embedding_model: string
+    query_kinds: string[]
+    context_reserve: number
+    max_excerpt_lines: number
+    source: string
+  }
+  diagnosis: { tool_budget: number; max_rejected: number; source: string }
+  patch: { max_attempts: number; max_output_tokens: number; source: string }
+  fingerprint: { sha256: string; files: number; rc1: string }
+  opt_in: { env: string; what: string; status: string }[]
+}
+
+/** Settings: read-only. Console preferences plus the frozen pipeline configuration, read from the code
+ *  by scripts/build_showcase_insights.py (GET /insights/settings) and the live mode (GET /insights/system). */
 export function SettingsPage() {
   const theme = document.documentElement.getAttribute('data-theme') ?? 'system'
+  const cfg = useApi<FrozenSettings>('/insights/settings')
+  const sys = useApi<SystemInfo>('/insights/system')
+  const c = cfg.data
+  const s = sys.data
+  const fpOk = c ? c.fingerprint.sha256 === c.fingerprint.rc1 : false
   return (
     <>
-      <PageHeader title="Settings" sub="Read-only. Configuration is set at build and deploy time." />
-      <section className="card page-narrow" aria-labelledby="set-h">
-        <header>
-          <h2 id="set-h">Console</h2>
-        </header>
-        <div className="pad">
-          <dl className="kv">
+      <div className="pg-hero">
+        <div className="titles">
+          <h1>Settings</h1>
+          <div className="sub">Read-only. Configuration is fixed at build and deploy time; the evaluated pipeline is frozen.</div>
+        </div>
+      </div>
+      {cfg.error && <ErrorBox onRetry={cfg.reload}>Could not load the configuration snapshot: {cfg.error}</ErrorBox>}
+      <div className="pg-grid2">
+        <section className="card" aria-labelledby="set-dep">
+          <header>
+            <h2 id="set-dep">Deployment</h2>
+            {s && <Pill tone={s.showcase ? 'info' : 'accent'}>{s.showcase ? 'Read-only showcase' : s.env}</Pill>}
+          </header>
+          <dl className="pg-kv" style={{ paddingTop: 12 }}>
+            <dt>Environment</dt>
+            <dd>{s?.env ?? '—'}</dd>
+            <dt>Model calls</dt>
+            <dd>{s ? (s.model_calls_enabled ? `enabled (${s.llm_provider})` : 'disabled') : '—'}</dd>
+            <dt>Retrieval mode</dt>
+            <dd>{s?.retrieval ?? '—'}</dd>
+            <dt>Database</dt>
+            <dd>{s?.db ?? '—'}</dd>
+            <dt>Version</dt>
+            <dd className="mono">{s?.version ?? '—'}</dd>
+          </dl>
+        </section>
+        <section className="card" aria-labelledby="set-h">
+          <header>
+            <h2 id="set-h">Console</h2>
+          </header>
+          <dl className="pg-kv" style={{ paddingTop: 12 }}>
             <dt>API base</dt>
             <dd>
-              <code>{BASE}</code> <span className="muted">(VITE_API_URL at build time, default /api)</span>
+              <code>{BASE}</code> <span className="muted">(VITE_API_URL at build time)</span>
             </dd>
             <dt>Theme</dt>
             <dd>
-              <Pill tone="none">{theme}</Pill> <span className="muted">switch with the sun/moon button in the header</span>
+              <Pill tone="none">{theme}</Pill> <span className="muted">sun/moon button in the header</span>
             </dd>
             <dt>Live updates</dt>
-            <dd>Investigation workspaces poll the API every 2 s while a run is in progress.</dd>
+            <dd>Workspaces poll every 2 s while a run is in progress.</dd>
             <dt>Keyboard</dt>
-            <dd>In the guided demo, ← and → move between steps.</dd>
+            <dd>← and → move between Guided Demo steps.</dd>
             <dt>Fonts</dt>
-            <dd>Inter and JetBrains Mono when installed locally, otherwise system fonts. Nothing is loaded from a CDN.</dd>
+            <dd>Local Inter and JetBrains Mono, else system fonts; nothing from a CDN.</dd>
           </dl>
-        </div>
-      </section>
+        </section>
+        <section className="card" aria-labelledby="set-ret">
+          <header>
+            <h2 id="set-ret">Retrieval (frozen)</h2>
+            <span className="meta mono">{c?.retrieval.source}</span>
+          </header>
+          {!c && !cfg.error && <Loading label="Loading…" lines={4} />}
+          {c && (
+            <dl className="pg-kv" style={{ paddingTop: 12 }}>
+              <dt>Score weights</dt>
+              <dd className="mono">{Object.entries(c.retrieval.weights).map(([k, v]) => `${k} ${v}`).join(' · ')}</dd>
+              <dt>Embedding</dt>
+              <dd>{c.retrieval.embedding_model}; query = {c.retrieval.query_kinds.join(' + ')} evidence</dd>
+              <dt>Graph walk</dt>
+              <dd>
+                {c.retrieval.evidence_hops} hops from evidence anchors; {c.retrieval.semantic_hops} hops from the top {c.retrieval.semantic_anchors}{' '}
+                semantic anchors
+              </dd>
+              <dt>Narrowing</dt>
+              <dd>
+                best {c.retrieval.files} files; off-service penalty {c.retrieval.off_service}; candidate pool {c.retrieval.pool}
+              </dd>
+              <dt>Context packing</dt>
+              <dd>
+                ≤ {c.retrieval.max_excerpt_lines} lines per excerpt; {c.retrieval.context_reserve * 100}% of the budget reserved for tool reads
+              </dd>
+            </dl>
+          )}
+        </section>
+        <section className="card" aria-labelledby="set-diag">
+          <header>
+            <h2 id="set-diag">Diagnosis, patch and reproducibility</h2>
+          </header>
+          {c && (
+            <dl className="pg-kv" style={{ paddingTop: 12 }}>
+              <dt>Diagnosis budget</dt>
+              <dd>
+                {c.diagnosis.tool_budget} valid tool calls; at most {c.diagnosis.max_rejected} rejected calls
+              </dd>
+              <dt>Patch attempts</dt>
+              <dd>
+                up to {c.patch.max_attempts}; output cap {c.patch.max_output_tokens.toLocaleString()} tokens
+              </dd>
+              <dt>Code fingerprint</dt>
+              <dd>
+                <span className="mono">{c.fingerprint.sha256.slice(0, 16)}…</span>{' '}
+                <Pill tone={fpOk ? 'ok' : 'warn'}>{fpOk ? 'matches RC1' : 'differs from RC1'}</Pill>
+                <span className="muted" style={{ display: 'block', fontSize: 12 }}>
+                  SHA-256 over the {c.fingerprint.files} pipeline files the evaluation froze
+                </span>
+              </dd>
+            </dl>
+          )}
+        </section>
+      </div>
+      {c && (
+        <section className="card" aria-labelledby="set-opt" style={{ marginTop: 16 }}>
+          <header>
+            <h2 id="set-opt">Experimental switches (off by default)</h2>
+          </header>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Switch</th>
+                  <th>What it does</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {c.opt_in.map((o) => (
+                  <tr key={o.env}>
+                    <td>
+                      <code>{o.env}</code>
+                    </td>
+                    <td>{o.what}</td>
+                    <td className="cell-wrap">{o.status}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
     </>
   )
 }

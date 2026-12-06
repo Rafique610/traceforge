@@ -165,8 +165,34 @@ def demo_cases() -> list[dict]:
     return out
 
 
+def settings() -> dict:
+    """Frozen configuration, read from the code itself (no copies typed by hand)."""
+    from traceforge.agent import diagnose, patch
+    from traceforge.evaluation.fingerprint import code_fingerprint
+    from traceforge.repair import loop
+    from traceforge.retrieval import context_budget
+    from traceforge.retrieval_next import live
+
+    f = live.FROZEN
+    fp = code_fingerprint()
+    return {
+        "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        "retrieval": {"weights": f.w, "files": f.files, "off_service": f.off_service, "pool": live.POOL,
+                      "semantic_anchors": live.SEM_ANCHORS, "semantic_hops": live.SEM_HOPS, "evidence_hops": live.EV_HOPS,
+                      "embedding_model": "jina-embeddings-v2-base-code via local Ollama",
+                      "query_kinds": list(live.SEM_KINDS), "context_reserve": context_budget.RESERVE_FRACTION,
+                      "max_excerpt_lines": context_budget.MAX_EXCERPT_LINES, "source": "backend/traceforge/retrieval_next/live.py"},
+        "diagnosis": {"tool_budget": diagnose.TOOL_BUDGET_V5, "max_rejected": diagnose.MAX_REJECTED, "source": "backend/traceforge/agent/diagnose.py"},
+        "patch": {"max_attempts": loop.MAX_ATTEMPTS, "max_output_tokens": patch.PATCH_MAX_OUTPUT_TOKENS, "source": "backend/traceforge/agent/patch.py, repair/loop.py"},
+        "fingerprint": {"sha256": fp["sha256"], "files": len(fp["files"]),
+                        "rc1": "ee3d8d873a6e939451650d031a919799138e621859f79bdd91994af3f6456b51"},
+        "opt_in": [{"env": "TRACEFORGE_CONFIG_SCOPE=declared", "what": "layered-config scope rule", "status": "unit-tested, not evaluated end to end"},
+                   {"env": "--grounding retrieved", "what": "retrieved_config grounding", "status": "evaluated: 59/106 verified, controls 11/26; not default"}],
+    }  # fmt: skip
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, fn in (("experiments", experiments), ("repository", repository), ("demo_cases", demo_cases)):
+    for name, fn in (("experiments", experiments), ("repository", repository), ("demo_cases", demo_cases), ("settings", settings)):
         (OUT / f"{name}.json").write_text(json.dumps(fn(), indent=1), encoding="utf-8")
         print("wrote", OUT / f"{name}.json")

@@ -32,7 +32,7 @@ export function ExperimentsPage() {
           </button>
         ))}
       </div>
-      {tab === 'runs' && <RunList />}
+      {tab === 'runs' && <RunList embedded />}
       {tab !== 'runs' && error && <ErrorBox onRetry={reload}>Could not load the results snapshot: {error}</ErrorBox>}
       {tab !== 'runs' && !data && !error && <Loading label="Loading results…" />}
       {data && tab === 'results' && <Results d={data} />}
