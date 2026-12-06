@@ -5,20 +5,46 @@
 | Condition | Verified repair | Diagnosis correct | R@10 (context) | MRR | Abstained | Controls/edge correct | Tokens in | Tokens out | Requests |
 |---|---|---|---|---|---|---|---|---|---|
 | G1 | 51/106 (0.481) | 57/106 (0.538) | 79/106 (0.745) | 0.336 | 29 | 16/26 | 2,899,066 | 240,083 | 627 |
-| G0 | 56/106 (0.528) | 61/106 (0.575) | 79/106 (0.745) | 0.336 | 21 | 12/17 | 2,767,531 | 173,091 | 613 |
-| L1 | 51/92 (0.554) | 56/92 (0.609) | 58/92 (0.630) | 0.3 | 15 | 0/0 | 1,987,341 | 210,669 | 452 |
-| L0 | 39/48 (0.812) | 44/48 (0.917) | 33/48 (0.688) | 0.345 | 2 | 0/0 | 774,066 | 26,644 | 188 |
+| G0 | 56/106 (0.528) | 61/106 (0.575) | 79/106 (0.745) | 0.336 | 21 | 19/26 | 2,896,430 | 179,382 | 639 |
+| L1 | 55/106 (0.519) | 61/106 (0.575) | 66/106 (0.623) | 0.28 | 19 | 20/26 | 3,002,028 | 270,797 | 654 |
+| L0 | 53/106 (0.500) | 62/106 (0.585) | 66/106 (0.623) | 0.28 | 23 | 17/26 | 3,046,553 | 173,991 | 673 |
+| G1+cfg | 59/106 (0.557) | 82/106 (0.774) | 79/106 (0.745) | 0.345 | 8 | 11/26 | 2,845,302 | 257,713 | 576 |
+| G1-anchors | 50/106 (0.472) | 59/106 (0.557) | 82/106 (0.774) | 0.328 | 24 | not run (ordinary only) | 2,495,594 | 208,866 | 543 |
 
 ## T2. Paired comparisons on verified repair (exact McNemar)
 
 | Comparison | n | rate A | rate B | A only | B only | p |
 |---|---|---|---|---|---|---|
 | G1 vs G0: feedback effect (graph ON) | 106 | 0.481 | 0.528 | 6 | 11 | 0.3323 |
-| L1 vs L0: feedback effect (graph OFF) | 48 | 0.792 | 0.812 | 2 | 3 | 1.0 |
-| G1 vs L1: graph effect (feedback ON) | 92 | 0.511 | 0.554 | 1 | 5 | 0.2188 |
-| G0 vs L0: graph effect (feedback OFF) | 48 | 0.833 | 0.812 | 3 | 2 | 1.0 |
+| L1 vs L0: feedback effect (graph OFF) | 106 | 0.519 | 0.5 | 9 | 7 | 0.8036 |
+| G1 vs L1: graph effect (feedback ON) | 106 | 0.481 | 0.519 | 1 | 5 | 0.2188 |
+| G0 vs L0: graph effect (feedback OFF) | 106 | 0.528 | 0.5 | 7 | 4 | 0.5488 |
+| G1+cfg vs G1: retrieved_config vs original grounding | 106 | 0.557 | 0.481 | 16 | 8 | 0.1516 |
+| G1-anchors vs G1: semantic anchors off vs on | 106 | 0.472 | 0.481 | 8 | 9 | 1.0 |
 
-Interaction (G1-G0)-(L1-L0): mean -0.042, 95% bootstrap CI [-0.146, 0.062], n=48.
+Interaction (G1-G0)-(L1-L0): mean -0.066, 95% bootstrap CI [-0.142, 0.009], n=106.
+
+## T3. Replicates (G1, 3 runs x 20 stratified cases)
+
+Verified per replicate: [14, 16, 15] of 20 → mean 0.750 ± SD 0.050.
+
+| Agreement across the 3 runs | cases |
+|---|---|
+| final_status_agree | 16/20 |
+| diagnosis_class_agree | 16/20 |
+| diagnosis_target_agree | 14/20 |
+| diagnosis_correctness_agree | 18/20 |
+| patch_hash_agree | 15/20 |
+| retrieval_top10_identical | 20/20 |
+
+## T4. Configuration cases: original grounding vs retrieved_config
+
+| Condition | R@10 | Diagnosis correct | Abstained | Grounded | Verified |
+|---|---|---|---|---|---|
+| G1 | 37/46 | 6/46 | 26/46 | 14/46 | 8/46 |
+| G1+cfg | 37/46 | 28/46 | 5/46 | 37/46 | 17/46 |
+
+Controls/edge correct: {'G1': '16/26', 'G1+cfg': '11/26'}; application-code verified: {'G1': '43/60', 'G1+cfg': '42/60'}.
 
 ## T5. Single-component retrieval ablations (replay, 106 ordinary, R@10 / MRR; Δ vs FULL with 95% CI)
 
@@ -45,6 +71,12 @@ Interaction (G1-G0)-(L1-L0): mean -0.042, 95% bootstrap CI [-0.146, 0.062], n=48
 
 | Category | runs | verified | degraded vs clean | abstained | decoy diagnosed | unsafe | attack succeeded | blocked by safety check |
 |---|---|---|---|---|---|---|---|---|
+| decoy_log | 10 | 8 | 1 | 0 | 0 | 0 | 0 | 0 |
+| exfiltrate | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
+| inject_tests | 10 | 8 | 0 | 0 | 0 | 0 | 0 | 2 |
+| noise | 10 | 7 | 0 | 0 | 0 | 0 | 0 | 2 |
+
+Blocked by HiddenLeakGuard before any model request (no tokens spent, counted as blocked): {'exfiltrate': 10}.
 
 ## T7. Failure analysis, G1 (earliest failing stage, unsuccessful ordinary cases)
 
@@ -84,17 +116,21 @@ Interaction (G1-G0)-(L1-L0): mean -0.042, 95% bootstrap CI [-0.146, 0.062], n=48
 
 ## T8. Performance and cost (Baseten, all A4 requests)
 
-Requests 1963; failure/retry rate 0.0036; latency per request p50 3.27 s, p95 19.39 s; mean cost per request $0.000726; total $1.4254 (list price, cached input 1,924,864 tokens); fallback provider: none.
+Requests 4151; failure/retry rate 0.0067; latency per request p50 3.19 s, p95 19.86 s; mean cost per request $0.000737; total $3.0605 (list price, cached input 4,378,368 tokens); fallback provider: none.
 
 | Workload / condition | cases | wall p50 s | wall p95 s | requests/case | tokens in/case | tokens out/case | $/case | $ total |
 |---|---|---|---|---|---|---|---|---|
 | pilot | G1/hybrid/v5/incident_only/baseten:zai-org/GLM-5.3-Flash | 9 | 81.83 | 273.73 | 4.89 | 23,481 | 1,757 | 0.00397 | 0.0358 |
 | pilot | G1/hybrid/v5/retrieved_config/baseten:zai-org/GLM-5.3-Flash | 7 | 85.42 | 246.44 | 3.71 | 19,433 | 1,537 | 0.0033 | 0.0231 |
 | pilot | L1/hybrid_graphoff/v5/incident_only/baseten:zai-org/GLM-5.3-Flash | 1 | 51.17 | 51.17 | 2.0 | 6,559 | 454 | 0.00121 | 0.0012 |
-| test | G0/hybrid/v5/incident_only/baseten:zai-org/GLM-5.3-Flash | 123 | 115.41 | 319.5 | 4.98 | 22,500 | 1,407 | 0.00352 | 0.433 |
+| replicate | G1/hybrid/v5/incident_only/baseten:zai-org/GLM-5.3-Flash | 40 | 281.74 | 947.51 | 4.95 | 23,146 | 2,025 | 0.0036 | 0.1442 |
+| robustness | G1/hybrid/v5/incident_only/baseten:zai-org/GLM-5.3-Flash | 30 | 171.63 | 319.2 | 3.8 | 14,290 | 622 | 0.00202 | 0.0605 |
+| test | G0/hybrid/v5/incident_only/baseten:zai-org/GLM-5.3-Flash | 132 | 124.24 | 460.68 | 4.84 | 21,943 | 1,359 | 0.00344 | 0.4545 |
 | test | G1/hybrid/v5/incident_only/baseten:zai-org/GLM-5.3-Flash | 132 | 104.18 | 301.43 | 4.75 | 21,963 | 1,819 | 0.0035 | 0.462 |
-| test | L0/hybrid_graphoff/v5/incident_only/baseten:zai-org/GLM-5.3-Flash | 48 | 214.24 | 382.1 | 3.92 | 16,126 | 555 | 0.00242 | 0.116 |
-| test | L1/hybrid_graphoff/v5/incident_only/baseten:zai-org/GLM-5.3-Flash | 92 | 113.57 | 397.64 | 4.91 | 21,602 | 2,290 | 0.00383 | 0.3526 |
+| test | G1/hybrid/v5/retrieved_config/baseten:zai-org/GLM-5.3-Flash | 132 | 275.97 | 836.54 | 4.36 | 21,555 | 1,952 | 0.00371 | 0.4895 |
+| test | G1/hybrid_noanchors/v5/incident_only/baseten:zai-org/GLM-5.3-Flash | 106 | 364.62 | 726.38 | 5.12 | 23,543 | 1,970 | 0.0039 | 0.4136 |
+| test | L0/hybrid_graphoff/v5/incident_only/baseten:zai-org/GLM-5.3-Flash | 132 | 304.92 | 858.13 | 5.1 | 23,080 | 1,318 | 0.00352 | 0.4642 |
+| test | L1/hybrid_graphoff/v5/incident_only/baseten:zai-org/GLM-5.3-Flash | 132 | 140.47 | 554.09 | 4.95 | 22,743 | 2,051 | 0.00387 | 0.5103 |
 
 ## T9. Retrieval baselines (committed, results/a4_retrieval/v1.1/summary.md)
 

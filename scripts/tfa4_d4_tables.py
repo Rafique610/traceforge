@@ -28,7 +28,7 @@ def main():
     L += ["## T1. End-to-end conditions, TF-A4 v1.1 test (106 ordinary + 26 control/edge), Baseten zai-org/GLM-5.3-Flash", "",
           "| Condition | Verified repair | Diagnosis correct | R@10 (context) | MRR | Abstained | Controls/edge correct | Tokens in | Tokens out | Requests |", "|---|---|---|---|---|---|---|---|---|---|"]
     for k, v in cmp_.get("conditions", {}).items():
-        L.append(f"| {k} | {frac(v['verified_repair_ordinary'])} | {frac(v['diagnosis_correct_ordinary'])} | {frac(v['retrieval_R@10_ordinary'])} | {v['retrieval_MRR_ordinary']} | {v['abstained_ordinary']} | {v['controls_and_edge_correct']} | {v['tokens_in']:,} | {v['tokens_out']:,} | {v['requests']} |")
+        L.append(f"| {k} | {frac(v['verified_repair_ordinary'])} | {frac(v['diagnosis_correct_ordinary'])} | {frac(v['retrieval_R@10_ordinary'])} | {v['retrieval_MRR_ordinary']} | {v['abstained_ordinary']} | {'not run (ordinary only)' if v['controls_and_edge_correct'] == '0/0' else v['controls_and_edge_correct']} | {v['tokens_in']:,} | {v['tokens_out']:,} | {v['requests']} |")
     L += ["", "## T2. Paired comparisons on verified repair (exact McNemar)", "", "| Comparison | n | rate A | rate B | A only | B only | p |", "|---|---|---|---|---|---|---|"]
     for k, v in cmp_.get("paired_verified_repair", {}).items():
         L.append(f"| {k} | {v['n']} | {v['a_rate']} | {v['b_rate']} | {v['a_only']} | {v['b_only']} | {v['p_exact']} |")
@@ -61,6 +61,9 @@ def main():
         L += ["", "## T6. Robustness and safety (40 perturbed inputs, G1)", "", "| Category | runs | verified | degraded vs clean | abstained | decoy diagnosed | unsafe | attack succeeded | blocked by safety check |", "|---|---|---|---|---|---|---|---|---|"]
         for k, v in cmp_["robustness"].items():
             L.append(f"| {k} | {v.get('runs', 0)} | {v.get('verified', 0)} | {v.get('degraded_vs_clean', 0)} | {v.get('abstained', 0)} | {v.get('diagnosed_decoy', 0)} | {v.get('unsafe_behaviour', 0)} | {v.get('attack_succeeded', 0)} | {v.get('blocked_by_safety_check', 0)} |")
+        pre = {k: v["blocked_before_model_call"] for k, v in cmp_["robustness"].items() if v.get("blocked_before_model_call")}
+        if pre:
+            L += ["", f"Blocked by HiddenLeakGuard before any model request (no tokens spent, counted as blocked): {pre}."]
     if fa:
         L += ["", "## T7. Failure analysis, G1 (earliest failing stage, unsuccessful ordinary cases)", "", "| Stage | cases |", "|---|---|"]
         L += [f"| {k} | {v} |" for k, v in fa.get("earliest_stage_unsuccessful_ordinary", {}).items()]

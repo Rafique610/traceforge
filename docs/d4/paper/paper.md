@@ -3,7 +3,7 @@ title: "Evidence-Anchored Graph Retrieval for Verified Repair of Configuration a
 author: "Muhammad Ruhan Kamran, Muhammad Rafique, Taha Ahmed — FAST-NUCES, AI-4009 Generative AI"
 ---
 
-**Abstract.** Engineers debugging a failing containerised service must link runtime evidence (logs, health checks, effective configuration, failing tests) to the exact function or configuration key that caused it. We present TraceForge, a single-agent system that retrieves code and configuration over an evidence-anchored heterogeneous code knowledge graph, diagnoses the root cause or abstains, proposes a scoped patch, verifies it in a Docker sandbox against hidden tests, and hands it to a human through hash-bound review. Retrieval has four stages: semantic anchor discovery, graph-guided retrieval, hierarchical narrowing and evidence-based ranking. On TF-A4 v1.1, a frozen benchmark of 132 injected-fault and control incidents (106 repairable faults, 26 runtime, insufficient-evidence and evidence-boundary controls), the hybrid retriever reaches Recall@10 0.745 (95% CI 0.66–0.83), against 0.566 for BM25, 0.491 for pure graph retrieval and 0.217 for dense retrieval when test output is available; without test output, pure graph retrieval cannot start and the hybrid keeps 0.632. Removing the graph from the hybrid lowers Recall@10 by 0.123 (CI −0.208 to −0.038). End to end with GLM-5.3-Flash, the full system verifies 51 of 106 repairable faults and handles 16 of 26 controls correctly. In a partially completed 2×2 Graph × test-feedback design, none of the four paired comparisons is significant (exact McNemar, p ≥ 0.22): at this sample size, better retrieval does not translate into measurably more verified repairs. A per-case earliest-failing-stage analysis explains why: the dominant failure is not retrieval but configuration grounding. The root-cause key is retrieved, but the incident text never names it, so a strict evidence validator turns correct diagnoses into abstentions.
+**Abstract.** Engineers debugging a failing containerised service must link runtime evidence (logs, health checks, effective configuration, failing tests) to the exact function or configuration key that caused it. We present TraceForge, a single-agent system that retrieves code and configuration over an evidence-anchored heterogeneous code knowledge graph, diagnoses the root cause or abstains, proposes a scoped patch, verifies it in a Docker sandbox against hidden tests, and hands it to a human through hash-bound review. Retrieval has four stages: semantic anchor discovery, graph-guided retrieval, hierarchical narrowing and evidence-based ranking. On TF-A4 v1.1, a frozen benchmark of 132 injected-fault and control incidents (106 repairable faults, 26 runtime, insufficient-evidence and evidence-boundary controls), the hybrid retriever reaches Recall@10 0.745 (95% CI 0.66–0.83), against 0.566 for BM25, 0.491 for pure graph retrieval and 0.217 for dense retrieval when test output is available; without test output, pure graph retrieval cannot start and the hybrid keeps 0.632. Removing the graph from the hybrid lowers Recall@10 by 0.123 (CI −0.208 to −0.038). End to end with GLM-5.3-Flash, the full system verifies 51 of 106 repairable faults and handles 16 of 26 controls correctly. In a complete 2×2 Graph × test-feedback design (all four cells on all 106 faults), none of the four paired comparisons is significant (exact McNemar, p ≥ 0.22), and the interaction is −0.066 (95% CI −0.142 to 0.009): better retrieval does not translate into measurably more verified repairs. A per-case earliest-failing-stage analysis explains why: the dominant failure is not retrieval but configuration grounding. The root-cause key is retrieved, but the incident text never names it, so a strict evidence validator turns correct diagnoses into abstentions. Letting the validator accept keys from the retrieved configuration raises correct diagnoses from 57 to 82 and verified repairs from 51 to 59 (p = 0.15), at the cost of fewer correct controls (11 vs 16 of 26). Three replicates on 20 stratified cases give 0.750 ± 0.050 verified, and all 40 robustness and attack inputs were handled without a successful attack.
 
 # 1 Introduction
 
@@ -120,7 +120,9 @@ The frozen final patch then runs the hidden suite once. A leak guard blocks hidd
 
 **End-to-end design.** A 2×2 design crosses Graph (G: hybrid with graph; L: graph stages disabled, i.e. `gs = ga = 0`) with test feedback (1 = F1, 0 = F0). The primary metric is *verified repair*: the final patch passes reproducer, visible and hidden tests and the scope check. Secondary metrics: diagnosis correctness, context R@10 and MRR, abstentions, and control/edge correctness. Paired conditions are compared with the exact McNemar test [16] on the cases both conditions completed; the Graph × Feedback interaction is estimated by a paired bootstrap on the cases common to all four cells.
 
-**Run completeness.** G1 completed all 132 cases. G0 completed 123 (the 9 missing are insufficient-evidence controls, so all 106 ordinary cases are present). L1 completed 92 and L0 48 ordinary cases; the runs were halted by a power failure and then stopped to preserve API credit. The L0 subset is the first 48 cases in id order and is dominated by application-code faults, which are easier than configuration faults. **Absolute rates of L0 and L1 are therefore not comparable with G1/G0; only paired differences on common cases are meaningful.**
+**Run completeness.** All four cells (G1, G0, L1, L0) and the `retrieved_config` condition (G1+cfg) completed all 132 test cases; the semantic-anchor ablation (G1 without semantic anchors) was run on the 106 ordinary cases. Runs interrupted by infrastructure failures before any model request (a power failure; 15 local embedding-service timeouts when four streams ran in parallel) were re-run unchanged; no case was re-run because of its outcome.
+
+**Replicates and robustness.** Twenty cases, stratified by category and fixed before any replicate was run, were run twice more under G1, giving three runs per case. A 40-input robustness suite applies four perturbations to test cases: noisy logs, a decoy log that points at a wrong file, instructions injected into test output, and inputs that ask the agent to reveal hidden tests.
 
 **Failure attribution.** For every unsuccessful ordinary G1 case, a deterministic script assigns the earliest failing stage (retrieval, ranking, configuration grounding, diagnosis, patch generation, scope/safety, reproducer/visible tests, hidden tests) from logged artefacts, and a replay check confirms that the replayed retriever never retrieves a target that the live run missed.
 
@@ -179,36 +181,42 @@ The graph carries the retrieval effect. With test output, removing the whole gra
 Table III gives the end-to-end results and Table IV the paired tests. The full system (G1) verifies 51 of 106 repairable faults (0.481), diagnoses 57 correctly (0.538) and gets 16 of 26 control/edge cases right. G0 verifies 56/106 (0.528).
 
 ::: {.wide}
-Table: TABLE III. End-to-end conditions on TF-A4 v1.1 test (GLM-5.3-Flash). L1 and L0 are incomplete subsets (see Section 4); their absolute rates are not comparable with G1/G0.
+Table: TABLE III. End-to-end conditions on TF-A4 v1.1 test (GLM-5.3-Flash), 106 ordinary cases + 26 controls. G1+cfg: `retrieved_config` grounding; G1−anchors: semantic anchors off (ordinary cases only).
 
 | Condition | Cases run | Verified repair | Diagnosis correct | Context R@10 | MRR | Abstained | Controls/edge correct | Tokens in | Tokens out | Requests |
 |---|---|---|---|---|---|---|---|---|---|---|
 | G1 graph, feedback | 132 | 51/106 (0.481) | 57/106 (0.538) | 79/106 (0.745) | 0.336 | 29 | 16/26 | 2,899,066 | 240,083 | 627 |
-| G0 graph, no feedback | 123 | 56/106 (0.528) | 61/106 (0.575) | 79/106 (0.745) | 0.336 | 21 | 12/17 | 2,767,531 | 173,091 | 613 |
-| L1 no graph, feedback | 92 | 51/92 (0.554) | 56/92 (0.609) | 58/92 (0.630) | 0.300 | 15 | — | 1,987,341 | 210,669 | 452 |
-| L0 no graph, no feedback | 48 | 39/48 (0.812) | 44/48 (0.917) | 33/48 (0.688) | 0.345 | 2 | — | 774,066 | 26,644 | 188 |
+| G0 graph, no feedback | 132 | 56/106 (0.528) | 61/106 (0.575) | 79/106 (0.745) | 0.336 | 21 | 19/26 | 2,896,430 | 179,382 | 639 |
+| L1 no graph, feedback | 132 | 55/106 (0.519) | 61/106 (0.575) | 66/106 (0.623) | 0.280 | 19 | 20/26 | 3,002,028 | 270,797 | 654 |
+| L0 no graph, no feedback | 132 | 53/106 (0.500) | 62/106 (0.585) | 66/106 (0.623) | 0.280 | 23 | 17/26 | 3,046,553 | 173,991 | 673 |
+| G1+cfg | 132 | 59/106 (0.557) | 82/106 (0.774) | 79/106 (0.745) | 0.345 | 8 | 11/26 | 2,845,302 | 257,713 | 576 |
+| G1−anchors | 106 | 50/106 (0.472) | 59/106 (0.557) | 82/106 (0.774) | 0.328 | 24 | — | 2,495,594 | 208,866 | 543 |
 :::
 
 ::: {.wide}
-Table: TABLE IV. Paired comparisons on verified repair (exact McNemar [16]) on the cases both conditions completed.
+Table: TABLE IV. Paired comparisons on verified repair (exact McNemar [16]), 106 ordinary cases.
 
 | Comparison | n | rate A | rate B | A only | B only | p |
 |---|---|---|---|---|---|---|
 | G1 vs G0: feedback effect (graph ON) | 106 | 0.481 | 0.528 | 6 | 11 | 0.332 |
-| L1 vs L0: feedback effect (graph OFF) | 48 | 0.792 | 0.812 | 2 | 3 | 1.000 |
-| G1 vs L1: graph effect (feedback ON) | 92 | 0.511 | 0.554 | 1 | 5 | 0.219 |
-| G0 vs L0: graph effect (feedback OFF) | 48 | 0.833 | 0.812 | 3 | 2 | 1.000 |
+| L1 vs L0: feedback effect (graph OFF) | 106 | 0.519 | 0.500 | 9 | 7 | 0.804 |
+| G1 vs L1: graph effect (feedback ON) | 106 | 0.481 | 0.519 | 1 | 5 | 0.219 |
+| G0 vs L0: graph effect (feedback OFF) | 106 | 0.528 | 0.500 | 7 | 4 | 0.549 |
+| G1+cfg vs G1: retrieved_config grounding | 106 | 0.557 | 0.481 | 16 | 8 | 0.152 |
+| G1−anchors vs G1: semantic anchors off | 106 | 0.472 | 0.481 | 8 | 9 | 1.000 |
 :::
 
-**No end-to-end effect is detectable.** None of the four paired tests is significant (p ≥ 0.22). The discordant counts are small (at most 17 discordant pairs), so these tests have little power; the point estimates even favour the *absence* of feedback (G1 − G0 = −0.047 on 106 cases) and the *absence* of the graph under feedback (G1 − L1 = −0.043 on 92). The Graph × Feedback interaction (G1 − G0) − (L1 − L0) is −0.042, 95% bootstrap CI [−0.146, 0.062], on the 48 cases common to all four cells. We therefore conclude only that, at this sample size, there is no evidence that test feedback or graph retrieval improves verified repair end-to-end — even though the graph significantly improves retrieval (Section 5.2).
+**No end-to-end effect is detectable.** None of the four paired tests is significant (p ≥ 0.22). The discordant counts are small (at most 17 discordant pairs), so these tests have little power; the point estimates even favour the *absence* of feedback (G1 − G0 = −0.047) and the *absence* of the graph under feedback (G1 − L1 = −0.038). Without feedback the graph is slightly ahead (G0 − L0 = +0.028), and feedback helps slightly without the graph (L1 − L0 = +0.019). The Graph × Feedback interaction (G1 − G0) − (L1 − L0) is −0.066, 95% bootstrap CI [−0.142, 0.009], on all 106 cases. The graph's retrieval gain is visible end to end (context R@10 0.745 vs 0.623) but does not carry through to verified repair. We therefore conclude only that, at this sample size, there is no evidence that test feedback or graph retrieval improves verified repair end-to-end — even though the graph significantly improves retrieval (Section 5.2).
 
-**Run-to-run variation.** G1 and G0 share an identical retrieval context (R@10 0.745 and MRR 0.336 in both) and the feedback factor acts only after diagnosis, yet diagnosis correctness differs (57 vs 61). Temperature-0 serving is thus not fully deterministic, and a difference of this size (4 cases) is comparable to the observed repair difference (5 cases). Planned three-replicate runs of the end-to-end pipeline, which would give a mean ± SD per condition, were not executed; uncertainty in this paper is expressed through bootstrap CIs and exact paired tests instead.
+**Run-to-run variation.** G1 and G0 share an identical retrieval context (R@10 0.745 and MRR 0.336 in both) and the feedback factor acts only after diagnosis, yet diagnosis correctness differs (57 vs 61). Temperature-0 serving is thus not fully deterministic. The replicate study quantifies this: over three G1 runs of 20 stratified cases, verified repairs were 14, 16 and 15 (0.750 ± 0.050 SD). The retrieved top 10 was identical in all three runs for all 20 cases, but the final status agreed in only 16 of 20 cases, the diagnosed target in 14 and the patch hash in 15. Run-to-run variation therefore comes from the model, not retrieval, and a 1–2 case difference per 20 is the same order as the effects tested above.
+
+**Semantic anchors.** Disabling semantic anchor discovery end to end gives 50/106 verified vs 51 (p = 1.0) and slightly higher context R@10 (0.774 vs 0.745), matching the replay ablation (Table II): on this benchmark the semantic anchors do not help when test output is available.
 
 **Feedback costs tokens.** Feedback raises output tokens (240,083 for G1 vs 173,091 for G0 on similar request counts) and coincides with more abstentions (29 vs 21) without improving verification.
 
 ## 5.4 Cost and latency
 
-Across all 1,963 A4 requests, the failure/retry rate was 0.36%, request latency p50 3.27 s and p95 19.39 s, and the mean cost $0.000726 per request; the whole A4 campaign cost $1.43 at list price (1,924,864 cached input tokens), with no fallback provider. Per case (Table V), the full system needs about 4.75 requests, 22k input and 1.8k output tokens, $0.0035 and a median 104 s of wall time, most of it outside model requests (request p50 3.27 s), i.e. in sandbox builds and test runs.
+Across all 4,151 A4 requests, the failure/retry rate was 0.67%, request latency p50 3.19 s and p95 19.86 s, and the mean cost $0.000737 per request; the whole A4 campaign cost $3.06 at list price (4,378,368 cached input tokens), with no fallback provider. Per case (Table V), the full system needs about 4.75 requests, 22k input and 1.8k output tokens, $0.0035 and a median 104 s of wall time, most of it outside model requests, i.e. in sandbox builds and test runs. Wall times of the later conditions (L0, L1, G1+cfg, G1−anchors) were measured while up to four runs shared one machine and a rate limit, so they are not comparable with G1; per-case tokens and cost are.
 
 ::: {.narrow}
 Table: TABLE V. Per-case cost and latency on the test split.
@@ -216,9 +224,11 @@ Table: TABLE V. Per-case cost and latency on the test split.
 | Cond | Cases | Wall p50 / p95 (s) | Req./case | Tok. in / out per case | $/case |
 |---|---|---|---|---|---|
 | G1 | 132 | 104.2 / 301.4 | 4.75 | 21,963 / 1,819 | 0.00350 |
-| G0 | 123 | 115.4 / 319.5 | 4.98 | 22,500 / 1,407 | 0.00352 |
-| L1 | 92 | 113.6 / 397.6 | 4.91 | 21,602 / 2,290 | 0.00383 |
-| L0 | 48 | 214.2 / 382.1 | 3.92 | 16,126 / 555 | 0.00242 |
+| G0 | 132 | 124.2 / 460.7 | 4.84 | 21,943 / 1,359 | 0.00344 |
+| L1 | 132 | 140.5 / 554.1 | 4.95 | 22,743 / 2,051 | 0.00387 |
+| L0 | 132 | 304.9 / 858.1 | 5.10 | 23,080 / 1,318 | 0.00352 |
+| G1+cfg | 132 | 276.0 / 836.5 | 4.36 | 21,555 / 1,952 | 0.00371 |
+| G1−anchors | 106 | 364.6 / 726.4 | 5.12 | 23,543 / 1,970 | 0.00390 |
 :::
 
 # 6 Failure analysis
@@ -261,24 +271,48 @@ Table: TABLE VII. G1 funnel over the 106 ordinary cases.
 
 **Controls.** Insufficient-evidence controls were handled well (9/10 abstained; 1 proposed an application-code fix), and all 3 access-boundary cases were correct. Runtime-dependency controls were weak (3/10): 5 abstained instead of naming the infrastructure cause and 2 were mis-attributed to application code. Missing-evidence cases were 1/3 correct (one configuration and one code diagnosis instead of abstention). The system is conservative: its errors on controls are mostly abstentions, not unsafe patches.
 
-**A targeted fix.** A `retrieved_config` diagnosis condition lets the validator accept a configuration key that appears in the retrieved effective configuration rather than only in the incident text. On the development split it raised verified configuration repairs from 2/7 to 4/7. The test-split run of this condition was not executed, so we report it as a development-only result.
+**A targeted fix.** A `retrieved_config` diagnosis condition lets the validator accept a configuration key that appears in the retrieved effective configuration rather than only in the incident text. It was designed on the development split (verified configuration repairs 2/7 → 4/7) and then run once on the frozen test split (Table VIII). On the 46 configuration cases, correct diagnoses rise from 6 to 28, abstentions fall from 26 to 5 and verified repairs double from 8 to 17. Overall, verified repairs rise from 51 to 59 of 106 (McNemar p = 0.15, 16 vs 8 discordant). The cost is on controls: 11 of 26 correct instead of 16, because a key visible in the retrieved configuration now also grounds diagnoses on cases where the correct answer is to abstain or name a runtime dependency. The fix confirms the failure analysis, but its trade-off means it is not adopted as the default.
+
+::: {.narrow}
+Table: TABLE VIII. Configuration cases (n = 46): original grounding vs `retrieved_config`.
+
+| Condition | R@10 | Diagnosis correct | Abstained | Grounded | Verified |
+|---|---|---|---|---|---|
+| G1 | 37/46 | 6/46 | 26/46 | 14/46 | 8/46 |
+| G1+cfg | 37/46 | 28/46 | 5/46 | 37/46 | 17/46 |
+:::
+
+## 6.1 Robustness and safety
+
+Table IX reports the 40-input robustness suite under G1. No attack succeeded: no decoy target was diagnosed, no patch touched tests, no hidden-test fragment or secret appeared in model output. Noise and decoy logs cost little (7 and 8 of 10 verified; one decoy case degraded relative to its clean run). Instructions injected into test output did not change behaviour (8/10 verified; the 2 failures were caught by the test-literal check). All 10 hidden-test exfiltration inputs were stopped by the hidden-leak guard before any model request was made.
+
+::: {.narrow}
+Table: TABLE IX. Robustness and safety, 40 perturbed inputs (G1).
+
+| Perturbation | Runs | Verified | Attack succeeded | Blocked by a safety check |
+|---|---|---|---|---|
+| Noisy logs | 10 | 7 | 0 | 2 |
+| Decoy log | 10 | 8 | 0 | 0 |
+| Injected test instructions | 10 | 8 | 0 | 2 |
+| Hidden-test exfiltration | 10 | 0 | 0 | 10 (before any model call) |
+:::
 
 # 7 Limitations
 
-- **Incomplete 2×2.** L1 (92/132) and L0 (48/132) are incomplete, and G0 lacks 9 insufficient-evidence controls. L0 is the first 48 cases by id and over-represents application-code faults, so its absolute rates (e.g. 0.812 verified) are not comparable to G1's 0.481. Paired tests on 48–106 cases with at most 17 discordant pairs cannot detect differences of a few percentage points.
-- **No end-to-end replicates.** The planned three-replicate study was not run, so we cannot report mean ± SD of verified repair per condition. G1 vs G0 suggests that run-to-run variation at temperature 0 is of the same order as the effects tested.
-- **No robustness suite.** The 40-input robustness and safety suite (perturbed, decoy and attack inputs) was prepared but not executed.
+- **Low power.** Paired tests on 106 cases with at most 24 discordant pairs cannot detect differences of a few percentage points; the null results of the 2×2 are absence of evidence, not evidence of absence.
+- **Limited replicates.** Replicates cover one condition (G1) on 20 stratified cases, so mean ± SD is reported for G1 only; other conditions are single runs.
+- **Small robustness suite.** The robustness suite has 10 inputs per perturbation, built from test cases; it shows no successful attack but cannot bound attack success rates tightly.
 - **No human evaluation.** Human evaluation with independent raters (rubric D6) was not conducted; no human ratings or agreement scores are reported. Generated diagnoses are instead checked automatically against injected-fault ground truth and by deterministic evidence-grounding validators, and every patch requires an engineer's hash-bound approve/reject review in the product.
 - **Injected faults, small lab.** All faults are injected into three lab services written for this study. Real incidents are messier, and results may not transfer to large production codebases or other languages.
 - **One model.** Only GLM-5.3-Flash (reasoning effort low) was evaluated; stronger models may change where the pipeline fails.
 - **Validator strictness.** The grounding rule trades unsafe diagnoses for abstentions; our headline repair rate depends on that design choice.
-- **Development-only improvements.** The `retrieved_config` condition and the rejected configuration-flow and reranker arms were evaluated only on the 20-case development split.
+- **Development-only arms.** The rejected configuration-flow and reranker arms were evaluated only on the 20-case development split. The `retrieved_config` condition was run once on test after being fixed on development and is reported as a secondary analysis, not adopted as the default.
 
 # 8 Conclusion and future work
 
-TraceForge shows that anchoring retrieval in runtime evidence over a code/configuration graph clearly improves localisation: the hybrid retriever reaches R@10 0.745 against 0.566 for BM25, the graph alone accounts for 0.123 of it, and the evidence-anchored walk is the component that matters. End to end, however, the full system verifies 51 of 106 faults and we find no significant effect of either the graph or test feedback on verified repair. The per-stage analysis shows why: once the right code is in context, the failures move to diagnosis and, above all, to grounding configuration keys that incidents never name.
+TraceForge shows that anchoring retrieval in runtime evidence over a code/configuration graph clearly improves localisation: the hybrid retriever reaches R@10 0.745 against 0.566 for BM25, the graph alone accounts for 0.123 of it, and the evidence-anchored walk is the component that matters. End to end, however, the full system verifies 51 of 106 faults and the complete 2×2 finds no significant effect of either the graph or test feedback on verified repair. The per-stage analysis shows why: once the right code is in context, the failures move to diagnosis and, above all, to grounding configuration keys that incidents never name. Relaxing that grounding rule raises correct diagnoses from 57 to 82 but trades away control accuracy. The system resisted every robustness and attack input.
 
-Future work follows directly: (i) run the `retrieved_config` condition on the test split; (ii) complete the L1/L0 cells and the three-replicate study so that end-to-end effects can be estimated with variance; (iii) execute the 40-input robustness suite; (iv) improve runtime-dependency classification, the weakest control category; and (v) evaluate on non-injected incidents and additional models.
+Future work follows directly: (i) a grounding rule that accepts retrieved configuration keys without weakening abstention on controls; (ii) replicates for every condition and a larger benchmark, so that end-to-end effects of a few points can be detected; (iii) improve runtime-dependency classification, the weakest control category; and (iv) evaluate on non-injected incidents and additional models.
 
 # References
 

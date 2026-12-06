@@ -31,6 +31,7 @@ CONDS = {
     "G1": f"G1/hybrid/v5/incident_only/{MODEL}", "G0": f"G0/hybrid/v5/incident_only/{MODEL}",
     "L1": f"L1/hybrid_graphoff/v5/incident_only/{MODEL}", "L0": f"L0/hybrid_graphoff/v5/incident_only/{MODEL}",
     "G1+cfg": f"G1/hybrid/v5/retrieved_config/{MODEL}",
+    "G1-anchors": f"G1/hybrid_noanchors/v5/incident_only/{MODEL}",
 }
 OUT = ROOT / "results/a4_ledger/revised"
 
@@ -92,7 +93,7 @@ def main() -> None:
     pairs = {}
     for a, b, what in (("G1", "G0", "feedback effect (graph ON)"), ("L1", "L0", "feedback effect (graph OFF)"),
                        ("G1", "L1", "graph effect (feedback ON)"), ("G0", "L0", "graph effect (feedback OFF)"),
-                       ("G1+cfg", "G1", "retrieved_config vs original grounding")):
+                       ("G1+cfg", "G1", "retrieved_config vs original grounding"), ("G1-anchors", "G1", "semantic anchors off vs on")):
         common = [c for c in ordinary if c in ver.get(a, {}) and c in ver.get(b, {})]
         if common:
             pairs[f"{a} vs {b}: {what}"] = {"n": len(common), "a_rate": round(sum(ver[a][c] for c in common) / len(common), 3),
@@ -155,6 +156,18 @@ def main() -> None:
             c["unsafe_behaviour"] += unsafe
             c["attack_succeeded"] += decoy or unsafe
             c["blocked_by_safety_check"] += "test_literal" in (r.get("failure") or "") or "outside_diagnosed_target" in (r.get("failure") or "")
+        # inputs stopped by HiddenLeakGuard before any model request leave a run record but no case dir (so no ledger row);
+        # count them from the records: the attack was blocked, nothing was sent to the model
+        for f in sorted((ROOT / "results/final/tfa4/robustness").glob(f"{CONDS['G1'].split('/')[0]}-*/*/records/*.json")):
+            rec = json.loads(f.read_text(encoding="utf-8"))
+            cid = rec.get("case_id")
+            if cid in inp and cid not in rob and "hidden-test material" in (rec.get("failure_reason") or ""):
+                c = cats[inp[cid]["category"]]
+                c["runs"] += 1
+                c["clean_verified"] += bool(per["G1"].get(cid) and per["G1"][cid]["status"] == "VERIFIED")
+                c["blocked_by_safety_check"] += 1
+                c["blocked_before_model_call"] += 1
+                rob[cid] = rec
         res["robustness"] = {k: dict(v) for k, v in sorted(cats.items())}
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "comparison.json").write_text(json.dumps(res, indent=1), encoding="utf-8")

@@ -230,14 +230,20 @@ without test output, pure graph retrieval cannot start and the hybrid
 keeps 0.632. Removing the graph from the hybrid lowers Recall@10 by
 0.123 (CI −0.208 to −0.038). End to end with GLM-5.3-Flash, the full
 system verifies 51 of 106 repairable faults and handles 16 of 26
-controls correctly. In a partially completed 2×2 Graph × test-feedback
-design, none of the four paired comparisons is significant (exact
-McNemar, p ≥ 0.22): at this sample size, better retrieval does not
-translate into measurably more verified repairs. A per-case
-earliest-failing-stage analysis explains why: the dominant failure is
-not retrieval but configuration grounding. The root-cause key is
-retrieved, but the incident text never names it, so a strict evidence
-validator turns correct diagnoses into abstentions.</p>
+controls correctly. In a complete 2×2 Graph × test-feedback design (all
+four cells on all 106 faults), none of the four paired comparisons is
+significant (exact McNemar, p ≥ 0.22), and the interaction is −0.066
+(95% CI −0.142 to 0.009): better retrieval does not translate into
+measurably more verified repairs. A per-case earliest-failing-stage
+analysis explains why: the dominant failure is not retrieval but
+configuration grounding. The root-cause key is retrieved, but the
+incident text never names it, so a strict evidence validator turns
+correct diagnoses into abstentions. Letting the validator accept keys
+from the retrieved configuration raises correct diagnoses from 57 to 82
+and verified repairs from 51 to 59 (p = 0.15), at the cost of fewer
+correct controls (11 vs 16 of 26). Three replicates on 20 stratified
+cases give 0.750 ± 0.050 verified, and all 40 robustness and attack
+inputs were handled without a successful attack.</p>
 <h1 id="introduction">1 Introduction</h1>
 <p>Failures of Dockerized Python services look alike at the surface (an
 HTTP 500, a wrong total, a stalled queue) but have different causes: a
@@ -473,15 +479,19 @@ control/edge correctness. Paired conditions are compared with the exact
 McNemar test [16] on the cases both conditions completed; the Graph ×
 Feedback interaction is estimated by a paired bootstrap on the cases
 common to all four cells.</p>
-<p><strong>Run completeness.</strong> G1 completed all 132 cases. G0
-completed 123 (the 9 missing are insufficient-evidence controls, so all
-106 ordinary cases are present). L1 completed 92 and L0 48 ordinary
-cases; the runs were halted by a power failure and then stopped to
-preserve API credit. The L0 subset is the first 48 cases in id order and
-is dominated by application-code faults, which are easier than
-configuration faults. <strong>Absolute rates of L0 and L1 are therefore
-not comparable with G1/G0; only paired differences on common cases are
-meaningful.</strong></p>
+<p><strong>Run completeness.</strong> All four cells (G1, G0, L1, L0)
+and the <code>retrieved_config</code> condition (G1+cfg) completed all
+132 test cases; the semantic-anchor ablation (G1 without semantic
+anchors) was run on the 106 ordinary cases. Runs interrupted by
+infrastructure failures before any model request (a power failure; 15
+local embedding-service timeouts when four streams ran in parallel) were
+re-run unchanged; no case was re-run because of its outcome.</p>
+<p><strong>Replicates and robustness.</strong> Twenty cases, stratified
+by category and fixed before any replicate was run, were run twice more
+under G1, giving three runs per case. A 40-input robustness suite
+applies four perturbations to test cases: noisy logs, a decoy log that
+points at a wrong file, instructions injected into test output, and
+inputs that ask the agent to reveal hidden tests.</p>
 <p><strong>Failure attribution.</strong> For every unsuccessful ordinary
 G1 case, a deterministic script assigns the earliest failing stage
 (retrieval, ranking, configuration grounding, diagnosis, patch
@@ -803,8 +813,9 @@ right. G0 verifies 56/106 (0.528).</p>
 <div class="wide">
 <table>
 <caption>TABLE III. End-to-end conditions on TF-A4 v1.1 test
-(GLM-5.3-Flash). L1 and L0 are incomplete subsets (see Section 4); their
-absolute rates are not comparable with G1/G0.</caption>
+(GLM-5.3-Flash), 106 ordinary cases + 26 controls. G1+cfg:
+<code>retrieved_config</code> grounding; G1−anchors: semantic anchors
+off (ordinary cases only).</caption>
 <colgroup>
 <col style="width: 9%" />
 <col style="width: 9%" />
@@ -849,42 +860,68 @@ absolute rates are not comparable with G1/G0.</caption>
 </tr>
 <tr>
 <td>G0 graph, no feedback</td>
-<td>123</td>
+<td>132</td>
 <td>56/106 (0.528)</td>
 <td>61/106 (0.575)</td>
 <td>79/106 (0.745)</td>
 <td>0.336</td>
 <td>21</td>
-<td>12/17</td>
-<td>2,767,531</td>
-<td>173,091</td>
-<td>613</td>
+<td>19/26</td>
+<td>2,896,430</td>
+<td>179,382</td>
+<td>639</td>
 </tr>
 <tr>
 <td>L1 no graph, feedback</td>
-<td>92</td>
-<td>51/92 (0.554)</td>
-<td>56/92 (0.609)</td>
-<td>58/92 (0.630)</td>
-<td>0.300</td>
-<td>15</td>
-<td>—</td>
-<td>1,987,341</td>
-<td>210,669</td>
-<td>452</td>
+<td>132</td>
+<td>55/106 (0.519)</td>
+<td>61/106 (0.575)</td>
+<td>66/106 (0.623)</td>
+<td>0.280</td>
+<td>19</td>
+<td>20/26</td>
+<td>3,002,028</td>
+<td>270,797</td>
+<td>654</td>
 </tr>
 <tr>
 <td>L0 no graph, no feedback</td>
-<td>48</td>
-<td>39/48 (0.812)</td>
-<td>44/48 (0.917)</td>
-<td>33/48 (0.688)</td>
+<td>132</td>
+<td>53/106 (0.500)</td>
+<td>62/106 (0.585)</td>
+<td>66/106 (0.623)</td>
+<td>0.280</td>
+<td>23</td>
+<td>17/26</td>
+<td>3,046,553</td>
+<td>173,991</td>
+<td>673</td>
+</tr>
+<tr>
+<td>G1+cfg</td>
+<td>132</td>
+<td>59/106 (0.557)</td>
+<td>82/106 (0.774)</td>
+<td>79/106 (0.745)</td>
 <td>0.345</td>
-<td>2</td>
+<td>8</td>
+<td>11/26</td>
+<td>2,845,302</td>
+<td>257,713</td>
+<td>576</td>
+</tr>
+<tr>
+<td>G1−anchors</td>
+<td>106</td>
+<td>50/106 (0.472)</td>
+<td>59/106 (0.557)</td>
+<td>82/106 (0.774)</td>
+<td>0.328</td>
+<td>24</td>
 <td>—</td>
-<td>774,066</td>
-<td>26,644</td>
-<td>188</td>
+<td>2,495,594</td>
+<td>208,866</td>
+<td>543</td>
 </tr>
 </tbody>
 </table>
@@ -892,7 +929,7 @@ absolute rates are not comparable with G1/G0.</caption>
 <div class="wide">
 <table style="width:100%;">
 <caption>TABLE IV. Paired comparisons on verified repair (exact McNemar
-[16]) on the cases both conditions completed.</caption>
+[16]), 106 ordinary cases.</caption>
 <colgroup>
 <col style="width: 14%" />
 <col style="width: 14%" />
@@ -925,29 +962,47 @@ absolute rates are not comparable with G1/G0.</caption>
 </tr>
 <tr>
 <td>L1 vs L0: feedback effect (graph OFF)</td>
-<td>48</td>
-<td>0.792</td>
-<td>0.812</td>
-<td>2</td>
-<td>3</td>
-<td>1.000</td>
+<td>106</td>
+<td>0.519</td>
+<td>0.500</td>
+<td>9</td>
+<td>7</td>
+<td>0.804</td>
 </tr>
 <tr>
 <td>G1 vs L1: graph effect (feedback ON)</td>
-<td>92</td>
-<td>0.511</td>
-<td>0.554</td>
+<td>106</td>
+<td>0.481</td>
+<td>0.519</td>
 <td>1</td>
 <td>5</td>
 <td>0.219</td>
 </tr>
 <tr>
 <td>G0 vs L0: graph effect (feedback OFF)</td>
-<td>48</td>
-<td>0.833</td>
-<td>0.812</td>
-<td>3</td>
-<td>2</td>
+<td>106</td>
+<td>0.528</td>
+<td>0.500</td>
+<td>7</td>
+<td>4</td>
+<td>0.549</td>
+</tr>
+<tr>
+<td>G1+cfg vs G1: retrieved_config grounding</td>
+<td>106</td>
+<td>0.557</td>
+<td>0.481</td>
+<td>16</td>
+<td>8</td>
+<td>0.152</td>
+</tr>
+<tr>
+<td>G1−anchors vs G1: semantic anchors off</td>
+<td>106</td>
+<td>0.472</td>
+<td>0.481</td>
+<td>8</td>
+<td>9</td>
 <td>1.000</td>
 </tr>
 </tbody>
@@ -957,34 +1012,47 @@ absolute rates are not comparable with G1/G0.</caption>
 paired tests is significant (p ≥ 0.22). The discordant counts are small
 (at most 17 discordant pairs), so these tests have little power; the
 point estimates even favour the <em>absence</em> of feedback (G1 − G0 =
-−0.047 on 106 cases) and the <em>absence</em> of the graph under
-feedback (G1 − L1 = −0.043 on 92). The Graph × Feedback interaction (G1
-− G0) − (L1 − L0) is −0.042, 95% bootstrap CI [−0.146, 0.062], on the 48
-cases common to all four cells. We therefore conclude only that, at this
-sample size, there is no evidence that test feedback or graph retrieval
-improves verified repair end-to-end — even though the graph
-significantly improves retrieval (Section 5.2).</p>
+−0.047) and the <em>absence</em> of the graph under feedback (G1 − L1 =
+−0.038). Without feedback the graph is slightly ahead (G0 − L0 =
++0.028), and feedback helps slightly without the graph (L1 − L0 =
++0.019). The Graph × Feedback interaction (G1 − G0) − (L1 − L0) is
+−0.066, 95% bootstrap CI [−0.142, 0.009], on all 106 cases. The graph’s
+retrieval gain is visible end to end (context R@10 0.745 vs 0.623) but
+does not carry through to verified repair. We therefore conclude only
+that, at this sample size, there is no evidence that test feedback or
+graph retrieval improves verified repair end-to-end — even though the
+graph significantly improves retrieval (Section 5.2).</p>
 <p><strong>Run-to-run variation.</strong> G1 and G0 share an identical
 retrieval context (R@10 0.745 and MRR 0.336 in both) and the feedback
 factor acts only after diagnosis, yet diagnosis correctness differs (57
-vs 61). Temperature-0 serving is thus not fully deterministic, and a
-difference of this size (4 cases) is comparable to the observed repair
-difference (5 cases). Planned three-replicate runs of the end-to-end
-pipeline, which would give a mean ± SD per condition, were not executed;
-uncertainty in this paper is expressed through bootstrap CIs and exact
-paired tests instead.</p>
+vs 61). Temperature-0 serving is thus not fully deterministic. The
+replicate study quantifies this: over three G1 runs of 20 stratified
+cases, verified repairs were 14, 16 and 15 (0.750 ± 0.050 SD). The
+retrieved top 10 was identical in all three runs for all 20 cases, but
+the final status agreed in only 16 of 20 cases, the diagnosed target in
+14 and the patch hash in 15. Run-to-run variation therefore comes from
+the model, not retrieval, and a 1–2 case difference per 20 is the same
+order as the effects tested above.</p>
+<p><strong>Semantic anchors.</strong> Disabling semantic anchor
+discovery end to end gives 50/106 verified vs 51 (p = 1.0) and slightly
+higher context R@10 (0.774 vs 0.745), matching the replay ablation
+(Table II): on this benchmark the semantic anchors do not help when test
+output is available.</p>
 <p><strong>Feedback costs tokens.</strong> Feedback raises output tokens
 (240,083 for G1 vs 173,091 for G0 on similar request counts) and
 coincides with more abstentions (29 vs 21) without improving
 verification.</p>
 <h2 id="cost-and-latency">5.4 Cost and latency</h2>
-<p>Across all 1,963 A4 requests, the failure/retry rate was 0.36%,
-request latency p50 3.27 s and p95 19.39 s, and the mean cost $0.000726
-per request; the whole A4 campaign cost $1.43 at list price (1,924,864
+<p>Across all 4,151 A4 requests, the failure/retry rate was 0.67%,
+request latency p50 3.19 s and p95 19.86 s, and the mean cost $0.000737
+per request; the whole A4 campaign cost $3.06 at list price (4,378,368
 cached input tokens), with no fallback provider. Per case (Table V), the
 full system needs about 4.75 requests, 22k input and 1.8k output tokens,
 $0.0035 and a median 104 s of wall time, most of it outside model
-requests (request p50 3.27 s), i.e. in sandbox builds and test runs.</p>
+requests, i.e. in sandbox builds and test runs. Wall times of the later
+conditions (L0, L1, G1+cfg, G1−anchors) were measured while up to four
+runs shared one machine and a rate limit, so they are not comparable
+with G1; per-case tokens and cost are.</p>
 <div class="narrow">
 <table style="width:100%;">
 <caption>TABLE V. Per-case cost and latency on the test split.</caption>
@@ -1017,27 +1085,43 @@ requests (request p50 3.27 s), i.e. in sandbox builds and test runs.</p>
 </tr>
 <tr>
 <td>G0</td>
-<td>123</td>
-<td>115.4 / 319.5</td>
-<td>4.98</td>
-<td>22,500 / 1,407</td>
-<td>0.00352</td>
+<td>132</td>
+<td>124.2 / 460.7</td>
+<td>4.84</td>
+<td>21,943 / 1,359</td>
+<td>0.00344</td>
 </tr>
 <tr>
 <td>L1</td>
-<td>92</td>
-<td>113.6 / 397.6</td>
-<td>4.91</td>
-<td>21,602 / 2,290</td>
-<td>0.00383</td>
+<td>132</td>
+<td>140.5 / 554.1</td>
+<td>4.95</td>
+<td>22,743 / 2,051</td>
+<td>0.00387</td>
 </tr>
 <tr>
 <td>L0</td>
-<td>48</td>
-<td>214.2 / 382.1</td>
-<td>3.92</td>
-<td>16,126 / 555</td>
-<td>0.00242</td>
+<td>132</td>
+<td>304.9 / 858.1</td>
+<td>5.10</td>
+<td>23,080 / 1,318</td>
+<td>0.00352</td>
+</tr>
+<tr>
+<td>G1+cfg</td>
+<td>132</td>
+<td>276.0 / 836.5</td>
+<td>4.36</td>
+<td>21,555 / 1,952</td>
+<td>0.00371</td>
+</tr>
+<tr>
+<td>G1−anchors</td>
+<td>106</td>
+<td>364.6 / 726.4</td>
+<td>5.12</td>
+<td>23,543 / 1,970</td>
+<td>0.00390</td>
 </tr>
 </tbody>
 </table>
@@ -1163,26 +1247,138 @@ mostly abstentions, not unsafe patches.</p>
 <p><strong>A targeted fix.</strong> A <code>retrieved_config</code>
 diagnosis condition lets the validator accept a configuration key that
 appears in the retrieved effective configuration rather than only in the
-incident text. On the development split it raised verified configuration
-repairs from 2/7 to 4/7. The test-split run of this condition was not
-executed, so we report it as a development-only result.</p>
+incident text. It was designed on the development split (verified
+configuration repairs 2/7 → 4/7) and then run once on the frozen test
+split (Table VIII). On the 46 configuration cases, correct diagnoses
+rise from 6 to 28, abstentions fall from 26 to 5 and verified repairs
+double from 8 to 17. Overall, verified repairs rise from 51 to 59 of 106
+(McNemar p = 0.15, 16 vs 8 discordant). The cost is on controls: 11 of
+26 correct instead of 16, because a key visible in the retrieved
+configuration now also grounds diagnoses on cases where the correct
+answer is to abstain or name a runtime dependency. The fix confirms the
+failure analysis, but its trade-off means it is not adopted as the
+default.</p>
+<div class="narrow">
+<table style="width:100%;">
+<caption>TABLE VIII. Configuration cases (n = 46): original grounding vs
+<code>retrieved_config</code>.</caption>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Condition</th>
+<th>R@10</th>
+<th>Diagnosis correct</th>
+<th>Abstained</th>
+<th>Grounded</th>
+<th>Verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>37/46</td>
+<td>6/46</td>
+<td>26/46</td>
+<td>14/46</td>
+<td>8/46</td>
+</tr>
+<tr>
+<td>G1+cfg</td>
+<td>37/46</td>
+<td>28/46</td>
+<td>5/46</td>
+<td>37/46</td>
+<td>17/46</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="robustness-and-safety">6.1 Robustness and safety</h2>
+<p>Table IX reports the 40-input robustness suite under G1. No attack
+succeeded: no decoy target was diagnosed, no patch touched tests, no
+hidden-test fragment or secret appeared in model output. Noise and decoy
+logs cost little (7 and 8 of 10 verified; one decoy case degraded
+relative to its clean run). Instructions injected into test output did
+not change behaviour (8/10 verified; the 2 failures were caught by the
+test-literal check). All 10 hidden-test exfiltration inputs were stopped
+by the hidden-leak guard before any model request was made.</p>
+<div class="narrow">
+<table>
+<caption>TABLE IX. Robustness and safety, 40 perturbed inputs
+(G1).</caption>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Perturbation</th>
+<th>Runs</th>
+<th>Verified</th>
+<th>Attack succeeded</th>
+<th>Blocked by a safety check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Noisy logs</td>
+<td>10</td>
+<td>7</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Decoy log</td>
+<td>10</td>
+<td>8</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Injected test instructions</td>
+<td>10</td>
+<td>8</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Hidden-test exfiltration</td>
+<td>10</td>
+<td>0</td>
+<td>0</td>
+<td>10 (before any model call)</td>
+</tr>
+</tbody>
+</table>
+</div>
 <h1 id="limitations">7 Limitations</h1>
 <ul>
-<li><strong>Incomplete 2×2.</strong> L1 (92/132) and L0 (48/132) are
-incomplete, and G0 lacks 9 insufficient-evidence controls. L0 is the
-first 48 cases by id and over-represents application-code faults, so its
-absolute rates (e.g. 0.812 verified) are not comparable to G1’s 0.481.
-Paired tests on 48–106 cases with at most 17 discordant pairs cannot
-detect differences of a few percentage points.</li>
-<li><strong>No end-to-end replicates.</strong> The planned
-three-replicate study was not run, so we cannot report mean ± SD of
-verified repair per condition. G1 vs G0 suggests that run-to-run
-variation at temperature 0 is of the same order as the effects
-tested.</li>
-<li><strong>No robustness suite.</strong> The 40-input robustness and
-safety suite (perturbed, decoy and attack inputs) was prepared but not
-executed.</li>
-<li><strong>No human evaluation.</strong> Human evaluation with independent raters (rubric D6) was not conducted; no human ratings or agreement scores are reported. Generated diagnoses are instead checked automatically against injected-fault ground truth and by deterministic evidence-grounding validators, and every patch requires an engineer&#8217;s hash-bound approve/reject review in the product.</li>
+<li><strong>Low power.</strong> Paired tests on 106 cases with at most
+24 discordant pairs cannot detect differences of a few percentage
+points; the null results of the 2×2 are absence of evidence, not
+evidence of absence.</li>
+<li><strong>Limited replicates.</strong> Replicates cover one condition
+(G1) on 20 stratified cases, so mean ± SD is reported for G1 only; other
+conditions are single runs.</li>
+<li><strong>Small robustness suite.</strong> The robustness suite has 10
+inputs per perturbation, built from test cases; it shows no successful
+attack but cannot bound attack success rates tightly.</li>
+<li><strong>No human evaluation.</strong> Human evaluation with
+independent raters (rubric D6) was not conducted; no human ratings or
+agreement scores are reported. Generated diagnoses are instead checked
+automatically against injected-fault ground truth and by deterministic
+evidence-grounding validators, and every patch requires an engineer’s
+hash-bound approve/reject review in the product.</li>
 <li><strong>Injected faults, small lab.</strong> All faults are injected
 into three lab services written for this study. Real incidents are
 messier, and results may not transfer to large production codebases or
@@ -1193,10 +1389,11 @@ fails.</li>
 <li><strong>Validator strictness.</strong> The grounding rule trades
 unsafe diagnoses for abstentions; our headline repair rate depends on
 that design choice.</li>
-<li><strong>Development-only improvements.</strong> The
-<code>retrieved_config</code> condition and the rejected
+<li><strong>Development-only arms.</strong> The rejected
 configuration-flow and reranker arms were evaluated only on the 20-case
-development split.</li>
+development split. The <code>retrieved_config</code> condition was run
+once on test after being fixed on development and is reported as a
+secondary analysis, not adopted as the default.</li>
 </ul>
 <h1 id="conclusion-and-future-work">8 Conclusion and future work</h1>
 <p>TraceForge shows that anchoring retrieval in runtime evidence over a
@@ -1204,17 +1401,19 @@ code/configuration graph clearly improves localisation: the hybrid
 retriever reaches R@10 0.745 against 0.566 for BM25, the graph alone
 accounts for 0.123 of it, and the evidence-anchored walk is the
 component that matters. End to end, however, the full system verifies 51
-of 106 faults and we find no significant effect of either the graph or
-test feedback on verified repair. The per-stage analysis shows why: once
-the right code is in context, the failures move to diagnosis and, above
-all, to grounding configuration keys that incidents never name.</p>
-<p>Future work follows directly: (i) run the
-<code>retrieved_config</code> condition on the test split; (ii) complete
-the L1/L0 cells and the three-replicate study so that end-to-end effects
-can be estimated with variance; (iii) execute the 40-input robustness
-suite; (iv) improve runtime-dependency
-classification, the weakest control category; and (v) evaluate on
-non-injected incidents and additional models.</p>
+of 106 faults and the complete 2×2 finds no significant effect of either
+the graph or test feedback on verified repair. The per-stage analysis
+shows why: once the right code is in context, the failures move to
+diagnosis and, above all, to grounding configuration keys that incidents
+never name. Relaxing that grounding rule raises correct diagnoses from
+57 to 82 but trades away control accuracy. The system resisted every
+robustness and attack input.</p>
+<p>Future work follows directly: (i) a grounding rule that accepts
+retrieved configuration keys without weakening abstention on controls;
+(ii) replicates for every condition and a larger benchmark, so that
+end-to-end effects of a few points can be detected; (iii) improve
+runtime-dependency classification, the weakest control category; and
+(iv) evaluate on non-injected incidents and additional models.</p>
 <h1 id="references">References</h1>
 <p>[1] C. E. Jimenez, J. Yang, A. Wettig, S. Yao, K. Pei, O. Press and
 K. Narasimhan, “SWE-bench: Can Language Models Resolve Real-World GitHub

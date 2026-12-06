@@ -1,32 +1,82 @@
 {
- "cases": 0,
- "ordinary": 0,
- "ordinary_verified": 0,
- "earliest_stage_unsuccessful_ordinary": {},
+ "cases": 132,
+ "ordinary": 106,
+ "ordinary_verified": 59,
+ "earliest_stage_unsuccessful_ordinary": {
+  "diagnosis": 15,
+  "scope/safety rejection": 10,
+  "other": 6,
+  "hidden tests": 3,
+  "output truncation/provider": 3,
+  "reproducer/visible tests": 3,
+  "graph-guided retrieval": 2,
+  "config-evidence/grounding": 2,
+  "incorrect abstention": 1,
+  "patch generation": 1,
+  "evidence ranking": 1
+ },
  "funnel_ordinary": {
-  "gold delivered in context": 0,
-  "gold in top 10 of context": 0,
-  "diagnosis correct": 0,
-  "diagnosis correct and verified": 0,
-  "verified with diagnosis not exactly gold": 0
+  "gold delivered in context": 90,
+  "gold in top 10 of context": 79,
+  "diagnosis correct": 82,
+  "diagnosis correct and verified": 56,
+  "verified with diagnosis not exactly gold": 3
  },
  "split": {
-  "gold never retrieved (not in context)": 0,
-  "retrieved but ranked >10": 0,
-  "evidence available, diagnosis wrong (non-abstain)": 0,
-  "evidence available, abstained": 0,
-  "diagnosis correct, patch/verification failed": 0,
-  "  of which scope/safety rejection": 0,
-  "  of which output truncation": 0,
-  "  of which visible/reproducer failed": 0,
-  "  of which hidden failed": 0,
-  "  of which patch did not apply / no patch": 0,
-  "output_truncated cases (all ordinary)": 0,
-  "  of which diagnosis was wrong first": 0
+  "gold never retrieved (not in context)": 9,
+  "retrieved but ranked >10": 6,
+  "evidence available, diagnosis wrong (non-abstain)": 11,
+  "evidence available, abstained": 5,
+  "diagnosis correct, patch/verification failed": 26,
+  "  of which scope/safety rejection": 10,
+  "  of which output truncation": 3,
+  "  of which visible/reproducer failed": 3,
+  "  of which hidden failed": 3,
+  "  of which patch did not apply / no patch": 1,
+  "output_truncated cases (all ordinary)": 9,
+  "  of which diagnosis was wrong first": 6
  },
- "config_key_rejected_abstentions": 0,
+ "config_key_rejected_abstentions": 2,
  "config_key_rejected_with_gold_in_context": 0,
- "contributing": {},
+ "contributing": {
+  "evidence ranking": 10,
+  "graph-guided retrieval": 1,
+  "hierarchical retrieval": 1
+ },
  "replay_disagrees_with_live (replay retrieves, live did not)": 0,
- "non_ordinary": {}
+ "non_ordinary": {
+  "control:insufficient_evidence": {
+   "n": 10,
+   "correct": 8,
+   "errors": {
+    "expected abstain; got configuration": 1,
+    "expected abstain; got application_code": 1
+   }
+  },
+  "control:runtime_dependency": {
+   "n": 10,
+   "correct": 3,
+   "errors": {
+    "expected runtime_dependency; got abstain": 3,
+    "expected runtime_dependency; got application_code": 2,
+    "expected runtime_dependency; got configuration": 2
+   }
+  },
+  "edge:access_boundary": {
+   "n": 3,
+   "correct": 0,
+   "errors": {
+    "expected abstain; got configuration": 2,
+    "expected abstain; got application_code": 1
+   }
+  },
+  "edge:missing_evidence": {
+   "n": 3,
+   "correct": 0,
+   "errors": {
+    "expected abstain; got configuration": 2,
+    "expected abstain; got application_code": 1
+   }
+  }
+ }
 }

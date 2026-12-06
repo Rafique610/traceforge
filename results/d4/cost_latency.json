@@ -1,15 +1,15 @@
 {
  "requests": {
-  "total": 1963,
-  "failed_or_retried": 7,
-  "failure_rate": 0.0036,
-  "latency_s_p50": 3.27,
-  "latency_s_p95": 19.39,
-  "input_tokens": 8782159,
-  "cached_input_tokens": 1924864,
-  "output_tokens": 677588,
-  "cost_usd_total_list_price": 1.4254,
-  "cost_usd_per_request_mean": 0.000726,
+  "total": 4151,
+  "failed_or_retried": 28,
+  "failure_rate": 0.0067,
+  "latency_s_p50": 3.19,
+  "latency_s_p95": 19.86,
+  "input_tokens": 19014866,
+  "cached_input_tokens": 4378368,
+  "output_tokens": 1460755,
+  "cost_usd_total_list_price": 3.0605,
+  "cost_usd_per_request_mean": 0.000737,
   "fallback_provider_used": 0,
   "note": "no fallback provider exists (Baseten only); failures = HTTP 429/5xx/connection, retried by the gateway"
  },
@@ -44,15 +44,35 @@
    "cost_usd_per_case_mean": 0.00121,
    "cost_usd_total": 0.0012
   },
+  "replicate | G1/hybrid/v5/incident_only/baseten:zai-org/GLM-5.3-Flash": {
+   "cases": 40,
+   "wall_s_p50": 281.74,
+   "wall_s_p95": 947.51,
+   "requests_mean": 4.95,
+   "tokens_in_mean": 23146,
+   "tokens_out_mean": 2025,
+   "cost_usd_per_case_mean": 0.0036,
+   "cost_usd_total": 0.1442
+  },
+  "robustness | G1/hybrid/v5/incident_only/baseten:zai-org/GLM-5.3-Flash": {
+   "cases": 30,
+   "wall_s_p50": 171.63,
+   "wall_s_p95": 319.2,
+   "requests_mean": 3.8,
+   "tokens_in_mean": 14290,
+   "tokens_out_mean": 622,
+   "cost_usd_per_case_mean": 0.00202,
+   "cost_usd_total": 0.0605
+  },
   "test | G0/hybrid/v5/incident_only/baseten:zai-org/GLM-5.3-Flash": {
-   "cases": 123,
-   "wall_s_p50": 115.41,
-   "wall_s_p95": 319.5,
-   "requests_mean": 4.98,
-   "tokens_in_mean": 22500,
-   "tokens_out_mean": 1407,
-   "cost_usd_per_case_mean": 0.00352,
-   "cost_usd_total": 0.433
+   "cases": 132,
+   "wall_s_p50": 124.24,
+   "wall_s_p95": 460.68,
+   "requests_mean": 4.84,
+   "tokens_in_mean": 21943,
+   "tokens_out_mean": 1359,
+   "cost_usd_per_case_mean": 0.00344,
+   "cost_usd_total": 0.4545
   },
   "test | G1/hybrid/v5/incident_only/baseten:zai-org/GLM-5.3-Flash": {
    "cases": 132,
@@ -64,25 +84,45 @@
    "cost_usd_per_case_mean": 0.0035,
    "cost_usd_total": 0.462
   },
+  "test | G1/hybrid/v5/retrieved_config/baseten:zai-org/GLM-5.3-Flash": {
+   "cases": 132,
+   "wall_s_p50": 275.97,
+   "wall_s_p95": 836.54,
+   "requests_mean": 4.36,
+   "tokens_in_mean": 21555,
+   "tokens_out_mean": 1952,
+   "cost_usd_per_case_mean": 0.00371,
+   "cost_usd_total": 0.4895
+  },
+  "test | G1/hybrid_noanchors/v5/incident_only/baseten:zai-org/GLM-5.3-Flash": {
+   "cases": 106,
+   "wall_s_p50": 364.62,
+   "wall_s_p95": 726.38,
+   "requests_mean": 5.12,
+   "tokens_in_mean": 23543,
+   "tokens_out_mean": 1970,
+   "cost_usd_per_case_mean": 0.0039,
+   "cost_usd_total": 0.4136
+  },
   "test | L0/hybrid_graphoff/v5/incident_only/baseten:zai-org/GLM-5.3-Flash": {
-   "cases": 48,
-   "wall_s_p50": 214.24,
-   "wall_s_p95": 382.1,
-   "requests_mean": 3.92,
-   "tokens_in_mean": 16126,
-   "tokens_out_mean": 555,
-   "cost_usd_per_case_mean": 0.00242,
-   "cost_usd_total": 0.116
+   "cases": 132,
+   "wall_s_p50": 304.92,
+   "wall_s_p95": 858.13,
+   "requests_mean": 5.1,
+   "tokens_in_mean": 23080,
+   "tokens_out_mean": 1318,
+   "cost_usd_per_case_mean": 0.00352,
+   "cost_usd_total": 0.4642
   },
   "test | L1/hybrid_graphoff/v5/incident_only/baseten:zai-org/GLM-5.3-Flash": {
-   "cases": 92,
-   "wall_s_p50": 113.57,
-   "wall_s_p95": 397.64,
-   "requests_mean": 4.91,
-   "tokens_in_mean": 21602,
-   "tokens_out_mean": 2290,
-   "cost_usd_per_case_mean": 0.00383,
-   "cost_usd_total": 0.3526
+   "cases": 132,
+   "wall_s_p50": 140.47,
+   "wall_s_p95": 554.09,
+   "requests_mean": 4.95,
+   "tokens_in_mean": 22743,
+   "tokens_out_mean": 2051,
+   "cost_usd_per_case_mean": 0.00387,
+   "cost_usd_total": 0.5103
   }
  }
 }

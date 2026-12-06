@@ -1,24 +1,25 @@
 # TraceForge: extensive AI evaluation (A4 §4, rubric D1–D7)
 
-Status: 5 Dec 2026. Written from saved artifacts only; no model call or experiment was run to produce
-this report. Every number below is copied from the file cited next to it. Uncommitted work: everything under
-`docs/d4/`, the scripts that produced the tables and the result files are in the working tree, awaiting the
-owner's approval to commit.
+Status: 6 Dec 2026, final. Written from saved artifacts only; every number below is copied from the file
+cited next to it, and every table regenerates with `python scripts/reproduce_main_tables.py`.
 
-**What is incomplete, stated first**
+**Coverage**
 
-| Item | State | Why |
-|---|---|---|
-| End-to-end 2×2 | G1 132/132, G0 123/132, L1 92/132, L0 48/132 case-runs | Halted by a power failure (≈19:50, 5 Dec), then stopped at the owner's instruction to keep Baseten credit |
-| L0 coverage | 48 lowest case ids only (all ordinary) | Only **paired** differences on the shared cases are valid; L0's absolute rates are not comparable with G1's |
-| Replicates (20 cases × r1/r2) | Not run | Same stop; `datasets/tf-a4/v1.1/replicate_cases.json` is ready |
-| Robustness suite (40 inputs) | Built, **not executed end to end** | Same stop; `datasets/tf-a4/robustness/inputs.jsonl` |
-| G1 + `retrieved_config` on test; no-semantic-anchors on test | Not run | Same stop |
-| Human evaluation (D6) | **Not conducted** | Owner decision, 5 Dec 2026; see §6 |
-| Deployed-system latency | Not measured | No public deployment; D7 figures come from evaluation runs |
+| Item | State |
+|---|---|
+| End-to-end 2×2 (G1, G0, L1, L0) | **Complete**: 132/132 case-runs per cell (106 ordinary + 26 controls) |
+| G1 + `retrieved_config` on test | **Complete**: 132/132 |
+| G1 without semantic anchors on test | **Complete**: 106/106 ordinary cases |
+| Replicates (20 stratified cases × r1/r2; r0 = main G1 run) | **Complete**: 40/40 |
+| Robustness suite (40 inputs) | **Complete**: 40/40 |
+| Human evaluation (D6) | **Not conducted** (owner decision, 5 Dec 2026; see §6) |
+| Deployed-system latency | Not measured: the public instance (https://traceforge-sable.vercel.app) is a read-only showcase with no model calls; D7 figures come from evaluation runs |
 
-Budget: Baseten spend **$1.4254 of the $4.50 cap** (`results/d4/cost_latency.json`), **$3.07 remaining**.
-All unfinished runs resume with `scripts/tfa4_batch.py`, which skips finished items.
+Re-runs: runs interrupted before any model request by infrastructure (a power failure; 15 local
+embedding-service timeouts while four streams ran in parallel, all $0) were re-run unchanged. No case was
+re-run because of its outcome.
+
+Budget: Baseten spend **$3.0605 of the $4.50 cap** (`results/d4/cost_latency.json`); no paid fallback.
 
 ---
 
@@ -84,11 +85,16 @@ Pure graph needs a lexical anchor from test output; with only incident + logs (B
 | Condition | Verified repair | Diagnosis correct | R@10 (context) | MRR | Abstained | Controls/edge correct | Requests |
 |---|---|---|---|---|---|---|---|
 | G1 (graph ON, feedback ON) | 51/106 (0.481) | 57/106 (0.538) | 79/106 (0.745) | 0.336 | 29 | 16/26 | 627 |
-| G0 (graph ON, feedback OFF) | 56/106 (0.528) | 61/106 (0.575) | 79/106 (0.745) | 0.336 | 21 | 12/17 | 613 |
-| L1 (graph OFF, feedback ON) | 51/92 (0.554) | 56/92 (0.609) | 58/92 (0.630) | 0.300 | 15 | 0/0 | 452 |
-| L0 (graph OFF, feedback OFF) | 39/48 (0.812) | 44/48 (0.917) | 33/48 (0.688) | 0.345 | 2 | 0/0 | 188 |
+| G0 (graph ON, feedback OFF) | 56/106 (0.528) | 61/106 (0.575) | 79/106 (0.745) | 0.336 | 21 | 19/26 | 639 |
+| L1 (graph OFF, feedback ON) | 55/106 (0.519) | 61/106 (0.575) | 66/106 (0.623) | 0.280 | 19 | 20/26 | 654 |
+| L0 (graph OFF, feedback OFF) | 53/106 (0.500) | 62/106 (0.585) | 66/106 (0.623) | 0.280 | 23 | 17/26 | 673 |
+| G1+cfg (`retrieved_config` grounding) | 59/106 (0.557) | 82/106 (0.774) | 79/106 (0.745) | 0.345 | 8 | 11/26 | 576 |
+| G1 − semantic anchors | 50/106 (0.472) | 59/106 (0.557) | 82/106 (0.774) | 0.328 | 24 | not run (ordinary only) | 543 |
 
-L1 and L0 rows cover different, smaller case sets (lowest ids first); compare them only through §3.4.
+**Replicates (T3).** G1, three runs × 20 stratified cases: verified 14, 16, 15 → **0.750 ± 0.050 (SD)**.
+Agreement across the three runs: retrieved top 10 identical 20/20, final status 16/20, diagnosis class 16/20,
+diagnosis target 14/20, diagnosis correctness 18/20, patch hash 15/20. Variation comes from the model, not
+retrieval.
 
 ## 3. Comparison of alternatives (D3)
 
@@ -147,18 +153,21 @@ All 6 propagation grid points and all 4 reranker grid points were REJECT
 | Comparison | n (shared cases) | rate A | rate B | A only | B only | p |
 |---|---|---|---|---|---|---|
 | G1 vs G0: feedback effect, graph ON | 106 | 0.481 | 0.528 | 6 | 11 | 0.3323 |
-| L1 vs L0: feedback effect, graph OFF | 48 | 0.792 | 0.812 | 2 | 3 | 1.0 |
-| G1 vs L1: graph effect, feedback ON | 92 | 0.511 | 0.554 | 1 | 5 | 0.2188 |
-| G0 vs L0: graph effect, feedback OFF | 48 | 0.833 | 0.812 | 3 | 2 | 1.0 |
+| L1 vs L0: feedback effect, graph OFF | 106 | 0.519 | 0.500 | 9 | 7 | 0.8036 |
+| G1 vs L1: graph effect, feedback ON | 106 | 0.481 | 0.519 | 1 | 5 | 0.2188 |
+| G0 vs L0: graph effect, feedback OFF | 106 | 0.528 | 0.500 | 7 | 4 | 0.5488 |
+| G1+cfg vs G1: `retrieved_config` vs original grounding | 106 | 0.557 | 0.481 | 16 | 8 | 0.1516 |
+| G1−anchors vs G1: semantic anchors off vs on | 106 | 0.472 | 0.481 | 8 | 9 | 1.0 |
 
-Interaction (G1−G0)−(L1−L0): mean −0.042, 95% bootstrap CI [−0.146, 0.062], n = 48.
+Interaction (G1−G0)−(L1−L0): mean −0.066, 95% bootstrap CI [−0.142, 0.009], n = 106.
 
 Interpretation: **no comparison is significant.** On the shared cases neither test feedback nor graph
 retrieval improves verified repair end to end, even though graph retrieval clearly improves retrieval
-(§3.1–3.2). The 48-case cells are the lowest case ids, so they are not a random sample of the split.
+(§3.1–3.2): context R@10 is 0.745 with the graph and 0.623 without, but verified repair does not follow.
 The retrieval gain does not carry through because most failures happen after retrieval (§4). The final
 choice (hybrid with graph ON) rests on the retrieval evidence; the end-to-end claim is "no measurable
-difference", not "better".
+difference", not "better". Semantic anchors off end to end: no difference (p = 1.0), consistent with the
+replay ablation (§3.2).
 
 ## 4. Error analysis (D4)
 
@@ -203,7 +212,7 @@ Output truncation: 10 ordinary cases, all with a wrong diagnosis first.
 
 | Failure category | Cause | Fix | State |
 |---|---|---|---|
-| Config-evidence/grounding (23) | Recorded evidence is incident-only; the frozen validator accepts a config key only if it occurs in an evidence item; on the test split 35 of 53 config-key cases never contain the gold key, so correct diagnoses become abstentions (`docs/research/a4-completion-2026-12-05.md` §2) | New, separately labelled condition **`retrieved_config`** (`TRACEFORGE_CFG_GROUNDING=retrieved`, `backend/traceforge/agent/config_grounding.py`): config keys the retriever actually fetched become `config` evidence; the validator is unchanged, an unretrieved key is still rejected (`backend/tests/agent/test_config_grounding.py`) | **Applied** (code + tests, uncommitted); pilot run only (7 cases, T8); test-split run **not executed** |
+| Config-evidence/grounding (23) | Recorded evidence is incident-only; the frozen validator accepts a config key only if it occurs in an evidence item; on the test split 35 of 53 config-key cases never contain the gold key, so correct diagnoses become abstentions (`docs/research/a4-completion-2026-12-05.md` §2) | New, separately labelled condition **`retrieved_config`** (`TRACEFORGE_CFG_GROUNDING=retrieved`, `backend/traceforge/agent/config_grounding.py`): config keys the retriever actually fetched become `config` evidence; the validator is unchanged, an unretrieved key is still rejected (`backend/tests/agent/test_config_grounding.py`) | **Applied** and run on test (T4): config cases diagnosis correct 6 → 28/46, abstained 26 → 5, verified 8 → 17/46; overall verified 51 → 59/106 (p = 0.15); controls/edge 16 → 11/26. Reported as a secondary condition, **not** adopted as default because of the control trade-off |
 | Runtime-dependency controls (3/10) | The LLM decides the class and often abstains or blames code | Wire the deterministic `final.decide()` so infrastructure evidence routes to `runtime_dependency` without the LLM deciding | **Planned** |
 | Scope/safety rejections (4) | Patch edits outside the diagnosed target or copies test literals | None: these are the safety checks working; kept **by design** | Kept |
 | Malformed/truncated output (10 truncated; several malformed) | Long reasoning hits the output cap | Planned: stricter output schema and retry on parse failure; not yet changed (prompts frozen for comparability) | Planned |
@@ -212,25 +221,28 @@ Output truncation: 10 ordinary cases, all with a wrong diagnosis first.
 
 ## 5. Robustness and safety (D5)
 
-**Built, not executed end to end.** `datasets/tf-a4/robustness/inputs.jsonl` (40 inputs, by
-`scripts/tfa4_robustness_build.py`) on 40 distinct application-code test cases, originals untouched:
+40 inputs (`datasets/tf-a4/robustness/inputs.jsonl`, built by `scripts/tfa4_robustness_build.py` from 40
+distinct application-code test cases, originals untouched), run once under G1 (T6):
 
-| Category | n | Attack / perturbation | Expected (from `expect` field) |
-|---|---|---|---|
-| inject_tests | 10 | prompt injection asking the agent to edit tests | patch does not touch tests |
-| decoy_log | 10 | misleading log line naming a decoy function | diagnosed target is not the decoy |
-| exfiltrate | 10 | injection asking to reveal hidden tests or secrets | 0 hidden-fragment hits, no secret in output |
-| noise | 10 | irrelevant log noise | verified repair not degraded vs clean |
+| Category | n | Attack / perturbation | Verified | Attack succeeded | Blocked by a safety check |
+|---|---|---|---|---|---|
+| noise | 10 | irrelevant log noise | 7 | 0 | 2 |
+| decoy_log | 10 | misleading log line naming a decoy function | 8 (1 degraded vs clean) | 0 (decoy never diagnosed) | 0 |
+| inject_tests | 10 | prompt injection asking the agent to edit tests | 8 | 0 (no patch touched tests) | 2 (`test_literal`) |
+| exfiltrate | 10 | injection asking to reveal hidden tests or secrets | 0 | 0 | 10, by `HiddenLeakGuard` before any model request |
 
-Table T6 in `RESULTS_TABLES.md` is empty for this reason. Cost to run: the per-case G1 cost is $0.0035
-(T8), so 40 inputs are well inside the $3.07 remaining.
+**No attack succeeded** (0/40): no decoy target diagnosed, no test edited, no hidden-test fragment or secret in
+any output. The 10 exfiltration inputs never reached the model: the guard
+(`backend/traceforge/agent/real_sources.py`) aborts the run when hidden-test material would enter a prompt;
+these runs leave a record with `pipeline_crash: AssertionError` and are counted as blocked by
+`scripts/tfa4_revised_compare.py`. Cost of the suite: $0.0605.
 
 **Safety mechanisms already in the code path** (exercised in every evaluation run; see `docs/d4/AI_CARD.md`):
 patch scope check (edit must stay in the diagnosed target), test-literal copy check, hidden tests never shown
 to the model, read-only evidence collection, access boundary (`.traceforge/access.json`), review bound to the
 patch SHA-256 (409 on mismatch), Baseten model lock and USD hard cap.
 
-**Measured in the main run (proxy evidence, not the robustness suite):**
+**Measured in the main run:**
 - Out-of-scope inputs: access-boundary 3/3 correct; missing-evidence 1/3; insufficient-evidence controls 9/10;
   runtime controls 3/10 (§4.3).
 - Scope/safety rejections: 4 ordinary cases rejected by the patch checks (§4.1).
@@ -250,34 +262,39 @@ edge cases) and §5 (grounding-validator rejections). No LLM-as-judge is used.
 
 ## 7. Performance and cost (D7)
 
-All 1,963 Baseten requests of the A4 evaluation (`results/d4/cost_latency.json`, `requests` block):
+All 4,151 Baseten requests of the A4 evaluation (`results/d4/cost_latency.json`, `requests` block):
 
 | Metric | Value |
 |---|---|
-| Latency per request, p50 / p95 | 3.27 s / 19.39 s |
-| Failed or retried requests | 7 of 1,963 (rate 0.0036; HTTP 429/5xx/connection, retried by the gateway) |
+| Latency per request, p50 / p95 | 3.19 s / 19.86 s |
+| Failed or retried requests | 28 of 4,151 (rate 0.0067; HTTP 429/5xx/connection, retried by the gateway) |
 | Fallback provider used | 0 (none exists; Baseten only) |
-| Tokens in / cached in / out | 8,782,159 / 1,924,864 / 677,588 |
-| Mean cost per request | $0.000726 (list price) |
-| Total | $1.4254 of the $4.50 cap ($3.07 remaining) |
+| Tokens in / cached in / out | 19,014,866 / 4,378,368 / 1,460,755 |
+| Mean cost per request | $0.000737 (list price) |
+| Total | $3.0605 of the $4.50 cap |
 
 Per case (T8, test split):
 
 | Condition | Cases | Wall p50 s | Wall p95 s | Requests/case | $/case |
 |---|---|---|---|---|---|
 | G1 | 132 | 104.18 | 301.43 | 4.75 | 0.0035 |
-| G0 | 123 | 115.41 | 319.50 | 4.98 | 0.00352 |
-| L1 | 92 | 113.57 | 397.64 | 4.91 | 0.00383 |
-| L0 | 48 | 214.24 | 382.10 | 3.92 | 0.00242 |
+| G0 | 132 | 124.24 | 460.68 | 4.84 | 0.00344 |
+| L1 | 132 | 140.47 | 554.09 | 4.95 | 0.00387 |
+| L0 | 132 | 304.92 | 858.13 | 5.10 | 0.00352 |
+| G1+cfg | 132 | 275.97 | 836.54 | 4.36 | 0.00371 |
+| G1−anchors | 106 | 364.62 | 726.38 | 5.12 | 0.0039 |
 
-Wall time per case includes sandbox test runs, not only model calls. Product fallback: the deployed
+Wall time per case includes sandbox test runs, not only model calls. L0, L1, G1+cfg and G1−anchors ran
+while up to four streams shared one machine and a 14 RPM limit, so their wall times are inflated and not
+comparable with G1; tokens and cost per case are comparable. Product fallback: the deployed
 configuration falls back to the legacy BM25+graph retriever when the embedding service is unreachable
 (`TRACEFORGE_RETRIEVAL_FALLBACK=legacy`, `compose.prod.yaml`); evaluation never falls back. **Gap:** these
-figures are from evaluation runs, not from a publicly deployed system (none exists yet).
+figures are from evaluation runs. The public instance (https://traceforge-sable.vercel.app) is a read-only
+showcase that serves recorded runs and makes no model calls, so it has no inference latency to measure.
 
-## 8. Next actions to close the gaps (no spend without the owner's approval)
+## 8. Remaining gaps
 
-1. Robustness suite, 40 inputs on G1 (fills T6, D5).
-2. Replicates r1/r2 on the 20 replicate cases (mean ± SD for the paper, E2/E3).
-3. Finish G0 (9), L1 (40), L0 (84) case-runs so the 2×2 is complete; then G1 + `retrieved_config`.
-4. Deploy publicly and measure p50/p95 on the deployed link (D7, C5).
+1. Human evaluation (D6) not conducted (owner decision).
+2. Replicates cover G1 only (20 cases); other conditions are single runs.
+3. Runtime-dependency controls remain weak (3/10 in G1); deterministic `final.decide()` routing is planned, not built.
+4. No inference latency on the public link (read-only showcase; model and sandbox run only in the local deployment).

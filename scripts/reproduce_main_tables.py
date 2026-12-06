@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PY = sys.executable
 STEPS = [["tfa4_a4_ledger.py", "build"], ["tfa4_a4_ledger.py", "score"], ["tfa4_revised_compare.py"],
          ["tfa4_failure_analysis.py", "results/final/tfa4/test/G1-hybrid-v5-incident_only-baseten-zai-org_GLM-5.3-Flash", "results/a4_ledger/failure_analysis/baseten_g1"],
-         ["tfa4_failure_analysis.py", "results/final/tfa4/test/G1-hybrid-v5-retrieved_config-baseten-zai-org_GLM-5.3-Flash", "results/a4_ledger/failure_analysis/baseten_g1_cfg"], ["tfa4_component_ablation.py"], ["tfa4_cost_latency.py"], ["tfa4_d4_tables.py"]]
+         ["tfa4_failure_analysis.py", "results/final/tfa4/test/G1-hybrid-v5-retrieved-baseten-zai-org_GLM-5.3-Flash", "results/a4_ledger/failure_analysis/baseten_g1_cfg"], ["tfa4_component_ablation.py"], ["tfa4_cost_latency.py"], ["tfa4_d4_tables.py"]]
 
 if __name__ == "__main__":
     for s in STEPS:

@@ -16,11 +16,11 @@
    "output_tokens": 3029
   },
   "baseten:zai-org/GLM-5.3-Flash": {
-   "runs": 432,
-   "request_count": 2023,
-   "live_requests": 2023,
-   "input_tokens": 9085828,
-   "output_tokens": 690367
+   "runs": 853,
+   "request_count": 4096,
+   "live_requests": 4096,
+   "input_tokens": 18893449,
+   "output_tokens": 1457506
   },
   "axforge:glm-5.3-flash": {
    "runs": 54,

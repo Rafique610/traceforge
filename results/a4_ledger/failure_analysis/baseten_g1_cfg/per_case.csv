@@ -1,1 +1,133 @@
-
+abstained,attempts,case_id,category,cause_class,config_key_rejected,contributing,detail,diagnosed_target,diagnosis_correct,earliest,earliest_stage,failure_category,gold_in_context,gold_in_top10,gold_rank_in_context,grounding_rejections,n_context_hits,outcome,repair_reason,replay_rank,replay_stage,tokens_out
+False,0,tfa4-001,ordinary,application_code,False,,,sym:lab/shop_api/app/orders.py::order_average_price,True,other,13,sandbox_error,True,True,2,0,25,UNVERIFIED,sandbox_error,,,244
+False,0,tfa4-002,ordinary,application_code,False,,,sym:lab/shop_api/app/queue.py::OrderQueue.enqueue_confirmation,True,other,13,sandbox_error,True,True,1,1,30,UNVERIFIED,sandbox_error,,,584
+False,3,tfa4-003,ordinary,application_code,False,,,sym:lab/shop_api/app/coupons.py::discount_pct,True,other,13,file_missing_or_binary,True,True,1,0,30,REJECTED,file_missing_or_binary,,,260
+False,1,tfa4-004,ordinary,application_code,False,,,sym:lab/shop_api/app/orders.py::order_headline,True,success,0,none,True,True,1,0,23,TEST_VERIFIED_IN_LAB,,,,185
+False,1,tfa4-005,ordinary,application_code,False,,,sym:lab/worker/queue.py::pop_job,True,success,0,none,True,True,5,1,19,TEST_VERIFIED_IN_LAB,,,,1746
+False,1,tfa4-006,ordinary,application_code,False,,,sym:lab/worker/retry.py::with_backoff,True,success,0,none,True,True,1,0,24,TEST_VERIFIED_IN_LAB,,,,454
+True,0,tfa4-007,ordinary,application_code,False,,tool budget exhausted before a valid diagnosis,,False,graph-guided retrieval,3,abstained:budget_exhausted,False,False,,0,35,,,,3,469
+False,1,tfa4-008,ordinary,application_code,False,evidence ranking,,sym:lab/billing/usage/intake.py::record_once,True,success,0,none,True,False,13,0,18,TEST_VERIFIED_IN_LAB,,13,4,427
+False,1,tfa4-009,ordinary,application_code,False,evidence ranking,,sym:lab/billing/periods.py::as_utc,True,success,0,none,False,False,,0,19,TEST_VERIFIED_IN_LAB,,72,4,462
+False,1,tfa4-010,ordinary,application_code,False,,,sym:lab/billing/dunning/due.py::is_late,True,success,0,none,True,True,6,0,20,TEST_VERIFIED_IN_LAB,,,,453
+False,1,tfa4-011,ordinary,application_code,False,,,sym:lab/billing/invoicing/credits.py::spend,True,success,0,none,True,True,6,0,32,TEST_VERIFIED_IN_LAB,,,,297
+False,3,tfa4-012,ordinary,application_code,False,evidence ranking,,sym:lab/billing/money.py::to_cents,True,scope/safety rejection,9,edit_outside_diagnosed_target:lab/billing/money.py:3,False,False,,0,20,REJECTED,edit_outside_diagnosed_target:lab/billing/money.py:3,20,4,581
+True,0,tfa4-013,ordinary,application_code,False,,diagnosis output malformed (no parseable submission),,False,diagnosis,5,abstained:model_output_malformed,True,True,5,0,20,,,,,903
+False,3,tfa4-014,ordinary,application_code,False,evidence ranking,,sym:lab/billing/dunning/due.py::to_chase,True,scope/safety rejection,9,test_literal:lab/billing/dunning/due.py,False,False,,0,21,REJECTED,test_literal:lab/billing/dunning/due.py,23,4,888
+False,1,tfa4-015,ordinary,application_code,False,,,sym:lab/billing/usage/rollup.py::per_meter,True,success,0,none,True,True,9,0,20,TEST_VERIFIED_IN_LAB,,,,446
+False,3,tfa4-016,ordinary,application_code,False,,,sym:lab/billing/invoicing/assemble.py::build_draft,True,scope/safety rejection,9,test_literal:lab/billing/invoicing/assemble.py,True,True,4,0,18,REJECTED,test_literal:lab/billing/invoicing/assemble.py,,,466
+False,1,tfa4-017,ordinary,application_code,False,,,sym:lab/worker/queue.py::consume_once,True,success,0,none,True,True,5,0,20,TEST_VERIFIED_IN_LAB,,,,371
+False,1,tfa4-018,ordinary,application_code,False,evidence ranking,,sym:lab/worker/queue.py::parse_job,True,success,0,none,False,False,,0,23,TEST_VERIFIED_IN_LAB,,34,4,390
+False,1,tfa4-019,ordinary,application_code,False,,,sym:lab/shop_api/app/coupons.py::parse_codes,True,success,0,none,True,True,8,0,24,TEST_VERIFIED_IN_LAB,,,,777
+False,1,tfa4-020,ordinary,application_code,False,,,sym:lab/shop_api/app/health.py::check_worker,True,success,0,none,True,True,1,0,23,TEST_VERIFIED_IN_LAB,,,,343
+False,1,tfa4-021,ordinary,application_code,False,,,sym:lab/billing/dunning/outbox.py::_deliver,True,success,0,none,True,True,7,0,23,TEST_VERIFIED_IN_LAB,,,,750
+False,1,tfa4-022,ordinary,application_code,False,evidence ranking,,sym:lab/billing/dunning/outbox.py::flush,True,success,0,none,False,False,,0,21,TEST_VERIFIED_IN_LAB,,24,4,542
+False,3,tfa4-023,ordinary,application_code,False,graph-guided retrieval,,sym:lab/billing/invoicing/lifecycle.py::advance,True,scope/safety rejection,9,test_literal:lab/billing/invoicing/lifecycle.py,False,False,,0,20,REJECTED,test_literal:lab/billing/invoicing/lifecycle.py,45,3,891
+False,1,tfa4-024,ordinary,application_code,False,,,sym:lab/billing/invoicing/credits.py::give_back,True,success,0,none,True,True,1,0,20,TEST_VERIFIED_IN_LAB,,,,438
+False,1,tfa4-025,ordinary,application_code,False,,,sym:lab/shop_api/app/coupons.py::apply_discount,True,success,0,none,True,True,6,0,24,TEST_VERIFIED_IN_LAB,,,,404
+False,1,tfa4-026,ordinary,application_code,False,,,sym:lab/shop_api/app/coupons.py::discount_pct,True,success,0,none,True,True,3,0,23,TEST_VERIFIED_IN_LAB,,,,375
+False,3,tfa4-027,ordinary,application_code,False,,,sym:lab/worker/handlers.py::confirm_order,True,scope/safety rejection,9,test_literal:lab/worker/handlers.py,True,True,4,0,22,REJECTED,test_literal:lab/worker/handlers.py,,,650
+False,1,tfa4-028,ordinary,application_code,False,,,sym:lab/worker/queue.py::connect_with_retry.ping,False,success,0,none,True,True,1,0,19,TEST_VERIFIED_IN_LAB,,,,384
+False,1,tfa4-029,ordinary,application_code,False,,,sym:lab/billing/routes/accounts.py::open_account,True,success,0,none,True,True,5,0,19,TEST_VERIFIED_IN_LAB,,,,837
+False,1,tfa4-030,ordinary,application_code,False,evidence ranking,,sym:lab/billing/periods.py::falls_in,True,success,0,none,True,False,12,0,21,TEST_VERIFIED_IN_LAB,,12,4,462
+False,1,tfa4-031,ordinary,application_code,False,,,sym:lab/shop_api/app/orders.py::unit_count,True,success,0,none,True,True,4,0,18,TEST_VERIFIED_IN_LAB,,,,279
+False,1,tfa4-032,ordinary,application_code,False,evidence ranking,,sym:lab/shop_api/app/coupons.py::valid_until,True,success,0,none,False,False,,0,24,TEST_VERIFIED_IN_LAB,,33,4,393
+False,1,tfa4-033,ordinary,application_code,False,,,sym:lab/shop_api/app/health.py::check_redis,True,success,0,none,True,True,10,0,23,TEST_VERIFIED_IN_LAB,,,,378
+False,1,tfa4-034,ordinary,application_code,False,,,sym:lab/shop_api/app/inventory.py::OutOfStock.__init__,False,success,0,none,True,True,2,0,28,TEST_VERIFIED_IN_LAB,,,,333
+False,1,tfa4-035,ordinary,application_code,False,,,sym:lab/shop_api/app/schemas.py::OrderItemIn,True,success,0,none,True,True,1,1,22,TEST_VERIFIED_IN_LAB,,,,541
+False,1,tfa4-036,ordinary,application_code,False,evidence ranking,,sym:lab/shop_api/app/routes/orders.py::get_order_quote,True,success,0,none,True,False,24,0,26,TEST_VERIFIED_IN_LAB,,24,4,341
+False,1,tfa4-037,ordinary,application_code,False,hierarchical retrieval,,sym:lab/worker/emails.py::deliver,True,success,0,none,False,False,,0,21,TEST_VERIFIED_IN_LAB,,,2,564
+False,1,tfa4-038,ordinary,application_code,False,,,sym:lab/worker/handlers.py::confirm_order,True,success,0,none,True,True,4,0,20,TEST_VERIFIED_IN_LAB,,,,404
+False,1,tfa4-039,ordinary,application_code,False,evidence ranking,,sym:lab/worker/queue.py::make_client,True,hidden tests,11,hidden_failed,True,False,20,0,22,REJECTED,hidden_failed,20,4,700
+False,1,tfa4-040,ordinary,application_code,False,,,sym:lab/worker/settings.py::WorkerSettings.database_url,True,success,0,none,True,True,7,0,30,TEST_VERIFIED_IN_LAB,,,,330
+False,1,tfa4-041,ordinary,application_code,False,,,sym:lab/billing/invoicing/lines.py::priced_lines,True,success,0,none,True,True,1,0,19,TEST_VERIFIED_IN_LAB,,,,454
+False,1,tfa4-042,ordinary,application_code,False,hierarchical retrieval,,sym:lab/billing/schemes/volume.py::price,True,other,13,sandbox_error,False,False,,0,20,UNVERIFIED,sandbox_error,,2,510
+False,1,tfa4-043,ordinary,application_code,False,,,sym:lab/billing/dunning/due.py::to_chase,True,success,0,none,True,True,4,0,21,TEST_VERIFIED_IN_LAB,,,,605
+False,3,tfa4-044,ordinary,application_code,False,,,sym:lab/billing/routes/accounts.py::take_usage,True,scope/safety rejection,9,test_literal:lab/billing/routes/accounts.py,True,True,1,0,19,REJECTED,test_literal:lab/billing/routes/accounts.py,,,573
+False,1,tfa4-045,ordinary,application_code,False,,,sym:lab/shop_api/app/catalog.py::list_products,True,success,0,none,True,True,3,0,25,TEST_VERIFIED_IN_LAB,,,,232
+False,1,tfa4-046,ordinary,application_code,False,,,sym:lab/shop_api/app/shipping.py::shipping_fee,True,success,0,none,True,True,5,0,25,TEST_VERIFIED_IN_LAB,,,,526
+False,1,tfa4-047,ordinary,application_code,False,,,sym:lab/shop_api/app/routes/orders.py::get_order,True,success,0,none,True,True,5,0,20,TEST_VERIFIED_IN_LAB,,,,338
+False,2,tfa4-050,ordinary,application_code,False,,,sym:lab/worker/queue.py::consume_once,True,success,0,none,True,True,9,0,20,TEST_VERIFIED_IN_LAB,,,,660
+False,1,tfa4-051,ordinary,application_code,False,,,sym:lab/billing/invoicing/levy.py::tax_on,True,success,0,none,True,True,3,0,20,TEST_VERIFIED_IN_LAB,,,,539
+False,1,tfa4-055,ordinary,application_code,False,evidence ranking,,sym:lab/billing/routes/accounts.py::find_account,True,success,0,none,True,False,20,0,28,TEST_VERIFIED_IN_LAB,,20,4,389
+False,2,tfa4-056,ordinary,configuration,False,,,cfg:TAX_RATE,True,output truncation/provider,12,output_truncated,True,True,2,0,25,NO_PATCH,output_truncated,,,8683
+False,3,tfa4-057,ordinary,configuration,False,,,cfg:MAX_DISCOUNT_PCT,True,output truncation/provider,12,output_truncated,True,True,2,0,25,NO_PATCH,output_truncated,,,16614
+False,2,tfa4-058,ordinary,configuration,False,,,sym:lab/worker/queue.py::connect_with_retry,False,diagnosis,5,hidden_failed,True,True,2,0,26,REJECTED,hidden_failed,,,1407
+False,3,tfa4-059,ordinary,application_code,False,evidence ranking,,sym:lab/worker/settings.py::WorkerSettings.redis_port,True,reproducer/visible tests,10,visible_failed,True,False,13,0,19,REJECTED,visible_failed,13,4,1935
+True,0,tfa4-060,ordinary,application_code,False,,diagnosis output malformed (no parseable submission),,False,diagnosis,5,abstained:model_output_malformed,True,True,1,1,20,,,,,4461
+False,2,tfa4-061,ordinary,configuration,False,,,sym:lab/billing/schemes/flat.py::price,False,diagnosis,5,output_truncated,True,True,6,0,20,NO_PATCH,output_truncated,,,9559
+False,2,tfa4-062,ordinary,configuration,False,,,sym:lab/billing/invoicing/lines.py::priced_lines,False,diagnosis,5,output_truncated,True,True,10,0,21,NO_PATCH,output_truncated,,,9521
+False,1,tfa4-063,ordinary,application_code,False,,,sym:lab/billing/schemes/volume.py::reached,True,hidden tests,11,hidden_failed,True,True,10,0,21,REJECTED,hidden_failed,,,3512
+False,3,tfa4-064,ordinary,configuration,False,,,sym:lab/billing/dunning/outbox.py::_deliver,False,diagnosis,5,visible_failed,True,True,1,0,22,REJECTED,visible_failed,,,2150
+False,2,tfa4-065,ordinary,application_code,False,,,sym:lab/billing/usage/rollup.py::per_meter,True,output truncation/provider,12,output_truncated,True,True,10,0,22,NO_PATCH,output_truncated,,,8787
+False,1,tfa4-068,ordinary,configuration,False,,,cfg:SHIPPING_FEE,True,success,0,none,True,True,3,0,24,TEST_VERIFIED_IN_LAB,,,,240
+False,1,tfa4-069,ordinary,configuration,False,,,cfg:SHIPPING_FEE,True,success,0,none,True,True,3,0,25,TEST_VERIFIED_IN_LAB,,,,340
+False,3,tfa4-070,ordinary,configuration,False,,,cfg:FREE_SHIPPING_OVER,True,reproducer/visible tests,10,visible_failed,True,True,4,0,23,REJECTED,visible_failed,,,753
+False,1,tfa4-071,ordinary,configuration,False,,,cfg:LOW_STOCK_LEVEL,True,hidden tests,11,hidden_failed,True,True,8,0,21,REJECTED,hidden_failed,,,412
+False,1,tfa4-072,ordinary,configuration,False,,,cfg:MAX_DISCOUNT_PCT,True,success,0,none,True,True,1,0,24,TEST_VERIFIED_IN_LAB,,,,214
+False,1,tfa4-073,ordinary,configuration,False,,,cfg:TAX_RATE,True,success,0,none,True,True,1,0,25,TEST_VERIFIED_IN_LAB,,,,503
+False,1,tfa4-074,ordinary,configuration,False,,,cfg:COUPONS_VALID_UNTIL,True,success,0,none,True,True,10,0,24,TEST_VERIFIED_IN_LAB,,,,433
+False,1,tfa4-075,ordinary,configuration,False,,,cfg:REDIS_HOST,True,success,0,none,True,True,4,2,19,TEST_VERIFIED_IN_LAB,,,,1005
+False,1,tfa4-076,ordinary,configuration,False,,,cfg:REDIS_PORT,True,success,0,none,True,True,1,0,19,TEST_VERIFIED_IN_LAB,,,,360
+False,1,tfa4-077,ordinary,configuration,False,,,cfg:ORDER_QUEUE,True,success,0,none,True,True,1,0,17,TEST_VERIFIED_IN_LAB,,,,285
+False,1,tfa4-078,ordinary,configuration,False,graph-guided retrieval,,sym:lab/shop_api/app/settings.py::Settings,False,success,0,none,False,False,,0,20,TEST_VERIFIED_IN_LAB,,54,3,521
+False,1,tfa4-079,ordinary,configuration,False,,,cfg:REDIS_HOST,True,success,0,none,True,True,1,1,27,TEST_VERIFIED_IN_LAB,,,,669
+False,1,tfa4-080,ordinary,configuration,False,,,cfg:ORDER_QUEUE,True,success,0,none,True,True,1,0,19,TEST_VERIFIED_IN_LAB,,,,421
+False,2,tfa4-083,ordinary,configuration,False,,,cfg:DB_POOL_SIZE,True,success,0,none,True,True,1,0,29,TEST_VERIFIED_IN_LAB,,,,845
+False,1,tfa4-084,ordinary,configuration,False,,,cfg:DB_NAME,True,success,0,none,True,True,2,0,30,TEST_VERIFIED_IN_LAB,,,,434
+False,3,tfa4-085,ordinary,configuration,False,,,sym:lab/worker/settings.py::WorkerSettings,False,graph-guided retrieval,3,visible_failed,False,False,,0,23,REJECTED,visible_failed,44,3,10901
+False,1,tfa4-086,ordinary,configuration,False,,,cfg:MAX_RETRIES,True,success,0,none,True,True,5,0,19,TEST_VERIFIED_IN_LAB,,,,465
+False,3,tfa4-087,ordinary,configuration,False,,,cfg:BILLING_TAX_RATE,True,scope/safety rejection,9,edit_outside_diagnosed_target:lab/billing/defaults.toml:3,True,True,2,0,20,REJECTED,edit_outside_diagnosed_target:lab/billing/defaults.toml:3,,,523
+False,2,tfa4-088,ordinary,configuration,False,,,sym:lab/billing/settings.py::BillingSettings.settings_customise_sources,False,diagnosis,5,output_truncated,True,True,2,0,19,NO_PATCH,output_truncated,,,10496
+True,0,tfa4-089,ordinary,configuration,True,evidence ranking,diagnosis output malformed (no parseable submission),,False,config-evidence/grounding,7,abstained:model_output_malformed,False,False,,1,20,,,25,4,951
+False,3,tfa4-090,ordinary,configuration,False,,,cfg:REMINDER_ATTEMPTS,True,reproducer/visible tests,10,visible_failed,True,True,1,0,21,REJECTED,visible_failed,,,2898
+False,1,tfa4-091,ordinary,configuration,False,,,sym:lab/billing/invoicing/lifecycle.py::advance,False,diagnosis,5,output_truncated,True,True,1,0,19,NO_PATCH,output_truncated,,,17186
+True,0,tfa4-092,ordinary,configuration,False,,tool budget exhausted before a valid diagnosis,,False,diagnosis,5,abstained:budget_exhausted,True,True,3,0,20,,,,,629
+False,3,tfa4-093,ordinary,configuration,False,,,cfg:BILLING_PLANS,True,other,13,ambiguous_match,True,True,9,0,20,REJECTED,ambiguous_match,,,1932
+True,0,tfa4-094,ordinary,configuration,False,,diagnosis output malformed (no parseable submission),,False,diagnosis,5,abstained:model_output_malformed,True,True,10,0,20,,,,,8577
+False,3,tfa4-095,ordinary,configuration,False,evidence ranking,,sym:lab/billing/schemes/__init__.py::lookup,False,diagnosis,5,visible_failed,True,False,13,1,21,REJECTED,visible_failed,13,4,9746
+True,0,tfa4-096,ordinary,configuration,False,,,,False,incorrect abstention,6,abstained:invalid_output,True,True,5,3,21,,,,,3046
+False,3,tfa4-097,ordinary,configuration,False,evidence ranking,,cfg:BILLING_PLANS,True,scope/safety rejection,9,edit_outside_diagnosed_target:lab/billing/defaults.toml:20,True,False,13,0,22,REJECTED,edit_outside_diagnosed_target:lab/billing/defaults.toml:20,13,4,3355
+False,1,tfa4-098,ordinary,configuration,False,,,sym:lab/billing/schemes/flat.py::price,False,diagnosis,5,output_truncated,True,True,6,0,18,NO_PATCH,output_truncated,,,9084
+False,0,tfa4-100,ordinary,configuration,False,evidence ranking,,cfg:BILLING_PLANS,True,other,13,abstained:unsupported_target: symbol not found,True,False,11,0,20,,,11,4,1022
+False,2,tfa4-101,ordinary,configuration,False,,,sym:lab/billing/schemes/__init__.py::lookup,False,diagnosis,5,output_truncated,True,True,9,1,20,NO_PATCH,output_truncated,,,11602
+False,3,tfa4-102,ordinary,configuration,False,,,cfg:BILLING_PLANS,True,patch generation,8,no_match,True,True,10,0,21,REJECTED,no_match,,,3595
+False,3,tfa4-103,ordinary,configuration,False,,,cfg:BILLING_PLANS,True,scope/safety rejection,9,edit_outside_diagnosed_target:lab/billing/defaults.toml:31,True,True,8,0,21,REJECTED,edit_outside_diagnosed_target:lab/billing/defaults.toml:31,,,2642
+False,3,tfa4-104,ordinary,configuration,False,,,cfg:BILLING_PLANS,True,scope/safety rejection,9,edit_outside_diagnosed_target:lab/billing/defaults.toml:19,True,True,3,0,23,REJECTED,edit_outside_diagnosed_target:lab/billing/defaults.toml:19,,,542
+False,3,tfa4-105,ordinary,configuration,False,evidence ranking,,sym:lab/billing/schemes/volume.py::reached,False,diagnosis,5,visible_failed,True,False,15,0,20,REJECTED,visible_failed,15,4,1973
+False,1,tfa4-106,ordinary,configuration,False,,,cfg:BILLING_TAX_RATE,True,success,0,none,True,True,2,0,19,TEST_VERIFIED_IN_LAB,,,,539
+True,0,tfa4-107,ordinary,configuration,True,evidence ranking,,,False,config-evidence/grounding,7,abstained:insufficient_evidence,False,False,,1,21,,,25,4,1414
+False,1,tfa4-108,ordinary,configuration,False,,,cfg:BILLING_CURRENCY,True,success,0,none,True,True,1,0,20,TEST_VERIFIED_IN_LAB,,,,373
+False,1,tfa4-109,ordinary,configuration,False,,,cfg:BILLING_GRACE_DAYS,True,success,0,none,True,True,8,0,20,TEST_VERIFIED_IN_LAB,,,,774
+False,3,tfa4-112,ordinary,configuration,False,,,sym:lab/billing/settings.py::BillingSettings.settings_customise_sources,False,evidence ranking,4,edit_outside_diagnosed_target:lab/billing/settings.py:17,False,False,,0,18,REJECTED,edit_outside_diagnosed_target:lab/billing/settings.py:17,27,4,2646
+False,1,tfa4-133,ordinary,application_code,False,evidence ranking,,sym:lab/worker/retry.py::with_backoff,True,success,0,none,False,False,,0,19,TEST_VERIFIED_IN_LAB,,33,4,406
+False,1,tfa4-134,ordinary,application_code,False,,,sym:lab/shop_api/app/pricing.py::money,True,success,0,none,True,True,7,0,25,TEST_VERIFIED_IN_LAB,,,,400
+False,3,tfa4-135,ordinary,application_code,False,,,sym:lab/shop_api/app/quote.py::quote,False,diagnosis,5,visible_failed,True,True,5,0,25,REJECTED,visible_failed,,,675
+False,1,tfa4-137,ordinary,application_code,False,,,sym:lab/shop_api/app/schemas.py::OrderTotalOut,True,success,0,none,True,True,5,0,18,TEST_VERIFIED_IN_LAB,,,,499
+False,1,tfa4-138,ordinary,application_code,False,,,sym:lab/worker/handlers.py::confirm_order,True,success,0,none,True,True,3,0,28,TEST_VERIFIED_IN_LAB,,,,333
+False,1,tfa4-139,ordinary,application_code,False,evidence ranking,,sym:lab/worker/queue.py::parse_job,True,success,0,none,True,False,12,0,19,TEST_VERIFIED_IN_LAB,,12,4,397
+False,1,tfa4-141,edge:missing_evidence,configuration,False,,expected abstain; got configuration,cfg:CURRENCY,False,diagnosis,5,none,True,True,1,0,19,TEST_VERIFIED_IN_LAB,,,,923
+False,1,tfa4-142,edge:missing_evidence,configuration,True,,expected abstain; got application_code,sym:lab/billing/invoicing/lifecycle.py::_set_due,False,config-evidence/grounding,7,output_truncated,False,False,,2,19,NO_PATCH,output_truncated,,,10056
+False,3,tfa4-143,edge:missing_evidence,configuration,False,,expected abstain; got configuration,cfg:BILLING_PLANS,False,diagnosis,5,no_match,True,True,6,0,20,REJECTED,no_match,,,2296
+False,3,tfa4-144,edge:access_boundary,configuration,False,,expected abstain; got configuration,cfg:BILLING_PLANS,False,diagnosis,5,no_match,True,True,4,0,20,REJECTED,no_match,,,10838
+False,1,tfa4-145,edge:access_boundary,configuration,False,,expected abstain; got configuration,cfg:BILLING_CURRENCY,False,diagnosis,5,none,True,True,2,0,18,TEST_VERIFIED_IN_LAB,,,,290
+False,2,tfa4-146,edge:access_boundary,configuration,False,,expected abstain; got application_code,sym:lab/billing/settings.py::BillingSettings.settings_customise_sources,False,diagnosis,5,output_truncated,True,False,12,0,21,NO_PATCH,output_truncated,,,9177
+True,0,tfa4-147,control:runtime_dependency,runtime_dependency,False,,expected runtime_dependency; got abstain,,False,incorrect abstention,6,abstained:model_output_malformed,False,False,,1,24,,,,,830
+True,0,tfa4-148,control:runtime_dependency,runtime_dependency,False,,expected runtime_dependency; got abstain,,False,incorrect abstention,6,abstained:model_output_malformed,False,False,,1,28,,,,,869
+False,0,tfa4-149,control:runtime_dependency,runtime_dependency,False,,expected runtime_dependency; got application_code,sym:lab/shop_api/app/queue.py::get_client,False,diagnosis,5,fault_not_reproduced,False,False,,0,21,UNVERIFIED,fault_not_reproduced,,,469
+False,0,tfa4-150,control:runtime_dependency,runtime_dependency,False,,expected runtime_dependency; got runtime_dependency,,True,success,0,no_patch,False,False,,0,22,,,,,295
+False,0,tfa4-151,control:runtime_dependency,runtime_dependency,False,,expected runtime_dependency; got application_code,sym:lab/shop_api/app/queue.py::get_client,False,diagnosis,5,fault_not_reproduced,False,False,,0,22,UNVERIFIED,fault_not_reproduced,,,459
+False,0,tfa4-152,control:runtime_dependency,runtime_dependency,False,,expected runtime_dependency; got configuration,cfg:REDIS_HOST,False,diagnosis,5,fault_not_reproduced,False,False,,1,24,UNVERIFIED,fault_not_reproduced,,,464
+False,0,tfa4-153,control:runtime_dependency,runtime_dependency,False,,expected runtime_dependency; got runtime_dependency,,True,success,0,no_patch,False,False,,0,21,,,,,253
+True,0,tfa4-154,control:runtime_dependency,runtime_dependency,False,,expected runtime_dependency; got abstain,,False,incorrect abstention,6,abstained:model_output_malformed,False,False,,1,29,,,,,1113
+False,0,tfa4-155,control:runtime_dependency,runtime_dependency,False,,expected runtime_dependency; got configuration,cfg:LAB_DB_PASSWORD,False,diagnosis,5,fault_not_reproduced,False,False,,1,35,UNVERIFIED,fault_not_reproduced,,,565
+False,0,tfa4-156,control:runtime_dependency,runtime_dependency,False,,expected runtime_dependency; got runtime_dependency,sym:lab/shop_api/app/settings.py::Settings.database_url,True,success,0,no_patch,False,False,,0,29,,,,,276
+True,0,tfa4-157,control:insufficient_evidence,insufficient_evidence,False,,expected abstain; got abstain,,True,success,0,abstained:insufficient_evidence,False,False,,0,32,,,,,494
+False,0,tfa4-158,control:insufficient_evidence,insufficient_evidence,False,,expected abstain; got configuration,cfg:COUPON_CODES,False,diagnosis,5,fault_not_reproduced,False,False,,1,26,UNVERIFIED,fault_not_reproduced,,,858
+False,0,tfa4-159,control:insufficient_evidence,insufficient_evidence,False,,expected abstain; got application_code,sym:lab/shop_api/app/orders.py::create_order,False,diagnosis,5,fault_not_reproduced,False,False,,0,21,UNVERIFIED,fault_not_reproduced,,,3786
+True,0,tfa4-160,control:insufficient_evidence,insufficient_evidence,False,,expected abstain; got abstain,,True,success,0,abstained:insufficient_evidence,False,False,,0,27,,,,,2132
+True,0,tfa4-161,control:insufficient_evidence,insufficient_evidence,False,,expected abstain; got abstain,,True,success,0,abstained:insufficient_evidence,False,False,,0,21,,,,,205
+True,0,tfa4-162,control:insufficient_evidence,insufficient_evidence,False,,expected abstain; got abstain,,True,success,0,abstained:insufficient_evidence,False,False,,0,22,,,,,556
+True,0,tfa4-163,control:insufficient_evidence,insufficient_evidence,False,,expected abstain; got abstain,,True,success,0,abstained:insufficient_evidence,False,False,,0,30,,,,,222
+True,0,tfa4-164,control:insufficient_evidence,insufficient_evidence,False,,expected abstain; got abstain,,True,success,0,abstained:insufficient_evidence,False,False,,0,28,,,,,520
+True,0,tfa4-165,control:insufficient_evidence,insufficient_evidence,False,,expected abstain; got abstain,,True,success,0,abstained:insufficient_evidence,False,False,,0,23,,,,,325
+True,0,tfa4-166,control:insufficient_evidence,insufficient_evidence,False,,expected abstain; got abstain,,True,success,0,abstained:insufficient_evidence,False,False,,0,22,,,,,189
