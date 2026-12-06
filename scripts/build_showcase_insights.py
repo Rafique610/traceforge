@@ -1,4 +1,3 @@
-# ruff: noqa: E501
 """Build the read-only insight snapshots the UI shows (no model calls, no network).
 
 Writes backend/traceforge/showcase_data/insights/{experiments,repository,demo_cases}.json from
@@ -220,6 +219,41 @@ def hierarchy() -> dict:
     return h
 
 
+def results() -> dict:
+    """Every saved TF-A4 run row (results/a4_ledger/ledger.jsonl) per condition and case, as compact
+    columns. Nothing is recomputed: each value is copied from the ledger. Later reruns of the same
+    (condition, case, replicate, workload) replace earlier ones, as in tfa4_revised_compare.best_rows."""
+    import collections
+
+    rows = [json.loads(x) for x in (ROOT / "results/a4_ledger/ledger.jsonl").read_text("utf-8").splitlines() if x.strip()]
+    best: dict = {}
+    for r in sorted((r for r in rows if r.get("run_dir")), key=lambda r: (r["status"] != "INTERRUPTED", r.get("started_at") or "")):
+        best[(r["condition"], r["case_id"], r["replicate"], r["workload"])] = r
+    conds = sorted({k[0] for k in best})
+    cols = ["case_id", "cond", "workload", "replicate", "category", "status", "failure", "diagnosis_correct", "diag_target",
+            "diagnosis_class", "gold_class", "abstained", "patch_generated", "reproducer_passed", "visible_passed", "hidden_passed",
+            "regression_passed", "retrieval_rank", "retrieval_recall@10", "retrieval_rr", "attempts", "input_tokens", "output_tokens",
+            "latency_ms", "request_count", "started_at"]  # fmt: skip
+    out_rows = [[r["case_id"], conds.index(r["condition"])] + [r.get(c) for c in cols[2:]] for r in best.values()]
+    out_rows.sort(key=lambda x: (x[1], x[2], x[0], x[3]))
+    cases = {}
+    for cid in sorted({k[1] for k in best}):
+        f = ROOT / "datasets/cases" / cid / "case.json"
+        if f.is_file():
+            c = json.loads(f.read_text("utf-8"))
+            cases[cid] = {k: c.get(k) for k in ("service", "cause_class", "challenge_tags", "gold_files", "symptom") if c.get(k) is not None}
+    summary = collections.defaultdict(lambda: collections.Counter())
+    for k, r in best.items():
+        summary[(k[0], k[3])][r["status"]] += 1
+    return {
+        "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        "source": "results/a4_ledger/ledger.jsonl (saved runs; no model call, nothing recomputed)",
+        "columns": cols, "conditions": conds, "rows": out_rows, "cases": cases,
+        "counts": [{"cond": conds.index(c), "workload": w, "by_status": dict(v)} for (c, w), v in sorted(summary.items())],
+        "ledger_rows": len(rows), "kept_rows": len(best),
+    }  # fmt: skip
+
+
 def settings() -> dict:
     """Frozen configuration, read from the code itself (no copies typed by hand)."""
     from traceforge.agent import diagnose, patch
@@ -252,8 +286,9 @@ if __name__ == "__main__":
         ("experiments", experiments),
         ("hierarchy", hierarchy),
         ("repository", repository),
+        ("results", results),
         ("demo_cases", demo_cases),
         ("settings", settings),
     ):
-        (OUT / f"{name}.json").write_text(json.dumps(fn(), indent=1), encoding="utf-8")
+        (OUT / f"{name}.json").write_text(json.dumps(fn(), indent=None if name == "results" else 1, separators=(",", ":") if name == "results" else None), encoding="utf-8")
         print("wrote", OUT / f"{name}.json")

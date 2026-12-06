@@ -21,3 +21,15 @@ def test_snapshots_hold_the_committed_results(client):
 
 def test_unknown_snapshot_is_404(client):
     assert client.get("/insights/nope").status_code == 404
+
+
+def test_saved_runs_snapshot_matches_the_ledger_counts(client):
+    """Saved runs tab shows ledger rows unchanged: G1 test split = 51 of 106 ordinary verified."""
+    d = client.get("/insights/results").json()
+    cols = d["columns"]
+    assert all(len(r) == len(cols) for r in d["rows"])
+    g1 = d["conditions"].index("G1/hybrid/v5/incident_only/baseten:zai-org/GLM-5.3-Flash")
+    rows = [dict(zip(cols, r, strict=True)) for r in d["rows"] if r[1] == g1 and r[2] == "test"]
+    ordinary = [r for r in rows if r["category"] == "ordinary"]
+    assert len(ordinary) == 106
+    assert sum(r["status"] == "VERIFIED" for r in ordinary) == 51

@@ -61,6 +61,8 @@ export const Scene3D = forwardRef<SceneHandle, Props>(function Scene3D(props, re
   const p = useRef(props)
   p.current = props
   const fitted = useRef(false)
+  const homeRef = useRef<() => Camera>(() => HOME)
+  const sized = useRef(false)
 
   const draw = useCallback(() => {
     const cv = canvas.current
@@ -68,6 +70,10 @@ export const Scene3D = forwardRef<SceneHandle, Props>(function Scene3D(props, re
     if (!cv || !ctx) return
     const dpr = window.devicePixelRatio || 1
     const w = cv.clientWidth, h = cv.clientHeight
+    if (!sized.current && w > 0 && h > 0 && p.current.pos.size > 0) {
+      sized.current = true // first real size: fit the model to the actual aspect ratio
+      cam.current = clampCamera(homeRef.current())
+    }
     if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
       cv.width = Math.round(w * dpr)
       cv.height = Math.round(h * dpr)
@@ -266,6 +272,7 @@ export const Scene3D = forwardRef<SceneHandle, Props>(function Scene3D(props, re
     },
   }), [flyTo, home])
   useImperativeHandle(ref, () => handle, [handle])
+  homeRef.current = home
 
   useEffect(() => {
     if (fitted.current || p.current.pos.size === 0) return

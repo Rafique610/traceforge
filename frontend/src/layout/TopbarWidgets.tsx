@@ -14,7 +14,7 @@ export function GlobalSearch() {
   return (
     <form className="gsearch" role="search" onSubmit={submit}>
       <Icon name="search" size={15} />
-      <input type="search" aria-label="Search investigations" placeholder="Search investigations…" value={q} onChange={(e) => setQ(e.target.value)} />
+      <input type="search" aria-label="Search investigations" placeholder="Search investigations… (press Enter)" value={q} onChange={(e) => setQ(e.target.value)} />
     </form>
   )
 }

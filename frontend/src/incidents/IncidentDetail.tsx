@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { GuidancePanel } from '../review/GuidancePanel'
 import { PermissionPanel } from '../review/PermissionPanel'
 import { ReviewPanel } from '../review/ReviewPanel'
+import { useApi } from '../insights/data'
 import { ExecutionPanel } from './ExecutionPanel'
 import { ApiError, BASE, SHOWCASE_NOTICE, apiGet, apiPost, errorMessage, isShowcase } from '../shared/api'
 import { DiffView } from '../shared/DiffView'
@@ -62,6 +63,7 @@ export function IncidentDetail({ id }: { id: string }) {
   const [investigateError, setInvestigateError] = useState<string | null>(null)
   const [investigateNote, setInvestigateNote] = useState<string | null>(null)
   const [confirmRe, setConfirmRe] = useState(false)
+  const showcase = !!useApi<{ showcase: boolean }>('/insights/system').data?.showcase
   const [reBusy, setReBusy] = useState(false)
   const startState = useRef<string | null>(null)
   const statusRef = useRef<HTMLDivElement>(null)
@@ -281,8 +283,8 @@ export function IncidentDetail({ id }: { id: string }) {
               <button
                 type="button"
                 className="btn btn-primary"
-                disabled={investigating || polling || !incident.case_id}
-                title={incident.case_id ? undefined : NOT_INVESTIGABLE}
+                disabled={investigating || polling || !incident.case_id || showcase}
+                title={showcase ? SHOWCASE_NOTICE : incident.case_id ? undefined : NOT_INVESTIGABLE}
                 aria-busy={investigating}
                 onClick={investigate}
               >
@@ -292,8 +294,8 @@ export function IncidentDetail({ id }: { id: string }) {
               <button
                 type="button"
                 className="btn btn-primary"
-                disabled={investigating || polling || reBusy || !incident.case_id}
-                title={incident.case_id ? 'Run a new investigation of this case in a fresh disposable copy. This incident stays unchanged.' : NOT_INVESTIGABLE}
+                disabled={investigating || polling || reBusy || !incident.case_id || showcase}
+                title={showcase ? SHOWCASE_NOTICE : incident.case_id ? 'Run a new investigation of this case in a fresh disposable copy. This incident stays unchanged.' : NOT_INVESTIGABLE}
                 aria-expanded={confirmRe}
                 onClick={() => setConfirmRe(true)}
               >

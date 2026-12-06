@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mockRoutes } from '../test-utils'
 import { IncidentDetail } from './IncidentDetail'
@@ -45,6 +45,20 @@ function routes(state: string, report: object) {
 }
 
 describe('IncidentDetail', () => {
+  it('disables Reinvestigate with the showcase reason on a read-only deployment', async () => {
+    mockRoutes({
+      'GET /incidents/i1': incident('REVIEW_PENDING'),
+      'GET /incidents/i1/report': baseReport(),
+      'GET /incidents/i1/evidence': evidence,
+      'GET /insights/system': { showcase: true },
+    })
+    render(<IncidentDetail id="i1" />)
+    await screen.findByRole('heading', { name: 'Incident Details' })
+    const b = await screen.findByRole('button', { name: /Reinvestigate…/ })
+    await waitFor(() => expect(b).toBeDisabled())
+    expect(b).toHaveAttribute('title', expect.stringMatching(/Read-only public showcase/))
+  })
+
   it('renders sections in the engineer reasoning order', async () => {
     routes('REVIEW_PENDING', baseReport())
     render(<IncidentDetail id="i1" />)

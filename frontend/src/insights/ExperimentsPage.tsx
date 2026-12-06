@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { BenchBars } from '../dashboard/Dashboard'
 import { RunList } from '../evaluation/RunList'
+import { RunsBrowser } from './RunsBrowser'
 import { ErrorBox, Icon, Loading, Pill } from '../shared/ui'
 import { fracText, pct, useApi, type Experiments } from './data'
 
@@ -9,7 +10,7 @@ const TABS: [Tab, string][] = [
   ['results', 'Results'],
   ['comparisons', 'Comparisons'],
   ['insights', 'Insights'],
-  ['runs', 'Run files'],
+  ['runs', 'Saved runs'],
 ]
 const COND_NOTE: Record<string, string> = { A: 'evidence with visible-test output', B: 'evidence without test output' }
 
@@ -32,7 +33,14 @@ export function ExperimentsPage() {
           </button>
         ))}
       </div>
-      {tab === 'runs' && <RunList embedded />}
+      {tab === 'runs' && (
+        <>
+          <RunsBrowser />
+          <div style={{ marginTop: 16 }}>
+            <RunList embedded />
+          </div>
+        </>
+      )}
       {tab !== 'runs' && error && <ErrorBox onRetry={reload}>Could not load the results snapshot: {error}</ErrorBox>}
       {tab !== 'runs' && !data && !error && <Loading label="Loading results…" />}
       {data && tab === 'results' && <Results d={data} />}
