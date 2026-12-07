@@ -65,7 +65,7 @@ export function Dashboard() {
           label="D4 factorial (G1, earlier run)"
           href="#/evaluation"
           value={g1 ? `${g1.verified.n}/${g1.verified.of}` : undefined}
-          note="Verified repairs, held-out test set"
+          note="Verified repairs on the 106-case test split, single factorial run"
         />
       </div>
 
