@@ -12,17 +12,26 @@ information; the comparison with the saved file covers the point estimates only.
 
 import csv
 import json
+import math
 import random
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 D = ROOT / "results/d6/round2"
-CRIT = ("correctness", "groundedness", "explanation_clarity", "patch_minimality_safety", "patch_correctness")
+CRIT = (
+    "correctness",
+    "groundedness",
+    "explanation_clarity",
+    "patch_minimality_safety",
+    "patch_correctness",
+)
 
 
 def load(name: str) -> dict[str, dict[str, str]]:
-    with open(D / f"rating_sheet_{name}_filled.csv", encoding="utf-8-sig", newline="") as f:
+    with open(
+        D / f"rating_sheet_{name}_filled.csv", encoding="utf-8-sig", newline=""
+    ) as f:
         return {r["output_id"]: r for r in csv.DictReader(f)}
 
 
@@ -89,10 +98,13 @@ def main() -> int:
         x = [ta[i] for i in s]
         y = [tb[i] for i in s]
         k = kappa(x, y)
-        if k == k:
+        if not math.isnan(k):
             vals.append(k)
     vals.sort()
-    out["trust"]["bootstrap95_resampled_here"] = [round(vals[int(0.025 * len(vals))], 3), round(vals[int(0.975 * len(vals)) - 1], 3)]
+    out["trust"]["bootstrap95_resampled_here"] = [
+        round(vals[int(0.025 * len(vals))], 3),
+        round(vals[int(0.975 * len(vals)) - 1], 3),
+    ]
 
     saved = json.loads((D / "agreement_ruhan_rafique.json").read_text(encoding="utf-8"))
     bad = []
@@ -105,8 +117,12 @@ def main() -> int:
     print(json.dumps(out, indent=1))
     if "--write" in sys.argv:
         for k in ("trust", *CRIT):
-            saved[k].update({f: v for f, v in out[k].items() if not f.startswith("bootstrap")})
-        (D / "agreement_ruhan_rafique.json").write_text(json.dumps(saved, indent=1), encoding="utf-8")
+            saved[k].update(
+                {f: v for f, v in out[k].items() if not f.startswith("bootstrap")}
+            )
+        (D / "agreement_ruhan_rafique.json").write_text(
+            json.dumps(saved, indent=1), encoding="utf-8"
+        )
         print("written")
     elif bad:
         print("MISMATCH with saved file:", bad)
