@@ -6,7 +6,7 @@ Two parts: (A) round 2, the rubric's D6 evaluation: 15 outputs rated independent
 
 **Sample and procedure.** 15 outputs from the frozen final run (RC1 + attempt recovery), none used in round 1: 6 verified ordinary, 5 unverified ordinary that produced output, 4 abstained controls, shuffled (seed 20261207). The packet showed the full evidence given to the system, its diagnosis, rationale and patch, with no test results, status or labels. Each rater rated alone with the same six criteria and 1-5 scale as round 1 (correctness, groundedness, explanation clarity, patch minimality and safety, patch correctness, trust Y/N) plus a comment, and did not see any earlier rating. Sheets are saved as submitted: `results/d6/round2/rating_sheet_Ruhan_filled.csv`, `rating_sheet_Rafique_filled.csv`; packet `results/d6/round2/D6_round2_packet.md` (built by `scripts/tfa4_d6_packet2.py`).
 
-**Agreement (computed from the two sheets only; `results/d6/round2/agreement_ruhan_rafique.json`).** Outputs with a blank numeric field for both raters (no diagnosis, abstentions with no patch) are excluded from that criterion.
+**Agreement (computed from the two sheets only; `results/d6/round2/agreement_ruhan_rafique.json`).** Outputs with a blank numeric field for both raters (no diagnosis, abstentions with no patch) are excluded from that criterion. Recompute: `python scripts/tfa4_d6_agreement.py` (reads the two filled sheets and checks the point estimates against that file).
 
 | Criterion | n | Exact agreement | Within 1 point | Quadratic-weighted kappa | Mean abs. difference |
 |---|---|---|---|---|---|
