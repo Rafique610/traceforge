@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T00:28:32+00:00",
+ "generated_at": "2026-12-07T00:57:10+00:00",
  "sources": [
   "results/a4_ledger/revised/comparison.json",
   "results/d4/cost_latency.json",
@@ -599,6 +599,42 @@
    "tokens_in": 2859746,
    "tokens_out": 373997,
    "requests": 586
+  },
+  {
+   "id": "RC2",
+   "label": "RC2 (7 Dec, opt-in): RC1 setup + TOML graph + permission policy + nine repair fixes; one run, not held-out, fixes not ablated",
+   "cases": 132,
+   "verified": {
+    "n": 85,
+    "of": 106,
+    "rate": 0.802
+   },
+   "diagnosis": {
+    "n": 90,
+    "of": 106,
+    "rate": 0.849
+   },
+   "recall10": {
+    "n": 85,
+    "of": 106,
+    "rate": 0.802
+   },
+   "mrr": 0.35,
+   "abstained": 0,
+   "controls": {
+    "n": 16,
+    "of": 26,
+    "rate": 0.615
+   },
+   "by_control": {
+    "control:insufficient_evidence": "8/10",
+    "control:runtime_dependency": "7/10",
+    "edge:access_boundary": "0/3",
+    "edge:missing_evidence": "1/3"
+   },
+   "tokens_in": 2919915,
+   "tokens_out": 348596,
+   "requests": 584
   }
  ],
  "paired": [
@@ -709,6 +745,86 @@
    "a_only": 20,
    "b_only": 4,
    "p_exact": 0.0015
+  },
+  {
+   "comparison": "RC2 vs G1+cfg+declscope+recov: frozen RC1 final run",
+   "n": 106,
+   "a_rate": 0.802,
+   "b_rate": 0.632,
+   "a_only": 21,
+   "b_only": 3,
+   "p_exact": 0.0003,
+   "descriptive": true
+  },
+  {
+   "comparison": "RC2 vs G1+cfg+declscope: declared config scope",
+   "n": 106,
+   "a_rate": 0.802,
+   "b_rate": 0.623,
+   "a_only": 22,
+   "b_only": 3,
+   "p_exact": 0.0002,
+   "descriptive": true
+  },
+  {
+   "comparison": "RC2 vs G1+perm: permission requests",
+   "n": 106,
+   "a_rate": 0.802,
+   "b_rate": 0.585,
+   "a_only": 28,
+   "b_only": 5,
+   "p_exact": 0.0001,
+   "descriptive": true
+  },
+  {
+   "comparison": "RC2 vs G1+cfg: retrieved-config grounding",
+   "n": 106,
+   "a_rate": 0.802,
+   "b_rate": 0.575,
+   "a_only": 26,
+   "b_only": 2,
+   "p_exact": 0.0,
+   "descriptive": true
+  },
+  {
+   "comparison": "RC2 vs G1: original G1",
+   "n": 106,
+   "a_rate": 0.802,
+   "b_rate": 0.481,
+   "a_only": 36,
+   "b_only": 2,
+   "p_exact": 0.0,
+   "descriptive": true
+  },
+  {
+   "comparison": "RC2 vs G0: G0 (graph, no feedback)",
+   "n": 106,
+   "a_rate": 0.802,
+   "b_rate": 0.528,
+   "a_only": 31,
+   "b_only": 2,
+   "p_exact": 0.0,
+   "descriptive": true
+  },
+  {
+   "comparison": "RC2 vs L1: L1 (no graph, feedback)",
+   "n": 106,
+   "a_rate": 0.802,
+   "b_rate": 0.519,
+   "a_only": 32,
+   "b_only": 2,
+   "p_exact": 0.0,
+   "descriptive": true
+  },
+  {
+   "comparison": "RC2 vs L0: L0 (no graph, no feedback)",
+   "n": 106,
+   "a_rate": 0.802,
+   "b_rate": 0.5,
+   "a_only": 35,
+   "b_only": 3,
+   "p_exact": 0.0,
+   "descriptive": true
   }
  ],
  "interaction": {

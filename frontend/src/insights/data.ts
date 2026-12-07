@@ -33,6 +33,8 @@ export interface Paired {
   a_only: number
   b_only: number
   p_exact: number
+  /** RC2 comparisons: exact McNemar p shown for information only (not a pre-specified test). */
+  descriptive?: boolean
 }
 
 export interface Experiments {

@@ -8,7 +8,8 @@ import { StateBadge } from '../shared/StateBadge'
 import type { IncidentPage } from '../shared/types'
 import { Empty, ErrorBox, Icon, Loading, Pill, Time, type IconName } from '../shared/ui'
 
-const BENCH = ['G1', 'G0', 'L1', 'L0']
+const BENCH = ['G1', 'G0', 'L1', 'L0', 'G1+cfg+declscope+recov', 'RC2']
+const SHORT: Record<string, string> = { 'G1+cfg+declscope+recov': 'RC1 final', RC2: 'RC2' }
 
 /** Workspace home. Every number is read from the API: /insights/system (live DB counts and the audit
  *  trail), /incidents, and the committed D4 result snapshot (/insights/experiments). */
@@ -21,6 +22,8 @@ export function Dashboard() {
 
   const s = sys.data
   const g1 = exp.data?.conditions.find((c) => c.id === 'G1')
+  const rc1 = exp.data?.conditions.find((c) => c.id === 'G1+cfg+declscope+recov')
+  const rc2 = exp.data?.conditions.find((c) => c.id === 'RC2')
   const verifiedEver = s?.incidents_ever_reached?.VERIFIED ?? 0
 
   return (
@@ -62,10 +65,10 @@ export function Dashboard() {
         <Kpi
           id="bench"
           icon="trophy"
-          label="D4 factorial (G1, earlier run)"
+          label="Verified repairs (RC2, opt-in)"
           href="#/evaluation"
-          value={g1 ? `${g1.verified.n}/${g1.verified.of}` : undefined}
-          note="Verified repairs on the 106-case test split, single factorial run"
+          value={rc2 ? `${rc2.verified.n}/${rc2.verified.of}` : g1 ? `${g1.verified.n}/${g1.verified.of}` : undefined}
+          note={rc2 ? `Frozen RC1 ${rc1?.verified.n}/${rc1?.verified.of} · factorial G1 ${g1?.verified.n}/${g1?.verified.of} · one run, not held-out` : 'Verified repairs on the 106-case test split'}
         />
       </div>
 
@@ -113,7 +116,7 @@ export function Dashboard() {
 
           <section className="card" aria-labelledby="d-exp">
             <header>
-              <h2 id="d-exp">D4 evaluation: verified repair rate (earlier factorial run)</h2>
+              <h2 id="d-exp">D4 evaluation: verified repair rate (factorial, frozen RC1, RC2)</h2>
               <a className="link-sm" href="#/evaluation">
                 Open analytics →
               </a>
@@ -124,7 +127,7 @@ export function Dashboard() {
             {exp.data && (
               <p className="muted" style={{ padding: '0 16px 14px', fontSize: 12.5, margin: 0 }}>
                 2×2 factorial on {exp.data.dataset}. Differences are not statistically significant (exact McNemar p ≥ 0.22); graph
-                retrieval raised Recall@10, but that did not translate into more repairs.
+                retrieval raised Recall@10, but that did not translate into more repairs. The last two bars are the frozen RC1 final run and the opt-in RC2 run (one run, designed after seeing these failures, not a held-out estimate).
               </p>
             )}
           </section>
@@ -245,14 +248,14 @@ export function BenchBars({ exp }: { exp: Experiments }) {
         {rows.map((c) => (
           <div className="pg-vbar" role="listitem" key={c.id} title={`${c.label}: ${c.verified.n}/${c.verified.of}`}>
             <span className="v">{((c.verified.rate ?? 0) * 100).toFixed(1)}%</span>
-            <span className={`b ${c.id === 'G1' ? 'primary' : ''}`} style={{ height: `${((c.verified.rate ?? 0) / max) * 100}%` }} />
+            <span className={`b ${c.id === 'RC2' ? 'primary' : ''}`} style={{ height: `${((c.verified.rate ?? 0) / max) * 100}%` }} />
           </div>
         ))}
       </div>
       <div className="pg-vbar-labels">
         {rows.map((c) => (
           <span key={c.id} title={c.label}>
-            {c.id} <span style={{ fontWeight: 400 }}>{c.verified.n}/{c.verified.of}</span>
+            {SHORT[c.id] ?? c.id} <span style={{ fontWeight: 400 }}>{c.verified.n}/{c.verified.of}</span>
           </span>
         ))}
       </div>

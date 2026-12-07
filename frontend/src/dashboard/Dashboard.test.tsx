@@ -22,7 +22,7 @@ const RC2 = {
   dev_split_rc2: { cases: 12, ordinary: 11, ordinary_verified: 10, controls: 1, controls_diagnosis_correct: 1 },
   d6_round2: { outputs: 15, trust: { n: 15, exact: 0.867, cohen_kappa: 0.727, bootstrap95: [0.359, 1] }, criteria: { correctness: { n: 14, exact: 0.786, within_1: 1, quadratic_weighted_kappa: 0.826 } }, note: 'small sample' },
 }
-const EXP = { dataset: 'TF-A4 test', conditions: [cond('G1', 51), cond('G0', 56), cond('L1', 55), cond('L0', 53)], rc2_targeted: RC2 }
+const EXP = { dataset: 'TF-A4 test', conditions: [cond('G1', 51), cond('G0', 56), cond('L1', 55), cond('L0', 53), cond('G1+cfg+declscope+recov', 67), cond('RC2', 85)], rc2_targeted: RC2 }
 
 function routes(over: Record<string, unknown> = {}) {
   return mockRoutes({
@@ -45,6 +45,8 @@ describe('Dashboard', () => {
     expect(kpi('queue')).toHaveTextContent('5')
     expect(kpi('verified')).toHaveTextContent('3')
     await screen.findByRole('list', { name: 'Verified repair rate by condition' })
+    expect(kpi('bench')).toHaveTextContent('85/106')
+    expect(kpi('bench')).toHaveTextContent('67/106')
     expect(kpi('bench')).toHaveTextContent('51/106')
   })
 
@@ -65,7 +67,7 @@ describe('Dashboard', () => {
     routes()
     render(<Dashboard />)
     const bars = await screen.findByRole('list', { name: 'Verified repair rate by condition' })
-    expect(bars.querySelectorAll('[role=listitem]')).toHaveLength(4)
+    expect(bars.querySelectorAll('[role=listitem]')).toHaveLength(6)
     expect(screen.getByText('Sandbox tests passed')).toBeInTheDocument()
     expect(screen.getByText('disabled on this deployment')).toBeInTheDocument()
   })

@@ -237,3 +237,20 @@ The 39 were selected because they failed once: about 7 would verify by chance (7
 Caveats: one run per case; the fixes were designed from failures on these same cases (not a held-out estimate); fixes not ablated; the frozen 67/106 is unchanged. Source: `results/a4_ledger/revised/rc2_targeted.json` (`full_rc2`), script `scripts/tfa4_rc2_report.py`.
 
 Additional checks (7 Dec 2026): three RC2 runs on 20 stratified cases verified 10, 11 and 10 of the 13 ordinary ones (10 in all three runs, 1 changing, 2 never); the 12 dev-split incidents gave 10/11 ordinary verified and 1/1 control correct under RC2 (not part of the forensic analysis; earlier development incidents; small sample). Fixes still not ablated.
+
+## T16. RC2 against every earlier condition (7 Dec 2026; same 106 ordinary test cases; descriptive only)
+
+RC2 row in the format of T1: verified 85/106 (0.802), correct diagnoses 90/106, retrieval Recall@10 85/106 and MRR 0.35 (it also uses the TOML graph), abstained 0, controls 16/26, requests 584.
+
+| RC2 (85/106, 0.802) against | Other condition verified | Verified only in RC2 | Verified only in the other | Exact McNemar p |
+|---|---|---|---|---|
+| G1+cfg+declscope+recov | 67/106 (0.632) | 21 | 3 | < 0.001 |
+| G1+cfg+declscope | 66/106 (0.623) | 22 | 3 | < 0.001 |
+| G1+perm | 62/106 (0.585) | 28 | 5 | < 0.001 |
+| G1+cfg | 61/106 (0.575) | 26 | 2 | < 0.001 |
+| G1 | 51/106 (0.481) | 36 | 2 | < 0.001 |
+| G0 | 56/106 (0.528) | 31 | 2 | < 0.001 |
+| L1 | 55/106 (0.519) | 32 | 2 | < 0.001 |
+| L0 | 53/106 (0.500) | 35 | 3 | < 0.001 |
+
+These p-values are for information only: RC2 was designed after looking at the failures of these same cases, it is one run per case, and its nine fixes were not ablated, so the comparisons are not tests of a pre-specified hypothesis and this is not a held-out estimate. Source: `results/a4_ledger/revised/rc2_comparisons.json`, script `scripts/tfa4_rc2_compare.py`. The public site shows the same rows in Experiments > Comparisons and the RC2 row in Experiments > Results > Detailed results.

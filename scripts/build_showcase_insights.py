@@ -59,6 +59,16 @@ def experiments() -> dict:
                       "abstained": v["abstained_ordinary"], "controls": None if c == "0/0" else frac(c),
                       "by_control": v.get("by_category_correct"), "tokens_in": v["tokens_in"], "tokens_out": v["tokens_out"], "requests": v["requests"]})  # fmt: skip
     paired = [{"comparison": k, **v} for k, v in cmp_["paired_verified_repair"].items()]
+    rc2c = ROOT / "results/a4_ledger/revised/rc2_comparisons.json"  # scripts/tfa4_rc2_compare.py
+    if rc2c.exists():
+        x = json.loads(rc2c.read_text(encoding="utf-8"))
+        v, c = x["rc2"], x["rc2"]["controls_and_edge_correct"]
+        conds.append({"id": "RC2", "label": "RC2 (7 Dec, opt-in): RC1 setup + TOML graph + permission policy + nine repair fixes; one run, not held-out, fixes not ablated",
+                      "cases": v["cases"], "verified": frac(v["verified_repair_ordinary"]), "diagnosis": frac(v["diagnosis_correct_ordinary"]),
+                      "recall10": frac(v["retrieval_R@10_ordinary"]), "mrr": v["retrieval_MRR_ordinary"], "abstained": v["abstained_ordinary"],
+                      "controls": frac(c), "by_control": v.get("by_category_correct"), "tokens_in": v["tokens_in"], "tokens_out": v["tokens_out"],
+                      "requests": v["requests"]})  # fmt: skip
+        paired += [{**p, "descriptive": True} for p in x["paired"]]
     retrieval = []
     for key, r in ret["runs"].items():
         m, cond = key.split("|")

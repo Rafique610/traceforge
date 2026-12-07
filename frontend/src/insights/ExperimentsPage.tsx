@@ -74,7 +74,7 @@ function Results({ d }: { d: Experiments }) {
       <div className="pg-grid">
         <section className="card" aria-labelledby="x-bars">
           <header>
-            <h2 id="x-bars">Verified repair rate (2×2 factorial, earlier run)</h2>
+            <h2 id="x-bars">Verified repair rate: 2×2 factorial, then frozen RC1 and RC2</h2>
             <span className="meta">106 repairable test cases</span>
           </header>
           <BenchBars exp={d} />
@@ -157,7 +157,7 @@ function Results({ d }: { d: Experiments }) {
         </div>
         <p className="muted" style={{ fontSize: 12, padding: '0 16px 14px', margin: 0 }}>
           G = graph-guided retrieval on, L = off; 1 = test feedback on, 0 = off. G1+cfg and G1-anchors are single-factor follow-ups,
-          not part of the factorial. G1+cfg raised repairs but lowered control accuracy, so it is not the default.
+          not part of the factorial. G1+cfg raised repairs but lowered control accuracy, so it is not the default. RC2 is the opt-in condition with the nine repair fixes: one run per case, designed after seeing these failures, so it is not a held-out estimate; its recall and MRR differ because it also uses the TOML graph.
         </p>
       </section>
     </>
@@ -226,14 +226,14 @@ function Comparisons({ d }: { d: Experiments }) {
       <section className="card" aria-labelledby="c-pair">
         <header>
           <h2 id="c-pair">Paired comparisons (same 106 cases)</h2>
-          <span className="meta">exact McNemar test on discordant pairs</span>
+          <span className="meta">exact McNemar test on discordant pairs; RC2 rows are descriptive (one run, designed after seeing these failures)</span>
         </header>
         <div className="pg-hbars">
           {d.paired.map((p) => (
             <div key={p.comparison} style={{ display: 'grid', gap: 4 }}>
               <div style={{ fontSize: 13, fontWeight: 600 }}>
                 {p.comparison}{' '}
-                <Pill tone={p.p_exact < 0.05 ? 'ok' : 'none'}>p = {p.p_exact.toFixed(3)}</Pill>
+                <Pill tone={p.p_exact < 0.05 && !p.descriptive ? 'ok' : 'none'}>{p.p_exact < 0.001 ? 'p < 0.001' : `p = ${p.p_exact.toFixed(3)}`}</Pill>{p.descriptive && <span className="muted" style={{ fontSize: 12, fontWeight: 400 }}> descriptive</span>}
               </div>
               <div className="pg-hbar">
                 <span className="muted">{p.comparison.split(' vs ')[0]}</span>
