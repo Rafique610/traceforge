@@ -1,5 +1,6 @@
 import { useHealth } from '../health/HealthBadge'
 import { EVENT_TEXT } from '../incidents/parts'
+import { FinalResults } from '../insights/FinalResults'
 import { useApi, type Experiments, type Repository, type SystemInfo } from '../insights/data'
 import { shortId } from '../shared/format'
 import { incidentHref } from '../shared/router'
@@ -61,7 +62,7 @@ export function Dashboard() {
         <Kpi
           id="bench"
           icon="trophy"
-          label="D4 benchmark (G1)"
+          label="D4 factorial (G1, earlier run)"
           href="#/evaluation"
           value={g1 ? `${g1.verified.n}/${g1.verified.of}` : undefined}
           note="Verified repairs, held-out test set"
@@ -70,6 +71,7 @@ export function Dashboard() {
 
       <div className="pg-grid">
         <div className="pg-col">
+          {exp.data && <FinalResults d={exp.data} compact />}
           <section className="card" aria-labelledby="d-recent">
             <header>
               <h2 id="d-recent">Recent investigations</h2>
@@ -111,7 +113,7 @@ export function Dashboard() {
 
           <section className="card" aria-labelledby="d-exp">
             <header>
-              <h2 id="d-exp">D4 evaluation: verified repair rate</h2>
+              <h2 id="d-exp">D4 evaluation: verified repair rate (earlier factorial run)</h2>
               <a className="link-sm" href="#/evaluation">
                 Open analytics →
               </a>

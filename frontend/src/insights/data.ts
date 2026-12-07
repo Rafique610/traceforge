@@ -75,6 +75,12 @@ export interface Rc2Targeted {
     controls_diagnosis_correct_final_run: number; caveat: string
   }
   replicates_rc2?: { cases_with_three_runs: number; ordinary_cases: number; verified_per_run: Record<string, number>; cases_verified_in_3_of_3: number; cases_changing_status_between_runs: number }
+  d6_round2?: {
+    outputs: number
+    trust: { n: number; exact: number; cohen_kappa: number; bootstrap95: [number, number] }
+    criteria: Record<string, { n: number; exact: number; within_1: number; quadratic_weighted_kappa: number }>
+    note: string
+  }
   dev_split_rc2?: { cases: number; ordinary: number; ordinary_verified: number; controls: number; controls_diagnosis_correct: number; note: string }
 }
 

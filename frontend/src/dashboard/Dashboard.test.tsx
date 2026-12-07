@@ -16,7 +16,13 @@ const SYS = {
   recent_events: [{ incident_id: 'id-10000000', event_type: 'transition', actor: 'agent', to_state: 'VERIFIED', created_at: TS }],
 }
 const cond = (id: string, n: number) => ({ id, label: id, cases: 132, verified: { n, of: 106, rate: n / 106 }, diagnosis: { n: 1, of: 106, rate: 0 }, recall10: { n: 1, of: 106, rate: 0 }, mrr: 0, abstained: 0, controls: null, tokens_in: 0, tokens_out: 0, requests: 0 })
-const EXP = { dataset: 'TF-A4 test', conditions: [cond('G1', 51), cond('G0', 56), cond('L1', 55), cond('L0', 53)] }
+const RC2 = {
+  full_rc2: { cases: 132, ordinary: 106, ordinary_verified: 85, ordinary_verified_final_run_rc1: 67, gained_vs_final: ['a', 'b'], lost_vs_final: ['c'], wilson95_verified_fraction: [0.716, 0.867], controls: 26, controls_diagnosis_correct: 16, controls_diagnosis_correct_final_run: 16, caveat: 'not held-out' },
+  replicates_rc2: { cases_with_three_runs: 20, ordinary_cases: 13, verified_per_run: { 0: 10, 1: 11, 2: 10 }, cases_verified_in_3_of_3: 10, cases_changing_status_between_runs: 1 },
+  dev_split_rc2: { cases: 12, ordinary: 11, ordinary_verified: 10, controls: 1, controls_diagnosis_correct: 1 },
+  d6_round2: { outputs: 15, trust: { n: 15, exact: 0.867, cohen_kappa: 0.727, bootstrap95: [0.359, 1] }, criteria: { correctness: { n: 14, exact: 0.786, within_1: 1, quadratic_weighted_kappa: 0.826 } }, note: 'small sample' },
+}
+const EXP = { dataset: 'TF-A4 test', conditions: [cond('G1', 51), cond('G0', 56), cond('L1', 55), cond('L0', 53)], rc2_targeted: RC2 }
 
 function routes(over: Record<string, unknown> = {}) {
   return mockRoutes({
@@ -40,6 +46,19 @@ describe('Dashboard', () => {
     expect(kpi('verified')).toHaveTextContent('3')
     await screen.findByRole('list', { name: 'Verified repair rate by condition' })
     expect(kpi('bench')).toHaveTextContent('51/106')
+  })
+
+  it('shows the final RC2 versus frozen RC1 results, repeatability, dev split and D6 agreement', async () => {
+    routes()
+    render(<Dashboard />)
+    const fr = await screen.findByTestId('final-results')
+    expect(screen.getByTestId('fr-rc2')).toHaveTextContent('85/106')
+    expect(screen.getByTestId('fr-rc2')).toHaveTextContent('80.2%')
+    expect(screen.getByTestId('fr-rc1')).toHaveTextContent('67/106')
+    expect(screen.getByTestId('fr-rc1')).toHaveTextContent('63.2%')
+    expect(fr).toHaveTextContent('10, 11, 10')
+    expect(fr).toHaveTextContent('10/11')
+    expect(fr).toHaveTextContent('0.73')
   })
 
   it('draws benchmark bars from the results snapshot and lists recent events', async () => {

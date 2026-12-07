@@ -349,7 +349,7 @@ All 6,018 Baseten requests of the A4 evaluation, including the final run, (`resu
 | Fallback provider used | 0 (none exists; Baseten only) |
 | Tokens in / cached in / out | 27,864,705 / 6,429,696 / 2,310,149 |
 | Mean cost per request | $0.000759 (list price) |
-| Total | $4.5665 (list price) of the $5.00 credit; $0.4335 remaining |
+| Total through the frozen RC1 final run | $4.5665 (list price) of the first $5.00 credit; $0.4335 remaining. The later RC2 runs (§2.5) were paid from a second $5.00 credit, not from this one |
 
 Per case (T8, test split):
 
@@ -374,7 +374,7 @@ showcase that serves recorded runs and makes no model calls, so it has no infere
 ## 8. Remaining gaps
 
 1. D6 sample is small (15 outputs, two raters who are the authors); see §6.
-2. Replicates cover G1 only (20 cases); other conditions are single runs.
+2. Replicates cover G1 and RC2 on the same 20 cases (3 runs each); other conditions are single runs.
 3. Runtime-dependency controls remain weak (3/10 in G1, 6/10 in the final run); deterministic `final.decide()` routing is planned, not built.
-5. The 85/106 target was not reached (67/106 in the final run). The remaining failures are mostly patches that compile but fail the visible tests (17), abstentions (8), wrong diagnoses (20 of 106), and multi-file and multiple-fault cases (0/12 and 0/10). The credit is spent ($0.43 left), so no further full run is planned; the final run was a single run, so its +1 over the previous best is within model run-to-run variation.
-4. No inference latency on the public link (read-only showcase; model and sandbox run only in the local deployment).
+4. The 85/106 target was not reached by the frozen RC1 final run (67/106). The opt-in RC2 run reaches 85/106 in one pass, which is not a held-out estimate, and its nine fixes were not ablated individually (§2.5). The remaining failures are mostly patches that compile but fail the visible tests (17), abstentions (8), wrong diagnoses (20 of 106), and multi-file and multiple-fault cases (0/12 and 0/10). The frozen RC1 final run was a single run, so its +1 over the previous best is within model run-to-run variation.
+5. No inference latency on the public link (read-only showcase; model and sandbox run only in the local deployment).

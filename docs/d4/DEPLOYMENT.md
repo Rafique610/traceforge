@@ -48,3 +48,10 @@ npx vercel deploy --prod --yes
 Verify: `curl https://traceforge-sable.vercel.app/api/health` returns `{"status":"ok","db":"up",...}`; `POST /api/incidents` returns 403.
 
 No secret is stored in the repository or in the Vercel project.
+
+## Deployment record and the 7 Dec 2026 stale-display fix
+
+- Vercel project `traceforge` (team `ruhank-devs-projects`), production deployments made with the Vercel CLI from a clean clone of `origin/main`. There is no Git integration, so Vercel does not build on push and its deployments carry no commit; each production deploy is therefore made with `--meta gitSha=<commit>` so the deployed commit can be read back with `vercel inspect`.
+- What went wrong: the RC2 deployment of commit b1e85d0 was live and its API (`/api/insights/experiments`) did contain the full RC2, three-run and dev-split blocks, but the UI showed them only on the Comparisons tab. The default Results tab and the home KPI read the frozen RC1 table (67/106) and the snapshot builder still wrote the sentences "the 85/106 target was not reached" and "human evaluation was not conducted". A visitor therefore saw the old result.
+- Fix: a `FinalResults` section at the top of the Results tab and on the home page (RC2 85/106 (80.2%) next to frozen RC1 67/106 (63.2%), the three-run check, the dev split, D6 round-2 agreement and the limits), rebuilt snapshot limitations, and the frozen row relabelled "FROZEN RC1". All numbers come from the snapshot built from `results/a4_ledger/revised/rc2_targeted.json` and `results/d6/round2/agreement_ruhan_rafique.json`; none is hardcoded in the UI.
+- The page states that RC2 is one run per case, not a held-out estimate, and that the nine fixes were not ablated individually.

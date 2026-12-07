@@ -42,7 +42,7 @@ All of these were lint fixes only. Behaviour is unchanged, and no tests or valid
   expressions now go through a small `_live_mode(fn)` helper. The import is still lazy and still
   happens only when retrieval is `hybrid`.
 - `scripts/tfa4_component_ablation.py`: I001 (import block sorted) and B905 (`zip(..., strict=False)`).
-- `scripts/tfa4_human_eval.py`: B007 (unused loop variable renamed to `_cid`) and B905. (Script removed on 5 Dec 2026: human evaluation not conducted, owner decision.)
+- `scripts/tfa4_human_eval.py`: B007 (unused loop variable renamed to `_cid`) and B905. (Script removed on 5 Dec 2026; human evaluation was done later with new tooling, see `docs/d4/D6_REVIEW.md`.)
 - `scripts/tfa4_revised_compare.py`: B905.
 
 No failing tests had to be fixed. `reproduce_main_tables.py` needed no change.
@@ -55,3 +55,7 @@ No failing tests had to be fixed. `reproduce_main_tables.py` needed no change.
 - Frontend end-to-end tests (browser flows). None were run.
 - The rest of the backend suite. Only the files listed above were run. The earlier full run gave
   1247 passed, 23 skipped and 6 errors, and those errors are the Docker teardown cases now passing in step 1.
+
+## 7 Dec 2026: public-site fix (RC2 results on the Results tab and home page)
+
+The first RC2 deployment carried the new numbers in the API but showed them only in a card on the Comparisons tab; the default Results tab and the home KPI still showed the frozen RC1 table. A shared `FinalResults` component now sits at the top of the Results tab and the home page. Checks run on the final commit: frontend `lint` (0 errors), `tsc -b`, `vitest run` (115 passed, including a new test that the page shows 85/106 (80.2%) against 67/106 (63.2%), the three runs 10, 11, 10, the dev split 10/11 and the D6 trust kappa), `vite build`, `pytest backend/tests/incidents/test_insights.py` (4 passed). The live site was then read in a browser and compared with these numbers; see `docs/d4/DEPLOYMENT.md`.

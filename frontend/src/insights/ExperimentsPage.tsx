@@ -4,6 +4,7 @@ import { RunList } from '../evaluation/RunList'
 import { RunsBrowser } from './RunsBrowser'
 import { ErrorBox, Icon, Loading, Pill } from '../shared/ui'
 import { fracText, pct, useApi, type Experiments } from './data'
+import { FinalResults } from './FinalResults'
 
 type Tab = 'results' | 'comparisons' | 'insights' | 'runs'
 const TABS: [Tab, string][] = [
@@ -61,6 +62,7 @@ function Results({ d }: { d: Experiments }) {
   const bm = d.retrieval.find((r) => r.method === 'bm25' && r.condition === 'A')
   return (
     <>
+      <FinalResults d={d} />
       <div className="pg-callout" role="note">
         <Icon name="info" />
         <span>
@@ -72,7 +74,7 @@ function Results({ d }: { d: Experiments }) {
       <div className="pg-grid">
         <section className="card" aria-labelledby="x-bars">
           <header>
-            <h2 id="x-bars">Verified repair rate (2×2 factorial)</h2>
+            <h2 id="x-bars">Verified repair rate (2×2 factorial, earlier run)</h2>
             <span className="meta">106 repairable test cases</span>
           </header>
           <BenchBars exp={d} />

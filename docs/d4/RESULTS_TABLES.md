@@ -210,7 +210,7 @@ Target 85/106 verified: **NOT REACHED**. Source: `results/a4_ledger/revised/fina
 | Controls and edge cases (separate) | 16/26 correct (previous best 14/26); by category {'control:insufficient_evidence': '9/10', 'control:runtime_dependency': '6/10', 'edge:access_boundary': '0/3', 'edge:missing_evidence': '1/3'}; abstained 13, precision 0.692, recall 0.9; patches on controls: tfa4-145, tfa4-146 |
 | Recovery events | {'rejection_feedback': 20, 'truncation_retry': 10} in 19 ordinary cases; 4 of those verified now, 0 in the previous best run |
 | API usage, this run | 590 requests (4 failed or retried), 2,859,746 input / 373,997 output tokens, $0.5454; case latency p50 88.5 s, p95 251.1 s |
-| Budget | total spent $4.5665 of the $5.00 credit; remaining $0.4335 |
+| Budget | total spent $4.5665 of the first $5.00 credit through this run; remaining $0.4335. The later RC2 runs (T15) were paid from a second $5.00 credit |
 
 ## T14. RC2 targeted evaluation (6 Dec 2026; one run per case; NOT a full benchmark)
 

@@ -47,7 +47,7 @@ def experiments() -> dict:
         "G1+cfg": "G1 + retrieved-config grounding",
         "G1-anchors": "G1 without semantic anchors",
         "G1+cfg+declscope": "G1+cfg + declared config scope",
-        "G1+cfg+declscope+recov": "FINAL RUN: G1+cfg+declscope + attempt recovery (retry after truncation, rejection feedback)",
+        "G1+cfg+declscope+recov": "FROZEN RC1 (6 Dec final run): G1+cfg+declscope + attempt recovery (retry after truncation, rejection feedback)",
         "G1+perm": "Permission requests (approve-safe policy) + declared scope + multi-target + TOML",
     }
     conds = []
@@ -80,6 +80,16 @@ def experiments() -> dict:
         for k in ("full_rc2", "replicates_rc2", "dev_split_rc2"):
             if k in r:
                 rc2[k] = {kk: vv for kk, vv in r[k].items() if kk not in ("per_case", "gained_vs_final")} if k != "full_rc2" else {kk: vv for kk, vv in r[k].items()}
+        d6 = ROOT / "results/d6/round2/agreement_ruhan_rafique.json"
+        if d6.exists():  # D6 round 2: two authors rated 15 outputs independently (docs/d4/D6_REVIEW.md)
+            a = json.loads(d6.read_text(encoding="utf-8"))
+            crit = ("correctness", "groundedness", "explanation_clarity", "patch_minimality_safety", "patch_correctness")
+            rc2["d6_round2"] = {
+                "outputs": a["trust"]["n"],
+                "trust": {k: a["trust"][k] for k in ("n", "exact", "cohen_kappa", "bootstrap95")},
+                "criteria": {k: {kk: a[k][kk] for kk in ("n", "exact", "within_1", "quadratic_weighted_kappa")} for k in crit},
+                "note": "Two raters (Ruhan and Rafique, who are also the authors) scored 15 saved outputs independently; no model rating is involved. Small sample, wide intervals.",
+            }
         rc2["note"] = "Earlier targeted phase (superseded by the full run above): the 39 cases the final run left unverified, plus a regression sample; one run per case. The 39 were selected because they failed once, so part of the gain is expected to be run-to-run variation. Not a full benchmark; the frozen final run (67/106) is unchanged."
         rc2["phase_a"] = {k: v for k, v in rc2["phase_a"].items() if k in ("cases", "after_verified", "gained", "gained_also_verified_in_an_earlier_condition", "gained_never_verified_before", "still_unverified")}
     return {
@@ -93,12 +103,12 @@ def experiments() -> dict:
         "taxonomy": {"categories": tax["categories"], "funnel": tax["funnel_ordinary"], "strata": tax["verified_by_stratum"]},
         "cost": {"requests": rq["total"], "failure_rate": rq["failure_rate"], "p50_s": rq["latency_s_p50"], "p95_s": rq["latency_s_p95"],
                  "total_usd": rq["cost_usd_total_list_price"], "per_request_usd": rq["cost_usd_per_request_mean"], "fallback": rq["fallback_provider_used"]},
-        "limitations": ["Human evaluation (independent raters) was not conducted.",
+        "limitations": ["Human evaluation (D6) is small: two raters, who are also the authors, scored 15 outputs independently; intervals are wide.",
                         "End-to-end differences between G1, G0, L1 and L0 are not statistically significant (exact McNemar p >= 0.22).",
-                        "Replicates cover G1 only (3 runs x 20 cases).",
+                        "Replicates: G1 on 20 cases x3 runs, and RC2 on the same 20 cases x3 runs.",
                         "All faults are injected into three lab services; one model was evaluated.",
                         "Retrieved-config grounding raised repairs but lowered control accuracy; it is not the default.",
-                        "Final run (6 Dec 2026): 67/106 verified; the 85/106 target was not reached, and the +1 over the previous best 66/106 is not significant (p = 1.0)."],
+                        "Frozen RC1 final run (6 Dec 2026): 67/106 (63.2%) verified. RC2 (opt-in, one run): 85/106 (80.2%), not a held-out estimate because the nine fixes were designed from failures on these same cases, and the fixes were not ablated individually. Controls unchanged at 16/26."],
     }  # fmt: skip
 
 

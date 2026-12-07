@@ -36,7 +36,7 @@ Status values: **COMPLETE**, **PARTIAL**, **NOT COMPLETE**, **FUTURE** (happens 
 |---|---|---|
 | C1 Contribution of every member | COMPLETE | Per-member contributions are in the paper (Appendix A) and the README; the commit history is left unchanged |
 | C2 One-command Compose start | COMPLETE | Verified from a clean clone on 6 Dec 2026 and by the CI `compose` job |
-| C4 CI/CD | COMPLETE | Green run 47672206118 on commit e55a616: ruff/format, tests, frontend, contract drift, image build, Compose start, GHCR publish on `main` (the showcase is deployed with the Vercel CLI) |
+| C4 CI/CD | COMPLETE | Green on every pushed commit; run 47709491374 on commit b1e85d0 (results and D6 round 2) and the green run on the final site-fix commit are recorded in `FINAL_VERIFICATION.txt` in the submission package: ruff/format, tests, frontend, contract drift, image build, Compose start, GHCR publish on `main` (the showcase is deployed with the Vercel CLI, not by a Git integration) |
 | D6 Human evaluation | COMPLETE (small sample) | 15 outputs, two raters, agreement reported; docs/d4/D6_REVIEW.md, results/d6/round2/ |
 | E5 Reproducibility | COMPLETE | `scripts/reproduce_main_tables.py` run on the submission package (see the package check) |
 | G1 Demonstration with at least two difficult or failure cases | FUTURE | Showcase cases tfa4-086 (multi-hop config) and tfa4-088 (TOML); failure cases: an access-boundary control (abstains) and a rejected permission request |

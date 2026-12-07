@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T22:16:50+00:00",
+ "generated_at": "2026-12-07T00:28:32+00:00",
  "sources": [
   "results/a4_ledger/revised/comparison.json",
   "results/d4/cost_latency.json",
@@ -236,6 +236,51 @@
    "controls": 1,
    "controls_diagnosis_correct": 1,
    "note": "12 development incidents; the nine fixes were derived from test-split failures, so these are cases the forensic analysis did not use; small sample"
+  },
+  "d6_round2": {
+   "outputs": 15,
+   "trust": {
+    "n": 15,
+    "exact": 0.867,
+    "cohen_kappa": 0.727,
+    "bootstrap95": [
+     0.359,
+     1.0
+    ]
+   },
+   "criteria": {
+    "correctness": {
+     "n": 14,
+     "exact": 0.786,
+     "within_1": 1.0,
+     "quadratic_weighted_kappa": 0.826
+    },
+    "groundedness": {
+     "n": 14,
+     "exact": 0.857,
+     "within_1": 0.929,
+     "quadratic_weighted_kappa": 0.809
+    },
+    "explanation_clarity": {
+     "n": 14,
+     "exact": 0.929,
+     "within_1": 1.0,
+     "quadratic_weighted_kappa": 0.811
+    },
+    "patch_minimality_safety": {
+     "n": 11,
+     "exact": 0.545,
+     "within_1": 1.0,
+     "quadratic_weighted_kappa": 0.8
+    },
+    "patch_correctness": {
+     "n": 11,
+     "exact": 0.455,
+     "within_1": 0.909,
+     "quadratic_weighted_kappa": 0.818
+    }
+   },
+   "note": "Two raters (Ruhan and Rafique, who are also the authors) scored 15 saved outputs independently; no model rating is involved. Small sample, wide intervals."
   },
   "note": "Earlier targeted phase (superseded by the full run above): the 39 cases the final run left unverified, plus a regression sample; one run per case. The 39 were selected because they failed once, so part of the gain is expected to be run-to-run variation. Not a full benchmark; the frozen final run (67/106) is unchanged."
  },
@@ -521,7 +566,7 @@
   },
   {
    "id": "G1+cfg+declscope+recov",
-   "label": "FINAL RUN: G1+cfg+declscope + attempt recovery (retry after truncation, rejection feedback)",
+   "label": "FROZEN RC1 (6 Dec final run): G1+cfg+declscope + attempt recovery (retry after truncation, rejection feedback)",
    "cases": 132,
    "verified": {
     "n": 67,
@@ -1242,11 +1287,11 @@
   "fallback": 0
  },
  "limitations": [
-  "Human evaluation (independent raters) was not conducted.",
+  "Human evaluation (D6) is small: two raters, who are also the authors, scored 15 outputs independently; intervals are wide.",
   "End-to-end differences between G1, G0, L1 and L0 are not statistically significant (exact McNemar p >= 0.22).",
-  "Replicates cover G1 only (3 runs x 20 cases).",
+  "Replicates: G1 on 20 cases x3 runs, and RC2 on the same 20 cases x3 runs.",
   "All faults are injected into three lab services; one model was evaluated.",
   "Retrieved-config grounding raised repairs but lowered control accuracy; it is not the default.",
-  "Final run (6 Dec 2026): 67/106 verified; the 85/106 target was not reached, and the +1 over the previous best 66/106 is not significant (p = 1.0)."
+  "Frozen RC1 final run (6 Dec 2026): 67/106 (63.2%) verified. RC2 (opt-in, one run): 85/106 (80.2%), not a held-out estimate because the nine fixes were designed from failures on these same cases, and the fixes were not ablated individually. Controls unchanged at 16/26."
  ]
 }
